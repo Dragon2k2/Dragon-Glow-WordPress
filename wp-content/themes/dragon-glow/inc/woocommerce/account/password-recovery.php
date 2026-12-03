@@ -89,6 +89,23 @@ function dg_password_recovery_email( string $message, string $key, string $user_
 	);
 }
 
+/** Render the recovery notification as HTML while preserving the core mail contract. */
+function dg_password_recovery_email_html( array $email, string $key, string $user_login, WP_User $user ): array {
+	$stylesheet = get_theme_file_path( '/assets/css/email-password-reset.css' );
+	$email_css = is_readable( $stylesheet ) ? file_get_contents( $stylesheet ) : '';
+	$context = array(
+		'email_css'  => is_string( $email_css ) ? $email_css : '',
+		'site_name'  => wp_specialchars_decode( get_option( 'blogname' ), ENT_QUOTES ),
+		'user_login' => $user_login,
+		'reset_url'  => add_query_arg( array( 'key' => $key, 'login' => $user_login ), dg_password_recovery_url( 'reset-password' ) ),
+	);
+	ob_start();
+	get_template_part( 'template-parts/emails/password-reset', null, $context );
+	$email['message'] = (string) ob_get_clean();
+	$email['headers'] = 'Content-Type: text/html; charset=UTF-8';
+	return $email;
+}
+
 /**
  * Route only this recovery message through the site's transactional transport.
  * Core still creates the key, applies its mail filters, and reports delivery errors.
@@ -117,7 +134,7 @@ function dg_password_recovery_transport( $sent, array $mail ) {
 	return dg_send_brevo_email( array(
 		'to_email'   => $to,
 		'subject'    => $mail['subject'],
-		'html_body'  => nl2br( esc_html( $mail['message'] ) ),
+		'html_body'  => false !== stripos( implode( "\n", (array) ( $mail['headers'] ?? array() ) ), 'text/html' ) ? $mail['message'] : nl2br( esc_html( $mail['message'] ) ),
 		'from_email' => (string) apply_filters( 'dg_password_recovery_from_email', apply_filters( 'dg_careers_from_email', 'anhthuymaiphuong698@gmail.com' ) ),
 		'from_name'  => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
 	) );
@@ -179,11 +196,13 @@ function dg_password_recovery_dispatch(): void {
 			$feedback['error'] = __( 'Please enter your email address or username.', 'dragon-glow' );
 		} else {
 			add_filter( 'retrieve_password_message', 'dg_password_recovery_email', 10, 4 );
+			add_filter( 'retrieve_password_notification_email', 'dg_password_recovery_email_html', 20, 4 );
 			add_filter( 'pre_wp_mail', 'dg_password_recovery_transport', 20, 2 );
 			try {
 				$result = retrieve_password( $identifier );
 			} finally {
 				remove_filter( 'pre_wp_mail', 'dg_password_recovery_transport', 20 );
+				remove_filter( 'retrieve_password_notification_email', 'dg_password_recovery_email_html', 20 );
 				remove_filter( 'retrieve_password_message', 'dg_password_recovery_email', 10 );
 			}
 			// Unknown accounts get the same confirmation as known accounts.

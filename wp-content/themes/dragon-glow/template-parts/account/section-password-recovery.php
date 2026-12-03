@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <section class="dg-recovery<?php echo $args['sent'] ? ' dg-recovery--sent' : ''; ?>" aria-labelledby="dg-recovery-title">
 	<header class="dg-login__head">
-		<?php if ( 'forgot-password' !== $args['view'] && ! $args['invalid'] && ! $args['sent'] ) : ?>
+		<?php if ( ! in_array( $args['view'], array( 'forgot-password', 'reset-password' ), true ) && ! $args['invalid'] && ! $args['sent'] ) : ?>
 			<span class="material-symbols-outlined dg-recovery__icon" aria-hidden="true"><?php echo esc_html( $args['icon'] ); ?></span>
 		<?php endif; ?>
 		<div class="dg-login__eyebrow-row">

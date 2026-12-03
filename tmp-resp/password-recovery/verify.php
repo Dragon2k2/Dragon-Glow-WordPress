@@ -52,6 +52,9 @@ function wp_nonce_field($a,$n){echo '<input type="hidden" name="'.esc_attr($n).'
 function wp_specialchars_decode($v,$f){return htmlspecialchars_decode($v,$f);}
 function get_option($k){return 'Dragon Glow';}
 function get_bloginfo($k){return 'Dragon Glow';}
+function get_locale(){return 'en_US';}
+function get_theme_file_path($path){return __DIR__.'/../../wp-content/themes/dragon-glow'.$path;}
+function get_template_part($slug,$name=null,$args=[]){include __DIR__.'/../../wp-content/themes/dragon-glow/'.$slug.'.php';}
 function is_email($v){return (bool) filter_var($v,FILTER_VALIDATE_EMAIL);}
 function dg_brevo_get_api_key(){return !empty($GLOBALS['brevo_configured'])?'fixture-not-a-key':null;}
 function dg_send_brevo_email($args){$GLOBALS['brevo_args']=$args;return dg_brevo_get_api_key() ? ($GLOBALS['brevo_result']??true) : false;}
@@ -95,6 +98,13 @@ check('invalid recipient cannot fall back',false===dg_password_recovery_transpor
 $GLOBALS['brevo_configured']=true;
 check('configured Brevo accepts recovery mail',true===dg_password_recovery_transport(null,$mail));
 check('Brevo receives recipient and reset link',$GLOBALS['brevo_args']['to_email']===$mail['to']&&str_contains($GLOBALS['brevo_args']['html_body'],'key=fixture'));
+$html_mail=dg_password_recovery_email_html(['to'=>'fixture@example.test','subject'=>'Reset','message'=>'plain'], 'preview-key', '<Fixture & User>', new WP_User());
+check('email embeds dedicated CSS without inline attributes',str_contains($html_mail['message'],'.dg-reset-email__button {')&&!preg_match('/\sstyle\s*=/i',$html_mail['message']));
+check('HTML email keeps subject and recipient',$html_mail['subject']==='Reset'&&$html_mail['to']==='fixture@example.test');
+check('HTML email escapes username',str_contains($html_mail['message'],'&lt;Fixture &amp; User&gt;')&&!str_contains($html_mail['message'],'<Fixture & User>'));
+check('HTML email has CTA and fallback',substr_count($html_mail['message'],'href=')===2&&str_contains($html_mail['message'],'key=preview-key'));
+check('HTML reaches Brevo without escaping',dg_password_recovery_transport(null,$html_mail)&&$GLOBALS['brevo_args']['html_body']===$html_mail['message']);
+file_put_contents(__DIR__.'/email-preview.html',$html_mail['message']);
 $GLOBALS['brevo_result']=false;
 check('Brevo failure remains failure',false===dg_password_recovery_transport(null,$mail));
 check('other mail plugin short circuit preserved',true===dg_password_recovery_transport(true,$mail));
