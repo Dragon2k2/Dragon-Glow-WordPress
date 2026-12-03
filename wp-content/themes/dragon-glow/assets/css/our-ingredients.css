@@ -292,6 +292,25 @@
 }
 
 /* Trạng thái active (nhấn) — trả về vị trí gốc, tránh "dính" nút xuống. */
+/* Navigation feedback for the outro CTA. */
+[data-page="our-ingredients"] .dg-oi-btn[data-dg-loading-link] {
+	gap: var(--oi-cta-loading-gap);
+}
+
+[data-page="our-ingredients"] .dg-oi-btn:not(.dg-loading--label) .dg-oi-btn__spinner {
+	display: none;
+}
+
+[data-page="our-ingredients"] .dg-oi-btn .dg-oi-btn__spinner {
+	font-size: inherit;
+	line-height: 1;
+	flex-shrink: 0;
+}
+
+[data-page="our-ingredients"] .dg-oi-btn.dg-loading--label .dg-oi-btn__label::after {
+	opacity: 0;
+}
+
 [data-page="our-ingredients"] .dg-oi-btn:active {
 	transform: translateY(0);
 }

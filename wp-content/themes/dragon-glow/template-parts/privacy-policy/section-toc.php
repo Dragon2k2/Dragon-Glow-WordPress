@@ -27,7 +27,7 @@ $sections = dg_privacy_policy_sections_data();
 		<span class="material-symbols-outlined dg-privacy-toc-icon" aria-hidden="true">expand_more</span>
 	</button>
 	<div class="dg-privacy-toc-panel" hidden>
-	<ul class="dg-privacy-toc-list" id="dg-privacy-toc-list" role="listbox" aria-labelledby="dg-privacy-toc-label" hidden>
+	<ul class="dg-privacy-toc-list dg-scrollbar--compact" id="dg-privacy-toc-list" role="listbox" aria-labelledby="dg-privacy-toc-label" hidden>
 		<?php foreach ( $sections as $i => $section ) : ?>
 			<li class="dg-privacy-toc-item" id="dg-privacy-toc-opt-<?php echo esc_attr( $i + 1 ); ?>" role="option" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>">
 				<a class="dg-privacy-toc-link" href="#<?php echo esc_attr( $section['id'] ); ?>"><?php echo esc_html( $section['num'] . '. ' . $section['title'] ); ?></a>

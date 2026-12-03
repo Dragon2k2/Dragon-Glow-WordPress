@@ -572,8 +572,9 @@ $has_items  = ! empty( $cart_items );
             <?php esc_html_e( 'Browse our collection to find the right products for your skin.', 'dragon-glow' ); ?>
         </p>
         <a href="<?php echo esc_url( apply_filters( 'woocommerce_return_to_shop_redirect', wc_get_page_permalink( 'shop' ) ) ); ?>"
-           class="dg-shimmer-btn inline-flex items-center gap-4 px-10 py-5 rounded-full font-label-sm text-label-sm uppercase tracking-widest font-bold no-underline shadow-xl">
-            <?php esc_html_e( 'Shop New Arrivals', 'dragon-glow' ); ?>
+           class="dg-shimmer-btn dg-cart-empty__shop inline-flex items-center gap-4 px-10 py-5 rounded-full font-label-sm text-label-sm uppercase tracking-widest font-bold no-underline shadow-xl" data-dg-loading-link data-dg-loading-label="<?php echo esc_attr__( 'Loading…', 'dragon-glow' ); ?>">
+            <span class="material-symbols-outlined dg-loading-icon--pending" aria-hidden="true" data-dg-loading-icon>progress_activity</span>
+            <span data-dg-loading-text><?php esc_html_e( 'Shop New Arrivals', 'dragon-glow' ); ?></span>
         </a>
     </div>
 

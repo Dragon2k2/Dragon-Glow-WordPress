@@ -133,6 +133,124 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 		update();
 	}
 
+	/* Enhance the native reason field without changing submitted form data. */
+	function initReasonSelect() {
+		const select = document.getElementById( 'dg-rm-reason' );
+		if ( ! select ) return;
+		const label = document.querySelector( 'label[for="dg-rm-reason"]' );
+		const wrapper = document.createElement( 'div' );
+		wrapper.className = 'dg-rm-reason';
+		const button = document.createElement( 'button' );
+		button.type = 'button';
+		button.id = 'dg-rm-reason-trigger';
+		button.className = 'dg-rm-input dg-rm-reason__trigger';
+		button.setAttribute( 'role', 'combobox' );
+		button.setAttribute( 'aria-haspopup', 'listbox' );
+		button.setAttribute( 'aria-expanded', 'false' );
+		button.setAttribute( 'aria-controls', 'dg-rm-reason-list' );
+		button.setAttribute( 'aria-required', 'true' );
+		if ( label ) {
+			label.id = 'dg-rm-reason-label';
+			label.htmlFor = button.id;
+			button.setAttribute( 'aria-labelledby', label.id + ' dg-rm-reason-value' );
+		}
+		const value = document.createElement( 'span' );
+		value.id = 'dg-rm-reason-value';
+		const icon = document.createElement( 'span' );
+		icon.className = 'material-symbols-outlined dg-rm-reason__icon';
+		icon.setAttribute( 'aria-hidden', 'true' );
+		icon.textContent = 'expand_more';
+		button.append( value, icon );
+		const panel = document.createElement( 'div' );
+		panel.className = 'dg-rm-reason__panel';
+		panel.hidden = true;
+		const list = document.createElement( 'ul' );
+		list.id = 'dg-rm-reason-list';
+		list.className = 'dg-rm-reason__list dg-scrollbar';
+		list.setAttribute( 'role', 'listbox' );
+		list.setAttribute( 'aria-labelledby', 'dg-rm-reason-label' );
+		const options = Array.from( select.options ).filter( option => ! option.disabled );
+		let active = 0;
+		const items = options.map( function ( option, index ) {
+			const item = document.createElement( 'li' );
+			item.id = 'dg-rm-reason-option-' + index;
+			item.className = 'dg-rm-reason__option';
+			item.setAttribute( 'role', 'option' );
+			item.textContent = option.textContent.trim();
+			item.addEventListener( 'click', function () { choose( index ); } );
+			list.appendChild( item );
+			return item;
+		} );
+		if ( ! items.length ) return;
+		// Keep combobox focus when choosing an option with a pointer.
+		list.addEventListener( 'mousedown', event => event.preventDefault() );
+		panel.appendChild( list );
+		wrapper.append( button, panel );
+		select.after( wrapper );
+		select.hidden = true;
+
+		function sync() {
+			value.textContent = select.options[ select.selectedIndex ].textContent.trim();
+			items.forEach( function ( item, index ) {
+				item.setAttribute( 'aria-selected', String( options[ index ].value === select.value ) );
+			} );
+			button.removeAttribute( 'aria-invalid' );
+		}
+		function highlight( index ) {
+			active = ( index + items.length ) % items.length;
+			items.forEach( ( item, i ) => item.classList.toggle( 'is-active', i === active ) );
+			button.setAttribute( 'aria-activedescendant', items[ active ].id );
+			items[ active ].scrollIntoView( { block: 'nearest' } );
+		}
+		function close() {
+			panel.hidden = true;
+			button.setAttribute( 'aria-expanded', 'false' );
+			button.removeAttribute( 'aria-activedescendant' );
+		}
+		function open() {
+			panel.hidden = false;
+			button.setAttribute( 'aria-expanded', 'true' );
+			highlight( Math.max( 0, options.findIndex( option => option.value === select.value ) ) );
+		}
+		function choose( index ) {
+			select.value = options[ index ].value;
+			select.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+			close();
+			button.focus();
+		}
+		button.addEventListener( 'click', function () { panel.hidden ? open() : close(); } );
+		button.addEventListener( 'keydown', function ( event ) {
+			const isOpen = ! panel.hidden;
+			if ( event.key === 'Escape' && isOpen ) {
+				event.preventDefault();
+				event.stopPropagation();
+				close();
+			} else if ( event.key === 'ArrowDown' || event.key === 'ArrowUp' ) {
+				event.preventDefault();
+				if ( ! isOpen ) open();
+				else highlight( active + ( event.key === 'ArrowDown' ? 1 : -1 ) );
+			} else if ( isOpen && ( event.key === 'Home' || event.key === 'End' ) ) {
+				event.preventDefault();
+				highlight( event.key === 'Home' ? 0 : items.length - 1 );
+			} else if ( isOpen && ( event.key === 'Enter' || event.key === ' ' ) ) {
+				event.preventDefault();
+				choose( active );
+			} else if ( event.key === 'Tab' ) close();
+		} );
+		button.addEventListener( 'blur', function ( event ) {
+			if ( ! wrapper.contains( event.relatedTarget ) ) close();
+		} );
+		document.addEventListener( 'click', function ( event ) {
+			if ( ! wrapper.contains( event.target ) ) close();
+		} );
+		select.addEventListener( 'change', sync );
+		select.form.addEventListener( 'reset', function () {
+			close();
+			setTimeout( sync, 0 );
+		} );
+		sync();
+	}
+
 	/* ── Return request modal ──────────────────────────────── */
 	function initReturnModal() {
 		const modal    = document.getElementById( 'dg-return-modal' );
@@ -227,10 +345,10 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 
 		function trapFocus( event ) {
 			const dialog     = modal.querySelector( '.dg-rm-dialog' );
-			const focusables = dialog.querySelectorAll(
+			const focusables = Array.from( dialog.querySelectorAll(
 				'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), ' +
 				'textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
-			);
+			) ).filter( element => element.getClientRects().length );
 			if ( ! focusables.length ) { return; }
 			const first = focusables[ 0 ];
 			const last  = focusables[ focusables.length - 1 ];
@@ -256,11 +374,11 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 			if ( loading ) {
 				submitBtn.classList.add( 'is-loading' );
 				submitBtn.disabled = true;
-				submitBtn.textContent = t( 'sending', 'Submitting...' );
+				window.DGLoading.start( submitBtn );
 			} else {
 				submitBtn.classList.remove( 'is-loading' );
 				submitBtn.disabled = false;
-				submitBtn.textContent = t( 'submit', 'Submit request' );
+				window.DGLoading.stop( submitBtn );
 			}
 		}
 
@@ -285,6 +403,8 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 		form.addEventListener( 'submit', function ( event ) {
 			event.preventDefault();
 
+			if ( submitBtn.disabled ) { return; }
+
 			const emailField = form.querySelector( '#dg-rm-email' );
 			const email      = ( emailField && emailField.value.trim() ) || '';
 			if ( ! email || ! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test( email ) ) {
@@ -297,7 +417,11 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 			const reason      = ( reasonField && reasonField.value ) || '';
 			if ( ! reason ) {
 				setStatus( t( 'reason_required', 'Please select a reason for return.' ), 'error' );
-				reasonField && reasonField.focus();
+				const reasonTrigger = form.querySelector( '#dg-rm-reason-trigger' );
+				if ( reasonTrigger ) {
+					reasonTrigger.setAttribute( 'aria-invalid', 'true' );
+					reasonTrigger.focus();
+				} else if ( reasonField ) reasonField.focus();
 				return;
 			}
 
@@ -351,6 +475,7 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 	initOrphanReveal();
 	initAccordion();
 	initHeroParallax();
+	initReasonSelect();
 	initReturnModal();
 
 })();

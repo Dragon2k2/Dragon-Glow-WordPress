@@ -356,9 +356,9 @@ do_action( 'woocommerce_before_edit_account_form' ); ?>
 
 	<div class="dg-account-form__actions">
 		<?php wp_nonce_field( 'save_account_details', 'save-account-details-nonce' ); ?>
-		<button type="submit" class="dg-btn dg-btn--primary dg-account-form__submit woocommerce-Button button<?php echo esc_attr( wc_wp_theme_get_element_class_name( 'button' ) ? ' ' . wc_wp_theme_get_element_class_name( 'button' ) : '' ); ?>" name="save_account_details" value="<?php esc_attr_e( 'Save changes', 'dragon-glow' ); ?>">
+		<button type="submit" class="dg-btn dg-btn--primary dg-account-form__submit woocommerce-Button button<?php echo esc_attr( wc_wp_theme_get_element_class_name( 'button' ) ? ' ' . wc_wp_theme_get_element_class_name( 'button' ) : '' ); ?>" name="save_account_details" value="<?php esc_attr_e( 'Save changes', 'dragon-glow' ); ?>" data-loading-label="<?php echo esc_attr__( 'Saving…', 'dragon-glow' ); ?>">
 			<span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
-			<?php esc_html_e( 'Save changes', 'dragon-glow' ); ?>
+			<span class="dg-account-form__submit-label"><?php esc_html_e( 'Save changes', 'dragon-glow' ); ?></span>
 		</button>
 		<input type="hidden" name="action" value="save_account_details" />
 	</div>

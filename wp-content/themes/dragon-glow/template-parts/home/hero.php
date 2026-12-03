@@ -97,15 +97,19 @@ $sticker2_text = get_theme_mod( 'dg_hero_sticker2_text', __( '280M+ Reels Views'
 
             <!-- CTAs -->
             <div class="flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto">
-                <a href="<?php echo esc_url( $cta1_url ); ?>" 
+                <a href="<?php echo esc_url( $cta1_url ); ?>"
+                   data-dg-loading-link
+                   data-dg-loading-label="<?php echo esc_attr__( 'Loading…', 'dragon-glow' ); ?>"
                    class="dg-home-hero__cta-primary w-full sm:w-auto px-6 py-3 rounded-full text-on-secondary font-label-sm text-label-sm uppercase tracking-wider shadow-lg hover:scale-105 active:scale-95 transition-all text-center inline-flex items-center justify-center gap-2.5">
-                    <span><?php echo esc_html( $cta1_text ); ?></span>
-                    <span class="material-symbols-outlined text-[18px] flex-shrink-0"><?php echo esc_attr( $cta1_icon ); ?></span>
+                    <span data-dg-loading-text><?php echo esc_html( $cta1_text ); ?></span>
+                    <span class="material-symbols-outlined text-[18px] flex-shrink-0" data-dg-loading-icon aria-hidden="true"><?php echo esc_attr( $cta1_icon ); ?></span>
                 </a>
-                <a href="<?php echo esc_url( $cta2_url ); ?>" 
+                <a href="<?php echo esc_url( $cta2_url ); ?>"
+                   data-dg-loading-link
+                   data-dg-loading-label="<?php echo esc_attr__( 'Loading…', 'dragon-glow' ); ?>"
                    class="dg-home-hero__cta-secondary w-full sm:w-auto px-5 py-3 rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-on-surface font-label-sm text-label-sm uppercase tracking-wider hover:bg-surface-container-low shadow-sm hover:scale-105 active:scale-95 transition-all text-center inline-flex items-center justify-center gap-2">
-                    <span class="material-symbols-outlined text-secondary text-[18px] flex-shrink-0"><?php echo esc_attr( $cta2_icon ); ?></span>
-                    <span><?php echo esc_html( $cta2_text ); ?></span>
+                    <span class="material-symbols-outlined text-secondary text-[18px] flex-shrink-0" data-dg-loading-icon aria-hidden="true"><?php echo esc_attr( $cta2_icon ); ?></span>
+                    <span data-dg-loading-text><?php echo esc_html( $cta2_text ); ?></span>
                 </a>
             </div>
 

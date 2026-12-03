@@ -13,7 +13,7 @@
  *
  *  Modules dưới `inc/careers/`:
  *    - approval-route.php     Routing + token consume/finalise.
- *    - approval-decision.php  Validate POST + send email via Brevo / wp_mail.
+ *    - approval-decision.php  Validate POST + send email via the Brevo API.
  *    - approval-emails.php    Build HTML email body (logic).
  *    - approval-ics.php       Build VCALENDAR string.
  *

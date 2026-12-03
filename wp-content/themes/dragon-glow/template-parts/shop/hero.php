@@ -51,9 +51,12 @@ $hero_btn2_url  = get_theme_mod( 'dg_shop_hero_btn2_url', home_url( '/our-story/
 				   href="<?php echo esc_url( $hero_btn1_url ); ?>">
 					<?php echo esc_html( $hero_btn1_text ); ?>
 				</a>
-				<a class="btn-luxury border border-primary text-primary px-10 py-4 font-label-sm text-label-sm uppercase tracking-widest hover:bg-primary/10 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(115,92,0,0.25)]"
-				   href="<?php echo esc_url( $hero_btn2_url ); ?>">
-					<?php echo esc_html( $hero_btn2_text ); ?>
+				<a class="dg-shop-hero__story-cta btn-luxury border border-primary text-primary px-10 py-4 font-label-sm text-label-sm uppercase tracking-widest hover:bg-primary/10 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(115,92,0,0.25)] inline-flex items-center justify-center gap-2"
+				   href="<?php echo esc_url( $hero_btn2_url ); ?>"
+				   data-dg-loading-link
+				   data-dg-loading-label="<?php echo esc_attr__( 'Loading…', 'dragon-glow' ); ?>">
+					<span class="material-symbols-outlined dg-loading-icon--pending text-label-sm leading-none" data-dg-loading-icon aria-hidden="true">progress_activity</span>
+					<span data-dg-loading-text><?php echo esc_html( $hero_btn2_text ); ?></span>
 				</a>
 			</div>
 		</div>

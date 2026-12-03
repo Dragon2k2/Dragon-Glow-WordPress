@@ -1,0 +1,64 @@
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+(async () => {
+ const browser = await chromium.launch({ channel: 'chrome', headless: true });
+ const page = await browser.newPage();
+ await page.goto('https://dragonglow.freehosting.dev/login/?auth=forgot-password', {waitUntil:'domcontentloaded'});
+ const panel = page.locator('.dg-login__panel-col');
+ await panel.waitFor();
+ // Render the saved confirmation view without sending an email or changing server state.
+ await panel.evaluate((el, html) => { el.innerHTML = html; el.style.opacity = '1'; el.style.transform = 'none'; }, fs.readFileSync(path.join(__dirname, 'check-email.html'), 'utf8'));
+ const link = page.locator('.dg-recovery__back-link--alternate');
+ const order = await page.locator('.dg-recovery__actions').evaluate(el => [...el.querySelectorAll('button, a')].map(item => item.querySelector('[data-dg-loading-text]')?.textContent.trim() || item.lastElementChild.textContent.trim()));
+ if (JSON.stringify(order) !== JSON.stringify(['Resend Email', 'Try another email', 'Back to Sign In'])) throw Error(JSON.stringify(order));
+ console.log('DOM order:', order);
+ const theme = path.resolve('wp-content/themes/dragon-glow');
+ for (const file of ['style.css', 'assets/css/main.css', 'assets/css/login.css']) await page.addStyleTag({content:fs.readFileSync(path.join(theme,file),'utf8')});
+ await page.addScriptTag({content:fs.readFileSync(path.join(theme,'assets/js/lib/loading.js'),'utf8')});
+ await page.evaluate(() => window.addEventListener('submit', event => event.preventDefault()));
+ await page.evaluate(() => window.addEventListener('click', event => { if(event.target.closest('.dg-recovery__back-link--alternate')) event.preventDefault(); }));
+ const resend = page.locator('.dg-recovery__resend-button');
+ for (const width of [320,390,640,768,1024,1440]) {
+  await page.setViewportSize({width,height:1000});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await resend.click();
+  const loading = await resend.evaluate(el => { const label=el.querySelector('[data-dg-loading-text]'), icon=el.querySelector('[data-dg-loading-icon]'); return {text:label.textContent,icon:icon.textContent,opacity:getComputedStyle(label).opacity,iconOpacity:getComputedStyle(icon).opacity,display:getComputedStyle(icon).display,busy:el.getAttribute('aria-busy'),clipped:el.scrollWidth>el.clientWidth}; });
+  if(loading.text!=='Resending Email…'||loading.icon!=='progress_activity'||loading.opacity!=='1'||loading.iconOpacity!=='1'||loading.display==='none'||loading.busy!=='true'||loading.clipped) throw Error(JSON.stringify({width,loading}));
+  console.log('Resend loading:',width,loading);
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
+  if(await resend.locator('[data-dg-loading-text]').textContent()!=='Resend Email') throw Error('Resend label not restored');
+  await link.scrollIntoViewIfNeeded();
+  const result = await link.evaluate(el => {const s=getComputedStyle(el),r=el.getBoundingClientRect();return {height:r.height,width:r.width,font:s.fontStyle,background:s.backgroundColor,opacity:s.opacity,overflow:document.documentElement.scrollWidth>innerWidth,clipped:el.scrollWidth>el.clientWidth,transition:s.transitionDuration};});
+  if(result.height<44||result.font!=='normal'||result.overflow||result.clipped||result.opacity!=='1') throw Error(JSON.stringify({width,result}));
+  const parity = await page.locator('.dg-recovery__actions').evaluate(el => {
+   const alternate = el.querySelector('.dg-recovery__back-link--alternate');
+   const back = el.querySelector('.dg-recovery__back-link--return');
+   const a = alternate.getBoundingClientRect(), b = back.getBoundingClientRect();
+   const sa = getComputedStyle(alternate), sb = getComputedStyle(back);
+   return { width: Math.abs(a.width-b.width)<1, height: Math.abs(a.height-b.height)<1, radius: sa.borderRadius===sb.borderRadius, background:sa.backgroundColor, color:sa.color, border:sa.borderColor };
+  });
+  if (!parity.width || !parity.height || !parity.radius || parity.background !== 'rgb(250, 247, 240)') throw Error(JSON.stringify(parity));
+  console.log('Shape parity:', parity);
+  await page.keyboard.press('Tab');
+  await link.focus();
+  if(await link.evaluate(el=>getComputedStyle(el).outlineStyle)==='none')throw Error('Missing focus');
+  await link.hover();
+  const hover=await link.evaluate(el=>getComputedStyle(el).backgroundColor);
+  console.log(JSON.stringify({viewport:width,...result,hover}));
+  await link.click();
+  const busy = await link.evaluate(el => { const icon=el.querySelector('[data-dg-loading-icon]'), text=el.querySelector('[data-dg-loading-text]'); return { text:text.textContent,icon:icon.textContent,opacity:getComputedStyle(text).opacity,iconOpacity:getComputedStyle(icon).opacity,busy:el.getAttribute('aria-busy'),animation:getComputedStyle(icon).animationName,clipped:el.scrollWidth>el.clientWidth }; });
+  if(busy.text!=='Opening Email Form…'||busy.icon!=='progress_activity'||busy.opacity!=='1'||busy.iconOpacity!=='1'||busy.busy!=='true'||busy.animation!=='none'||busy.clipped) throw Error(JSON.stringify(busy));
+  await link.click({force:true});
+  console.log('Alternate loading:',width,busy);
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
+  if(await link.locator('[data-dg-loading-text]').textContent()!=='Try another email'||await link.locator('[data-dg-loading-icon]').textContent()!=='alternate_email'||await link.getAttribute('aria-busy')) throw Error('Alternate restore failed');
+ }
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await link.click();
+ if(await link.locator('[data-dg-loading-icon]').evaluate(el=>getComputedStyle(el).animationName)!=='dg-loading-link-spin') throw Error('Spinner is not rotating');
+ await page.mouse.move(0,0);
+ await link.evaluate(el=>el.blur());
+ await page.locator('.dg-recovery').screenshot({path:path.join(__dirname,'alternate-email-after.png')});
+ await browser.close();
+})().catch(error=>{console.error(error);process.exit(1);});

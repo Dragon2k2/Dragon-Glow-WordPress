@@ -604,29 +604,19 @@
 	overflow-y: auto;
 	background: var(--neutral-0);
 	border: 1px solid rgba(208, 197, 175, 0.4);
-	border-radius: 0.25rem;
+	border-radius: var(--sr-dialog-radius);
 	padding: 2.5rem 2rem;
 	box-shadow: 0 24px 80px rgba(28, 27, 27, 0.18), 0 8px 24px rgba(28, 27, 27, 0.08);
 }
 
-/* Scrollbar của dialog — đồng bộ với modal Apply (.dg-apply-dialog). */
-.dg-rm-dialog::-webkit-scrollbar {
-	width: var(--sr-scrollbar-size);
+/* Keep the shared scrollbar clear of the dialog's rounded corners. */
+.dg-rm-dialog.dg-scrollbar::-webkit-scrollbar {
+	background: transparent;
 }
 
-.dg-rm-dialog::-webkit-scrollbar-track {
-	background: var(--sr-scrollbar-track);
-	border-radius: 4px;
-}
-
-.dg-rm-dialog::-webkit-scrollbar-thumb {
-	background: var(--sr-scrollbar-thumb);
-	border-radius: 4px;
-	transition: background 0.25s ease;
-}
-
-.dg-rm-dialog::-webkit-scrollbar-thumb:hover {
-	background: var(--sr-scrollbar-thumb-hover);
+.dg-rm-dialog.dg-scrollbar::-webkit-scrollbar-track {
+	margin-block: var(--sr-dialog-radius);
+	border-radius: var(--scrollbar-gold-size);
 }
 
 /* Close button */
@@ -824,6 +814,86 @@
 	cursor: pointer;
 }
 
+.dg-rm-select[hidden] {
+	display: none;
+}
+
+.dg-rm-reason {
+	position: relative;
+}
+
+.dg-rm-reason__trigger {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	text-align: left;
+	cursor: pointer;
+}
+
+.dg-rm-reason__icon {
+	flex-shrink: 0;
+	line-height: 1;
+	font-family: "Material Symbols Outlined", sans-serif;
+	font-size: var(--sr-reason-icon-size);
+	font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+	color: var(--sr-reason-option-active-text);
+	pointer-events: none;
+}
+
+.dg-rm-reason__trigger[aria-expanded="true"] .dg-rm-reason__icon {
+	transform: rotate(180deg);
+}
+
+.dg-rm-reason__panel {
+	position: absolute;
+	inset-inline: 0;
+	top: calc(100% - var(--sr-reason-panel-offset));
+	z-index: 5;
+	padding: var(--sr-reason-panel-padding);
+	background: var(--sr-reason-panel-bg);
+	background-clip: padding-box;
+	backdrop-filter: blur(var(--sr-reason-panel-blur));
+	-webkit-backdrop-filter: blur(var(--sr-reason-panel-blur));
+	border: 1px solid var(--sr-reason-panel-border);
+	border-radius: var(--sr-reason-panel-radius);
+	box-shadow: var(--sr-reason-panel-shadow);
+	overflow: hidden;
+}
+
+.dg-rm-reason__panel[hidden] {
+	display: none;
+}
+
+.dg-rm-reason__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	max-height: var(--sr-reason-list-height);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.dg-rm-reason__option {
+	display: flex;
+	align-items: center;
+	min-height: var(--sr-reason-option-min-height);
+	padding: var(--sr-reason-option-padding);
+	font-size: var(--sr-reason-option-size);
+	color: var(--sr-reason-option-text);
+	border-left: var(--sr-reason-option-rule) solid transparent;
+	border-radius: calc(var(--sr-reason-panel-radius) - var(--sr-reason-panel-padding));
+	cursor: pointer;
+	overflow-wrap: anywhere;
+}
+
+.dg-rm-reason__option:hover,
+.dg-rm-reason__option.is-active,
+.dg-rm-reason__option[aria-selected="true"] {
+	color: var(--sr-reason-option-active-text);
+	background: var(--sr-reason-option-active-bg);
+	border-left-color: var(--sr-reason-option-active-text);
+}
+
 .dg-rm-textarea,
 textarea.dg-rm-input {
 	border-radius: 1rem !important;
@@ -982,6 +1052,19 @@ textarea.dg-rm-input {
 .dg-rm-btn--primary:active {
 	transform: translateY(0);
 	box-shadow: 0 2px 6px var(--shop-scrollbar-thumb);
+}
+
+.dg-rm-btn--primary {
+	gap: var(--sr-return-submit-gap);
+}
+
+.dg-rm-btn:not(.dg-loading--label) .dg-rm-btn__spinner {
+	display: none;
+}
+
+.dg-rm-btn .dg-rm-btn__spinner {
+	font-size: inherit;
+	line-height: 1;
 }
 
 .dg-rm-btn.is-loading {

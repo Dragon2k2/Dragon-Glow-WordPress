@@ -340,6 +340,28 @@ function dg_enqueue_scripts_assets(): void {
 		// other WC pages is just one extra (cached) script.
 		if ( dg_is_woocommerce_active() ) {
 			wp_enqueue_script( 'dg-account', DG_URI . '/assets/js/account.js', array( 'dg-main', 'dg-toast' ), DG_VERSION, true );
+			if ( is_account_page() && is_user_logged_in() ) {
+				wp_enqueue_script( 'dg-account-avatar', DG_URI . '/assets/js/account-avatar.js', array( 'dg-account' ), DG_VERSION, true );
+				wp_localize_script(
+					'dg-account-avatar',
+					'dgAccountAvatar',
+					array(
+						'url'      => admin_url( 'admin-ajax.php' ),
+						'nonce'    => wp_create_nonce( 'dg_account_avatar' ),
+						'maxBytes' => min( 3 * MB_IN_BYTES, wp_max_upload_size() ),
+						'messages' => array(
+							'uploading' => __( 'Updating your photo…', 'dragon-glow' ),
+							'removing' => __( 'Removing your photo…', 'dragon-glow' ),
+							'preparing' => __( 'Preparing photo…', 'dragon-glow' ),
+							'dimensions' => __( 'Choose a photo up to 4096 × 4096 pixels.', 'dragon-glow' ),
+							'previewError' => __( 'This photo cannot be edited. Close this window and use the camera button to choose a new photo.', 'dragon-glow' ),
+							'invalid'   => __( 'Please choose a JPG, PNG or WebP photo.', 'dragon-glow' ),
+							'tooLarge'  => sprintf( __( 'Please choose a photo smaller than %s.', 'dragon-glow' ), size_format( min( 3 * MB_IN_BYTES, wp_max_upload_size() ) ) ),
+							'error'     => __( 'Your photo could not be updated. Please try again.', 'dragon-glow' ),
+						),
+					)
+				);
+			}
 			
 			// Register endpoint — password strength + form interactions
 			global $wp_query;
@@ -402,7 +424,7 @@ function dg_enqueue_scripts_assets(): void {
 					'dg-account-login',
 					'dgLogin',
 					array(
-						'messages' => dg_login_messages(),
+						'messages' => array_merge( dg_login_messages(), array( 'password_mismatch' => __( 'The passwords do not match.', 'dragon-glow' ) ) ),
 					)
 				);
 			}

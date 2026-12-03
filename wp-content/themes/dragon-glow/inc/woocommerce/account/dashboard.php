@@ -58,8 +58,14 @@ function dg_render_account_hero( WP_User $customer ): void {
 	?>
 	<section class="dg-account-hero" data-sr>
 		<div class="dg-account-hero__inner">
-			<div class="dg-account-hero__avatar" aria-hidden="true">
-				<?php echo get_avatar( $customer->ID, 96, '', '', array( 'class' => 'dg-account-hero__img' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_avatar returns escaped HTML. ?>
+			<div class="dg-account-hero__avatar">
+				<button type="button" class="dg-account-hero__avatar-button" data-dg-avatar-trigger aria-label="<?php esc_attr_e( 'View and adjust profile photo', 'dragon-glow' ); ?>" aria-haspopup="dialog" aria-describedby="dg-avatar-status">
+					<?php echo get_avatar( $customer->ID, 96, '', '', array( 'class' => 'dg-account-hero__img' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_avatar returns escaped HTML. ?>
+				</button>
+				<button type="button" class="dg-account-hero__avatar-camera" data-dg-avatar-camera aria-label="<?php esc_attr_e( 'Choose a new profile photo', 'dragon-glow' ); ?>">
+					<span class="material-symbols-outlined dg-account-hero__avatar-edit" aria-hidden="true">photo_camera</span>
+				</button>
+				<input type="file" data-dg-avatar-input accept="image/jpeg,image/png,image/webp" hidden>
 				<span class="dg-account-hero__tier" data-tier="<?php echo esc_attr( $tier['slug'] ); ?>">
 					<span class="material-symbols-outlined">workspace_premium</span>
 					<?php echo esc_html( $tier['label'] ); ?>
@@ -85,9 +91,11 @@ function dg_render_account_hero( WP_User $customer ): void {
 						<dd><?php echo esc_html( $customer->user_email ); ?></dd>
 					</div>
 				</dl>
+				<span id="dg-avatar-status" class="dg-account-hero__avatar-status" role="status" aria-live="polite" aria-atomic="true"></span>
 			</div>
 		</div>
 	</section>
+	<?php get_template_part( 'template-parts/account/section-avatar-editor' ); ?>
 	<?php
 }
 
@@ -404,17 +412,9 @@ function dg_render_account_dashboard(): void {
 						<?php endforeach; ?>
 					</ul>
 				<?php else : ?>
-					<div class="dg-account-empty">
-						<span class="material-symbols-outlined dg-account-empty__icon">shopping_bag</span>
-						<p class="dg-account-empty__title"><?php esc_html_e( 'No orders yet', 'dragon-glow' ); ?></p>
-						<p class="dg-account-empty__text">
-							<?php esc_html_e( 'Your future ritual kits will appear here once you place an order.', 'dragon-glow' ); ?>
-						</p>
-						<a href="<?php echo esc_url( function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop' ) ); ?>"
-						   class="dg-btn dg-btn--primary">
-							<?php esc_html_e( 'Discover the collection', 'dragon-glow' ); ?>
-						</a>
-					</div>
+					<?php get_template_part( 'template-parts/account/section-empty-orders', null, array(
+						'shop_url' => function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop' ),
+					) ); ?>
 				<?php endif; ?>
 			</section>
 		<?php endif; ?>

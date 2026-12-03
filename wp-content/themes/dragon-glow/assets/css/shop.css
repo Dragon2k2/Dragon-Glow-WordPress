@@ -82,6 +82,11 @@
 	width: 100%;
 }
 
+/* Keep the pending icon hidden despite the Material Symbols display rule. */
+.dg-shop-hero__story-cta:not(.dg-loading--label) [data-dg-loading-icon] {
+	display: none;
+}
+
 /* Luxury button sheen */
 .btn-luxury {
 	transition: all 0.4s var(--luxury-bezier);

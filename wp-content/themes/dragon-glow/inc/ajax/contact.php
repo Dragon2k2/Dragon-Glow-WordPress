@@ -33,11 +33,6 @@ function dg_handle_contact(): void {
 
 	$full_name    = $first_name . ' ' . $last_name;
 	$admin_email  = get_option( 'admin_email' );
-	$headers      = array(
-		'Content-Type: text/html; charset=UTF-8',
-		sprintf( 'Reply-To: %s <%s>', $full_name, $email ),
-	);
-
 	$subject_labels = array(
 		'orders'    => __( 'Order Inquiry', 'dragon-glow' ),
 		'products'  => __( 'Product Consultation', 'dragon-glow' ),
@@ -58,12 +53,14 @@ function dg_handle_contact(): void {
 		nl2br( esc_html( $message ) )
 	);
 
-	$sent = wp_mail(
-		$admin_email,
-		sprintf( '[Dragon Glow] Contact: %s - %s', $subject_label, $full_name ),
-		$body,
-		$headers
-	);
+	$sent = dg_send_brevo_email( array(
+		'to_email' => $admin_email,
+		'subject' => sprintf( '[Dragon Glow] Contact: %s - %s', $subject_label, $full_name ),
+		'html_body' => $body,
+		'from_email' => (string) apply_filters( 'dg_careers_from_email', 'anhthuymaiphuong698@gmail.com' ),
+		'reply_to_email' => $email,
+		'reply_to_name' => $full_name,
+	) );
 
 	if ( $sent ) {
 		wp_send_json_success( array( 'message' => __( 'Your message has been sent. We\'ll be in touch within 24 hours!', 'dragon-glow' ) ) );

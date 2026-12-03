@@ -24,8 +24,9 @@ $cta_bg      = DG_URI . '/assets/images/faq/faq-cta-bg.jpg';
 		<p class="dg-faq-cta-text">
 			<?php esc_html_e( 'A direct line, when the quiet pages cannot answer. We will respond within a day.', 'dragon-glow' ); ?>
 		</p>
-		<a class="dg-faq-cta-button" href="<?php echo esc_url( $contact_url ); ?>">
-			<span class="dg-faq-cta-label"><?php esc_html_e( 'Contact Concierge', 'dragon-glow' ); ?></span>
+		<a class="dg-faq-cta-button" href="<?php echo esc_url( $contact_url ); ?>" data-dg-loading-link data-dg-loading-label="<?php esc_attr_e( 'Loading…', 'dragon-glow' ); ?>">
+			<span class="material-symbols-outlined dg-faq-cta-spinner" data-dg-loading-icon aria-hidden="true">progress_activity</span>
+			<span class="dg-faq-cta-label" data-dg-loading-text><?php esc_html_e( 'Contact Concierge', 'dragon-glow' ); ?></span>
 			<span class="dg-faq-cta-arrow" aria-hidden="true">&rarr;</span>
 		</a>
 	</div>

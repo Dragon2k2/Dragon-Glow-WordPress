@@ -50,13 +50,13 @@ $shop_url = dg_is_woocommerce_active()
 		</ul>
 
 		<div class="dg-wishlist-empty__actions">
-			<a href="<?php echo esc_url( $shop_url ); ?>" class="dg-wishlist-btn dg-wishlist-btn--primary">
-				<span class="material-symbols-outlined" aria-hidden="true">storefront</span>
-				<?php esc_html_e( 'Explore the collection', 'dragon-glow' ); ?>
+			<a href="<?php echo esc_url( $shop_url ); ?>" class="dg-wishlist-btn dg-wishlist-btn--primary" data-dg-loading-link data-dg-loading-label="<?php echo esc_attr__( 'Loading…', 'dragon-glow' ); ?>">
+				<span class="material-symbols-outlined" aria-hidden="true" data-dg-loading-icon>storefront</span>
+				<span data-dg-loading-text><?php esc_html_e( 'Explore the collection', 'dragon-glow' ); ?></span>
 			</a>
-			<a href="<?php echo esc_url( home_url( '/our-story/' ) ); ?>" class="dg-wishlist-btn dg-wishlist-btn--ghost">
-				<span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
-				<?php esc_html_e( 'Read our story', 'dragon-glow' ); ?>
+			<a href="<?php echo esc_url( home_url( '/our-story/' ) ); ?>" class="dg-wishlist-btn dg-wishlist-btn--ghost" data-dg-loading-link data-dg-loading-label="<?php echo esc_attr__( 'Loading…', 'dragon-glow' ); ?>">
+				<span class="material-symbols-outlined" aria-hidden="true" data-dg-loading-icon>auto_awesome</span>
+				<span data-dg-loading-text><?php esc_html_e( 'Read our story', 'dragon-glow' ); ?></span>
 			</a>
 		</div>
 	</div>

@@ -1,0 +1,38 @@
+const {chromium}=require('playwright');
+const fs=require('fs');const path=require('path');const assert=require('assert/strict');
+(async()=>{const browser=await chromium.launch({channel:'chrome',headless:true});const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.route('**/shipping-returns.js*',r=>r.abort());
+await page.goto('https://dragonglow.freehosting.dev/shipping-returns/',{waitUntil:'networkidle'});
+const theme=path.resolve('wp-content/themes/dragon-glow');
+for(const file of ['style.css','assets/css/shipping-returns.css','assets/css/scrollbar.css'])await page.addStyleTag({content:fs.readFileSync(path.join(theme,file),'utf8')});
+await page.addScriptTag({type:'module',content:fs.readFileSync(path.join(theme,'assets/js/shipping-returns.js'),'utf8')});
+await page.waitForSelector('#dg-rm-reason-trigger',{state:'attached'});
+const results=[];
+for(const width of [320,390,640,768,1024,1440]){
+ await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});
+ await page.locator('[data-return-trigger]').first().click();
+ const btn=page.locator('#dg-rm-reason-trigger');
+ const icon=btn.locator('.dg-rm-reason__icon');
+ assert.equal(await icon.textContent(),'expand_more');
+ assert.equal(await icon.getAttribute('aria-hidden'),'true');
+ assert.equal(await icon.evaluate(el=>getComputedStyle(el).fontSize),'18px');
+ assert.equal(await icon.evaluate(el=>getComputedStyle(el).transform),'none');
+ await btn.click();
+ assert.equal(await icon.evaluate(el=>getComputedStyle(el).transform),'matrix(-1, 0, 0, -1, 0, 0)');
+ await page.locator('.dg-rm-reason__option').nth(1).click();
+ assert.equal(await page.locator('#dg-rm-reason').inputValue(),'wrong_item');
+ assert.equal(await page.evaluate(()=>new FormData(document.querySelector('#dg-return-form')).get('reason')),'wrong_item');
+ await btn.click();await btn.press('End');await btn.press('Enter');
+ assert.equal(await page.locator('#dg-rm-reason').inputValue(),'other');
+ await btn.click();await btn.press('Escape');assert(await page.locator('#dg-return-modal').isVisible());assert.equal(await btn.getAttribute('aria-expanded'),'false');
+ await btn.click();
+ const box=await page.locator('.dg-rm-reason__panel').boundingBox();assert(box.x>=0&&box.x+box.width<=width+1);
+ if(width===1440)await page.screenshot({path:'tmp-resp/return-reason-desktop.png'});
+ await btn.press('Escape');await btn.press('Escape');await page.locator('#dg-return-modal').waitFor({state:'hidden'});
+ await page.locator('[data-return-trigger]').first().click();await page.waitForFunction(()=>document.querySelector('#dg-rm-reason-trigger').textContent.includes('Select a reason'));
+ assert.equal(await page.locator('#dg-rm-reason').inputValue(),'');
+ await page.locator('#dg-rm-email').fill('test@example.com');await page.locator('#dg-return-submit').click();
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'dg-rm-reason-trigger');
+ await page.locator('#dg-return-modal [data-rm-close]').last().click();results.push({width,passed:true});
+}
+assert.deepEqual(errors,[]);console.log(JSON.stringify({results,errors},null,2));await browser.close();})().catch(e=>{console.error(e);process.exit(1)});

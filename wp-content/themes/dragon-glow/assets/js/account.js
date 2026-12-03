@@ -677,6 +677,85 @@
 	}
 
 	/**
+	 * Show the address save spinner while an edit link navigates.
+	 */
+	function initAddressEditLoading() {
+		if (!root) return;
+
+		// Delegation also covers address cards injected by AJAX navigation.
+		root.addEventListener('click', function (event) {
+			const link = event.target.closest('.dg-account-address__action--primary, .dg-account-detail-tile__cta-btn');
+			if (!link || event.defaultPrevented || event.button !== 0 ||
+				event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+				(link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+
+			if (link.classList.contains('is-loading')) {
+				event.preventDefault();
+				return;
+			}
+
+			const icon = link.querySelector('.material-symbols-outlined');
+			if (!icon) return;
+
+			const label = link.querySelector('.dg-account-address__action-label, .dg-account-detail-tile__cta-label, .dg-account-form__submit-label');
+			if (label && link.dataset.loadingLabel) {
+				label.dataset.dgOriginalLabel = label.textContent;
+				label.textContent = link.dataset.loadingLabel;
+			}
+
+			icon.dataset.dgOriginalIcon = icon.textContent;
+			icon.textContent = 'progress_activity';
+			icon.classList.add('is-spinning');
+			link.classList.add('is-loading');
+			link.setAttribute('aria-busy', 'true');
+			link.setAttribute('aria-disabled', 'true');
+		});
+
+		// Run after document-level password validation has had a chance to cancel.
+		window.addEventListener('submit', function (event) {
+			if (event.defaultPrevented || !event.target.matches('.woocommerce-EditAccountForm')) return;
+			const button = event.target.querySelector('.dg-account-form__submit');
+			if (!button) return;
+			if (button.classList.contains('is-loading')) {
+				event.preventDefault();
+				return;
+			}
+			const icon = button.querySelector('.material-symbols-outlined');
+			const label = button.querySelector('.dg-account-form__submit-label');
+			if (!icon || !label) return;
+			icon.dataset.dgOriginalIcon = icon.textContent;
+			label.dataset.dgOriginalLabel = label.textContent;
+			icon.textContent = 'progress_activity';
+			icon.classList.add('is-spinning');
+			label.textContent = button.dataset.loadingLabel;
+			button.classList.add('is-loading');
+			button.setAttribute('aria-busy', 'true');
+			button.setAttribute('aria-disabled', 'true');
+			// Keep the submit button enabled so WC receives its name/value.
+		});
+
+		window.addEventListener('pageshow', function (event) {
+			if (!event.persisted) return;
+			root.querySelectorAll('.dg-account-address__action--primary.is-loading, .dg-account-detail-tile__cta-btn.is-loading, .dg-account-form__submit.is-loading').forEach(function (link) {
+				const icon = link.querySelector('.material-symbols-outlined');
+				if (icon) {
+					icon.textContent = icon.dataset.dgOriginalIcon || 'edit';
+					icon.classList.remove('is-spinning');
+					delete icon.dataset.dgOriginalIcon;
+				}
+				const label = link.querySelector('.dg-account-address__action-label, .dg-account-detail-tile__cta-label, .dg-account-form__submit-label');
+				if (label && label.dataset.dgOriginalLabel !== undefined) {
+					label.textContent = label.dataset.dgOriginalLabel;
+					delete label.dataset.dgOriginalLabel;
+				}
+				link.classList.remove('is-loading');
+				link.removeAttribute('aria-busy');
+				link.removeAttribute('aria-disabled');
+			});
+		});
+	}
+
+	/**
 	 * Address edit form — disable Save on submit to prevent double POST.
 	 * Native form POST still goes to WC_Form_Handler::save_address.
 	 */
@@ -1016,6 +1095,7 @@
 		initScrollReveal();
 		initCountUp();
 		initAjaxNavigation();
+		initAddressEditLoading();
 		initAddressFormSave();
 		initUseBillingInstead();
 		initSignOutConfirm();

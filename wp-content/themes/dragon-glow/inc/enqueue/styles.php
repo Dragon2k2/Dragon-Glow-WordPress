@@ -51,6 +51,14 @@ function dg_enqueue_styles(): void {
 		DG_VERSION
 	);
 
+    // Shared gold scrollbars — the document root uses the component on every page.
+    wp_enqueue_style(
+        'dg-scrollbar',
+        DG_URI . '/assets/css/scrollbar.css',
+        array( 'dg-main' ),
+        DG_VERSION
+    );
+
     // Shared image lightbox — used by the single product gallery and the
     // gift cards preview. Enqueued globally because the trigger markup is
     // rendered by more than one template; the stylesheet is small and the

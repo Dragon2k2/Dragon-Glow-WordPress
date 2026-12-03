@@ -6,6 +6,9 @@ graphify-out/
 .env
 .env.local
 wp-config.php
+
+# Server-specific mail credentials.
+/wp-content/mu-plugins/dragon-glow-mail.php
 .idea/
 .vscode/
 *.swp

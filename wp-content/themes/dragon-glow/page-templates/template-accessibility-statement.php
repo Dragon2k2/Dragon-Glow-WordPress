@@ -45,7 +45,7 @@ require_once locate_template( 'template-parts/accessibility-statement/data-acces
 					<span class="dg-a11y-toc-btn-label" id="dg-a11y-toc-label">1. Our commitment</span>
 					<span class="material-symbols-outlined dg-accessibility-toc-icon" aria-hidden="true">expand_more</span>
 				</button>
-				<ul class="dg-a11y-toc-list" id="dg-a11y-toc-list" role="listbox" aria-labelledby="dg-a11y-toc-label" hidden>
+				<ul class="dg-a11y-toc-list dg-scrollbar--tablet" id="dg-a11y-toc-list" role="listbox" aria-labelledby="dg-a11y-toc-label" hidden>
 					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-1" role="option" aria-selected="true"><a class="dg-a11y-toc-link" href="#section-1">1. Our commitment</a></li>
 					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-2" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-2">2. Conformance status</a></li>
 					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-3" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-3">3. Measures we take</a></li>

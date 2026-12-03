@@ -25,8 +25,11 @@ $outro  = $data['outro'];
 			href="<?php echo esc_url( $outro['cta_url'] ); ?>"
 			class="dg-oi-btn"
 			data-sr
+			data-dg-loading-link
+			data-dg-loading-label="<?php echo esc_attr__( 'Loading…', 'dragon-glow' ); ?>"
 		>
-			<span class="dg-oi-btn__label"><?php echo esc_html( $outro['cta_text'] ); ?></span>
+			<span class="material-symbols-outlined dg-oi-btn__spinner" data-dg-loading-icon aria-hidden="true">progress_activity</span>
+			<span class="dg-oi-btn__label" data-dg-loading-text><?php echo esc_html( $outro['cta_text'] ); ?></span>
 		</a>
 	</div>
 </section>

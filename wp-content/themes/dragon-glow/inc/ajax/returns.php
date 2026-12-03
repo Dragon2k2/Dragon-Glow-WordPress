@@ -136,13 +136,14 @@ function dg_ajax_submit_return_request(): void {
 	<?php
 	$body = (string) ob_get_clean();
 
-	$headers = array(
-		'Content-Type: text/html; charset=UTF-8',
-		sprintf( 'Reply-To: %s <%s>', $email, $email ),
-		sprintf( 'From: %s <%s>', $from_name, $from_email ),
-	);
-
-	$sent = wp_mail( $admin_email, $subject, $body, $headers );
+	$sent = dg_send_brevo_email( array(
+		'to_email' => $admin_email,
+		'subject' => $subject,
+		'html_body' => $body,
+		'from_email' => $from_email,
+		'from_name' => $from_name,
+		'reply_to_email' => $email,
+	) );
 
 	// Send auto-reply to customer.
 	$customer_subject = sprintf(
@@ -187,12 +188,14 @@ function dg_ajax_submit_return_request(): void {
 	<?php
 	$customer_body = (string) ob_get_clean();
 
-	$customer_headers = array(
-		'Content-Type: text/html; charset=UTF-8',
-		sprintf( 'From: %s <%s>', $from_name, $from_email ),
-	);
-
-	$customer_sent = wp_mail( $email, $customer_subject, $customer_body, $customer_headers );
+	$customer_sent = dg_send_brevo_email( array(
+		'to_email' => $email,
+		'subject' => $customer_subject,
+		'html_body' => $customer_body,
+		'from_email' => $from_email,
+		'from_name' => $from_name,
+		'reply_to_email' => $admin_email,
+	) );
 
 	$msg = __( 'Your return request has been submitted. We will be in touch within two business days.', 'dragon-glow' );
 	if ( ! $sent && ! $customer_sent ) {

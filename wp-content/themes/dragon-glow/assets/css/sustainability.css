@@ -222,6 +222,25 @@
 	transform: translateX(0);
 }
 
+/* Navigation feedback for the closing CTA. */
+[data-page="sustainability"] .dg-sus-btn[data-dg-loading-link] {
+	gap: var(--sus-cta-loading-gap);
+}
+
+[data-page="sustainability"] .dg-sus-btn:not(.dg-loading--label) .dg-sus-btn__spinner {
+	display: none;
+}
+
+[data-page="sustainability"] .dg-sus-btn .dg-sus-btn__spinner {
+	font-size: inherit;
+	line-height: 1;
+	flex-shrink: 0;
+}
+
+[data-page="sustainability"] .dg-sus-btn.dg-loading--label .dg-sus-btn__label::after {
+	opacity: 0;
+}
+
 [data-page="sustainability"] .dg-sus-btn:active {
 	transform: translateY(0);
 	box-shadow: var(--cta-gold-shadow);

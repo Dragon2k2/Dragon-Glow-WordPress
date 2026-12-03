@@ -191,9 +191,11 @@ function dg_render_account_addresses_list(): void {
 				<?php esc_html_e( 'Add your billing address to speed up checkout. You can add a separate shipping address any time.', 'dragon-glow' ); ?>
 			</p>
 			<a href="<?php echo esc_url( add_query_arg( 'address', 'billing', dg_account_edit_address_url() ) ); ?>"
-			   class="dg-btn dg-btn--primary">
-				<span class="material-symbols-outlined" aria-hidden="true">add</span>
-				<?php esc_html_e( 'Add billing address', 'dragon-glow' ); ?>
+			   class="dg-btn dg-btn--primary dg-account-addresses__add"
+			   data-dg-loading-link
+			   data-dg-loading-label="<?php echo esc_attr__( 'Loading…', 'dragon-glow' ); ?>">
+				<span class="material-symbols-outlined" data-dg-loading-icon aria-hidden="true">add</span>
+				<span data-dg-loading-text><?php esc_html_e( 'Add billing address', 'dragon-glow' ); ?></span>
 			</a>
 		</div>
 		<?php
@@ -356,9 +358,9 @@ function dg_render_account_address_card( string $type, array $data, bool $is_def
 		</div>
 
 		<footer class="dg-account-address__actions">
-			<a href="<?php echo esc_url( $edit_url ); ?>" class="dg-account-address__action dg-account-address__action--primary">
+			<a href="<?php echo esc_url( $edit_url ); ?>" class="dg-account-address__action dg-account-address__action--primary" data-loading-label="<?php echo esc_attr__( 'Editing…', 'dragon-glow' ); ?>">
 				<span class="material-symbols-outlined" aria-hidden="true">edit</span>
-				<?php esc_html_e( 'Edit address', 'dragon-glow' ); ?>
+				<span class="dg-account-address__action-label"><?php esc_html_e( 'Edit address', 'dragon-glow' ); ?></span>
 			</a>
 			<?php if ( 'shipping' === $type ) : ?>
 				<form method="post"

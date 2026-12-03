@@ -143,6 +143,16 @@
     transform: translateY(-1px);
 }
 
+/* Preserve the empty-cart CTA ink; brighten only its label on hover. */
+.dg-shimmer-btn.dg-cart-empty__shop:hover {
+    color: var(--cart-empty-shop-text);
+    opacity: 1;
+}
+
+.dg-cart-empty__shop:hover [data-dg-loading-text] {
+    filter: brightness(var(--cart-empty-shop-text-hover-brightness));
+}
+
 @media (prefers-reduced-motion: reduce) {
     .dg-shimmer-btn {
         transition: opacity 0.2s ease;

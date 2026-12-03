@@ -1092,8 +1092,18 @@
 	border: 1px solid var(--a-outline);
 	box-shadow: var(--a-shadow);
 	padding: var(--a-pad-y) var(--a-pad-x);
-	border-radius: var(--a-radius);
+	border-radius: var(--a-dialog-radius);
 	margin: auto;
+}
+
+/* Keep the shared scrollbar clear of the dialog's rounded corners. */
+.dg-apply-dialog.dg-scrollbar::-webkit-scrollbar {
+	background: transparent;
+}
+
+.dg-apply-dialog.dg-scrollbar::-webkit-scrollbar-track {
+	margin-block: var(--a-dialog-radius);
+	border-radius: var(--scrollbar-gold-size);
 }
 
 .dg-apply-close {
@@ -1440,6 +1450,28 @@
 	border-color: var(--a-ink);
 }
 
+.dg-apply-actions .dg-careers-btn--primary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--a-submit-gap);
+}
+
+.dg-careers-btn:not(.dg-loading--label) .dg-apply-submit__spinner {
+	display: none;
+}
+
+.dg-careers-btn .dg-apply-submit__spinner {
+	font-family: 'Material Symbols Outlined';
+	font-weight: normal;
+	font-style: normal;
+	text-transform: none;
+	letter-spacing: normal;
+	font-size: inherit;
+	line-height: 1;
+	flex-shrink: 0;
+}
+
 .dg-apply-actions .dg-careers-btn[disabled],
 .dg-apply-actions .dg-careers-btn.is-loading {
 	opacity: 0.5;
@@ -1485,24 +1517,4 @@
 /* Tránh body scroll khi modal mở. */
 body.dg-apply-open {
 	overflow: hidden;
-}
-
-/* Scrollbar styling cho dialog (webkit browsers) */
-.dg-apply-dialog::-webkit-scrollbar {
-	width: 8px;
-}
-
-.dg-apply-dialog::-webkit-scrollbar-track {
-	background: var(--a-surface-low);
-	border-radius: 4px;
-}
-
-.dg-apply-dialog::-webkit-scrollbar-thumb {
-	background: var(--a-outline);
-	border-radius: 4px;
-	transition: background 0.25s ease;
-}
-
-.dg-apply-dialog::-webkit-scrollbar-thumb:hover {
-	background: var(--a-outline-strong);
 }

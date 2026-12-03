@@ -124,6 +124,261 @@
 	flex-shrink: 0;
 }
 
+.dg-account-hero__avatar-button {
+	display: block;
+	position: relative;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.dg-account-hero__avatar-button:focus-visible {
+	outline: 2px solid var(--account-avatar-focus);
+	outline-offset: 4px;
+}
+
+.dg-account-hero__avatar-camera {
+	position: absolute;
+	top: calc(var(--account-avatar-camera-hit-size) / -8);
+	right: calc(var(--account-avatar-camera-hit-size) / -8);
+	width: var(--account-avatar-camera-hit-size);
+	height: var(--account-avatar-camera-hit-size);
+	display: grid;
+	place-items: center;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	cursor: pointer;
+}
+
+.dg-account-hero__avatar-camera:focus-visible {
+	outline: 2px solid var(--account-avatar-focus);
+	outline-offset: 2px;
+}
+
+.dg-account-hero__avatar-edit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--account-avatar-edit-size);
+	height: var(--account-avatar-edit-size);
+	border-radius: 50%;
+	background: var(--account-avatar-edit-bg);
+	color: var(--account-avatar-edit-text);
+	font-size: var(--account-avatar-edit-icon-size);
+	pointer-events: none;
+}
+
+.dg-account-hero__avatar-camera.is-uploading {
+	cursor: wait;
+}
+
+.dg-account-hero__avatar-camera.is-uploading .dg-account-hero__avatar-edit {
+	animation: dg-account-save-spin var(--loading-link-spin-duration) linear infinite;
+}
+
+.dg-account-hero__avatar-status {
+	display: flex;
+	align-items: center;
+	gap: var(--account-avatar-status-gap);
+	width: fit-content;
+	max-width: 100%;
+	box-sizing: border-box;
+	margin-top: var(--account-avatar-status-gap);
+	padding: var(--account-avatar-status-padding);
+	border-radius: var(--account-avatar-status-radius);
+	background: var(--account-avatar-status-bg);
+	color: var(--account-avatar-status-text);
+	font-size: var(--account-avatar-status-font-size);
+	line-height: 1.5;
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+
+.dg-account-hero__avatar-status:empty {
+	display: none;
+}
+
+.dg-account-hero__avatar-status::before {
+	content: 'check_circle';
+	flex-shrink: 0;
+	font-family: 'Material Symbols Outlined';
+	font-size: var(--account-avatar-edit-icon-size);
+	line-height: 1;
+}
+
+.dg-account-hero__avatar-status[data-state="loading"]::before {
+	content: 'progress_activity';
+	animation: dg-account-save-spin var(--loading-link-spin-duration) linear infinite;
+}
+
+.dg-account-hero__avatar-status.is-error {
+	color: var(--account-avatar-status-error);
+}
+
+.dg-account-hero__avatar-status.is-error::before {
+	content: 'error';
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dg-account-hero__avatar-status[data-state="loading"]::before {
+		animation: none;
+	}
+}
+
+.dg-account-hero__avatar .dg-account-hero__tier {
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dg-account-hero__avatar-camera.is-uploading .dg-account-hero__avatar-edit {
+		animation: none;
+	}
+}
+
+.dg-avatar-editor {
+	width: min(var(--account-avatar-editor-width), calc(100% - var(--account-avatar-editor-gap) * 2));
+	max-width: none;
+	max-height: calc(100dvh - var(--account-avatar-editor-gap) * 2);
+	margin: auto;
+	padding: var(--account-avatar-editor-padding);
+	box-sizing: border-box;
+	border: 0;
+	border-radius: var(--account-avatar-editor-radius);
+	background: var(--account-avatar-editor-surface);
+	color: var(--account-avatar-editor-text);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	font-size: var(--account-avatar-editor-body-size);
+}
+
+/* Inset the shared scrollbar so its track clears the dialog's rounded corners. */
+.dg-avatar-editor.dg-scrollbar::-webkit-scrollbar {
+	background: transparent;
+}
+
+.dg-avatar-editor.dg-scrollbar::-webkit-scrollbar-track {
+	margin-block: var(--account-avatar-editor-radius);
+	border-radius: var(--scrollbar-gold-size);
+}
+
+.dg-avatar-editor::backdrop {
+	background: var(--account-avatar-editor-backdrop);
+	-webkit-backdrop-filter: blur(var(--account-avatar-editor-backdrop-blur));
+	backdrop-filter: blur(var(--account-avatar-editor-backdrop-blur));
+}
+
+.dg-avatar-editor__header,
+.dg-avatar-editor__actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--account-avatar-editor-gap);
+}
+
+.dg-avatar-editor__header h2 {
+	margin: 0;
+	font-size: var(--account-avatar-editor-title-size);
+}
+
+.dg-avatar-editor__close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	flex-shrink: 0;
+	width: var(--account-avatar-camera-hit-size);
+	height: var(--account-avatar-camera-hit-size);
+	border: 0;
+	border-radius: 50%;
+	background: var(--account-avatar-editor-close-bg);
+	color: var(--account-avatar-editor-close-text);
+	cursor: pointer;
+}
+
+@media (hover: hover) {
+	.dg-avatar-editor__close:hover {
+		background: var(--account-avatar-editor-close-hover-bg);
+	}
+}
+
+.dg-avatar-editor__preview {
+	display: block;
+	width: min(100%, var(--account-avatar-editor-preview-size));
+	height: auto;
+	aspect-ratio: 1;
+	margin: var(--account-avatar-editor-gap) auto;
+	border-radius: 50%;
+	background: var(--account-avatar-editor-backdrop);
+	touch-action: none;
+	cursor: grab;
+}
+
+.dg-avatar-editor__preview:active {
+	cursor: grabbing;
+}
+
+.dg-avatar-editor__controls {
+	display: grid;
+	gap: var(--account-avatar-editor-gap);
+}
+
+.dg-avatar-editor__controls label {
+	display: grid;
+	min-width: 0;
+}
+
+.dg-avatar-editor__controls input {
+	width: 100%;
+	min-width: 0;
+	min-height: var(--account-avatar-camera-hit-size);
+	accent-color: var(--account-avatar-focus);
+}
+
+.dg-avatar-editor button:focus-visible,
+.dg-avatar-editor input:focus-visible {
+	outline: 2px solid var(--account-avatar-focus);
+	outline-offset: 2px;
+}
+
+.dg-avatar-editor__actions .dg-btn {
+	min-height: var(--account-avatar-camera-hit-size);
+	padding-inline: var(--account-avatar-editor-gap);
+}
+
+.dg-avatar-editor button:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.dg-avatar-editor[aria-busy="true"] button:disabled {
+	cursor: wait;
+}
+
+.dg-avatar-editor .dg-avatar-editor__upload {
+	width: 100%;
+	min-height: var(--account-avatar-camera-hit-size);
+	margin-top: var(--account-avatar-editor-gap);
+}
+
+.dg-avatar-editor .dg-avatar-editor__remove {
+	width: 100%;
+	min-height: var(--account-avatar-camera-hit-size);
+	margin-bottom: var(--account-avatar-editor-gap);
+	color: var(--account-avatar-status-error);
+}
+
+.dg-avatar-editor__status {
+	margin-block: var(--account-avatar-editor-gap);
+	overflow-wrap: anywhere;
+}
+
 .dg-account-hero__img {
 	width: 100%;
 	height: 100%;
@@ -237,7 +492,10 @@
 		text-align: center;
 	}
 	.dg-account-hero__avatar {
-		margin: 0 auto;
+		margin-inline: auto;
+	}
+	.dg-account-hero__avatar-status {
+		margin-inline: auto;
 	}
 	.dg-account-hero__meta {
 		grid-template-columns: 1fr;
@@ -399,6 +657,86 @@
 		opacity: 1;
 		padding-top: 8px;
 		padding-bottom: 8px;
+	}
+}
+
+/* Compact mobile dropdown. */
+@media (max-width: 640px) {
+	.dg-account-nav {
+		padding: var(--account-nav-mobile-padding);
+		border-radius: var(--account-nav-mobile-radius);
+	}
+
+	.dg-account-nav__toggle,
+	.dg-account-nav__link {
+		min-height: var(--account-nav-mobile-control-height);
+		padding: var(--account-nav-mobile-item-padding);
+		gap: var(--account-nav-mobile-gap);
+		border-radius: var(--account-nav-mobile-item-radius);
+		font-size: var(--account-nav-mobile-font-size);
+		line-height: var(--account-nav-mobile-line-height);
+	}
+
+	.dg-account-nav__toggle-icon,
+	.dg-account-nav__chevron,
+	.dg-account-nav__icon {
+		flex-shrink: 0;
+		font-size: var(--account-nav-mobile-icon-size);
+	}
+
+	.dg-account-nav__toggle-label,
+	.dg-account-nav__label {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.dg-account-nav__list {
+		margin-top: 0;
+		padding-inline: 0;
+	}
+
+	.dg-account-nav.is-open .dg-account-nav__list {
+		padding-block: var(--account-nav-mobile-padding);
+	}
+}
+
+/* Compact tablet dropdown, between the mobile and desktop layouts. */
+@media (min-width: 641px) and (max-width: 1023px) {
+	.dg-account-nav {
+		padding: var(--account-nav-tablet-padding);
+		border-radius: var(--account-nav-tablet-radius);
+	}
+
+	.dg-account-nav__toggle,
+	.dg-account-nav__link {
+		min-height: var(--account-nav-tablet-control-height);
+		padding: var(--account-nav-tablet-item-padding);
+		gap: var(--account-nav-tablet-gap);
+		border-radius: var(--account-nav-tablet-item-radius);
+		font-size: var(--account-nav-tablet-font-size);
+		line-height: var(--account-nav-tablet-line-height);
+	}
+
+	.dg-account-nav__toggle-icon,
+	.dg-account-nav__chevron,
+	.dg-account-nav__icon {
+		flex-shrink: 0;
+		font-size: var(--account-nav-tablet-icon-size);
+	}
+
+	.dg-account-nav__toggle-label,
+	.dg-account-nav__label {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.dg-account-nav__list {
+		margin-top: 0;
+		padding-inline: 0;
+	}
+
+	.dg-account-nav.is-open .dg-account-nav__list {
+		padding-block: var(--account-nav-tablet-padding);
 	}
 }
 
@@ -582,6 +920,13 @@
 @media (min-width: 1024px) {
 	.dg-account-detail-grid {
 		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+/* The laptop sidebar leaves insufficient room for three readable tiles. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+	.dg-account-detail-grid {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
@@ -1116,8 +1461,7 @@
 
 .dg-account-empty__icon {
 	font-size: 40px;
-	color: var(--color-outline);
-	opacity: 0.6;
+	color: var(--account-empty-icon-color);
 }
 
 .dg-account-empty__title {
@@ -1374,6 +1718,21 @@
 .dg-btn--primary:hover {
 	transform: translateY(-1px);
 	box-shadow: var(--account-btn-primary-shadow-hover);
+}
+
+/* Preserve the add-address text colour; brighten only its label on hover. */
+.dg-account-addresses .dg-account-addresses__add:hover {
+	color: var(--color-on-primary);
+}
+
+.dg-account-addresses__add:hover [data-dg-loading-text] {
+	filter: brightness(var(--account-address-add-text-hover-brightness));
+}
+
+/* Brighten the existing gold gradient without changing the CTA palette. */
+.dg-account-empty .dg-account-empty__shop:hover {
+	color: var(--color-on-primary);
+	filter: brightness(var(--account-empty-shop-hover-brightness));
 }
 
 .dg-btn--ghost {
@@ -2374,6 +2733,23 @@
 	}
 }
 
+/* Give tablet address values enough room beside their fixed-width labels. */
+@media (min-width: 641px) and (max-width: 1023px) {
+	.dg-account-address__body .dg-account-address__meta--grid,
+	.dg-account-address__body .dg-account-address__contacts--grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* The laptop sidebar leaves too little room for two label/value pairs.
+   Keep each pair on one row and give its value the full remaining width. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+	.dg-account-address__body .dg-account-address__meta--grid,
+	.dg-account-address__body .dg-account-address__contacts--grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
 /* --- Action bar (footer) --- */
 
 .dg-account-address__actions {
@@ -2384,6 +2760,13 @@
 	gap: 10px;
 	padding-top: 16px;
 	border-top: 1px solid var(--account-address-divider);
+}
+
+/* Center address actions only across the tablet range. */
+@media (min-width: 641px) and (max-width: 1023px) {
+	.dg-account-address__actions {
+		justify-content: center;
+	}
 }
 
 .dg-account-address__action {
@@ -3453,6 +3836,13 @@ html.dg-signout-open {
 	border-top: 1px solid var(--account-address-divider);
 }
 
+/* Center the address form submit action on tablet only. */
+@media (min-width: 641px) and (max-width: 1023px) {
+	.dg-account-address-edit__actions {
+		justify-content: center;
+	}
+}
+
 .dg-account-address-edit .woocommerce-EditAddressForm .button,
 .dg-account-address-edit__save {
 	display: inline-flex;
@@ -3489,8 +3879,28 @@ html.dg-signout-open {
 	pointer-events: none;
 }
 
+.dg-account-detail-tile__cta-btn.is-loading,
+.dg-account-form__submit.is-loading,
+.dg-account-address__action--primary.is-loading {
+	opacity: var(--account-address-action-loading-opacity);
+	cursor: wait;
+	transform: none;
+	box-shadow: var(--account-referral-link-shadow);
+}
+
+.dg-account-detail-tile__cta-btn .material-symbols-outlined.is-spinning,
+.dg-account-form__submit .material-symbols-outlined.is-spinning,
+.dg-account-address__action--primary .material-symbols-outlined.is-spinning,
 .dg-account-address-edit__save-icon.is-spinning {
 	animation: dg-account-save-spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dg-account-detail-tile__cta-btn .material-symbols-outlined.is-spinning,
+	.dg-account-form__submit .material-symbols-outlined.is-spinning,
+	.dg-account-address__action--primary .material-symbols-outlined.is-spinning {
+		animation: none;
+	}
 }
 
 @keyframes dg-account-save-spin {
@@ -4111,6 +4521,13 @@ html.dg-signout-open {
 	margin-top: 0;
 	padding-top: 0;
 	border-top: none;
+}
+
+/* Center account details form actions on tablet only. */
+@media (min-width: 641px) and (max-width: 1023px) {
+	.dg-account-form__actions {
+		justify-content: center;
+	}
 }
 
 .dg-account-form__submit {

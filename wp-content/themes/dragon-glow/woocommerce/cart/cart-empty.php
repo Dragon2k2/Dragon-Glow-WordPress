@@ -38,9 +38,9 @@ defined( 'ABSPATH' ) || exit;
     <!-- CTAs -->
     <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a href="<?php echo esc_url( apply_filters( 'woocommerce_return_to_shop_redirect', wc_get_page_permalink( 'shop' ) ) ); ?>"
-           class="dg-shimmer-btn inline-flex items-center justify-center gap-3 px-10 py-5 rounded-full font-label-sm text-label-sm uppercase tracking-widest font-bold no-underline shadow-xl">
-            <?php esc_html_e( 'Shop New Arrivals', 'dragon-glow' ); ?>
-            <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+           class="dg-shimmer-btn dg-cart-empty__shop inline-flex items-center justify-center gap-3 px-10 py-5 rounded-full font-label-sm text-label-sm uppercase tracking-widest font-bold no-underline shadow-xl" data-dg-loading-link data-dg-loading-label="<?php echo esc_attr__( 'Loading…', 'dragon-glow' ); ?>">
+            <span data-dg-loading-text><?php esc_html_e( 'Shop New Arrivals', 'dragon-glow' ); ?></span>
+            <span class="material-symbols-outlined" aria-hidden="true" data-dg-loading-icon>arrow_forward</span>
         </a>
 
         <?php if ( is_user_logged_in() ) : ?>

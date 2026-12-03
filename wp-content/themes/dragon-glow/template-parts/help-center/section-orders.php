@@ -52,8 +52,11 @@ $faqs    = $section['faqs'];
 					<div class="dg-hc-faq-panel-inner">
 						<p class="dg-hc-faq-answer"><?php echo esc_html( $faq['answer'] ); ?></p>
 						<?php if ( $has_cta ) : ?>
-						<a class="dg-hc-faq-cta" href="<?php echo esc_url( $faq['cta_url'] ?? $data['orders_url'] ); ?>">
-							<?php echo esc_html( $faq['cta_label'] ?? __( 'Track Order', 'dragon-glow' ) ); ?>
+						<a class="dg-hc-faq-cta" href="<?php echo esc_url( $faq['cta_url'] ?? $data['orders_url'] ); ?>"
+						   data-dg-loading-link
+						   data-dg-loading-label="<?php echo esc_attr__( 'Loading…', 'dragon-glow' ); ?>">
+							<span class="material-symbols-outlined dg-hc-faq-cta__spinner" data-dg-loading-icon aria-hidden="true">progress_activity</span>
+							<span data-dg-loading-text><?php echo esc_html( $faq['cta_label'] ?? __( 'Track Order', 'dragon-glow' ) ); ?></span>
 						</a>
 						<?php endif; ?>
 					</div>

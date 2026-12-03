@@ -1084,6 +1084,33 @@ table th {
     }
 }
 
+/* Opt-in navigation feedback with a visible label and Material spinner. */
+.dg-loading-icon--pending {
+    display: none;
+}
+
+[data-dg-loading-label].dg-loading--label,
+[data-dg-loading-label].dg-loading--label:hover {
+    opacity: var(--loading-link-opacity);
+    cursor: wait;
+    transform: none;
+}
+
+[data-dg-loading-label].dg-loading--label [data-dg-loading-icon] {
+    display: inline-block;
+    animation: dg-loading-link-spin var(--loading-link-spin-duration) linear infinite;
+}
+
+@keyframes dg-loading-link-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-dg-loading-label].dg-loading--label [data-dg-loading-icon] {
+        animation: none;
+    }
+}
+
 /* Reduced motion: no smooth scrolling in carousel. */
 @media (prefers-reduced-motion: reduce) {
     #dg-carousel {

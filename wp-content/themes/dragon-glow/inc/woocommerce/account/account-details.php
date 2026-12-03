@@ -129,9 +129,9 @@ function dg_render_account_details_view( WP_User $customer ): void {
 			<p class="dg-account-detail-tile__cta-text">
 				<?php esc_html_e( 'Need to update your billing or shipping addresses?', 'dragon-glow' ); ?>
 			</p>
-			<a href="<?php echo esc_url( add_query_arg( 'address', 'shipping', dg_account_edit_address_url() ) ); ?>" class="dg-btn dg-account-detail-tile__cta-btn">
+			<a href="<?php echo esc_url( add_query_arg( 'address', 'shipping', dg_account_edit_address_url() ) ); ?>" class="dg-btn dg-account-detail-tile__cta-btn" data-loading-label="<?php echo esc_attr__( 'Editing…', 'dragon-glow' ); ?>">
 				<span class="material-symbols-outlined" aria-hidden="true">map</span>
-				<?php esc_html_e( 'Edit addresses', 'dragon-glow' ); ?>
+				<span class="dg-account-detail-tile__cta-label"><?php esc_html_e( 'Edit addresses', 'dragon-glow' ); ?></span>
 			</a>
 		</div>
 
@@ -140,9 +140,9 @@ function dg_render_account_details_view( WP_User $customer ): void {
 			<p class="dg-account-detail-tile__cta-text">
 				<?php esc_html_e( 'Need to update your personal information or password?', 'dragon-glow' ); ?>
 			</p>
-			<a href="<?php echo esc_url( dg_account_edit_url() ); ?>" class="dg-btn dg-account-detail-tile__cta-btn">
+			<a href="<?php echo esc_url( dg_account_edit_url() ); ?>" class="dg-btn dg-account-detail-tile__cta-btn" data-loading-label="<?php echo esc_attr__( 'Editing…', 'dragon-glow' ); ?>">
 				<span class="material-symbols-outlined" aria-hidden="true">edit</span>
-				<?php esc_html_e( 'Edit account', 'dragon-glow' ); ?>
+				<span class="dg-account-detail-tile__cta-label"><?php esc_html_e( 'Edit account', 'dragon-glow' ); ?></span>
 			</a>
 		</div>
 	</div>

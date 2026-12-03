@@ -847,6 +847,67 @@ html:not(.dg-js) .dg-cookie-toc-list {
 	}
 }
 
+/* Laptop: fit the table beside the sidebar without horizontal scrolling. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+	.dg-cookie-table-hint {
+		display: none;
+	}
+
+	.dg-cookie-table {
+		min-width: 0;
+		table-layout: fixed;
+	}
+
+	.dg-cookie-table thead th,
+	.dg-cookie-table tbody th[scope="row"],
+	.dg-cookie-table tbody td {
+		padding: var(--cookie-table-laptop-cell-padding);
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+
+	.dg-cookie-table-name {
+		white-space: nowrap;
+		overflow-wrap: normal;
+	}
+
+	.dg-cookie-table thead th.dg-cookie-table-col-provider,
+	.dg-cookie-table thead th.dg-cookie-table-col-duration {
+		white-space: nowrap;
+		overflow-wrap: normal;
+		font-size: var(--cookie-table-laptop-header-size);
+		letter-spacing: var(--cookie-table-laptop-header-tracking);
+		padding-inline: var(--cookie-table-laptop-header-padding-inline);
+	}
+
+	.dg-cookie-table-col-name {
+		width: var(--cookie-table-laptop-name-width);
+	}
+
+	.dg-cookie-table-col-provider {
+		width: var(--cookie-table-laptop-provider-width);
+	}
+
+	.dg-cookie-table-col-purpose {
+		width: var(--cookie-table-laptop-purpose-width);
+	}
+
+	.dg-cookie-table-col-type {
+		width: var(--cookie-table-laptop-type-width);
+	}
+
+	.dg-cookie-table-col-duration {
+		width: var(--cookie-table-laptop-duration-width);
+	}
+
+	.dg-cookie-table-type {
+		max-width: 100%;
+		white-space: normal;
+		overflow-wrap: normal;
+		letter-spacing: var(--cookie-table-laptop-type-tracking);
+	}
+}
+
 /* Mobile: expose every field without horizontal scrolling.
  * Keep the column headers available to assistive technology. */
 @media (max-width: 640px) {

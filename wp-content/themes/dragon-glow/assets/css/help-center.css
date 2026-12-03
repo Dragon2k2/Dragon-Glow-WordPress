@@ -316,8 +316,8 @@
 	justify-content: center;
 	margin-top: 24px;
 	padding: 14px 28px;
-	background-color: var(--neutral-600);  /* was --hc-primary */
-	color: var(--neutral-50);  /* was --hc-on-primary */
+	background: var(--hc-faq-cta-bg);
+	color: var(--hc-faq-cta-text);
 	font-family: inherit;
 	font-size: 12px;
 	font-weight: 600;
@@ -329,8 +329,22 @@
 	transition: background-color 500ms var(--hc-ease);
 }
 
+[data-page="help-center"] .dg-hc-faq-cta[data-dg-loading-link] {
+	gap: var(--hc-cta-loading-gap);
+}
+
+[data-page="help-center"] .dg-hc-faq-cta:not(.dg-loading--label) .dg-hc-faq-cta__spinner {
+	display: none;
+}
+
+[data-page="help-center"] .dg-hc-faq-cta .dg-hc-faq-cta__spinner {
+	font-size: inherit;
+	line-height: 1;
+	flex-shrink: 0;
+}
+
 [data-page="help-center"] .dg-hc-faq-cta:hover {
-	background-color: var(--neutral-900);
+	background: var(--hc-faq-cta-hover-bg);
 }
 
 /* ══════════════════════════════════════════════

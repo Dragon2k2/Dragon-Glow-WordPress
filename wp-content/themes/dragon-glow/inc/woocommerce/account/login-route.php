@@ -218,7 +218,9 @@ add_filter( 'login_url', 'dg_login_route_filter_login_url', 10, 2 );
  */
 function dg_login_route_document_title( array $parts ): array {
 	if ( get_query_var( 'dg_login' ) ) {
-		$parts['title'] = __( 'Sign In', 'dragon-glow' );
+		$parts['title'] = '' !== dg_password_recovery_view()
+			? dg_password_recovery_data()['title']
+			: __( 'Sign In', 'dragon-glow' );
 	}
 
 	return $parts;

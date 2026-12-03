@@ -27,7 +27,7 @@ $sections = dg_terms_of_service_sections_data();
 		<span class="material-symbols-outlined dg-terms-toc-icon" aria-hidden="true">expand_more</span>
 	</button>
 	<div class="dg-terms-toc-panel" hidden>
-	<ul class="dg-terms-toc-list" id="dg-terms-toc-list" role="listbox" aria-labelledby="dg-terms-toc-label" hidden>
+	<ul class="dg-terms-toc-list dg-scrollbar--compact" id="dg-terms-toc-list" role="listbox" aria-labelledby="dg-terms-toc-label" hidden>
 		<?php foreach ( $sections as $i => $section ) : ?>
 			<li class="dg-terms-toc-item" id="dg-terms-toc-opt-<?php echo esc_attr( $i + 1 ); ?>" role="option" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>">
 				<a class="dg-terms-toc-link" href="#<?php echo esc_attr( $section['id'] ); ?>"><?php echo esc_html( $section['num'] . '. ' . $section['title'] ); ?></a>

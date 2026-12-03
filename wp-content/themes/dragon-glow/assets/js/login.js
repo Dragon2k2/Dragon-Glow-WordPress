@@ -27,11 +27,32 @@
 	 * Initialize all sign-in form interactions.
 	 */
 	function init() {
+		initRecovery();
 		const form = document.querySelector('.dg-login__form');
 		if (!form) return;
 
 		initValidation(form);
 		initServerErrors();
+	}
+
+	/** Recovery keeps native validation and POST working without JavaScript. */
+	function initRecovery() {
+		const form = document.querySelector('.dg-recovery__form');
+		const error = document.querySelector('[data-recovery-error]');
+		if (error) error.focus({ preventScroll: true });
+		if (!form) return;
+		const password = form.querySelector('[name="password_1"]');
+		const confirm = form.querySelector('[name="password_2"]');
+		if (!password || !confirm) return;
+		function checkMatch() {
+			confirm.setCustomValidity(confirm.value && confirm.value !== password.value ? msg.password_mismatch : '');
+		}
+		password.addEventListener('input', checkMatch);
+		confirm.addEventListener('input', checkMatch);
+		form.addEventListener('submit', function (event) {
+			checkMatch();
+			if (!form.reportValidity()) event.preventDefault();
+		});
 	}
 
 	/**

@@ -349,13 +349,9 @@ add_action( 'wp_ajax_dg_wishlist_count', 'dg_ajax_wishlist_count' );
  * AJAX: record a wishlist share and email the recipient.
  *
  * `email` is the recipient address. The current wishlist URL is sent so the
- * recipient can open it directly. We email through the standard wp_mail
- * pipeline; production sites can hook `dg_wishlist_share_recipient` to swap
- * in Brevo (see inc/ajax/brevo.php).
- *
- * This endpoint always returns success to the caller even if `wp_mail` fails
- * — the user-facing flow treats "share" as a fire-and-forget action, and we
- * log any delivery failure for the admin.
+ * recipient can open it directly. Delivery uses the Brevo API and reports
+ * transport failures to the caller. The recipient filter remains available
+ * for integrations that own delivery.
  */
 function dg_ajax_wishlist_share(): void {
 	$user_id = dg_wishlist_verify_request();
@@ -392,10 +388,10 @@ function dg_ajax_wishlist_share(): void {
 	 * Filter the recipient of a wishlist-share email. Useful for swapping in
 	 * a transactional-email provider (Brevo, Postmark, …) via a dedicated hook.
 	 *
-	 * Returning a non-truthy value short-circuits the wp_mail() call so the
+	 * Returning a non-truthy value skips the Brevo API call so the
 	 * integrator can send via their own pipeline.
 	 *
-	 * @param string|false $to       Recipient email. Return false to skip wp_mail.
+	 * @param string|false $to       Recipient email. Return false to skip Brevo delivery.
 	 * @param string       $subject  Subject line.
 	 * @param string       $body     Plain-text body.
 	 * @param int          $user_id  Sender user ID.
@@ -403,7 +399,15 @@ function dg_ajax_wishlist_share(): void {
 	$recipient = apply_filters( 'dg_wishlist_share_recipient', $email, $subject, $body, $user_id );
 
 	if ( false !== $recipient && '' !== $recipient ) {
-		wp_mail( (string) $recipient, $subject, $body );
+		$sent = dg_send_brevo_email( array(
+			'to_email' => (string) $recipient,
+			'subject' => $subject,
+			'html_body' => nl2br( esc_html( $body ) ),
+			'from_email' => (string) apply_filters( 'dg_careers_from_email', 'anhthuymaiphuong698@gmail.com' ),
+		) );
+		if ( ! $sent ) {
+			wp_send_json_error( array( 'message' => __( 'We could not send your wishlist. Please try again later.', 'dragon-glow' ) ), 502 );
+		}
 	}
 
 	wp_send_json_success(

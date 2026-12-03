@@ -6,8 +6,8 @@
  *   1. Validate nonce + form fields (full_name, email required).
  *   2. Upload CV via wp_handle_upload — file path attached to the Brevo email.
  *   3. Generate approve/reject tokens — stored as 14-day transients.
- *   4. Send HR email via Brevo API (falls back to wp_mail()).
- *   5. Send candidate auto-reply via Brevo API (falls back to wp_mail()).
+ *   4. Send HR email via Brevo API.
+ *   5. Send candidate auto-reply via Brevo API.
  *
  * Approval/rejection routing is handled in inc/approval-handler.php by token.
  * Brevo email sending lives in inc/ajax/brevo.php.
@@ -201,7 +201,7 @@ function dg_ajax_submit_application(): void {
 
 	$hr_sent = false;
 	if ( is_email( $hr_email ) ) {
-		// Ưu tiên Brevo API, fallback wp_mail().
+		// Delivery status comes exclusively from the Brevo API.
 		$brevo_sent = dg_send_brevo_email( array(
 			'to_email'       => $hr_email,
 			'to_name'        => 'Dragon Glow HR',
@@ -214,21 +214,7 @@ function dg_ajax_submit_application(): void {
 			'cv_path'       => $cv_path ?: null,
 		) );
 
-		if ( ! $brevo_sent ) {
-			// Fallback: wp_mail() (sẽ fail nếu plugin SMTP không hook front-end, nhưng worth a shot).
-			wp_mail(
-				$hr_email,
-				sprintf( '[Dragon Glow Careers] %s — %s', $values['full_name'] ?? '', $role ),
-				dg_careers_email_for_hr( $values, $role, $approve_url, $reject_url ),
-				array(
-					'Content-Type: text/html; charset=UTF-8',
-					sprintf( 'Reply-To: %s <%s>', $values['full_name'] ?? '', $values['email'] ?? '' ),
-					sprintf( 'From: %s <%s>', $from_name, $from_email ),
-				),
-				$cv_path ? array( $cv_path ) : array()
-			);
-		}
-		$hr_sent = true;
+		$hr_sent = $brevo_sent;
 	}
 
 	$candidate_sent = false;
@@ -242,18 +228,7 @@ function dg_ajax_submit_application(): void {
 			'from_name'  => $from_name,
 		) );
 
-		if ( ! $brevo_sent_candidate ) {
-			wp_mail(
-				$values['email'],
-				sprintf( '[Dragon Glow] We received your application for %s', $role ),
-				dg_careers_email_for_candidate_ack( $values, $role ),
-				array(
-					'Content-Type: text/html; charset=UTF-8',
-					sprintf( 'From: %s <%s>', $from_name, $from_email ),
-				)
-			);
-		}
-		$candidate_sent = true;
+		$candidate_sent = $brevo_sent_candidate;
 	}
 
 	do_action( 'dg_careers_application_submitted', $values, $approve_token, $reject_token );

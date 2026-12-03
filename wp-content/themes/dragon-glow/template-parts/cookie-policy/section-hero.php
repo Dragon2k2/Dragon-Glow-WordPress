@@ -2,8 +2,8 @@
 /**
  * Template part — Cookie Policy / Hero
  *
- * Header block: title, last updated + effective date, intro, manage cookies
- * placeholder button. Data lấy từ dg_cookie_policy_hero_data().
+ * Header block: title, last updated date, effective date, and introduction.
+ * Data is provided by dg_cookie_policy_hero_data().
  *
  * @package Dragon_Glow
  */
@@ -32,13 +32,4 @@ $hero = dg_cookie_policy_hero_data();
 		?></span>
 	</div>
 	<p class="dg-cookie-intro"><?php echo esc_html( $hero['intro'] ); ?></p>
-	<!--
-		WIP: Manage Cookies button is intentionally a no-op placeholder for now.
-		The consent banner / modal / persistence flow will be implemented in a
-		separate change. See .dg-cookie-management section below for the in-page
-		Manage Cookies trigger that will reuse the same component.
-	-->
-	<button class="dg-cookie-manage-btn" type="button" disabled aria-disabled="true">
-		<?php esc_html_e( 'Manage Cookies', 'dragon-glow' ); ?>
-	</button>
 </header>

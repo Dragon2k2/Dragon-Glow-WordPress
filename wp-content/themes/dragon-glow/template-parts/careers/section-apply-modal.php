@@ -30,7 +30,7 @@ $fields = dg_careers_apply_form_fields();
 	<div class="dg-apply-overlay" data-apply-close></div>
 
 	<div
-		class="dg-apply-dialog"
+		class="dg-apply-dialog dg-scrollbar"
 		role="document"
 	>
 		<button
@@ -166,7 +166,11 @@ $fields = dg_careers_apply_form_fields();
 					type="submit"
 					class="dg-careers-btn dg-careers-btn--primary"
 					id="dg-apply-submit"
-				><?php esc_html_e( 'Send application', 'dragon-glow' ); ?></button>
+					data-dg-loading-label="<?php esc_attr_e( 'Sending...', 'dragon-glow' ); ?>"
+				>
+					<span class="material-symbols-outlined dg-apply-submit__spinner" data-dg-loading-icon aria-hidden="true">progress_activity</span>
+					<span data-dg-loading-text><?php esc_html_e( 'Send application', 'dragon-glow' ); ?></span>
+				</button>
 			</div>
 		</form>
 	</div>

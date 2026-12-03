@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
  */
 function dg_render_account_signed_out(): void {
 	$register_enabled = ( 'yes' === get_option( 'woocommerce_enable_myaccount_registration' ) );
-	$lost_pwd_url     = (string) wp_lostpassword_url();
+	$lost_pwd_url     = dg_password_recovery_url();
 	$showcase_image   = get_theme_file_uri( 'assets/images/account-auth/sign-in.jpg' );
 	// "Intended URL" the user was on before hitting the auth gate — carried
 	// via redirect_to query arg (dg_auth_gate_url_with_return()) and echoed
@@ -148,6 +148,9 @@ function dg_render_account_signed_out(): void {
 				<!-- RIGHT: Sign in / Register -->
 				<div class="dg-login__panel-col" data-sr>
 
+				<?php if ( '' !== dg_password_recovery_view() ) : ?>
+					<?php get_template_part( 'template-parts/account/section-password-recovery', null, dg_password_recovery_data() ); ?>
+				<?php else : ?>
 				<header class="dg-login__head">
 					<div class="dg-login__eyebrow-row">
 						<span class="dg-login__eyebrow-line" aria-hidden="true"></span>
@@ -404,6 +407,7 @@ function dg_render_account_signed_out(): void {
 						</section>
 					<?php endif; ?>
 
+				<?php endif; ?>
 			<div class="dg-login__footnote">
 			<span class="dg-login__footnote-item">
 				<span class="material-symbols-outlined" aria-hidden="true">eco</span>

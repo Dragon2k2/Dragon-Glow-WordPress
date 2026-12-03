@@ -504,6 +504,20 @@
 	color: #fff;
 }
 
+/* Shared loading.js owns navigation feedback and restores it on bfcache return. */
+.dg-faq-cta-button:not(.dg-loading--label) .dg-faq-cta-spinner,
+.dg-faq-cta-button.dg-loading--label .dg-faq-cta-arrow {
+	display: none;
+}
+
+/* Override the page-wide Geist rule so the ligature renders as an icon. */
+.dg-faq-cta-button .dg-faq-cta-spinner {
+	font-family: "Material Symbols Outlined";
+	font-size: inherit;
+	line-height: 1;
+	flex-shrink: 0;
+}
+
 .dg-faq-cta-arrow {
 	font-size: 1rem;
 	transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);

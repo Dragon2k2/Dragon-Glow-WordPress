@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 >
 	<div class="dg-rm-overlay" data-rm-close></div>
 
-	<div class="dg-rm-dialog" role="document">
+	<div class="dg-rm-dialog dg-scrollbar" role="document">
 		<button
 			type="button"
 			class="dg-rm-close"
@@ -166,8 +166,10 @@ defined( 'ABSPATH' ) || exit;
 					type="submit"
 					class="dg-rm-btn dg-rm-btn--primary"
 					id="dg-return-submit"
+					data-dg-loading-label="<?php echo esc_attr__( 'Submitting...', 'dragon-glow' ); ?>"
 				>
-					<?php esc_html_e( 'Submit request', 'dragon-glow' ); ?>
+					<span class="material-symbols-outlined dg-rm-btn__spinner" data-dg-loading-icon aria-hidden="true">progress_activity</span>
+					<span data-dg-loading-text><?php esc_html_e( 'Submit request', 'dragon-glow' ); ?></span>
 				</button>
 			</div>
 		</form>

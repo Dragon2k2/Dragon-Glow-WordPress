@@ -573,6 +573,22 @@ main.dg-checkout {
     font-size: 1.125rem;
 }
 
+/* Keep shipping labels separated while the laptop summary column is narrow. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+    .woocommerce-checkout .dg-review-shipping {
+        column-gap: var(--checkout-shipping-laptop-gap);
+    }
+
+    .woocommerce-checkout .dg-review-shipping > span:first-child {
+        flex-shrink: 0;
+    }
+
+    .woocommerce-checkout .dg-review-shipping > span:last-child {
+        min-width: 0;
+        text-align: right;
+    }
+}
+
 /* ── Mobile-only: hàng Shipping/Tax gọn lại (không rớt chữ xấu) ── */
 @media (max-width: 640px) {
     .woocommerce-checkout .dg-review-shipping,

@@ -27,7 +27,7 @@ $sections = dg_cookie_policy_sections_data();
 		<span class="material-symbols-outlined dg-cookie-toc-icon" aria-hidden="true">expand_more</span>
 	</button>
 	<div class="dg-cookie-toc-panel" hidden>
-	<ul class="dg-cookie-toc-list" id="dg-cookie-toc-list" role="listbox" aria-labelledby="dg-cookie-toc-label" hidden>
+	<ul class="dg-cookie-toc-list dg-scrollbar--tablet" id="dg-cookie-toc-list" role="listbox" aria-labelledby="dg-cookie-toc-label" hidden>
 		<?php foreach ( $sections as $i => $section ) : ?>
 			<li class="dg-cookie-toc-item" id="dg-cookie-toc-opt-<?php echo esc_attr( $i + 1 ); ?>" role="option" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>">
 				<a class="dg-cookie-toc-link" href="#<?php echo esc_attr( $section['id'] ); ?>"><?php echo esc_html( $section['num'] . '. ' . $section['title'] ); ?></a>

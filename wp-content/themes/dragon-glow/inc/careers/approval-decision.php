@@ -5,7 +5,7 @@
  * Handles POST submission from the HR approval form:
  *   - validates inputs
  *   - builds email body via dg_careers_email_for_candidate_*
- *   - sends via Brevo (preferred) or wp_mail() (fallback)
+ *   - sends exclusively via the Brevo API
  *   - finalises the single-use token
  *   - returns an `{ ok, message }` array used by the template for feedback
  *
@@ -65,19 +65,6 @@ function dg_approval_process_decision( string $action, array $payload, array $po
 			'reply_to_name'  => $from_name,
 		) );
 
-		if ( ! $sent ) {
-			// Fallback wp_mail() (thường fail trên shared hosting — chỉ để giữ đường lui).
-			$sent = wp_mail(
-				$payload['email'],
-				sprintf( '[Dragon Glow] Interview invitation — %s', $payload['role'] ),
-				$body,
-				array(
-					'Content-Type: text/html; charset=UTF-8',
-					sprintf( 'From: %s <%s>', $from_name, $from_email ),
-				)
-			);
-		}
-
 		if ( $sent ) {
 			dg_approval_finalise_token( $payload['_token'] );
 			do_action( 'dg_careers_decision_approved', $payload, $date, $time, $location, $duration, $message );
@@ -106,18 +93,6 @@ function dg_approval_process_decision( string $action, array $payload, array $po
 		'reply_to_email' => $from_email,
 		'reply_to_name'  => $from_name,
 	) );
-
-	if ( ! $sent ) {
-		$sent = wp_mail(
-			$payload['email'],
-			sprintf( '[Dragon Glow] Application update — %s', $payload['role'] ),
-			$body,
-			array(
-				'Content-Type: text/html; charset=UTF-8',
-				sprintf( 'From: %s <%s>', $from_name, $from_email ),
-			)
-		);
-	}
 
 	if ( $sent ) {
 		dg_approval_finalise_token( $payload['_token'] );

@@ -48,6 +48,19 @@
 	function start(el) {
 		if (!el || el.classList.contains(CLASS_NAME)) { return false; }
 
+		if (el.hasAttribute('data-dg-loading-label')) {
+			var label = el.querySelector('[data-dg-loading-text]');
+			var icon = el.querySelector('[data-dg-loading-icon]');
+			if (label) {
+				label.dataset.dgLoadingOriginal = label.textContent;
+				label.textContent = el.getAttribute('data-dg-loading-label');
+			}
+			if (icon) {
+				icon.dataset.dgLoadingOriginal = icon.textContent;
+				icon.textContent = 'progress_activity';
+			}
+			el.classList.add('dg-loading--label');
+		}
 		el.style.setProperty('--dg-loading-fg', window.getComputedStyle(el).color);
 		el.classList.add(CLASS_NAME);
 		el.setAttribute('aria-busy', 'true');
@@ -64,6 +77,11 @@
 	function stop(el) {
 		if (!el || !el.classList.contains(CLASS_NAME)) { return; }
 
+		el.querySelectorAll('[data-dg-loading-original]').forEach(function (child) {
+			child.textContent = child.dataset.dgLoadingOriginal;
+			delete child.dataset.dgLoadingOriginal;
+		});
+		el.classList.remove('dg-loading--label');
 		el.classList.remove(CLASS_NAME);
 		el.removeAttribute('aria-busy');
 		el.removeAttribute('aria-disabled');

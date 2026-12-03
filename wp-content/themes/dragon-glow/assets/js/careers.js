@@ -272,11 +272,11 @@ import { animate, inView } from "https://cdn.jsdelivr.net/npm/motion@11/+esm";
 			if ( loading ) {
 				submit.classList.add( 'is-loading' );
 				submit.disabled = true;
-				submit.textContent = t( 'sending', 'Sending...' );
+				window.DGLoading.start( submit );
 			} else {
 				submit.classList.remove( 'is-loading' );
 				submit.disabled = false;
-				submit.textContent = t( 'send', 'Send application' );
+				window.DGLoading.stop( submit );
 			}
 		}
 
@@ -303,6 +303,9 @@ import { animate, inView } from "https://cdn.jsdelivr.net/npm/motion@11/+esm";
 		// AJAX submit.
 		form.addEventListener( 'submit', function ( event ) {
 			event.preventDefault();
+			if ( submit.disabled ) {
+				return;
+			}
 			const desiredRole = desiredRoleInput ? desiredRoleInput.value.trim() : '';
 			if ( desiredRole ) {
 				roleInput.value = desiredRole;
