@@ -116,7 +116,7 @@
 	box-shadow: none;
 }
 .dg-faq-search-input::placeholder {
-	color: var(--faq-search-muted);
+	color: var(--search-placeholder);
 	opacity: 1;
 }
 .dg-faq-search-input:focus {

@@ -91,7 +91,7 @@
 	}
 
 	.dg-privacy-search-input::placeholder {
-		color: var(--hc-search-muted);
+		color: var(--search-placeholder);
 		opacity: 1;
 	}
 

@@ -70,6 +70,7 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --neutral-300: #eae8e4;      /* Medium-light — borders */
     --neutral-400: #d4c2c2;      /* Medium — dividers */
     --neutral-500: #827473;      /* Medium-dark — borders */
+    --neutral-550: #77696a;      /* Between 500 and 600 — hint/placeholder text (AA on light surfaces) */
     --neutral-600: #504444;      /* Dark — secondary text */
     --neutral-700: #1b1c1a;      /* Darker — body text (canonical text color) */
     --neutral-800: #1e1b17;      /* Darkest — headings */
@@ -1758,6 +1759,17 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --search-clear-chip-scale-hover: 1.06;
     --search-clear-press-scale: 0.92;
     --search-clear-transition: 0.2s;
+
+    /* Hint text of every search bar in the theme (FAQ + Help Center + Privacy
+       Policy). Deliberately NOT the muted body token: that one is
+       secondary-body colour (~9.3:1), which reads as typed content and erases
+       the hint/value distinction. --neutral-550 keeps ~5.2:1 on the bar
+       surface — still WCAG AA, but unmistakably a hint.
+       Scope: `::placeholder` only. The adjacent live status line intentionally
+       keeps --faq-search-muted / --hc-search-muted, because result counts are
+       real content and must stay at body contrast. Page CSS must not
+       re-declare this value. */
+    --search-placeholder: var(--neutral-550);
 
     /* ========== FAQ Component ========== */
     /* Token chuyển từ assets/css/faq.css → style.css :root (single source of truth). */

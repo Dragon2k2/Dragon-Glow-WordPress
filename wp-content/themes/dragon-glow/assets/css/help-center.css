@@ -137,7 +137,7 @@
 }
 
 [data-page="help-center"] .dg-hc-search-input::placeholder {
-	color: var(--hc-search-muted);
+	color: var(--search-placeholder);
 	opacity: 1;
 }
 
