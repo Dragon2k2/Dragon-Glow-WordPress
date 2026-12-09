@@ -272,54 +272,13 @@
 
 /* ══════════════════════════════════════════════
    EMPTY-STATE (search no-match)
+   The card itself is the shared `.dg-search-empty` component
+   (assets/css/search-empty.css, rendered by dg_render_search_empty()).
+   Only the section hide rule belongs to this page: the filter hides empty
+   sections, and the card must not be caught by that.
    ══════════════════════════════════════════════ */
-[data-page="help-center"] .dg-hc-section[hidden],
-[data-page="help-center"] .dg-hc-empty[hidden] {
+[data-page="help-center"] .dg-hc-section[hidden] {
 	display: none;
-}
-
-[data-page="help-center"] .dg-hc-empty {
-	max-width: var(--hc-empty-width);
-	margin: 0 auto;
-	padding: var(--hc-empty-padding);
-	text-align: center;
-	background: var(--hc-empty-bg);
-	border: 1px solid var(--hc-empty-border);
-	border-radius: var(--hc-empty-radius);
-	box-shadow: var(--hc-empty-shadow);
-}
-
-[data-page="help-center"] .dg-hc-empty-icon {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: var(--hc-empty-icon-container);
-	height: var(--hc-empty-icon-container);
-	margin-bottom: var(--hc-empty-gap);
-	border-radius: var(--hc-empty-icon-radius);
-	background: var(--hc-empty-icon-bg);
-	color: var(--hc-empty-icon-color);
-	font-family: "Material Symbols Outlined", sans-serif;
-	font-size: var(--hc-empty-icon-size);
-	font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
-}
-
-[data-page="help-center"] .dg-hc-empty-title {
-	font-family: inherit;
-	font-size: var(--hc-empty-title-size);
-	font-weight: 500;
-	line-height: 1.4;
-	color: var(--hc-empty-title-color);
-	margin: 0 0 var(--hc-empty-title-gap);
-}
-
-[data-page="help-center"] .dg-hc-empty-text {
-	font-family: inherit;
-	font-size: var(--hc-empty-text-size);
-	font-weight: 400;
-	line-height: 1.6;
-	color: var(--hc-empty-text-color);
-	margin: 0;
 }
 
 /* ══════════════════════════════════════════════

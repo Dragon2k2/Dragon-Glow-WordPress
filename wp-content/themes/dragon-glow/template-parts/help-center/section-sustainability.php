@@ -57,9 +57,20 @@ $faqs    = $section['faqs'];
 	<?php endif; ?>
 </section>
 
-<?php // Empty-state cho search — đặt cuối main để JS tìm thấy. ?>
-<div class="dg-hc-empty" id="dg-hc-empty" hidden>
-	<span class="material-symbols-outlined dg-hc-empty-icon" aria-hidden="true">search_off</span>
-	<p class="dg-hc-empty-title"><?php esc_html_e( 'No Match', 'dragon-glow' ); ?></p>
-	<p class="dg-hc-empty-text"><?php esc_html_e( 'Try a different word, or write to us', 'dragon-glow' ); ?></p>
-</div>
+<?php
+// Empty-state — shared `.dg-search-empty` component, shown by
+// assets/js/lib/search-empty.js. Copy lives in dg_hc_search_empty_data() so
+// this template only binds it. It sits after the section so the filter can
+// hide this section without taking the card with it.
+$search_empty = dg_hc_search_empty_data();
+dg_render_search_empty(
+	array(
+		'id'             => 'dg-hc-empty',
+		'text'           => $search_empty['text'],
+		'action_label'   => $search_empty['action_label'],
+		'action_url'     => $search_empty['action_url'],
+		'action_new_tab' => true,
+		'echo'           => true,
+	)
+);
+?>

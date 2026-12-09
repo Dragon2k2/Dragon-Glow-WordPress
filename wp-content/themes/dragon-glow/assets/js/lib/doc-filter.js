@@ -14,6 +14,10 @@
  *  - Mỗi khối nội dung muốn lọc mang `data-dg-filter-item`.
  *  - Mỗi mục lục (sidebar + dropdown mobile + noscript) muốn ẩn theo mang
  *    `data-dg-filter-toc` và là <a href="#id"> hoặc chứa một <a href="#id">.
+ *  - Container của một mục lục mang `data-dg-filter-toc-group`: khi mọi entry
+ *    bên trong nó bị ẩn (filter ra 0 kết quả), container cũng ẩn. Không có
+ *    bước này thì nhãn "Table of Contents" và đường kẻ của sidebar ở lại một
+ *    mình trên trang — đúng lỗi đo được ở 390/768/1280px.
  *
  * Phạm vi: `[data-dg-doc-scope]` gần nhất bao wrapper, mặc định `document`.
  * Nhờ vậy hai danh sách lọc độc lập trên cùng một trang không đụng nhau.
@@ -64,6 +68,7 @@
 		bound.set(config, true);
 
 		const tocEntries = Array.prototype.slice.call(scope.querySelectorAll('[data-dg-filter-toc]'));
+		const tocGroups = Array.prototype.slice.call(scope.querySelectorAll('[data-dg-filter-toc-group]'));
 		const haystacks = items.map(function (item) {
 			return normalise(item.textContent || '');
 		});
@@ -100,8 +105,36 @@
 				entry.hidden = Boolean(query && target && target.hidden);
 			});
 
+			// With every entry hidden the sidebar is an empty frame: its heading
+			// stays, its border stays, and the reader sees a stray "Table of
+			// Contents" next to the empty-state card. The group goes together,
+			// but only while a query is active — an unqueried page keeps every
+			// TOC even if a section is hidden for another reason.
+			tocGroups.forEach(function (group) {
+				if (!query) {
+					group.hidden = false;
+					return;
+				}
+				const entries = group.querySelectorAll('[data-dg-filter-toc]');
+				group.hidden = entries.length > 0 && Array.prototype.every.call(entries, function (entry) {
+					return entry.hidden;
+				});
+			});
+
 			if (empty) {
-				empty.hidden = !query || visible > 0;
+				// Shared contract (assets/js/lib/search-empty.js). Without it the
+				// card stays hidden — the markup ships `hidden`, so a blocked lib
+				// degrades to "no card" rather than "card always on".
+				if (window.DGSearchEmpty) {
+					window.DGSearchEmpty.toggle(empty, { hasQuery: Boolean(query), visible: visible });
+				}
+			}
+
+			// Layout signal for the desktop grid: with no matching section the
+			// sidebar column is gone, so the remaining column must span both
+			// tracks. CSS reads the attribute; the script owns the state.
+			if (scope.nodeType === 1) {
+				scope.setAttribute('data-dg-filter-empty', String(Boolean(query) && visible === 0));
 			}
 
 			if (!status) {

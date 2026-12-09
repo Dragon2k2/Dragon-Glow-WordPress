@@ -2738,7 +2738,8 @@ input:-webkit-autofill:focus {
    ═══════════════════════════════════════════════ */
 
 [data-dg-filter-item][hidden],
-[data-dg-filter-toc][hidden] {
+[data-dg-filter-toc][hidden],
+[data-dg-filter-toc-group][hidden] {
 	display: none;
 }
 </style>
@@ -3090,6 +3091,14 @@ html:not(.dg-js) .dg-terms-toc-list {
 		gap: var(--terms-gutter);
 		align-items: start;
 	}
+
+	/* No matching section → the sidebar group is hidden, so the 1fr column
+	   spans both tracks instead of leaving a blank gutter column.
+	   `data-dg-filter-empty` is set on the page scope root
+	   ([data-dg-doc-scope]) by assets/js/lib/doc-filter.js. */
+	[data-dg-doc-scope][data-dg-filter-empty="true"] .dg-terms-layout > .dg-terms-content {
+		grid-column: 1 / -1;
+	}
 }
 
 @media (min-width: 1024px) {
@@ -3299,11 +3308,11 @@ html:not(.dg-js) .dg-terms-toc-list {
 		data-result-one="1 section found"
 		data-result-many="%s sections found"
 		data-result-empty="0 results">
-		<div class="dg-search-field"><span class="material-symbols-outlined dg-search-field__icon" aria-hidden="true">search</span><input type="search" id="dg-terms-search" class="dg-search-field__input" placeholder="Search terms sections" aria-label="Search the terms of service" aria-describedby="dg-terms-search-status" autocomplete="off" /><button type="button" id="dg-terms-search-clear" class="dg-search-clear" data-dg-search-clear data-dg-search-input="dg-terms-search" aria-label="Clear search" aria-controls="dg-terms-search" hidden><span class="material-symbols-outlined" aria-hidden="true">close</span></button><p id="dg-terms-search-status" class="dg-search-field__status" role="status" aria-live="polite"></p></div><div id="dg-terms-search-empty" class="dg-search-empty" hidden><span class="material-symbols-outlined dg-search-empty__icon" aria-hidden="true">search_off</span><p class="dg-search-empty__title">Nothing here, yet</p><p class="dg-search-empty__text">No section matches those words. Try another search or contact our team.</p><a class="dg-search-empty__action" href="https://example.test/contact/">Reach the concierge</a></div>	</section>
+		<div class="dg-search-field"><span class="material-symbols-outlined dg-search-field__icon" aria-hidden="true">search</span><input type="search" id="dg-terms-search" class="dg-search-field__input" placeholder="Search terms sections" aria-label="Search the terms of service" aria-describedby="dg-terms-search-status" autocomplete="off" /><button type="button" id="dg-terms-search-clear" class="dg-search-clear" data-dg-search-clear data-dg-search-input="dg-terms-search" aria-label="Clear search" aria-controls="dg-terms-search" hidden><span class="material-symbols-outlined" aria-hidden="true">close</span></button><p id="dg-terms-search-status" class="dg-search-field__status" role="status" aria-live="polite"></p></div><div id="dg-terms-search-empty" class="dg-search-empty" hidden><span class="material-symbols-outlined dg-search-empty__icon" aria-hidden="true">search_off</span><p class="dg-search-empty__title">Nothing here, yet</p><p class="dg-search-empty__text">No section matches those words. Try another search — or write to customer care and we will point you to the right clause.</p><a class="dg-search-empty__action" href="https://mail.google.com/mail/?view=cm&#038;fs=1&#038;to=concierge%40dragonglows.page.gd&#038;su=Question%20about%20the%20Terms%20of%20Service" target="_blank" rel="noopener noreferrer" aria-label="Email customer care, opens in a new tab">Email customer care</a></div>	</section>
 </header>
 
     <div class="dg-terms-layout">
-      <div class="dg-terms-toc-mobile" id="dg-terms-toc-mobile" data-dg-toc>
+      <div class="dg-terms-toc-mobile" id="dg-terms-toc-mobile" data-dg-toc data-dg-filter-toc-group>
 	<button
 		type="button"
 		class="dg-terms-toc-select dg-terms-toc-btn"
@@ -3413,8 +3422,8 @@ html:not(.dg-js) .dg-terms-toc-list {
 	</noscript>
 </div>
 
-<aside class="dg-terms-sidebar">
-	<nav class="dg-terms-nav" aria-label="Terms of Service sections">
+<aside class="dg-terms-sidebar" data-dg-filter-toc-group>
+	<nav class="dg-terms-nav" data-dg-filter-toc-group aria-label="Terms of Service sections">
 					<a class="dg-terms-nav-link is-active"
 			   href="#section-1" data-dg-filter-toc>
 				01. About these Terms			</a>
@@ -3719,6 +3728,10 @@ html:not(.dg-js) .dg-terms-toc-list {
  *  - Mỗi khối nội dung muốn lọc mang `data-dg-filter-item`.
  *  - Mỗi mục lục (sidebar + dropdown mobile + noscript) muốn ẩn theo mang
  *    `data-dg-filter-toc` và là <a href="#id"> hoặc chứa một <a href="#id">.
+ *  - Container của một mục lục mang `data-dg-filter-toc-group`: khi mọi entry
+ *    bên trong nó bị ẩn (filter ra 0 kết quả), container cũng ẩn. Không có
+ *    bước này thì nhãn "Table of Contents" và đường kẻ của sidebar ở lại một
+ *    mình trên trang — đúng lỗi đo được ở 390/768/1280px.
  *
  * Phạm vi: `[data-dg-doc-scope]` gần nhất bao wrapper, mặc định `document`.
  * Nhờ vậy hai danh sách lọc độc lập trên cùng một trang không đụng nhau.
@@ -3769,6 +3782,7 @@ html:not(.dg-js) .dg-terms-toc-list {
 		bound.set(config, true);
 
 		const tocEntries = Array.prototype.slice.call(scope.querySelectorAll('[data-dg-filter-toc]'));
+		const tocGroups = Array.prototype.slice.call(scope.querySelectorAll('[data-dg-filter-toc-group]'));
 		const haystacks = items.map(function (item) {
 			return normalise(item.textContent || '');
 		});
@@ -3805,8 +3819,31 @@ html:not(.dg-js) .dg-terms-toc-list {
 				entry.hidden = Boolean(query && target && target.hidden);
 			});
 
+			// With every entry hidden the sidebar is an empty frame: its heading
+			// stays, its border stays, and the reader sees a stray "Table of
+			// Contents" next to the empty-state card. The group goes together,
+			// but only while a query is active — an unqueried page keeps every
+			// TOC even if a section is hidden for another reason.
+			tocGroups.forEach(function (group) {
+				if (!query) {
+					group.hidden = false;
+					return;
+				}
+				const entries = group.querySelectorAll('[data-dg-filter-toc]');
+				group.hidden = entries.length > 0 && Array.prototype.every.call(entries, function (entry) {
+					return entry.hidden;
+				});
+			});
+
 			if (empty) {
 				empty.hidden = !query || visible > 0;
+			}
+
+			// Layout signal for the desktop grid: with no matching section the
+			// sidebar column is gone, so the remaining column must span both
+			// tracks. CSS reads the attribute; the script owns the state.
+			if (scope.nodeType === 1) {
+				scope.setAttribute('data-dg-filter-empty', String(Boolean(query) && visible === 0));
 			}
 
 			if (!status) {

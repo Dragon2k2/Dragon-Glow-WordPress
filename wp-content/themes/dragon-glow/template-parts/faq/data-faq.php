@@ -182,5 +182,39 @@ function dg_faq_data(): array {
 		),
 	);
 
+	/**
+	 * Lọc data trang FAQ trước khi render.
+	 *
+	 * @param array $data Toàn bộ data trang FAQ.
+	 */
 	return apply_filters( 'dg_faq_data', $data );
+}
+
+/**
+ * Copy cho card "no results" của trang FAQ.
+ *
+ * Cùng khuôn với 4 trang legal — headline giữ mặc định của component
+ * (`dg_render_search_empty()`), chỉ câu mô tả + nhãn CTA là riêng trang. Đích
+ * là Gmail compose ở tab mới, giống hệt 4 trang legal, để một hành vi "liên hệ
+ * qua email" chỉ có một cách hoạt động trên toàn site.
+ *
+ * @return array{text: string, action_label: string, action_subject: string, action_url: string}
+ */
+function dg_faq_search_empty_data(): array {
+	$email   = 'concierge@dragonglows.page.gd';
+	$subject = __( 'Question from the Concierge', 'dragon-glow' );
+
+	$data = array(
+		'text'           => __( 'No answer matches those words. Try another search — or write to the concierge and we will write one back.', 'dragon-glow' ),
+		'action_label'   => __( 'Email the concierge', 'dragon-glow' ),
+		'action_subject' => $subject,
+		'action_url'     => dg_compose_gmail_url( $email, $subject ),
+	);
+
+	/**
+	 * Lọc copy của card empty state trước khi render.
+	 *
+	 * @param array $data Mảng với key `text`, `action_label`, `action_subject`, `action_url`.
+	 */
+	return (array) apply_filters( 'dg_faq_search_empty_data', $data );
 }

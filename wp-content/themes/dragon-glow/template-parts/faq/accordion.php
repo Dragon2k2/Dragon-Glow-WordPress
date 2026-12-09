@@ -55,13 +55,20 @@ $faq = dg_faq_data();
 		</section>
 	<?php endforeach; ?>
 
-	<?php // Empty-state — hiện khi search không khớp gì. ?>
-	<div class="dg-faq-empty" id="dg-faq-empty" hidden>
-		<span class="material-symbols-outlined dg-faq-empty-icon" aria-hidden="true">search_off</span>
-		<p class="dg-faq-empty-title"><?php esc_html_e( 'Nothing here, yet', 'dragon-glow' ); ?></p>
-		<p class="dg-faq-empty-text"><?php esc_html_e( 'No answer meets those words. We will write one', 'dragon-glow' ); ?></p>
-		<a class="dg-faq-empty-link" href="<?php echo esc_url( $faq['contact_url'] ); ?>">
-			<?php esc_html_e( 'Reach the concierge', 'dragon-glow' ); ?>
-		</a>
-	</div>
+	<?php
+	// Empty-state — shared `.dg-search-empty` component, shown by
+	// assets/js/lib/search-empty.js. Copy lives in dg_faq_search_empty_data()
+	// so this template only binds it.
+	$search_empty = dg_faq_search_empty_data();
+	dg_render_search_empty(
+		array(
+			'id'             => 'dg-faq-empty',
+			'text'           => $search_empty['text'],
+			'action_label'   => $search_empty['action_label'],
+			'action_url'     => $search_empty['action_url'],
+			'action_new_tab' => true,
+			'echo'           => true,
+		)
+	);
+	?>
 </div>

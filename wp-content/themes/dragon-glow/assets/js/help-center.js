@@ -186,7 +186,13 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 			});
 
 			if (empty) {
-				empty.hidden = !(hasQuery && visible === 0);
+				// Shared contract (assets/js/lib/search-empty.js). ES modules are
+				// deferred, so the classic lib has always run by the time this
+				// module executes; the markup ships `hidden`, so if the lib were
+				// somehow missing the card stays hidden rather than showing wrongly.
+				if (window.DGSearchEmpty) {
+					window.DGSearchEmpty.toggle(empty, { hasQuery: hasQuery, visible: visible });
+				}
 			}
 			if (status) {
 				status.textContent = hasQuery

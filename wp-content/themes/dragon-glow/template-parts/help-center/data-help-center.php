@@ -170,7 +170,41 @@ function dg_hc_data(): array {
 		'contact_url' => $contact_url,
 	);
 
+	/**
+	 * Lọc data trang Help Center trước khi render.
+	 *
+	 * @param array $data Toàn bộ data trang Help Center.
+	 */
 	return apply_filters( 'dg_help_center_data', $data );
+}
+
+/**
+ * Copy cho card "no results" của trang Help Center.
+ *
+ * Cùng khuôn với 4 trang legal — headline vẫn là mặc định của component
+ * (`Nothing here, yet`), chỉ câu mô tả + nhãn CTA là riêng trang. Trước đây
+ * trang này tự đặt headline "No Match" và câu ngắn hơn, nên cùng một component
+ * đọc ra hai giọng khác nhau.
+ *
+ * @return array{text: string, action_label: string, action_subject: string, action_url: string}
+ */
+function dg_hc_search_empty_data(): array {
+	$email   = 'concierge@dragonglows.page.gd';
+	$subject = __( 'Question about the Help Center', 'dragon-glow' );
+
+	$data = array(
+		'text'           => __( 'No answer matches those words. Try another search — or write to customer care and we will point you the right way.', 'dragon-glow' ),
+		'action_label'   => __( 'Email customer care', 'dragon-glow' ),
+		'action_subject' => $subject,
+		'action_url'     => dg_compose_gmail_url( $email, $subject ),
+	);
+
+	/**
+	 * Lọc copy của card empty state trước khi render.
+	 *
+	 * @param array $data Mảng với key `text`, `action_label`, `action_subject`, `action_url`.
+	 */
+	return (array) apply_filters( 'dg_hc_search_empty_data', $data );
 }
 
 /**

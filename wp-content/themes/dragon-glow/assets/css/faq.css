@@ -314,80 +314,11 @@
 
 /* ═══════════════════════════════════════════
    EMPTY STATE
+   The card is the shared `.dg-search-empty` component
+   (assets/css/search-empty.css, rendered by dg_render_search_empty()).
+   This page only positions it: the card sits directly under the search bar's
+   reserved margin, centred, with no extra page-specific spacing.
    ═══════════════════════════════════════════ */
-.dg-faq-empty {
-	text-align: center;
-	max-width: var(--faq-empty-width);
-	margin: 0 auto;
-	padding: var(--faq-empty-padding);
-	background: var(--faq-empty-bg);
-	border: 1px solid var(--faq-empty-border);
-	border-radius: var(--faq-empty-radius);
-	box-shadow: var(--faq-empty-shadow);
-}
-.dg-faq-empty-icon {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: var(--faq-empty-icon-container);
-	height: var(--faq-empty-icon-container);
-	margin-bottom: var(--faq-empty-gap);
-	border-radius: var(--faq-empty-icon-radius);
-	background: var(--faq-empty-icon-bg);
-	color: var(--faq-empty-accent);
-	font-family: "Material Symbols Outlined", sans-serif;
-	font-size: var(--faq-empty-icon-size);
-	font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
-}
-.dg-faq-empty[hidden] {
-	display: none;
-}
-.dg-faq-empty-title {
-	font-size: var(--faq-empty-title-size);
-	font-weight: 500;
-	line-height: 1.4;
-	color: var(--faq-empty-accent);
-	margin: 0 0 var(--faq-empty-title-gap);
-}
-.dg-faq-empty-text {
-	font-size: var(--faq-empty-text-size);
-	font-weight: 400;
-	line-height: 1.6;
-	color: var(--faq-empty-text-color);
-	margin: 0 auto var(--faq-empty-action-gap);
-	max-width: var(--faq-empty-text-width);
-}
-.dg-faq-empty-link {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-height: var(--faq-empty-action-height);
-	max-width: 100%;
-	padding: var(--faq-empty-action-padding);
-	font-size: var(--faq-empty-action-size);
-	font-weight: 600;
-	line-height: 1.5;
-	color: var(--faq-empty-accent);
-	text-decoration: none;
-	background: var(--faq-empty-action-bg);
-	border: 1px solid var(--faq-empty-border);
-	border-radius: var(--faq-empty-action-radius);
-	transition: background-color var(--faq-empty-transition) ease;
-}
-@media (hover: hover) {
-	.dg-faq-empty-link:hover {
-		background: var(--faq-empty-action-hover-bg);
-	}
-}
-.dg-faq-empty-link:focus-visible {
-	outline: var(--faq-empty-focus-width) solid var(--faq-empty-accent);
-	outline-offset: var(--faq-empty-focus-offset);
-}
-@media (prefers-reduced-motion: reduce) {
-	.dg-faq-empty-link {
-		transition: none;
-	}
-}
 
 /* ═══════════════════════════════════════════
    CTA — image bg + glass panel

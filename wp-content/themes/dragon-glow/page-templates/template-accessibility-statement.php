@@ -33,7 +33,7 @@ require_once locate_template( 'template-parts/accessibility-statement/data-acces
 		<div class="dg-accessibility-layout">
 
 			<!-- Mobile: Sticky Table of Contents Dropdown (custom listbox, <1024px) -->
-			<div class="dg-accessibility-toc-mobile" id="dg-accessibility-toc-mobile" data-dg-toc>
+			<div class="dg-accessibility-toc-mobile" id="dg-accessibility-toc-mobile" data-dg-toc data-dg-filter-toc-group>
 				<button
 					type="button"
 					class="dg-accessibility-toc-select dg-a11y-toc-btn"
@@ -74,8 +74,8 @@ require_once locate_template( 'template-parts/accessibility-statement/data-acces
 			</div>
 
 			<!-- Desktop: Sticky Sidebar Navigation -->
-			<aside class="dg-accessibility-sidebar">
-				<nav class="dg-accessibility-nav" aria-label="<?php esc_attr_e( 'Accessibility Statement sections', 'dragon-glow' ); ?>">
+			<aside class="dg-accessibility-sidebar" data-dg-filter-toc-group>
+				<nav class="dg-accessibility-nav" data-dg-filter-toc-group aria-label="<?php esc_attr_e( 'Accessibility Statement sections', 'dragon-glow' ); ?>">
 					<p class="dg-accessibility-nav-label"><?php esc_html_e( 'Table of Contents', 'dragon-glow' ); ?></p>
 					<a data-dg-filter-toc class="dg-accessibility-nav-link is-active" href="#section-1">1. <?php esc_html_e( 'Our commitment', 'dragon-glow' ); ?></a>
 					<a data-dg-filter-toc class="dg-accessibility-nav-link" href="#section-2">2. <?php esc_html_e( 'Conformance status', 'dragon-glow' ); ?></a>

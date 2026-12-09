@@ -10,6 +10,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $hero = dg_accessibility_hero_data();
+$search_empty = dg_accessibility_search_empty_data();
 ?>
 <header class="dg-accessibility-header" data-sr>
 	<p class="dg-accessibility-eyebrow"><?php echo esc_html( $hero['eyebrow'] ); ?></p>
@@ -35,11 +36,12 @@ $hero = dg_accessibility_hero_data();
 
 		dg_render_search_empty(
 			array(
-				'id'           => 'dg-a11y-search-empty',
-				'text'         => __( 'No section matches those words. Try another search or contact our team.', 'dragon-glow' ),
-				'action_label' => __( 'Reach the concierge', 'dragon-glow' ),
-				'action_url'   => home_url( '/contact/' ),
-				'echo'         => true,
+				'id'             => 'dg-a11y-search-empty',
+				'text'           => $search_empty['text'],
+				'action_label'   => $search_empty['action_label'],
+				'action_url'     => $search_empty['action_url'],
+				'action_new_tab' => true,
+				'echo'           => true,
 			)
 		);
 		?>

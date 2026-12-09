@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 $sections = dg_cookie_policy_sections_data();
 ?>
-<div class="dg-cookie-toc-mobile" id="dg-cookie-toc-mobile" data-dg-toc>
+<div class="dg-cookie-toc-mobile" id="dg-cookie-toc-mobile" data-dg-toc data-dg-filter-toc-group>
 	<button
 		type="button"
 		class="dg-cookie-toc-select dg-cookie-toc-btn"
@@ -44,8 +44,8 @@ $sections = dg_cookie_policy_sections_data();
 	</noscript>
 </div>
 
-<aside class="dg-cookie-sidebar">
-	<nav class="dg-cookie-nav" aria-label="<?php esc_attr_e( 'Cookie Policy sections', 'dragon-glow' ); ?>">
+<aside class="dg-cookie-sidebar" data-dg-filter-toc-group>
+	<nav class="dg-cookie-nav" data-dg-filter-toc-group aria-label="<?php esc_attr_e( 'Cookie Policy sections', 'dragon-glow' ); ?>">
 		<?php foreach ( $sections as $i => $section ) : ?>
 			<a class="dg-cookie-nav-link<?php echo 0 === $i ? ' is-active' : ''; ?>"
 			   href="#<?php echo esc_attr( $section['id'] ); ?>" data-dg-filter-toc>

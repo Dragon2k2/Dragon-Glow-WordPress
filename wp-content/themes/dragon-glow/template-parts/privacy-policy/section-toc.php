@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 $sections = dg_privacy_policy_sections_data();
 ?>
-<div class="dg-privacy-toc-mobile" id="dg-privacy-toc-mobile" data-dg-toc>
+<div class="dg-privacy-toc-mobile" id="dg-privacy-toc-mobile" data-dg-toc data-dg-filter-toc-group>
 	<button
 		type="button"
 		class="dg-privacy-toc-select dg-privacy-toc-btn"
@@ -44,8 +44,8 @@ $sections = dg_privacy_policy_sections_data();
 	</noscript>
 </div>
 
-<aside class="dg-privacy-sidebar">
-	<nav class="dg-privacy-nav" aria-label="<?php esc_attr_e( 'Privacy Policy sections', 'dragon-glow' ); ?>">
+<aside class="dg-privacy-sidebar" data-dg-filter-toc-group>
+	<nav class="dg-privacy-nav" data-dg-filter-toc-group aria-label="<?php esc_attr_e( 'Privacy Policy sections', 'dragon-glow' ); ?>">
 		<?php foreach ( $sections as $i => $section ) : ?>
 			<a class="dg-privacy-nav-link<?php echo 0 === $i ? ' is-active' : ''; ?>"
 			   href="#<?php echo esc_attr( $section['id'] ); ?>" data-dg-filter-toc>

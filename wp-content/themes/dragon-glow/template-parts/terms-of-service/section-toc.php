@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 $sections = dg_terms_of_service_sections_data();
 ?>
-<div class="dg-terms-toc-mobile" id="dg-terms-toc-mobile" data-dg-toc>
+<div class="dg-terms-toc-mobile" id="dg-terms-toc-mobile" data-dg-toc data-dg-filter-toc-group>
 	<button
 		type="button"
 		class="dg-terms-toc-select dg-terms-toc-btn"
@@ -44,8 +44,8 @@ $sections = dg_terms_of_service_sections_data();
 	</noscript>
 </div>
 
-<aside class="dg-terms-sidebar">
-	<nav class="dg-terms-nav" aria-label="<?php esc_attr_e( 'Terms of Service sections', 'dragon-glow' ); ?>">
+<aside class="dg-terms-sidebar" data-dg-filter-toc-group>
+	<nav class="dg-terms-nav" data-dg-filter-toc-group aria-label="<?php esc_attr_e( 'Terms of Service sections', 'dragon-glow' ); ?>">
 		<?php foreach ( $sections as $i => $section ) : ?>
 			<a class="dg-terms-nav-link<?php echo 0 === $i ? ' is-active' : ''; ?>"
 			   href="#<?php echo esc_attr( $section['id'] ); ?>" data-dg-filter-toc>

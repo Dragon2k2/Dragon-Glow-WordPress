@@ -706,12 +706,18 @@ function dg_render_search_field( array $args ): string {
  * is never a "no results" state to show.
  *
  * @param array $args {
- *     @type string $id           Required. Element id, used by the script.
- *     @type string $title        Headline. Defaults to "Nothing here, yet".
- *     @type string $text         Supporting copy.
- *     @type string $action_label Link label. Omit to render no link.
- *     @type string $action_url   Link target. Required for the link to render.
- *     @type bool   $echo         Print instead of returning. Defaults to false.
+ *     @type string $id              Required. Element id, used by the script.
+ *     @type string $title           Headline. Defaults to "Nothing here, yet".
+ *     @type string $text            Supporting copy.
+ *     @type string $action_label    Link label. Omit to render no link.
+ *     @type string $action_url      Link target. Required for the link to render.
+ *     @type bool   $action_new_tab  Open in a new tab with rel="noopener
+ *                                   noreferrer" and say so in the accessible
+ *                                   name. Defaults to false.
+ *     @type string $action_new_tab_hint Accessible-name suffix appended when
+ *                                   `action_new_tab` is true. Defaults to
+ *                                   "opens in a new tab".
+ *     @type bool   $echo            Print instead of returning. Defaults to false.
  * }
  * @return string Escaped markup, or an empty string when `id` is missing.
  */
@@ -719,12 +725,14 @@ function dg_render_search_empty( array $args ): string {
 	$args = wp_parse_args(
 		$args,
 		array(
-			'id'           => '',
-			'title'        => __( 'Nothing here, yet', 'dragon-glow' ),
-			'text'         => __( 'No section matches those words. Try another search.', 'dragon-glow' ),
-			'action_label' => '',
-			'action_url'   => '',
-			'echo'         => false,
+			'id'                 => '',
+			'title'              => __( 'Nothing here, yet', 'dragon-glow' ),
+			'text'               => __( 'No section matches those words. Try another search.', 'dragon-glow' ),
+			'action_label'       => '',
+			'action_url'         => '',
+			'action_new_tab'     => false,
+			'action_new_tab_hint' => __( 'opens in a new tab', 'dragon-glow' ),
+			'echo'               => false,
 		)
 	);
 
@@ -735,15 +743,34 @@ function dg_render_search_empty( array $args ): string {
 
 	$action = '';
 	if ( '' !== $args['action_label'] && '' !== $args['action_url'] ) {
+		$target     = '';
+		$aria_label = '';
+
+		if ( $args['action_new_tab'] ) {
+			// noreferrer alongside noopener: the compose URL carries the
+			// recipient address, which must not leak back through the referrer.
+			$target = ' target="_blank" rel="noopener noreferrer"';
+
+			// The accessible name keeps the visible label intact and appends the
+			// new-tab hint (WCAG 2.5.3 — visible label stays a substring), so a
+			// screen-reader user is not surprised by a new window.
+			$aria_label = sprintf(
+				' aria-label="%s"',
+				esc_attr( $args['action_label'] . ', ' . $args['action_new_tab_hint'] )
+			);
+		}
+
 		$action = sprintf(
-			'<a class="dg-search-empty__action" href="%1$s">%2$s</a>',
+			'<a class="dg-search-empty__action" href="%1$s"%2$s%3$s>%4$s</a>',
 			esc_url( $args['action_url'] ),
+			$target,
+			$aria_label,
 			esc_html( $args['action_label'] )
 		);
 	}
 
 	$markup = sprintf(
-		'<div id="%1$s" class="dg-search-empty" hidden>' .
+		'<div id="%1$s" class="dg-search-empty" data-dg-search-empty hidden>' .
 			'<span class="material-symbols-outlined dg-search-empty__icon" aria-hidden="true">search_off</span>' .
 			'<p class="dg-search-empty__title">%2$s</p>' .
 			'<p class="dg-search-empty__text">%3$s</p>' .

@@ -208,6 +208,20 @@ function dg_enqueue_scripts_assets(): void {
         true
     );
 
+    // Shared search empty-state contract. Classic script: it owns the single
+    // "is the no-results card shown?" rule for FAQ, Help Center and the four
+    // legal documents, so the rule cannot drift between pages again. It must
+    // load before the page filters that call it — doc-filter.js (legal) is a
+    // classic script listed below, the FAQ / Help Center filters are ES modules
+    // and always execute after classic scripts.
+    wp_enqueue_script(
+        'dg-search-empty',
+        DG_URI . '/assets/js/lib/search-empty.js',
+        array( 'dg-main' ),
+        DG_VERSION,
+        true
+    );
+
     // Shared document filter — live search over the sections of a legal page
     // (Terms of Service, Cookie Policy, Privacy Policy, Accessibility
     // Statement). Classic script for the same reason as the clear button: it
@@ -216,7 +230,7 @@ function dg_enqueue_scripts_assets(): void {
     wp_enqueue_script(
         'dg-doc-filter',
         DG_URI . '/assets/js/lib/doc-filter.js',
-        array( 'dg-main', 'dg-search-clear' ),
+        array( 'dg-main', 'dg-search-clear', 'dg-search-empty' ),
         DG_VERSION,
         true
     );

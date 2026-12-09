@@ -31,6 +31,36 @@ function dg_cookie_policy_hero_data(): array {
 }
 
 /**
+ * Copy for the "no section matches" card under the search bar.
+ *
+ * Cookie choices are a privacy matter, so the card points at `privacy@` — the
+ * inbox this Policy lists first in its "How to contact us" section — rather than
+ * the general concierge. The action opens Gmail compose in a new tab (not a
+ * `mailto:` handler), so the reader lands in a browser draft instead of
+ * whatever mail client the OS happens to have.
+ *
+ * @return array{text: string, action_label: string, action_subject: string, action_url: string}
+ */
+function dg_cookie_policy_search_empty_data(): array {
+	$email   = 'privacy@dragonglows.page.gd';
+	$subject = __( 'Question about the Cookie Policy', 'dragon-glow' );
+
+	$data = array(
+		'text'           => __( 'No section matches those words. Try another search — or write to our privacy team with your cookie question.', 'dragon-glow' ),
+		'action_label'   => __( 'Email our privacy team', 'dragon-glow' ),
+		'action_subject' => $subject,
+		'action_url'     => dg_compose_gmail_url( $email, $subject ),
+	);
+
+	/**
+	 * Lọc copy của card empty state trước khi render.
+	 *
+	 * @param array $data Mảng với key `text`, `action_label`, `action_subject`, `action_url`.
+	 */
+	return (array) apply_filters( 'dg_cookie_policy_search_empty_data', $data );
+}
+
+/**
  * Trả về danh sách 4 nhóm cookie dùng cho section "Categories".
  *
  * Nhãn phải khớp với cột "Type" trong bảng cookies ở section 4 — script dùng

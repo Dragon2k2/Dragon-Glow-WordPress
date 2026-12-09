@@ -28,6 +28,36 @@ function dg_terms_of_service_hero_data(): array {
 }
 
 /**
+ * Copy for the "no section matches" card under the search bar.
+ *
+ * Contract questions are handled by customer care, so the card points at
+ * `concierge@` — the first inbox this document lists in "How to contact us" —
+ * rather than a legal address the site never publishes. The action opens Gmail
+ * compose in a new tab (not a `mailto:` handler): support runs on Google
+ * Workspace and an in-browser draft keeps the reader on a familiar surface.
+ *
+ * @return array{text: string, action_label: string, action_subject: string, action_url: string}
+ */
+function dg_terms_of_service_search_empty_data(): array {
+	$email   = 'concierge@dragonglows.page.gd';
+	$subject = __( 'Question about the Terms of Service', 'dragon-glow' );
+
+	$data = array(
+		'text'           => __( 'No section matches those words. Try another search — or write to customer care and we will point you to the right clause.', 'dragon-glow' ),
+		'action_label'   => __( 'Email customer care', 'dragon-glow' ),
+		'action_subject' => $subject,
+		'action_url'     => dg_compose_gmail_url( $email, $subject ),
+	);
+
+	/**
+	 * Lọc copy của card empty state trước khi render.
+	 *
+	 * @param array $data Mảng với key `text`, `action_label`, `action_subject`, `action_url`.
+	 */
+	return (array) apply_filters( 'dg_terms_of_service_search_empty_data', $data );
+}
+
+/**
  * Trả về danh sách section của trang Terms of Service.
  *
  * Mỗi section có key: id, num, title, body (HTML đã escape từ helper).

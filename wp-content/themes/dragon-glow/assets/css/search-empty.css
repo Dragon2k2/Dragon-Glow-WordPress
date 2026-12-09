@@ -1,8 +1,10 @@
 /* ═══════════════════════════════════════════════
    DRAGON GLOW — SHARED SEARCH EMPTY STATE
-   The "no section matches" card under a filtered legal document: Terms of
-   Service, Cookie Policy, Privacy Policy, Accessibility Statement.
+   The "no results" card under a search field. One component, six pages: FAQ,
+   Help Center, Terms of Service, Cookie Policy, Privacy Policy, Accessibility
+   Statement.
    Markup: dg_render_search_empty() in inc/helpers/ui-components.php.
+   Behaviour: assets/js/lib/search-empty.js owns when the card is shown.
    Tokens: --search-empty-* in style.css :root.
    ═══════════════════════════════════════════════ */
 
@@ -15,9 +17,18 @@
 
 .dg-search-empty {
 	box-sizing: border-box;
+	/* `width: 100%` is load-bearing, not defensive. Help Center renders the
+	   card inside `.dg-hc-wrap`, a column flex container; a flex item with
+	   `margin-inline: auto` but no width shrinks to fit-content, so the card
+	   rendered 341px inside a 1012px column while every other page showed
+	   576px. The width makes the card fill its column up to the cap, and
+	   `margin-inline: auto` then centres the capped box. */
+	width: 100%;
 	max-width: var(--search-empty-width);
-	/* The bar above owns `margin-bottom`, so the card starts inside that
-	   reserved gap and the overlay status never overlaps it. */
+	/* The bar above owns its own margin, and pages that render an overlay
+	   status line inside that margin set --search-empty-margin so the card
+	   starts below it. Pages without a status leave the token at its default
+	   (0), which keeps them from inheriting a gap they never asked for. */
 	margin: var(--search-empty-margin) auto 0;
 	padding: var(--search-empty-padding);
 	text-align: center;

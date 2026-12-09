@@ -112,10 +112,11 @@ function dg_enqueue_styles(): void {
         DG_VERSION
     );
 
-    // Shared "no results" card for the filtered legal documents (Terms of
-    // Service, Cookie Policy, Privacy Policy, Accessibility Statement). The
-    // block is small; loading it unconditionally keeps the enqueue tree flat
-    // and avoids a stale full-page cache dropping a conditional <link>.
+    // Shared "no results" card under any search field. Six page types render
+    // it through dg_render_search_empty(): FAQ, Help Center and the four
+    // legal documents. The block is small; loading it unconditionally keeps
+    // the enqueue tree flat and avoids a stale full-page cache dropping a
+    // conditional <link>.
     wp_enqueue_style(
         'dg-search-empty',
         DG_URI . '/assets/css/search-empty.css',

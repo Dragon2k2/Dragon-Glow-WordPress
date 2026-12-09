@@ -1,0 +1,50 @@
+﻿{
+    "terms": {
+        "id": "dg-terms-search-empty",
+        "text": "No section matches those words. Try another search — or write to customer care and we will point you to the right clause.",
+        "action_label": "Email customer care",
+        "action_url": "https://mail.google.com/mail/?view=cm&fs=1&to=concierge%40dragonglows.page.gd&su=Question%20about%20the%20Terms%20of%20Service",
+        "subject": "Question about the Terms of Service",
+        "markup": "<div id=\"dg-terms-search-empty\" class=\"dg-search-empty\" data-dg-search-empty hidden><span class=\"material-symbols-outlined dg-search-empty__icon\" aria-hidden=\"true\">search_off</span><p class=\"dg-search-empty__title\">Nothing here, yet</p><p class=\"dg-search-empty__text\">No section matches those words. Try another search — or write to customer care and we will point you to the right clause.</p><a class=\"dg-search-empty__action\" href=\"https://mail.google.com/mail/?view=cm&#038;fs=1&#038;to=concierge%40dragonglows.page.gd&#038;su=Question%20about%20the%20Terms%20of%20Service\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Email customer care, opens in a new tab\">Email customer care</a></div>"
+    },
+    "cookie": {
+        "id": "dg-cookie-search-empty",
+        "text": "No section matches those words. Try another search — or write to our privacy team with your cookie question.",
+        "action_label": "Email our privacy team",
+        "action_url": "https://mail.google.com/mail/?view=cm&fs=1&to=privacy%40dragonglows.page.gd&su=Question%20about%20the%20Cookie%20Policy",
+        "subject": "Question about the Cookie Policy",
+        "markup": "<div id=\"dg-cookie-search-empty\" class=\"dg-search-empty\" data-dg-search-empty hidden><span class=\"material-symbols-outlined dg-search-empty__icon\" aria-hidden=\"true\">search_off</span><p class=\"dg-search-empty__title\">Nothing here, yet</p><p class=\"dg-search-empty__text\">No section matches those words. Try another search — or write to our privacy team with your cookie question.</p><a class=\"dg-search-empty__action\" href=\"https://mail.google.com/mail/?view=cm&#038;fs=1&#038;to=privacy%40dragonglows.page.gd&#038;su=Question%20about%20the%20Cookie%20Policy\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Email our privacy team, opens in a new tab\">Email our privacy team</a></div>"
+    },
+    "privacy": {
+        "id": "dg-privacy-search-empty",
+        "text": "No section matches those words. Try another search — or write to our privacy team and we will answer your question directly.",
+        "action_label": "Email our privacy team",
+        "action_url": "https://mail.google.com/mail/?view=cm&fs=1&to=privacy%40dragonglows.page.gd&su=Question%20about%20the%20Privacy%20Policy",
+        "subject": "Question about the Privacy Policy",
+        "markup": "<div id=\"dg-privacy-search-empty\" class=\"dg-search-empty\" data-dg-search-empty hidden><span class=\"material-symbols-outlined dg-search-empty__icon\" aria-hidden=\"true\">search_off</span><p class=\"dg-search-empty__title\">Nothing here, yet</p><p class=\"dg-search-empty__text\">No section matches those words. Try another search — or write to our privacy team and we will answer your question directly.</p><a class=\"dg-search-empty__action\" href=\"https://mail.google.com/mail/?view=cm&#038;fs=1&#038;to=privacy%40dragonglows.page.gd&#038;su=Question%20about%20the%20Privacy%20Policy\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Email our privacy team, opens in a new tab\">Email our privacy team</a></div>"
+    },
+    "accessibility": {
+        "id": "dg-a11y-search-empty",
+        "text": "No section matches those words. Try another search — or write to our accessibility team and we will help you find what you need.",
+        "action_label": "Email the accessibility team",
+        "action_url": "https://mail.google.com/mail/?view=cm&fs=1&to=accessibility%40dragonglows.page.gd&su=Accessibility%20feedback",
+        "subject": "Accessibility feedback",
+        "markup": "<div id=\"dg-a11y-search-empty\" class=\"dg-search-empty\" data-dg-search-empty hidden><span class=\"material-symbols-outlined dg-search-empty__icon\" aria-hidden=\"true\">search_off</span><p class=\"dg-search-empty__title\">Nothing here, yet</p><p class=\"dg-search-empty__text\">No section matches those words. Try another search — or write to our accessibility team and we will help you find what you need.</p><a class=\"dg-search-empty__action\" href=\"https://mail.google.com/mail/?view=cm&#038;fs=1&#038;to=accessibility%40dragonglows.page.gd&#038;su=Accessibility%20feedback\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Email the accessibility team, opens in a new tab\">Email the accessibility team</a></div>"
+    },
+    "faq": {
+        "id": "dg-faq-empty",
+        "text": "No answer matches those words. Try another search — or write to the concierge and we will write one back.",
+        "action_label": "Email the concierge",
+        "action_url": "https://mail.google.com/mail/?view=cm&fs=1&to=concierge%40dragonglows.page.gd&su=Question%20from%20the%20Concierge",
+        "subject": "Question from the Concierge",
+        "markup": "<div id=\"dg-faq-empty\" class=\"dg-search-empty\" data-dg-search-empty hidden><span class=\"material-symbols-outlined dg-search-empty__icon\" aria-hidden=\"true\">search_off</span><p class=\"dg-search-empty__title\">Nothing here, yet</p><p class=\"dg-search-empty__text\">No answer matches those words. Try another search — or write to the concierge and we will write one back.</p><a class=\"dg-search-empty__action\" href=\"https://mail.google.com/mail/?view=cm&#038;fs=1&#038;to=concierge%40dragonglows.page.gd&#038;su=Question%20from%20the%20Concierge\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Email the concierge, opens in a new tab\">Email the concierge</a></div>"
+    },
+    "help-center": {
+        "id": "dg-hc-empty",
+        "text": "No answer matches those words. Try another search — or write to customer care and we will point you the right way.",
+        "action_label": "Email customer care",
+        "action_url": "https://mail.google.com/mail/?view=cm&fs=1&to=concierge%40dragonglows.page.gd&su=Question%20about%20the%20Help%20Center",
+        "subject": "Question about the Help Center",
+        "markup": "<div id=\"dg-hc-empty\" class=\"dg-search-empty\" data-dg-search-empty hidden><span class=\"material-symbols-outlined dg-search-empty__icon\" aria-hidden=\"true\">search_off</span><p class=\"dg-search-empty__title\">Nothing here, yet</p><p class=\"dg-search-empty__text\">No answer matches those words. Try another search — or write to customer care and we will point you the right way.</p><a class=\"dg-search-empty__action\" href=\"https://mail.google.com/mail/?view=cm&#038;fs=1&#038;to=concierge%40dragonglows.page.gd&#038;su=Question%20about%20the%20Help%20Center\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Email customer care, opens in a new tab\">Email customer care</a></div>"
+    }
+}

@@ -346,6 +346,14 @@ html:not(.dg-js) .dg-privacy-toc-list {
 		gap: var(--priv-gutter);
 		align-items: start;
 	}
+
+	/* No matching section → the sidebar group is hidden, so the content column
+	   spans both tracks instead of leaving a blank gutter column.
+	   `data-dg-filter-empty` is set on the page scope root
+	   ([data-dg-doc-scope]) by assets/js/lib/doc-filter.js. */
+	[data-dg-doc-scope][data-dg-filter-empty="true"] .dg-privacy-layout > .dg-privacy-content {
+		grid-column: 1 / -1;
+	}
 }
 
 @media (min-width: 1024px) {

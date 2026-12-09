@@ -12,6 +12,7 @@
    ═══════════════════════════════════════════════ */
 
 [data-dg-filter-item][hidden],
-[data-dg-filter-toc][hidden] {
+[data-dg-filter-toc][hidden],
+[data-dg-filter-toc-group][hidden] {
 	display: none;
 }

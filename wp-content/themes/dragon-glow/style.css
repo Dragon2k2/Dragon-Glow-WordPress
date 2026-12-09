@@ -1831,12 +1831,13 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --search-gutter-desktop: 5rem;
 
     /* ========== Shared Search Empty State ========== */
-    /* The "0 results" card that sits under a filtered document. One block
-       (`.dg-search-empty`, assets/css/search-empty.css) serves every legal
-       page that owns a search bar: Terms of Service, Cookie Policy, Privacy
-       Policy, Accessibility Statement. Values mirror the FAQ card so the four
-       pages read as one family, but they are owned here — no page may borrow
-       `--faq-empty-*` / `--hc-empty-*` for this block. */
+    /* The "0 results" card under a filtered list. One block
+       (`.dg-search-empty`, assets/css/search-empty.css) serves all six pages
+       that own a search bar: FAQ, Help Center, Terms of Service, Cookie Policy,
+       Privacy Policy, Accessibility Statement. The card is one component, so
+       this is its only token set — the `--faq-empty-*` and `--hc-empty-*`
+       sets were retired with their page-local CSS (FAQ and Help Center used to
+       render the same card 576px and 640px wide). */
     --search-empty-width: 36rem;
     --search-empty-bg: rgba(255, 255, 255, 0.88);
     --search-empty-border: rgba(var(--gold-rgb), 0.24);
@@ -1930,53 +1931,11 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
        gutter survive as `--search-width` / `--search-gutter-mobile` /
        `--search-gutter-desktop` on the shared set. */
 
-    /* FAQ no-results card. */
-    --faq-empty-bg: rgba(255, 255, 255, 0.88);
-    --faq-empty-border: rgba(var(--gold-rgb), 0.24);
-    --faq-empty-shadow: 0 0.75rem 2.5rem rgba(var(--gold-rgb), 0.06);
-    --faq-empty-radius: 1.5rem;
-    --faq-empty-width: 36rem;
-    --faq-empty-padding: clamp(1.5rem, 4vw, 3rem);
-    --faq-empty-icon-bg: rgba(var(--gold-rgb), 0.1);
-    --faq-empty-accent: var(--gold-800);
-    --faq-empty-icon-size: 1.75rem;
-    --faq-empty-icon-container: 3.5rem;
-    --faq-empty-icon-radius: 50%;
-    --faq-empty-gap: 1.25rem;
-    --faq-empty-title-size: clamp(1.5rem, 3vw, 1.875rem);
-    --faq-empty-title-gap: 0.625rem;
-    --faq-empty-text-size: 1rem;
-    --faq-empty-text-color: var(--heritage-brown-500);
-    --faq-empty-text-width: 36ch;
-    --faq-empty-action-gap: 1.5rem;
-    --faq-empty-action-bg: rgba(var(--gold-rgb), 0.08);
-    --faq-empty-action-hover-bg: rgba(var(--gold-rgb), 0.16);
-    --faq-empty-action-radius: 0.75rem;
-    --faq-empty-action-padding: 0.75rem 1.25rem;
-    --faq-empty-action-size: 0.875rem;
-    --faq-empty-action-height: 2.75rem;
-    --faq-empty-focus-width: 0.125rem;
-    --faq-empty-focus-offset: 0.1875rem;
-    --faq-empty-transition: 0.2s;
-
-    /* Help Center no-results card. */
-    --hc-empty-bg: rgba(255, 255, 255, 0.88);
-    --hc-empty-border: rgba(var(--gold-rgb), 0.24);
-    --hc-empty-shadow: 0 0.75rem 2.5rem rgba(var(--gold-rgb), 0.06);
-    --hc-empty-radius: 1.5rem;
-    --hc-empty-width: 40rem;
-    --hc-empty-padding: clamp(1.5rem, 5vw, 3rem);
-    --hc-empty-icon-bg: rgba(var(--gold-rgb), 0.1);
-    --hc-empty-icon-color: var(--gold-dark);
-    --hc-empty-icon-size: 1.75rem;
-    --hc-empty-icon-container: 3.5rem;
-    --hc-empty-icon-radius: 50%;
-    --hc-empty-gap: 1.25rem;
-    --hc-empty-title-size: clamp(1.5rem, 3vw, 1.875rem);
-    --hc-empty-title-color: var(--gold-800);
-    --hc-empty-title-gap: 0.625rem;
-    --hc-empty-text-size: 1rem;
-    --hc-empty-text-color: var(--heritage-brown-500);
+    /* Card geometry is the shared `.dg-search-empty` component: width, padding,
+       colours and focus all come from the `--search-empty-*` set above. The
+       `--faq-empty-*` and `--hc-empty-*` sets were removed with their
+       page-local CSS — two token sets for one card is how FAQ and Help Center
+       ended up 576px and 640px wide for the same element. */
 
     /* ========== Help Center Component ========== */
     /* Token chuyển từ assets/css/help-center.css → style.css :root (single source of truth). */

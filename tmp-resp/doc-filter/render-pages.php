@@ -19,8 +19,18 @@ function esc_attr_e( $t, $d = null ) { echo $t; }
 function _e( $t, $d = null ) { echo $t; }
 function esc_html( $t ) { return htmlspecialchars( (string) $t, ENT_QUOTES, 'UTF-8' ); }
 function esc_attr( $t ) { return htmlspecialchars( (string) $t, ENT_QUOTES, 'UTF-8' ); }
-function esc_url( $t ) { return htmlspecialchars( (string) $t, ENT_QUOTES, 'UTF-8' ); }
+function esc_url( $t ) {
+	// Mimic WordPress esc_url(): it normalises `&amp;` back to `&` and then
+	// re-encodes every bare `&` as the numeric entity `&#038;`. Asserting
+	// against this (instead of htmlspecialchars' `&amp;`) is what proves the
+	// real theme output is parseable by the browser.
+	$t = str_replace( '&amp;', '&', (string) $t );
+	$t = str_replace( '&', '&#038;', $t );
+	$t = str_replace( "'", '&#039;', $t );
+	return str_replace( '"', '&quot;', $t );
+}
 function home_url( $p = '' ) { return 'https://example.test' . $p; }
+function sanitize_email( $e ) { $e = trim( (string) $e ); return filter_var( $e, FILTER_VALIDATE_EMAIL ) ? $e : ''; }
 function sanitize_key( $k ) { return strtolower( preg_replace( '/[^a-zA-Z0-9_\-]/', '', (string) $k ) ); }
 function wp_parse_args( $args, $defaults ) { return array_merge( $defaults, (array) $args ); }
 function add_filter( ...$a ) {}
@@ -34,6 +44,9 @@ function locate_template( $slug ) {
 }
 
 require $theme . '/inc/helpers/ui-components.php';
+
+/* Admin-side helper the data layer calls: build the Gmail compose URL. */
+require $theme . '/inc/helpers/utilities.php';
 
 /* ── Load the four data files ────────────────────────────────────── */
 require $theme . '/template-parts/terms-of-service/data-terms-of-service.php';
@@ -108,10 +121,24 @@ $items = '';
 foreach ( $map as $file ) {
 	$items .= dg_render_part( 'accessibility-statement/' . $file );
 }
+/* Accessibility Statement — the TOC lives inline in the page template (sticky
+   dropdown + desktop sidebar), so pull that block out of the source instead of
+   duplicating ~45 lines of markup in this harness. */
+$tpl = file_get_contents( $theme . '/page-templates/template-accessibility-statement.php' );
+$toc_start = strpos( $tpl, '<!-- Mobile: Sticky Table of Contents' );
+$toc_end   = strpos( $tpl, '<!-- Main Content -->' );
+if ( false === $toc_start || false === $toc_end || $toc_end <= $toc_start ) {
+	fwrite( STDERR, "a11y TOC markers not found\n" );
+	exit( 1 );
+}
+ob_start();
+eval( '?>' . substr( $tpl, $toc_start, $toc_end - $toc_start ) );
+$toc = ob_get_clean();
+
 $out['a11y'] = array(
 	'main_class' => 'dg-accessibility',
 	'hero'       => dg_render_part( 'accessibility-statement/section-hero.php' ),
-	'toc'        => '',
+	'toc'        => $toc,
 	'items'      => $items,
 	'count'      => count( $map ),
 );

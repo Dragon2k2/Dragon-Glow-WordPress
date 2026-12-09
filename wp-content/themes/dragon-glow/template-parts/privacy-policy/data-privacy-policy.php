@@ -29,6 +29,36 @@ function dg_privacy_policy_hero_data(): array {
 }
 
 /**
+ * Copy for the "no section matches" card under the search bar.
+ *
+ * A privacy question belongs in the privacy team's queue, so the card points at
+ * `privacy@` — the same inbox this Policy lists in its "How to contact us"
+ * section — rather than the general concierge. The action opens Gmail compose in
+ * a new tab (not a `mailto:` handler), so the reader gets a browser draft rather
+ * than an OS mail client they may never have configured.
+ *
+ * @return array{text: string, action_label: string, action_subject: string, action_url: string}
+ */
+function dg_privacy_policy_search_empty_data(): array {
+	$email   = 'privacy@dragonglows.page.gd';
+	$subject = __( 'Question about the Privacy Policy', 'dragon-glow' );
+
+	$data = array(
+		'text'           => __( 'No section matches those words. Try another search — or write to our privacy team and we will answer your question directly.', 'dragon-glow' ),
+		'action_label'   => __( 'Email our privacy team', 'dragon-glow' ),
+		'action_subject' => $subject,
+		'action_url'     => dg_compose_gmail_url( $email, $subject ),
+	);
+
+	/**
+	 * Lọc copy của card empty state trước khi render.
+	 *
+	 * @param array $data Mảng với key `text`, `action_label`, `action_subject`, `action_url`.
+	 */
+	return (array) apply_filters( 'dg_privacy_policy_search_empty_data', $data );
+}
+
+/**
  * Trả về danh sách section của trang Privacy Policy.
  *
  * Mỗi section có key: id, num, title, body (HTML đã escape). Body lưu thẳng

@@ -129,3 +129,41 @@ function dg_get_month_labels(): array {
 	}
 	return $labels;
 }
+
+/**
+ * Build a Gmail compose link from email + optional subject.
+ *
+ * Returns a RAW Gmail compose URL (https://mail.google.com/mail/?view=cm&...).
+ * Not HTML-escaped on purpose: callers pass it through esc_url() exactly once
+ * when it lands in an attribute, matching every other value in the data layer.
+ * Escaping here as well would double-encode the query separators.
+ *
+ * Requires the user to be logged into Google; without a session Gmail redirects
+ * to its login page. Callers that open a new tab add rel="noopener noreferrer"
+ * so the recipient address does not leak back through the referrer.
+ *
+ * @param string $email   Recipient email. Required; empty string returns empty.
+ * @param string $subject Optional subject line; empty leaves the draft subject blank.
+ * @return string Raw Gmail URL. Empty when the email is empty.
+ */
+function dg_compose_gmail_url( string $email, string $subject = '' ): string {
+	$email = sanitize_email( trim( (string) $email ) );
+	if ( '' === $email ) {
+		return '';
+	}
+
+	$url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' . rawurlencode( $email );
+
+	if ( '' !== trim( $subject ) ) {
+		$url .= '&su=' . rawurlencode( trim( (string) $subject ) );
+	}
+
+	/**
+	 * Filter the Gmail compose URL.
+	 *
+	 * @param string $url     Raw Gmail compose URL.
+	 * @param string $email   Recipient email.
+	 * @param string $subject Subject line, may be empty.
+	 */
+	return (string) apply_filters( 'dg_compose_gmail_url', $url, $email, $subject );
+}

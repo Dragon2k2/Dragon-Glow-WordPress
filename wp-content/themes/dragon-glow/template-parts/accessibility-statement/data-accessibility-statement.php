@@ -31,6 +31,37 @@ function dg_accessibility_hero_data(): array {
 }
 
 /**
+ * Copy for the "no section matches" card under the search bar.
+ *
+ * The card sits on this page, so it points at the inbox this page publishes in
+ * its own "Feedback and contact" section — `accessibility@`, never the general
+ * concierge, which would send an accessibility report to the wrong queue. The
+ * action opens Gmail compose in a new tab (not a `mailto:` handler): a reader who
+ * needs an accessibility fix should not be dropped into an unconfigured mail
+ * client and lose their place.
+ *
+ * @return array{text: string, action_label: string, action_subject: string, action_url: string}
+ */
+function dg_accessibility_search_empty_data(): array {
+	$email   = 'accessibility@dragonglows.page.gd';
+	$subject = __( 'Accessibility feedback', 'dragon-glow' );
+
+	$data = array(
+		'text'           => __( 'No section matches those words. Try another search — or write to our accessibility team and we will help you find what you need.', 'dragon-glow' ),
+		'action_label'   => __( 'Email the accessibility team', 'dragon-glow' ),
+		'action_subject' => $subject,
+		'action_url'     => dg_compose_gmail_url( $email, $subject ),
+	);
+
+	/**
+	 * Lọc copy của card empty state trước khi render.
+	 *
+	 * @param array $data Mảng với key `text`, `action_label`, `action_subject`, `action_url`.
+	 */
+	return (array) apply_filters( 'dg_accessibility_search_empty_data', $data );
+}
+
+/**
  * 5 biện pháp hỗ trợ accessibility của section 3.
  *
  * @return array<int, string>
