@@ -14,7 +14,7 @@ if ( empty( $id ) || empty( $title ) ) {
 	return;
 }
 ?>
-<section class="dg-terms-section" id="<?php echo esc_attr( $id ); ?>">
+<section class="dg-terms-section" id="<?php echo esc_attr( $id ); ?>" data-dg-filter-item>
 	<h2 class="dg-terms-section-title">
 		<span class="dg-terms-section-num"><?php echo esc_html( $num ); ?></span>
 		<?php echo esc_html( $title ); ?>

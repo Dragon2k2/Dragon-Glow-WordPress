@@ -24,7 +24,7 @@ require_once locate_template( 'template-parts/privacy-policy/data-privacy-policy
 $sections = dg_privacy_policy_sections_data();
 ?>
 
-<main class="dg-privacy" id="main-content">
+<main class="dg-privacy" id="main-content" data-dg-doc-scope>
 	<div class="dg-privacy-wrap">
 
 		<?php

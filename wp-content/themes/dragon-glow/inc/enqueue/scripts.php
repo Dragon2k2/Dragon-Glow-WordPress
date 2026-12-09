@@ -208,6 +208,19 @@ function dg_enqueue_scripts_assets(): void {
         true
     );
 
+    // Shared document filter — live search over the sections of a legal page
+    // (Terms of Service, Cookie Policy, Privacy Policy, Accessibility
+    // Statement). Classic script for the same reason as the clear button: it
+    // keeps working when the ES-module CDNs are blocked, and it is configured
+    // entirely by data attributes, so the page modules stay untouched.
+    wp_enqueue_script(
+        'dg-doc-filter',
+        DG_URI . '/assets/js/lib/doc-filter.js',
+        array( 'dg-main', 'dg-search-clear' ),
+        DG_VERSION,
+        true
+    );
+
     // Page-specific JS (WooCommerce conditionals)
     if ( dg_is_woocommerce_active() ) {
         if ( is_product() ) {

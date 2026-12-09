@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 $limits = dg_accessibility_limitations_data();
 ?>
-<section class="dg-accessibility-section" id="section-5">
+<section class="dg-accessibility-section" id="section-5" data-dg-filter-item>
 	<h2 class="dg-accessibility-section-title"><span class="dg-accessibility-section-num">05</span> <?php esc_html_e( 'Known limitations', 'dragon-glow' ); ?></h2>
 	<p><?php esc_html_e( 'Despite our efforts, some limitations remain:', 'dragon-glow' ); ?></p>
 	<?php if ( ! empty( $limits ) ) : ?>

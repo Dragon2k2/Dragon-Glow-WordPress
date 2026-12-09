@@ -1,0 +1,105 @@
+/* ═══════════════════════════════════════════════
+   DRAGON GLOW — SHARED SEARCH EMPTY STATE
+   The "no section matches" card under a filtered legal document: Terms of
+   Service, Cookie Policy, Privacy Policy, Accessibility Statement.
+   Markup: dg_render_search_empty() in inc/helpers/ui-components.php.
+   Tokens: --search-empty-* in style.css :root.
+   ═══════════════════════════════════════════════ */
+
+/* Hidden must be explicit: the card is toggled with the `hidden` attribute by
+   the filter script, and an author-level rule is needed because the UA default
+   for `[hidden]` loses to any later author `display` on the same element. */
+.dg-search-empty[hidden] {
+	display: none;
+}
+
+.dg-search-empty {
+	box-sizing: border-box;
+	max-width: var(--search-empty-width);
+	/* The bar above owns `margin-bottom`, so the card starts inside that
+	   reserved gap and the overlay status never overlaps it. */
+	margin: var(--search-empty-margin) auto 0;
+	padding: var(--search-empty-padding);
+	text-align: center;
+	background: var(--search-empty-bg);
+	border: 1px solid var(--search-empty-border);
+	border-radius: var(--search-empty-radius);
+	box-shadow: var(--search-empty-shadow);
+}
+
+/* Two classes (0,2,0) on purpose: each legal page scopes its own font with
+   `.dg-terms *` / `.dg-cookie *` / `.dg-privacy *` / `.dg-accessibility *`
+   (0,1,0), and those page stylesheets load after this file. A single class
+   loses the tie, the glyph falls back to Geist, and the icon renders as the
+   literal word "search_off". Measured in the browser, not assumed. */
+.dg-search-empty .dg-search-empty__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--search-empty-icon-box);
+	height: var(--search-empty-icon-box);
+	margin-bottom: var(--search-empty-gap);
+	border-radius: var(--search-empty-icon-radius);
+	background: var(--search-empty-icon-bg);
+	color: var(--search-empty-icon-color);
+	font-family: "Material Symbols Outlined", sans-serif;
+	font-size: var(--search-empty-icon-size);
+	font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+}
+
+.dg-search-empty__title {
+	font-size: var(--search-empty-title-size);
+	font-weight: 500;
+	line-height: 1.4;
+	color: var(--search-empty-title-color);
+	margin: 0 0 var(--search-empty-title-gap);
+}
+
+.dg-search-empty__text {
+	font-size: var(--search-empty-text-size);
+	font-weight: 400;
+	line-height: 1.6;
+	color: var(--search-empty-text-color);
+	margin: 0 auto var(--search-empty-action-gap);
+	max-width: var(--search-empty-text-width);
+}
+
+.dg-search-empty__action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--search-empty-action-height);
+	max-width: 100%;
+	padding: var(--search-empty-action-padding);
+	font-size: var(--search-empty-action-size);
+	font-weight: 600;
+	line-height: 1.5;
+	color: var(--search-empty-icon-color);
+	text-decoration: none;
+	background: var(--search-empty-action-bg);
+	border: 1px solid var(--search-empty-border);
+	border-radius: var(--search-empty-action-radius);
+	transition: background-color var(--search-empty-transition) ease;
+}
+
+@media (hover: hover) {
+	.dg-search-empty__action:hover {
+		background: var(--search-empty-action-bg-hover);
+	}
+}
+
+.dg-search-empty__action:focus-visible {
+	outline: var(--search-empty-focus-width) solid var(--search-empty-icon-color);
+	outline-offset: var(--search-empty-focus-offset);
+}
+
+/* Re-declared last so no later-in-cascade reset can flip it back on. */
+.dg-search-empty[hidden] {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dg-search-empty__action {
+		transition: none;
+	}
+}

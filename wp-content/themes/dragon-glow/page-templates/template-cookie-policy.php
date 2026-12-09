@@ -25,7 +25,7 @@ require_once locate_template( 'template-parts/cookie-policy/data-cookie-policy.p
 $sections = dg_cookie_policy_sections_data();
 ?>
 
-<main class="dg-cookie" id="main-content">
+<main class="dg-cookie" id="main-content" data-dg-doc-scope>
 	<div class="dg-cookie-wrap">
 
 		<?php

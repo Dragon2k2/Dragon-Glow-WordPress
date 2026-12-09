@@ -112,6 +112,27 @@ function dg_enqueue_styles(): void {
         DG_VERSION
     );
 
+    // Shared "no results" card for the filtered legal documents (Terms of
+    // Service, Cookie Policy, Privacy Policy, Accessibility Statement). The
+    // block is small; loading it unconditionally keeps the enqueue tree flat
+    // and avoids a stale full-page cache dropping a conditional <link>.
+    wp_enqueue_style(
+        'dg-search-empty',
+        DG_URI . '/assets/css/search-empty.css',
+        array( 'dg-main' ),
+        DG_VERSION
+    );
+
+    // Hidden-attribute contract for the shared document filter: without these
+    // two rules an author `display` on a section / TOC link would win over the
+    // UA default for `[hidden]`, leaving filtered items on screen.
+    wp_enqueue_style(
+        'dg-doc-filter',
+        DG_URI . '/assets/css/doc-filter.css',
+        array( 'dg-main' ),
+        DG_VERSION
+    );
+
     // Header Navigation CSS (global, loaded on all pages)
     // Includes responsive mobile menu with icons, desktop nav styling
     wp_enqueue_style(

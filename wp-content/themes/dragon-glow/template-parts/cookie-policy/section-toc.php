@@ -29,7 +29,7 @@ $sections = dg_cookie_policy_sections_data();
 	<div class="dg-cookie-toc-panel" hidden>
 	<ul class="dg-cookie-toc-list dg-scrollbar--tablet" id="dg-cookie-toc-list" role="listbox" aria-labelledby="dg-cookie-toc-label" hidden>
 		<?php foreach ( $sections as $i => $section ) : ?>
-			<li class="dg-cookie-toc-item" id="dg-cookie-toc-opt-<?php echo esc_attr( $i + 1 ); ?>" role="option" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>">
+			<li class="dg-cookie-toc-item" id="dg-cookie-toc-opt-<?php echo esc_attr( $i + 1 ); ?>" role="option" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>" data-dg-filter-toc>
 				<a class="dg-cookie-toc-link" href="#<?php echo esc_attr( $section['id'] ); ?>"><?php echo esc_html( $section['num'] . '. ' . $section['title'] ); ?></a>
 			</li>
 		<?php endforeach; ?>
@@ -48,7 +48,7 @@ $sections = dg_cookie_policy_sections_data();
 	<nav class="dg-cookie-nav" aria-label="<?php esc_attr_e( 'Cookie Policy sections', 'dragon-glow' ); ?>">
 		<?php foreach ( $sections as $i => $section ) : ?>
 			<a class="dg-cookie-nav-link<?php echo 0 === $i ? ' is-active' : ''; ?>"
-			   href="#<?php echo esc_attr( $section['id'] ); ?>">
+			   href="#<?php echo esc_attr( $section['id'] ); ?>" data-dg-filter-toc>
 				<?php echo esc_html( $section['num'] . '. ' . $section['title'] ); ?>
 			</a>
 		<?php endforeach; ?>

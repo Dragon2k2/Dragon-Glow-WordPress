@@ -1830,6 +1830,45 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --search-gutter-mobile: 1.25rem;
     --search-gutter-desktop: 5rem;
 
+    /* ========== Shared Search Empty State ========== */
+    /* The "0 results" card that sits under a filtered document. One block
+       (`.dg-search-empty`, assets/css/search-empty.css) serves every legal
+       page that owns a search bar: Terms of Service, Cookie Policy, Privacy
+       Policy, Accessibility Statement. Values mirror the FAQ card so the four
+       pages read as one family, but they are owned here — no page may borrow
+       `--faq-empty-*` / `--hc-empty-*` for this block. */
+    --search-empty-width: 36rem;
+    --search-empty-bg: rgba(255, 255, 255, 0.88);
+    --search-empty-border: rgba(var(--gold-rgb), 0.24);
+    --search-empty-shadow: 0 0.75rem 2.5rem rgba(var(--gold-rgb), 0.06);
+    --search-empty-radius: 1.5rem;
+    --search-empty-padding: clamp(1.5rem, 4vw, 3rem);
+    /* Sits below the bar's reserved margin, so the overlay status in that
+       margin can never collide with the card. */
+    --search-empty-margin: var(--search-status-gap);
+    --search-empty-icon-bg: rgba(var(--gold-rgb), 0.1);
+    --search-empty-icon-color: var(--gold-800);
+    --search-empty-icon-size: 1.75rem;
+    --search-empty-icon-box: 3.5rem;
+    --search-empty-icon-radius: 50%;
+    --search-empty-gap: 1.25rem;
+    --search-empty-title-size: clamp(1.5rem, 3vw, 1.875rem);
+    --search-empty-title-color: var(--gold-800);
+    --search-empty-title-gap: 0.625rem;
+    --search-empty-text-size: 1rem;
+    --search-empty-text-color: var(--heritage-brown-500);
+    --search-empty-text-width: 36ch;
+    --search-empty-action-gap: 1.5rem;
+    --search-empty-action-bg: rgba(var(--gold-rgb), 0.08);
+    --search-empty-action-bg-hover: rgba(var(--gold-rgb), 0.16);
+    --search-empty-action-radius: 0.75rem;
+    --search-empty-action-padding: 0.75rem 1.25rem;
+    --search-empty-action-size: 0.875rem;
+    --search-empty-action-height: 2.75rem; /* 44px tap target, WCAG 2.5.5 */
+    --search-empty-focus-width: 0.125rem;
+    --search-empty-focus-offset: 0.1875rem;
+    --search-empty-transition: 0.2s;
+
     /* ========== Gift Cards Component ========== */
     /* Token chuyển từ assets/css/gift-cards.css → style.css :root (single source of truth). */
     --gift-bg: var(--color-background);

@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 $tech = dg_accessibility_tech_data();
 ?>
-<section class="dg-accessibility-section" id="section-7">
+<section class="dg-accessibility-section" id="section-7" data-dg-filter-item>
 	<h2 class="dg-accessibility-section-title"><span class="dg-accessibility-section-num">07</span> <?php esc_html_e( 'Technical specifications', 'dragon-glow' ); ?></h2>
 	<p><?php esc_html_e( 'Accessibility relies on the following technologies working with your browser and any assistive technology:', 'dragon-glow' ); ?></p>
 	<?php if ( ! empty( $tech ) ) : ?>

@@ -32,4 +32,33 @@ $hero = dg_cookie_policy_hero_data();
 		?></span>
 	</div>
 	<p class="dg-cookie-intro"><?php echo esc_html( $hero['intro'] ); ?></p>
+	<section class="dg-cookie-search dg-search-field-area" aria-label="<?php esc_attr_e( 'Search the cookie policy', 'dragon-glow' ); ?>"
+		data-dg-doc-search
+		data-input="dg-cookie-search"
+		data-status="dg-cookie-search-status"
+		data-empty="dg-cookie-search-empty"
+		data-result-one="<?php esc_attr_e( '1 section found', 'dragon-glow' ); ?>"
+		data-result-many="<?php /* translators: %s: number of matching sections. */ esc_attr_e( '%s sections found', 'dragon-glow' ); ?>"
+		data-result-empty="<?php esc_attr_e( '0 results', 'dragon-glow' ); ?>">
+		<?php
+		dg_render_search_field(
+			array(
+				'id'          => 'dg-cookie-search',
+				'placeholder' => __( 'Search cookie policy sections', 'dragon-glow' ),
+				'aria_label'  => __( 'Search the cookie policy', 'dragon-glow' ),
+				'echo'        => true,
+			)
+		);
+
+		dg_render_search_empty(
+			array(
+				'id'           => 'dg-cookie-search-empty',
+				'text'         => __( 'No section matches those words. Try another search or contact our team.', 'dragon-glow' ),
+				'action_label' => __( 'Reach the concierge', 'dragon-glow' ),
+				'action_url'   => home_url( '/contact/' ),
+				'echo'         => true,
+			)
+		);
+		?>
+	</section>
 </header>

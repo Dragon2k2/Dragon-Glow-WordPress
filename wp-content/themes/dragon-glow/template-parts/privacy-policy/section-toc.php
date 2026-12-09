@@ -29,7 +29,7 @@ $sections = dg_privacy_policy_sections_data();
 	<div class="dg-privacy-toc-panel" hidden>
 	<ul class="dg-privacy-toc-list dg-scrollbar--compact" id="dg-privacy-toc-list" role="listbox" aria-labelledby="dg-privacy-toc-label" hidden>
 		<?php foreach ( $sections as $i => $section ) : ?>
-			<li class="dg-privacy-toc-item" id="dg-privacy-toc-opt-<?php echo esc_attr( $i + 1 ); ?>" role="option" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>">
+			<li class="dg-privacy-toc-item" id="dg-privacy-toc-opt-<?php echo esc_attr( $i + 1 ); ?>" role="option" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>" data-dg-filter-toc>
 				<a class="dg-privacy-toc-link" href="#<?php echo esc_attr( $section['id'] ); ?>"><?php echo esc_html( $section['num'] . '. ' . $section['title'] ); ?></a>
 			</li>
 		<?php endforeach; ?>
@@ -48,7 +48,7 @@ $sections = dg_privacy_policy_sections_data();
 	<nav class="dg-privacy-nav" aria-label="<?php esc_attr_e( 'Privacy Policy sections', 'dragon-glow' ); ?>">
 		<?php foreach ( $sections as $i => $section ) : ?>
 			<a class="dg-privacy-nav-link<?php echo 0 === $i ? ' is-active' : ''; ?>"
-			   href="#<?php echo esc_attr( $section['id'] ); ?>">
+			   href="#<?php echo esc_attr( $section['id'] ); ?>" data-dg-filter-toc>
 				<?php echo esc_html( $section['num'] . '. ' . $section['title'] ); ?>
 			</a>
 		<?php endforeach; ?>

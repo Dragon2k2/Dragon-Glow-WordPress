@@ -23,7 +23,7 @@ require_once locate_template( 'template-parts/terms-of-service/data-terms-of-ser
 $sections = dg_terms_of_service_sections_data();
 ?>
 
-<main class="dg-terms" id="main-content">
+<main class="dg-terms" id="main-content" data-dg-doc-scope>
 	<div class="dg-terms-wrap">
 
 		<?php

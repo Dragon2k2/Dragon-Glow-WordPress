@@ -29,7 +29,7 @@ $sections = dg_terms_of_service_sections_data();
 	<div class="dg-terms-toc-panel" hidden>
 	<ul class="dg-terms-toc-list dg-scrollbar--compact" id="dg-terms-toc-list" role="listbox" aria-labelledby="dg-terms-toc-label" hidden>
 		<?php foreach ( $sections as $i => $section ) : ?>
-			<li class="dg-terms-toc-item" id="dg-terms-toc-opt-<?php echo esc_attr( $i + 1 ); ?>" role="option" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>">
+			<li class="dg-terms-toc-item" id="dg-terms-toc-opt-<?php echo esc_attr( $i + 1 ); ?>" role="option" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>" data-dg-filter-toc>
 				<a class="dg-terms-toc-link" href="#<?php echo esc_attr( $section['id'] ); ?>"><?php echo esc_html( $section['num'] . '. ' . $section['title'] ); ?></a>
 			</li>
 		<?php endforeach; ?>
@@ -48,7 +48,7 @@ $sections = dg_terms_of_service_sections_data();
 	<nav class="dg-terms-nav" aria-label="<?php esc_attr_e( 'Terms of Service sections', 'dragon-glow' ); ?>">
 		<?php foreach ( $sections as $i => $section ) : ?>
 			<a class="dg-terms-nav-link<?php echo 0 === $i ? ' is-active' : ''; ?>"
-			   href="#<?php echo esc_attr( $section['id'] ); ?>">
+			   href="#<?php echo esc_attr( $section['id'] ); ?>" data-dg-filter-toc>
 				<?php echo esc_html( $section['num'] . '. ' . $section['title'] ); ?>
 			</a>
 		<?php endforeach; ?>

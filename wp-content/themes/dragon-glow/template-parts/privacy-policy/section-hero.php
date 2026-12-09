@@ -33,6 +33,10 @@ $hero = dg_privacy_policy_hero_data();
 	</div>
 	<p class="dg-privacy-intro"><?php echo esc_html( $hero['intro'] ); ?></p>
 	<section class="dg-privacy-search dg-search-field-area" aria-label="<?php esc_attr_e( 'Search the privacy policy', 'dragon-glow' ); ?>"
+		data-dg-doc-search
+		data-input="dg-privacy-search"
+		data-status="dg-privacy-search-status"
+		data-empty="dg-privacy-search-empty"
 		data-result-one="<?php esc_attr_e( '1 section found', 'dragon-glow' ); ?>"
 		data-result-many="<?php /* translators: %s: number of matching sections. */ esc_attr_e( '%s sections found', 'dragon-glow' ); ?>"
 		data-result-empty="<?php esc_attr_e( '0 results', 'dragon-glow' ); ?>">
@@ -45,12 +49,16 @@ $hero = dg_privacy_policy_hero_data();
 				'echo'        => true,
 			)
 		);
+
+		dg_render_search_empty(
+			array(
+				'id'           => 'dg-privacy-search-empty',
+				'text'         => __( 'No section matches those words. Try another search or contact our team.', 'dragon-glow' ),
+				'action_label' => __( 'Reach the concierge', 'dragon-glow' ),
+				'action_url'   => home_url( '/contact/' ),
+				'echo'         => true,
+			)
+		);
 		?>
-		<div class="dg-privacy-empty" id="dg-privacy-search-empty" hidden>
-			<span class="material-symbols-outlined dg-privacy-empty-icon" aria-hidden="true">search_off</span>
-			<p class="dg-privacy-empty-title"><?php esc_html_e( 'Nothing here, yet', 'dragon-glow' ); ?></p>
-			<p class="dg-privacy-empty-text"><?php esc_html_e( 'No section matches those words. Try another search or contact our team.', 'dragon-glow' ); ?></p>
-			<a class="dg-privacy-empty-link" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php esc_html_e( 'Reach the concierge', 'dragon-glow' ); ?></a>
-		</div>
 	</section>
 </header>

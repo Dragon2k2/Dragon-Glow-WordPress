@@ -52,6 +52,15 @@
 	margin-bottom: clamp(3rem, 7vw, 5rem);
 }
 
+/* ── Search ──────────────────── */
+/* Bar = shared `.dg-search-field`, empty card = shared `.dg-search-empty`.
+   Only the page-level measure lives here; the filter itself is
+   assets/js/lib/doc-filter.js, configured by data attributes on the wrapper. */
+.dg-accessibility-search.dg-search-field-area {
+	--search-area-width: var(--a11y-content-w);
+	margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
 .dg-accessibility-eyebrow {
 	font-family: inherit;
 	font-size: 0.75rem;

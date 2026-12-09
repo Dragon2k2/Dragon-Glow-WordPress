@@ -58,6 +58,15 @@
 	}
 }
 
+/* ── Search ──────────────────── */
+/* Bar = shared `.dg-search-field`, empty card = shared `.dg-search-empty`.
+   Only the page-level measure lives here; the filter itself is
+   assets/js/lib/doc-filter.js, configured by data attributes on the wrapper. */
+.dg-cookie-search.dg-search-field-area {
+	--search-area-width: var(--cookie-content-w);
+	margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
 .dg-cookie-title {
 	font-size: clamp(2.5rem, 8vw, 4rem);
 	font-weight: 300;

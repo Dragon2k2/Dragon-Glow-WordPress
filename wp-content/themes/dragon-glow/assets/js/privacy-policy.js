@@ -24,7 +24,6 @@ import { animate, inView } from "https://cdn.jsdelivr.net/npm/motion@11/+esm";
 	initReveal();
 	initScrollSpy();
 	initTocListbox();
-	initSearch();
 
 	/* ── Reveal: header + sections ─────────────────────────────── */
 	function initReveal() {
@@ -245,66 +244,12 @@ import { animate, inView } from "https://cdn.jsdelivr.net/npm/motion@11/+esm";
 		};
 	}
 
-	/* ── Search: filter sections + matching TOC links ─────────── */
-	function initSearch() {
-		const search = root.querySelector( '.dg-privacy-search' );
-		const input = root.querySelector( '#dg-privacy-search' );
-		const status = root.querySelector( '#dg-privacy-search-status' );
-		const empty = root.querySelector( '#dg-privacy-search-empty' );
-		const sections = Array.from( root.querySelectorAll( '.dg-privacy-section' ) );
-		const tocLinks = Array.from( root.querySelectorAll( '.dg-privacy-nav-link, .dg-privacy-toc-item' ) );
-
-		if ( ! search || ! input || ! status || ! sections.length ) {
-			return;
-		}
-
-		const haystacks = sections.map( function ( section ) {
-			return normalise( section.textContent || '' );
-		} );
-		let timer;
-
-		function run() {
-			const query = normalise( input.value.trim() );
-			let visible = 0;
-
-			sections.forEach( function ( section, index ) {
-				const match = ! query || haystacks[ index ].indexOf( query ) !== -1;
-				section.hidden = ! match;
-				if ( match ) {
-					visible++;
-				}
-			} );
-
-			tocLinks.forEach( function ( item ) {
-				const href = item.tagName === 'A' ? item.getAttribute( 'href' ) : item.querySelector( 'a' )?.getAttribute( 'href' );
-				const target = href ? document.getElementById( href.slice( 1 ) ) : null;
-				item.hidden = Boolean( target && target.hidden );
-			} );
-
-			if ( empty ) {
-				empty.hidden = ! query || visible > 0;
-			}
-
-			if ( ! query ) {
-				status.textContent = '';
-			} else if ( visible === 0 ) {
-				status.textContent = search.dataset.resultEmpty;
-			} else if ( visible === 1 ) {
-				status.textContent = search.dataset.resultOne;
-			} else {
-				status.textContent = search.dataset.resultMany.replace( '%s', String( visible ) );
-			}
-		}
-
-		input.addEventListener( 'input', function () {
-			window.clearTimeout( timer );
-			timer = window.setTimeout( run, 120 );
-		} );
-	}
-
-	function normalise( value ) {
-		return value.toLowerCase().replace( /[‘’]/g, "'" );
-	}
+	/* ── Search ─────────────────────────────────────────────────────────────
+	   The filter is the shared `assets/js/lib/doc-filter.js`, driven entirely
+	   by data attributes on the search wrapper (`data-dg-doc-search` plus the
+	   input / status / empty ids and the three result strings). Nothing to
+	   wire here: the page only marks its sections `data-dg-filter-item` and
+	   its table-of-contents entries `data-dg-filter-toc`. */
 
 	/* Scroll-spy gọi vào listbox nếu có (null-safe khi markup cũ). */
 	function syncTocListbox( id ) {

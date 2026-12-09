@@ -1,0 +1,17 @@
+/* ═══════════════════════════════════════════════
+   DRAGON GLOW — SHARED DOCUMENT FILTER CONTRACT
+   Presentation half of assets/js/lib/doc-filter.js.
+
+   The filter hides targets by setting the `hidden` attribute. That attribute
+   only wins by default through the UA stylesheet, so any author rule that sets
+   `display` on the same element (`.dg-terms-nav-link { display: block }`, the
+   section rules, the TOC items) would silently keep it on screen. These two
+   rules make the attribute authoritative for everything the filter touches —
+   that is the whole contract, and it is why the script needs no page-specific
+   `display` knowledge.
+   ═══════════════════════════════════════════════ */
+
+[data-dg-filter-item][hidden],
+[data-dg-filter-toc][hidden] {
+	display: none;
+}

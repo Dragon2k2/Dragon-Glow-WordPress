@@ -692,3 +692,73 @@ function dg_render_search_field( array $args ): string {
 
 	return $markup;
 }
+
+/**
+ * Render the "no matching section" card for a filtered document.
+ *
+ * One helper for every legal page that owns a search bar (Terms of Service,
+ * Cookie Policy, Privacy Policy, Accessibility Statement) so the empty state
+ * cannot drift into a fourth hand-written copy. Styling lives in
+ * assets/css/search-empty.css and is driven by the --search-empty-* tokens;
+ * assets/js/lib/doc-filter.js toggles the `hidden` attribute.
+ *
+ * The card starts `hidden`: with JS disabled there is no filtering, so there
+ * is never a "no results" state to show.
+ *
+ * @param array $args {
+ *     @type string $id           Required. Element id, used by the script.
+ *     @type string $title        Headline. Defaults to "Nothing here, yet".
+ *     @type string $text         Supporting copy.
+ *     @type string $action_label Link label. Omit to render no link.
+ *     @type string $action_url   Link target. Required for the link to render.
+ *     @type bool   $echo         Print instead of returning. Defaults to false.
+ * }
+ * @return string Escaped markup, or an empty string when `id` is missing.
+ */
+function dg_render_search_empty( array $args ): string {
+	$args = wp_parse_args(
+		$args,
+		array(
+			'id'           => '',
+			'title'        => __( 'Nothing here, yet', 'dragon-glow' ),
+			'text'         => __( 'No section matches those words. Try another search.', 'dragon-glow' ),
+			'action_label' => '',
+			'action_url'   => '',
+			'echo'         => false,
+		)
+	);
+
+	$empty_id = trim( (string) $args['id'] );
+	if ( '' === $empty_id ) {
+		return '';
+	}
+
+	$action = '';
+	if ( '' !== $args['action_label'] && '' !== $args['action_url'] ) {
+		$action = sprintf(
+			'<a class="dg-search-empty__action" href="%1$s">%2$s</a>',
+			esc_url( $args['action_url'] ),
+			esc_html( $args['action_label'] )
+		);
+	}
+
+	$markup = sprintf(
+		'<div id="%1$s" class="dg-search-empty" hidden>' .
+			'<span class="material-symbols-outlined dg-search-empty__icon" aria-hidden="true">search_off</span>' .
+			'<p class="dg-search-empty__title">%2$s</p>' .
+			'<p class="dg-search-empty__text">%3$s</p>' .
+			'%4$s' .
+		'</div>',
+		esc_attr( $empty_id ),
+		esc_html( $args['title'] ),
+		esc_html( $args['text'] ),
+		$action
+	);
+
+	if ( $args['echo'] ) {
+		echo $markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_* above.
+		return '';
+	}
+
+	return $markup;
+}

@@ -21,7 +21,7 @@ if ( '' === $id || '' === $title ) {
 	return;
 }
 ?>
-<section class="dg-cookie-section" id="<?php echo esc_attr( $id ); ?>">
+<section class="dg-cookie-section" id="<?php echo esc_attr( $id ); ?>" data-dg-filter-item>
 	<h2 class="dg-cookie-section-title">
 		<span class="dg-cookie-section-num"><?php echo esc_html( $num ); ?></span>
 		<?php echo esc_html( $title ); ?>
