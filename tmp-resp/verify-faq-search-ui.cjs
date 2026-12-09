@@ -19,7 +19,7 @@ const assert = require('node:assert/strict');
     await page.waitForFunction(() => document.querySelector('#dg-faq-search-status').textContent === '0 results');
     assert(await page.locator('#dg-faq-empty').isVisible());
     const box = await clear.boundingBox(); assert(box.width >= 44 && box.height >= 44);
-    const measure = await page.locator('.dg-faq-search').evaluate(el => {
+    const measure = await page.locator('.dg-search-field').evaluate(el => {
      const r = el.getBoundingClientRect(), s = getComputedStyle(el);
      const input = el.querySelector('input').getBoundingClientRect();
      const status = el.querySelector('[role="status"]').getBoundingClientRect();

@@ -30,83 +30,21 @@
 }
 
 	/* ── Search ─────────────────────────────────────── */
-	.dg-privacy-search {
-		max-width: var(--priv-content-width);
+	/* The bar is the shared `.dg-search-field` component
+	   (assets/css/search-field.css, rendered by dg_render_search_field()).
+	   Only the page-level measure lives here; the empty state below stays
+	   because it is a Privacy-only block, not part of the search control. */
+	.dg-privacy-search.dg-search-field-area {
+		--search-area-width: var(--priv-content-width);
 		margin-top: clamp(1.5rem, 4vw, 2.5rem);
-	}
-
-	.dg-privacy-search-container {
-		display: flex;
-		align-items: center;
-		gap: var(--hc-search-gap);
-		border: 1px solid var(--hc-search-border);
-		border-radius: var(--hc-search-radius);
-		background: var(--hc-search-bg);
-		box-shadow: var(--hc-search-shadow);
-		padding: var(--hc-search-padding);
-		min-height: var(--hc-search-height);
-		transition: border-color var(--hc-search-transition) ease, box-shadow var(--hc-search-transition) ease;
-	}
-
-	@media (hover: hover) {
-		.dg-privacy-search-container:hover {
-			border-color: var(--hc-search-border-hover);
-		}
-	}
-
-	.dg-privacy-search-container:focus-within {
-		border-color: var(--hc-search-focus);
-		box-shadow: var(--hc-search-ring), var(--hc-search-shadow);
-	}
-
-	.dg-privacy-search-icon {
-		font-size: var(--hc-search-icon-size);
-		color: var(--hc-search-icon);
-		flex: none;
-		font-family: "Material Symbols Outlined", sans-serif;
-		font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
-	}
-
-	.dg-privacy-search-input {
-		flex: 1;
-		min-width: 0;
-		border: 0;
-		background: transparent;
-		font-family: inherit;
-		font-size: var(--hc-search-font-size);
-		font-weight: 400;
-		line-height: 1.5;
-		color: var(--hc-search-text);
-		caret-color: var(--hc-search-focus);
-		min-height: var(--hc-search-touch-size);
-		padding: 0;
-		border-radius: 0;
-		appearance: none;
-		-webkit-appearance: none;
-		box-shadow: none;
-	}
-
-	.dg-privacy-search-input:focus {
-		outline: none;
-	}
-
-	.dg-privacy-search-input::placeholder {
-		color: var(--search-placeholder);
-		opacity: 1;
-	}
-
-	.dg-privacy-search-status {
-		font-size: var(--hc-search-status-size);
-		font-weight: 400;
-		line-height: 1.5;
-		color: var(--hc-search-muted);
-		margin: var(--hc-search-status-gap) 0 0;
 	}
 
 	.dg-privacy-empty {
 		text-align: center;
 		max-width: var(--faq-empty-width);
-		margin: var(--hc-search-status-gap) auto 0;
+		/* Sits below the bar's reserved margin, so the overlay status in that
+		   margin can never collide with it. */
+		margin: var(--search-status-gap) auto 0;
 		padding: var(--faq-empty-padding);
 		background: var(--faq-empty-bg);
 		border: 1px solid var(--faq-empty-border);
@@ -180,7 +118,6 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.dg-privacy-search-container,
 		.dg-privacy-empty-link {
 			transition: none;
 		}

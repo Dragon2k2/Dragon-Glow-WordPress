@@ -17,18 +17,11 @@
    duplicate. The reset now lives here, beside the component that replaces the
    native control.
 
-   The input classes are listed explicitly instead of blanketing every
-   `[type="search"]`: a search field that has no `.dg-search-clear` companion
-   should keep the browser's affordance rather than lose its only way to clear.
-   `:is()` is avoided on purpose — older WebKit ignores vendor pseudo-elements
-   chained through it, so the rules would silently stop working there.
-   When a fourth live-search bar is added, add its input class below. */
-.dg-faq-search-input::-webkit-search-cancel-button,
-.dg-hc-search-input::-webkit-search-cancel-button,
-.dg-privacy-search-input::-webkit-search-cancel-button,
-.dg-faq-search-input::-webkit-search-decoration,
-.dg-hc-search-input::-webkit-search-decoration,
-.dg-privacy-search-input::-webkit-search-decoration {
+   The input class below is the shared `.dg-search-field__input`; every
+   consumer of `dg_render_search_field()` gets the reset automatically, so a
+   fourth page needs no edit here. */
+.dg-search-field__input::-webkit-search-cancel-button,
+.dg-search-field__input::-webkit-search-decoration {
 	-webkit-appearance: none;
 	appearance: none;
 	display: none;

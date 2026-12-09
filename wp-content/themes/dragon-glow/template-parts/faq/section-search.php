@@ -3,24 +3,24 @@
  * Dragon Glow — FAQ: Search
  * Ô tìm kiếm trực tiếp (lọc câu hỏi + câu trả lời). Logic ở assets/js/faq.js.
  *
+ * The bar itself is the shared `.dg-search-field` component; this part only
+ * supplies the page-level wrapper (centring) and the Motion reveal hook.
+ *
  * @package Dragon_Glow
  */
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="dg-faq-search" data-sr>
-	<span class="material-symbols-outlined dg-faq-search-icon" aria-hidden="true">search</span>
-	<input
-		type="search"
-		id="dg-faq-search"
-		class="dg-faq-search-input"
-		placeholder="<?php esc_attr_e( 'Search', 'dragon-glow' ); ?>"
-		aria-label="<?php esc_attr_e( 'Search the questions', 'dragon-glow' ); ?>"
-		aria-describedby="dg-faq-search-status"
-		autocomplete="off"
-	/>
-	<?php echo dg_render_search_clear_button( 'dg-faq-search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper returns escaped markup. ?>
-
-	<?php // Thông báo số kết quả cho cả người dùng lẫn screen reader. ?>
-	<p id="dg-faq-search-status" class="dg-faq-search-status" role="status" aria-live="polite"></p>
+<div class="dg-search-field-area">
+	<?php
+	dg_render_search_field(
+		array(
+			'id'          => 'dg-faq-search',
+			'placeholder' => __( 'Search', 'dragon-glow' ),
+			'aria_label'  => __( 'Search the questions', 'dragon-glow' ),
+			'attributes'  => array( 'data-sr' => true ),
+			'echo'        => true,
+		)
+	);
+	?>
 </div>

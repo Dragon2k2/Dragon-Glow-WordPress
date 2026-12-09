@@ -597,3 +597,98 @@ function dg_render_search_clear_button( string $input_id, string $label = '' ): 
 		esc_attr( $label )
 	);
 }
+
+/**
+ * Render a complete live-search field.
+ *
+ * One helper for every search bar in the theme so the markup cannot drift
+ * again: before this existed the FAQ, Help Center and Privacy Policy each
+ * carried their own copy of the same ten-element block. Styling lives in
+ * assets/css/search-field.css and is driven by the --search-* tokens; the
+ * filtering behaviour stays in each page's own script, which keeps reading
+ * the input by id.
+ *
+ * The helper renders the bar and its status only — never a surrounding
+ * <section>. Callers keep their own wrapper because each carries page-level
+ * attributes: Privacy Policy stores its result-count copy in data-result-*
+ * on the wrapper, and FAQ / Help Center hang their Motion reveal hooks there.
+ * Use `attributes` to put a reveal hook on the bar itself where needed.
+ *
+ * @param array $args {
+ *     @type string $id          Required. Used for the input id and, by
+ *                               default, the status id (`{id}-status`).
+ *     @type string $placeholder Placeholder text. Defaults to "Search".
+ *     @type string $aria_label  Accessible name of the input. Defaults to "Search".
+ *     @type string $status_id   Override the status element id.
+ *     @type string $class       Extra classes on the bar element.
+ *     @type array  $attributes  Extra name => value attributes on the bar element.
+ *     @type bool   $echo        Print instead of returning. Defaults to false.
+ * }
+ * @return string Escaped markup, or an empty string when `id` is missing.
+ */
+function dg_render_search_field( array $args ): string {
+	$args = wp_parse_args(
+		$args,
+		array(
+			'id'          => '',
+			'placeholder' => __( 'Search', 'dragon-glow' ),
+			'aria_label'  => __( 'Search', 'dragon-glow' ),
+			'status_id'   => '',
+			'class'       => '',
+			'attributes'  => array(),
+			'echo'        => false,
+		)
+	);
+
+	$input_id = trim( (string) $args['id'] );
+	if ( '' === $input_id ) {
+		return '';
+	}
+
+	$status_id = '' !== $args['status_id'] ? $args['status_id'] : $input_id . '-status';
+
+	$bar_classes = 'dg-search-field';
+	if ( '' !== $args['class'] ) {
+		$bar_classes .= ' ' . $args['class'];
+	}
+
+	// Bar attributes: boolean true renders as a bare attribute (for data-*
+	// hooks such as `data-sr`), everything else goes through esc_attr().
+	// sanitize_key() lowercases and drops anything outside [a-z0-9_-], which
+	// is exactly the attribute-name alphabet and keeps `data-sr` intact.
+	$bar_attrs = '';
+	foreach ( (array) $args['attributes'] as $name => $value ) {
+		$name = sanitize_key( (string) $name );
+		if ( '' === $name ) {
+			continue;
+		}
+		if ( true === $value ) {
+			$bar_attrs .= sprintf( ' %s', esc_attr( $name ) );
+			continue;
+		}
+		$bar_attrs .= sprintf( ' %1$s="%2$s"', esc_attr( $name ), esc_attr( (string) $value ) );
+	}
+
+	$markup = sprintf(
+		'<div class="%1$s"%2$s>' .
+			'<span class="material-symbols-outlined dg-search-field__icon" aria-hidden="true">search</span>' .
+			'<input type="search" id="%3$s" class="dg-search-field__input" placeholder="%4$s" aria-label="%5$s" aria-describedby="%6$s" autocomplete="off" />' .
+			'%7$s' .
+			'<p id="%6$s" class="dg-search-field__status" role="status" aria-live="polite"></p>' .
+		'</div>',
+		esc_attr( $bar_classes ),
+		$bar_attrs,
+		esc_attr( $input_id ),
+		esc_attr( $args['placeholder'] ),
+		esc_attr( $args['aria_label'] ),
+		esc_attr( $status_id ),
+		dg_render_search_clear_button( $input_id )
+	);
+
+	if ( $args['echo'] ) {
+		echo $markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_attr above.
+		return '';
+	}
+
+	return $markup;
+}

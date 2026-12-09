@@ -1,0 +1,135 @@
+/* ═══════════════════════════════════════════════
+   DRAGON GLOW — SHARED SEARCH FIELD
+   One bar, three consumers: FAQ, Help Center, Privacy Policy.
+   Markup: dg_render_search_field() in inc/helpers/ui-components.php.
+   Tokens: --search-* in style.css :root.
+   Behaviour (filtering) stays per page — this file is presentation only.
+   ═══════════════════════════════════════════════ */
+
+/* ── Area wrapper ────────────────────────────────────────────────────────────
+   Optional thin wrapper that centres the bar and adds horizontal breathing
+   room on small screens. It exists so the three pages stop each inventing
+   their own margin/max-width for the same bar. Per-page measure is a local
+   override of --search-area-width (Privacy Policy is 720px, the others 40rem). */
+.dg-search-field-area {
+	box-sizing: border-box;
+	max-width: calc(var(--search-area-width) + 2 * var(--search-area-gutter));
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: var(--search-area-gutter);
+	padding-right: var(--search-area-gutter);
+}
+
+/* ── The bar ─────────────────────────────────────────────────────────────────
+   `position: relative` is load-bearing, not cosmetic: it is the containing
+   block for the absolutely positioned status, and this element owns the
+   `margin-bottom` that status overlays. Moving the status out as a sibling
+   would make the bar's own margin push it down, so it would sit below the
+   reserved gap and collide with the next block. */
+.dg-search-field {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: var(--search-gap);
+	border: 1px solid var(--search-border);
+	border-radius: var(--search-radius);
+	background: var(--search-bg);
+	box-shadow: var(--search-shadow);
+	padding: var(--search-padding);
+	min-height: var(--search-height);
+	margin-bottom: var(--search-margin);
+	transition: border-color var(--search-transition) ease,
+		box-shadow var(--search-transition) ease;
+}
+
+/* Hover guarded: touch devices keep the resting state so a tap never leaves
+   the bar stuck in a hover look. */
+@media (hover: hover) {
+	.dg-search-field:hover {
+		border-color: var(--search-border-hover);
+	}
+}
+
+/* The ring is the focus indicator for the whole control, which is why the
+   input suppresses its own outline below. */
+.dg-search-field:focus-within {
+	border-color: var(--search-focus);
+	box-shadow: var(--search-ring), var(--search-shadow);
+}
+
+/* Child combinator + doubled class (0,2,0) on purpose: page stylesheets scope
+   their own font via `.dg-privacy *` / `.dg-faq *` (0,1,0) and load after this
+   file, so a plain `.dg-search-field__icon` would lose the tie and the glyph
+   would render in the page font instead of Material Symbols. */
+.dg-search-field > .dg-search-field__icon {
+	font-size: var(--search-icon-size);
+	color: var(--search-icon);
+	flex: none;
+	font-family: "Material Symbols Outlined", sans-serif;
+	font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+}
+
+.dg-search-field > .dg-search-field__input {
+	flex: 1;
+	min-width: 0;
+	border: 0;
+	background: transparent;
+	font-family: inherit;
+	font-size: var(--search-font-size);
+	font-weight: 400;
+	line-height: 1.5;
+	color: var(--search-text);
+	caret-color: var(--search-focus);
+	min-height: var(--search-touch-size);
+	padding: 0;
+	border-radius: 0;
+	appearance: none;
+	-webkit-appearance: none;
+	box-shadow: none;
+}
+
+/* Firefox dims placeholders by default; `opacity: 1` makes --search-placeholder
+   render at its exact measured contrast instead of a browser-guessed fraction. */
+.dg-search-field > .dg-search-field__input::placeholder {
+	color: var(--search-placeholder);
+	opacity: 1;
+}
+
+/* Second ring would double the bar's :focus-within ring. Child combinator +
+   doubled class (0,3,0) so page-level `[data-page] :focus-visible` rules
+   (0,2,0 in help-center.css) cannot win on load order. */
+.dg-search-field > .dg-search-field__input:focus-visible {
+	outline: none;
+}
+
+/* Chrome paints its own blue autofill background over the brand surface. This
+   rule travelled with the component instead of staying in faq.css, where it
+   only protected one of the three consumers. */
+.dg-search-field > .dg-search-field__input:-webkit-autofill,
+.dg-search-field > .dg-search-field__input:-webkit-autofill:hover,
+.dg-search-field > .dg-search-field__input:-webkit-autofill:focus {
+	-webkit-text-fill-color: var(--search-text);
+	caret-color: var(--search-text);
+	transition: background-color 600000s 0s, color 600000s 0s;
+}
+
+/* Overlay, not flow: sits inside the bar's own margin-bottom, so the live
+   region never pushes the page. `left`/`right` keep long copy (German) inside
+   the bar's optical width instead of overflowing it. */
+.dg-search-field__status {
+	position: absolute;
+	top: calc(100% + var(--search-status-gap));
+	left: var(--search-gap);
+	right: var(--search-gap);
+	font-size: var(--search-status-size);
+	font-weight: 400;
+	line-height: 1.5;
+	color: var(--search-muted);
+	margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dg-search-field {
+		transition: none;
+	}
+}

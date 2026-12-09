@@ -63,87 +63,12 @@
 
 /* ═══════════════════════════════════════════
    SEARCH
+   The bar, its surface, focus ring and overlay status are the shared
+   `.dg-search-field` component (assets/css/search-field.css, rendered by
+   dg_render_search_field()). Only the page-level measure lives here.
    ═══════════════════════════════════════════ */
-.dg-faq-search {
-	position: relative;
-	display: flex;
-	align-items: center;
-	gap: var(--faq-search-gap);
-	border: 1px solid var(--faq-search-border);
-	border-radius: var(--faq-search-radius);
-	background: var(--faq-search-bg);
-	box-shadow: var(--faq-search-shadow);
-	padding: var(--faq-search-padding);
-	min-height: var(--faq-search-height);
-	margin-bottom: var(--faq-search-margin);
-	max-width: var(--faq-search-width);
-	margin-left: auto;
-	margin-right: auto;
-	transition: border-color var(--faq-search-transition) ease, box-shadow var(--faq-search-transition) ease;
-}
-@media (hover: hover) {
-	.dg-faq-search:hover {
-		border-color: var(--faq-search-border-hover);
-	}
-}
-.dg-faq-search:focus-within {
-	border-color: var(--faq-search-focus);
-	box-shadow: var(--faq-search-ring), var(--faq-search-shadow);
-}
-.dg-faq-search-icon {
-	font-size: var(--faq-search-icon-size);
-	color: var(--faq-search-icon);
-	flex: none;
-	font-family: "Material Symbols Outlined", sans-serif;
-	font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
-}
-.dg-faq-search-input {
-	flex: 1;
-	min-width: 0;
-	border: 0;
-	background: transparent;
-	font-family: inherit;
-	font-size: var(--faq-search-font-size);
-	font-weight: 400;
-	line-height: 1.5;
-	color: var(--faq-search-text);
-	caret-color: var(--faq-search-focus);
-	min-height: var(--faq-search-touch-size);
-	padding: 0;
-	border-radius: 0;
-	appearance: none;
-	-webkit-appearance: none;
-	box-shadow: none;
-}
-.dg-faq-search-input::placeholder {
-	color: var(--search-placeholder);
-	opacity: 1;
-}
-.dg-faq-search-input:focus {
-	outline: none;
-}
-.dg-faq-search-input:-webkit-autofill,
-.dg-faq-search-input:-webkit-autofill:hover,
-.dg-faq-search-input:-webkit-autofill:focus {
-	-webkit-text-fill-color: var(--faq-ink);
-	caret-color: var(--faq-ink);
-	transition: background-color 600000s 0s, color 600000s 0s;
-}
-/* The clear button is the shared `.dg-search-clear` component — see
-   assets/css/search-clear.css and dg_render_search_clear_button(). That file
-   also suppresses the browser's native `::-webkit-search-cancel-button`, so
-   there is exactly one X inside this field. Nothing page-specific lives here
-   any more. */
-.dg-faq-search-status {
-	position: absolute;
-	top: calc(100% + var(--faq-search-status-gap));
-	left: var(--faq-search-gap);
-	right: var(--faq-search-gap);
-	font-size: var(--faq-search-status-size);
-	font-weight: 400;
-	line-height: 1.5;
-	color: var(--faq-search-muted);
-	margin: 0;
+.dg-faq .dg-search-field-area {
+	--search-area-width: 40rem;
 }
 
 /* ═══════════════════════════════════════════
@@ -587,7 +512,7 @@
 	.dg-js .dg-faq [data-sr] {
 		opacity: 1 !important;
 	}
-	.dg-faq-search,
+	.dg-search-field,
 	.dg-faq-card,
 	.dg-faq-q,
 	.dg-faq-icon,

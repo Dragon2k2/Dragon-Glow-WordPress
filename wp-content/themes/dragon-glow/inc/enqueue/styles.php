@@ -87,6 +87,19 @@ function dg_enqueue_styles(): void {
         DG_VERSION
     );
 
+    // Shared search-field component — the bar itself (surface, focus ring,
+    // overlay status). Used by the FAQ, Help Center and Privacy Policy page
+    // templates via dg_render_search_field(); enqueued globally for the same
+    // reason as the clear button below: three page types render it and the
+    // file is small. The clear button inside the bar is the separate
+    // `dg-search-clear` handle.
+    wp_enqueue_style(
+        'dg-search-field',
+        DG_URI . '/assets/css/search-field.css',
+        array( 'dg-main' ),
+        DG_VERSION
+    );
+
     // Shared search-field clear button — used by the FAQ, Help Center and
     // Privacy Policy search bars. Global for the same reason as the zoom
     // lightbox below: the trigger markup is rendered by three templates, the

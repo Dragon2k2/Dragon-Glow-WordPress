@@ -32,24 +32,20 @@ $hero = dg_privacy_policy_hero_data();
 		?></span>
 	</div>
 	<p class="dg-privacy-intro"><?php echo esc_html( $hero['intro'] ); ?></p>
-	<section class="dg-privacy-search" aria-label="<?php esc_attr_e( 'Search the privacy policy', 'dragon-glow' ); ?>"
+	<section class="dg-privacy-search dg-search-field-area" aria-label="<?php esc_attr_e( 'Search the privacy policy', 'dragon-glow' ); ?>"
 		data-result-one="<?php esc_attr_e( '1 section found', 'dragon-glow' ); ?>"
 		data-result-many="<?php /* translators: %s: number of matching sections. */ esc_attr_e( '%s sections found', 'dragon-glow' ); ?>"
 		data-result-empty="<?php esc_attr_e( '0 results', 'dragon-glow' ); ?>">
-		<div class="dg-privacy-search-container">
-			<span class="material-symbols-outlined dg-privacy-search-icon" aria-hidden="true">search</span>
-			<input
-				type="search"
-				id="dg-privacy-search"
-				class="dg-privacy-search-input"
-				placeholder="<?php esc_attr_e( 'Search privacy policy sections', 'dragon-glow' ); ?>"
-				aria-label="<?php esc_attr_e( 'Search the privacy policy', 'dragon-glow' ); ?>"
-				aria-describedby="dg-privacy-search-status"
-				autocomplete="off"
-			/>
-			<?php echo dg_render_search_clear_button( 'dg-privacy-search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper returns escaped markup. ?>
-		</div>
-		<p id="dg-privacy-search-status" class="dg-privacy-search-status" role="status" aria-live="polite"></p>
+		<?php
+		dg_render_search_field(
+			array(
+				'id'          => 'dg-privacy-search',
+				'placeholder' => __( 'Search privacy policy sections', 'dragon-glow' ),
+				'aria_label'  => __( 'Search the privacy policy', 'dragon-glow' ),
+				'echo'        => true,
+			)
+		);
+		?>
 		<div class="dg-privacy-empty" id="dg-privacy-search-empty" hidden>
 			<span class="material-symbols-outlined dg-privacy-empty-icon" aria-hidden="true">search_off</span>
 			<p class="dg-privacy-empty-title"><?php esc_html_e( 'Nothing here, yet', 'dragon-glow' ); ?></p>
