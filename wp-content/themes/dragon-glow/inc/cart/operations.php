@@ -129,7 +129,7 @@ function dg_remove_from_cart_silently( array $args ): array {
 	if ( $removed || ! $found ) {
 		return array(
 			'success' => true,
-			'count'   => WC()->cart->get_cart_contents_count(),
+			'count'   => dg_get_cart_item_count(),
 		);
 	}
 

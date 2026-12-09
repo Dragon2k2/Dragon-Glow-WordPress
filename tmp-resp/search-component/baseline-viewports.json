@@ -1,0 +1,533 @@
+{
+  "faq": {
+    "320": {
+      "empty": {
+        "w": 276,
+        "h": 60,
+        "left": 22,
+        "csPos": "absolute",
+        "barMB": "52px",
+        "barMT": "0px",
+        "barPadL": "12px",
+        "maxW": "640px",
+        "docOverflow": 12
+      },
+      "results": {
+        "statusText": "2 results",
+        "statusH": 19.5,
+        "statusTop": 427,
+        "barBottom": 418,
+        "statusEndsAt": 446.5,
+        "nextTop": 470,
+        "overlapsNext": false,
+        "gapStatusToNext": 23.5,
+        "barH": 60,
+        "docOverflow": 12
+      }
+    },
+    "390": {
+      "empty": {
+        "w": 346,
+        "h": 60,
+        "left": 22,
+        "csPos": "absolute",
+        "barMB": "52px",
+        "barMT": "0px",
+        "barPadL": "12px",
+        "maxW": "640px",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "2 results",
+        "statusH": 19.5,
+        "statusTop": 401.4,
+        "barBottom": 392.4,
+        "statusEndsAt": 420.9,
+        "nextTop": 444.4,
+        "overlapsNext": false,
+        "gapStatusToNext": 23.5,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    },
+    "640": {
+      "empty": {
+        "w": 596,
+        "h": 60,
+        "left": 22,
+        "csPos": "absolute",
+        "barMB": "52px",
+        "barMT": "0px",
+        "barPadL": "12.8px",
+        "maxW": "640px",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "2 results",
+        "statusH": 19.5,
+        "statusTop": 415.7,
+        "barBottom": 406.7,
+        "statusEndsAt": 435.2,
+        "nextTop": 458.7,
+        "overlapsNext": false,
+        "gapStatusToNext": 23.5,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    },
+    "768": {
+      "empty": {
+        "w": 640,
+        "h": 60,
+        "left": 64,
+        "csPos": "absolute",
+        "barMB": "52px",
+        "barMT": "0px",
+        "barPadL": "15.36px",
+        "maxW": "640px",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "2 results",
+        "statusH": 19.5,
+        "statusTop": 427.9,
+        "barBottom": 418.9,
+        "statusEndsAt": 447.4,
+        "nextTop": 470.9,
+        "overlapsNext": false,
+        "gapStatusToNext": 23.5,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    },
+    "1024": {
+      "empty": {
+        "w": 640,
+        "h": 60,
+        "left": 192,
+        "csPos": "absolute",
+        "barMB": "61.44px",
+        "barMT": "0px",
+        "barPadL": "18px",
+        "maxW": "640px",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "2 results",
+        "statusH": 19.5,
+        "statusTop": 498.8,
+        "barBottom": 489.8,
+        "statusEndsAt": 518.3,
+        "nextTop": 551.2,
+        "overlapsNext": false,
+        "gapStatusToNext": 32.9,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    },
+    "1280": {
+      "empty": {
+        "w": 640,
+        "h": 60,
+        "left": 320,
+        "csPos": "absolute",
+        "barMB": "68px",
+        "barMT": "0px",
+        "barPadL": "18px",
+        "maxW": "640px",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "2 results",
+        "statusH": 19.5,
+        "statusTop": 527.6,
+        "barBottom": 518.6,
+        "statusEndsAt": 547.1,
+        "nextTop": 586.6,
+        "overlapsNext": false,
+        "gapStatusToNext": 39.5,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    },
+    "1440": {
+      "empty": {
+        "w": 640,
+        "h": 60,
+        "left": 400,
+        "csPos": "absolute",
+        "barMB": "68px",
+        "barMT": "0px",
+        "barPadL": "18px",
+        "maxW": "640px",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "2 results",
+        "statusH": 19.5,
+        "statusTop": 529.2,
+        "barBottom": 520.2,
+        "statusEndsAt": 548.7,
+        "nextTop": 588.2,
+        "overlapsNext": false,
+        "gapStatusToNext": 39.5,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    }
+  },
+  "help-center": {
+    "320": {
+      "empty": {
+        "w": 280,
+        "h": 60,
+        "left": 20,
+        "csPos": "static",
+        "barMB": "0px",
+        "barMT": "0px",
+        "barPadL": "12px",
+        "maxW": "none",
+        "docOverflow": 12
+      },
+      "results": {
+        "statusText": "1 result",
+        "statusH": 19.5,
+        "statusTop": 469.4,
+        "barBottom": 461.4,
+        "statusEndsAt": 488.9,
+        "nextTop": 469.4,
+        "overlapsNext": true,
+        "gapStatusToNext": -19.5,
+        "barH": 60,
+        "docOverflow": 12
+      }
+    },
+    "390": {
+      "empty": {
+        "w": 350,
+        "h": 60,
+        "left": 20,
+        "csPos": "static",
+        "barMB": "0px",
+        "barMT": "0px",
+        "barPadL": "12px",
+        "maxW": "none",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "1 result",
+        "statusH": 19.5,
+        "statusTop": 396.6,
+        "barBottom": 388.6,
+        "statusEndsAt": 416.1,
+        "nextTop": 396.6,
+        "overlapsNext": true,
+        "gapStatusToNext": -19.5,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    },
+    "640": {
+      "empty": {
+        "w": 600,
+        "h": 60,
+        "left": 20,
+        "csPos": "static",
+        "barMB": "0px",
+        "barMT": "0px",
+        "barPadL": "12.8px",
+        "maxW": "none",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "1 result",
+        "statusH": 19.5,
+        "statusTop": 408.9,
+        "barBottom": 400.9,
+        "statusEndsAt": 428.4,
+        "nextTop": 408.9,
+        "overlapsNext": true,
+        "gapStatusToNext": -19.5,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    },
+    "768": {
+      "empty": {
+        "w": 608,
+        "h": 60,
+        "left": 80,
+        "csPos": "static",
+        "barMB": "0px",
+        "barMT": "0px",
+        "barPadL": "15.36px",
+        "maxW": "none",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "1 result",
+        "statusH": 19.5,
+        "statusTop": 480.2,
+        "barBottom": 472.2,
+        "statusEndsAt": 499.7,
+        "nextTop": 480.2,
+        "overlapsNext": true,
+        "gapStatusToNext": -19.5,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    },
+    "1024": {
+      "empty": {
+        "w": 640,
+        "h": 60,
+        "left": 192,
+        "csPos": "static",
+        "barMB": "0px",
+        "barMT": "0px",
+        "barPadL": "18px",
+        "maxW": "none",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "1 result",
+        "statusH": 19.5,
+        "statusTop": 483,
+        "barBottom": 475,
+        "statusEndsAt": 502.5,
+        "nextTop": 483,
+        "overlapsNext": true,
+        "gapStatusToNext": -19.5,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    },
+    "1280": {
+      "empty": {
+        "w": 640,
+        "h": 60,
+        "left": 320,
+        "csPos": "static",
+        "barMB": "0px",
+        "barMT": "0px",
+        "barPadL": "18px",
+        "maxW": "none",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "1 result",
+        "statusH": 19.5,
+        "statusTop": 483,
+        "barBottom": 475,
+        "statusEndsAt": 502.5,
+        "nextTop": 483,
+        "overlapsNext": true,
+        "gapStatusToNext": -19.5,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    },
+    "1440": {
+      "empty": {
+        "w": 640,
+        "h": 60,
+        "left": 400,
+        "csPos": "static",
+        "barMB": "0px",
+        "barMT": "0px",
+        "barPadL": "18px",
+        "maxW": "none",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "1 result",
+        "statusH": 19.5,
+        "statusTop": 483,
+        "barBottom": 475,
+        "statusEndsAt": 502.5,
+        "nextTop": 483,
+        "overlapsNext": true,
+        "gapStatusToNext": -19.5,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    }
+  },
+  "privacy": {
+    "320": {
+      "empty": {
+        "w": 280,
+        "h": 60,
+        "left": 20,
+        "csPos": "static",
+        "barMB": "0px",
+        "barMT": "0px",
+        "barPadL": "12px",
+        "maxW": "none",
+        "docOverflow": 12
+      },
+      "results": {
+        "statusText": "5 sections found",
+        "statusH": 19.5,
+        "statusTop": 740.6,
+        "barBottom": 732.6,
+        "statusEndsAt": 760.1,
+        "nextTop": 740.6,
+        "overlapsNext": true,
+        "gapStatusToNext": -19.5,
+        "barH": 60,
+        "docOverflow": 12
+      }
+    },
+    "390": {
+      "empty": {
+        "w": 350,
+        "h": 60,
+        "left": 20,
+        "csPos": "static",
+        "barMB": "0px",
+        "barMT": "0px",
+        "barPadL": "12px",
+        "maxW": "none",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "5 sections found",
+        "statusH": 19.5,
+        "statusTop": 654.2,
+        "barBottom": 646.2,
+        "statusEndsAt": 673.7,
+        "nextTop": 654.2,
+        "overlapsNext": true,
+        "gapStatusToNext": -19.5,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    },
+    "640": {
+      "empty": {
+        "w": 600,
+        "h": 60,
+        "left": 20,
+        "csPos": "static",
+        "barMB": "0px",
+        "barMT": "0px",
+        "barPadL": "12.8px",
+        "maxW": "none",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "5 sections found",
+        "statusH": 19.5,
+        "statusTop": 523.3,
+        "barBottom": 515.3,
+        "statusEndsAt": 542.8,
+        "nextTop": 523.3,
+        "overlapsNext": true,
+        "gapStatusToNext": -19.5,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    },
+    "768": {
+      "empty": {
+        "w": 688,
+        "h": 60,
+        "left": 40,
+        "csPos": "static",
+        "barMB": "0px",
+        "barMT": "0px",
+        "barPadL": "15.36px",
+        "maxW": "none",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "5 sections found",
+        "statusH": 19.5,
+        "statusTop": 559.2,
+        "barBottom": 551.2,
+        "statusEndsAt": 578.7,
+        "nextTop": 559.2,
+        "overlapsNext": true,
+        "gapStatusToNext": -19.5,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    },
+    "1024": {
+      "empty": {
+        "w": 720,
+        "h": 60,
+        "left": 40,
+        "csPos": "static",
+        "barMB": "0px",
+        "barMT": "0px",
+        "barPadL": "18px",
+        "maxW": "none",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "5 sections found",
+        "statusH": 19.5,
+        "statusTop": 589.1,
+        "barBottom": 581.1,
+        "statusEndsAt": 608.6,
+        "nextTop": 589.1,
+        "overlapsNext": true,
+        "gapStatusToNext": -19.5,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    },
+    "1280": {
+      "empty": {
+        "w": 720,
+        "h": 60,
+        "left": 40,
+        "csPos": "static",
+        "barMB": "0px",
+        "barMT": "0px",
+        "barPadL": "18px",
+        "maxW": "none",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "5 sections found",
+        "statusH": 19.5,
+        "statusTop": 609.6,
+        "barBottom": 601.6,
+        "statusEndsAt": 629.1,
+        "nextTop": 609.6,
+        "overlapsNext": true,
+        "gapStatusToNext": -19.5,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    },
+    "1440": {
+      "empty": {
+        "w": 720,
+        "h": 60,
+        "left": 120,
+        "csPos": "static",
+        "barMB": "0px",
+        "barMT": "0px",
+        "barPadL": "18px",
+        "maxW": "none",
+        "docOverflow": 0
+      },
+      "results": {
+        "statusText": "5 sections found",
+        "statusH": 19.5,
+        "statusTop": 611.2,
+        "barBottom": 603.2,
+        "statusEndsAt": 630.7,
+        "nextTop": 611.2,
+        "overlapsNext": true,
+        "gapStatusToNext": -19.5,
+        "barH": 60,
+        "docOverflow": 0
+      }
+    }
+  }
+}

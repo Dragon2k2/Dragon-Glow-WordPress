@@ -33,7 +33,7 @@ if (!empty($tag_terms) && !is_wp_error($tag_terms)) {
 		$parts = array_map('trim', explode(';', $t->name));
 		foreach ($parts as $p) {
 			if ($p !== '') {
-				$names[] = strtoupper($p);
+				$names[] = dg_translate_german( strtoupper( $p ) );
 			}
 		}
 	}
@@ -55,7 +55,7 @@ if ($is_on_sale) {
 	// Pull first product_cat as a "feature" badge (e.g. Bestseller, Detox, SPF 50...)
 	$cat_terms = get_the_terms($product_id, 'product_cat');
 	if (!empty($cat_terms) && !is_wp_error($cat_terms)) {
-		$badge_label = strtoupper($cat_terms[0]->name);
+		$badge_label = dg_translate_german( strtoupper( $cat_terms[0]->name ) );
 	}
 }
 $delay_ms = (int) get_query_var('dg_product_delay', 0);

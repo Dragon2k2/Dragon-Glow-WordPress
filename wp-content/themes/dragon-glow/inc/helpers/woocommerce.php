@@ -51,7 +51,7 @@ function dg_format_price( float $price ): string {
 		return wc_price( $price );
 	}
 
-	return '$' . number_format( $price, 2 );
+	return dg_currency_format( $price, true );
 }
 
 /**

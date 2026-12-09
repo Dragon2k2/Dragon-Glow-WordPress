@@ -284,6 +284,14 @@
 		cursor: default;
 	}
 
+	/* German labels must wrap inside the narrow mobile picker, preserving row padding. */
+	@media (max-width: 639px) {
+		html:lang(de) .dg-contact-field--select option {
+			white-space: normal;
+			overflow-wrap: anywhere;
+		}
+	}
+
 	/* Checkmark sits at the end of the row */
 	.dg-contact-field--select option::checkmark {
 		order: 1;

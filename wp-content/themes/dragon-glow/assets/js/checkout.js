@@ -224,6 +224,111 @@
         render();
     }
 
+    // Totals use committed billing details, never the address currently being edited.
+    var savedBilling = new URLSearchParams();
+
+    /** Persist billing details independently of order submission. */
+    function bindBillingSave() {
+        var button = document.querySelector('[data-dg-save-billing]');
+        if (!button) return;
+        var summary = document.querySelector('.dg-checkout-summary');
+        var refreshing = false;
+        var originalLabel = '';
+        function finishSaving() {
+            refreshing = false;
+            if (summary) {
+                summary.classList.remove('is-saving-billing');
+                summary.removeAttribute('aria-busy');
+            }
+            button.disabled = false;
+            button.removeAttribute('aria-busy');
+            if (originalLabel) button.querySelector('[data-dg-save-label]').textContent = originalLabel;
+        }
+        if (typeof jQuery !== 'undefined') {
+            jQuery(document.body).on('updated_checkout.dgBillingSave checkout_error.dgBillingSave', function () {
+                if (refreshing) finishSaving();
+            });
+            jQuery(document).on('ajaxError.dgBillingSave', function (event, xhr, settings) {
+                if (refreshing && /[?&]wc-ajax=update_order_review(?:&|$)/.test(settings.url)) finishSaving();
+            });
+        }
+        button.addEventListener('click', async function () {
+            if (button.disabled) return;
+            var section = button.closest('.woocommerce-billing-fields');
+            var label = button.querySelector('[data-dg-save-label]');
+            originalLabel = label.textContent;
+            var config = window.dgCheckoutSelection || {};
+            var strings = config.i18n || {};
+            var fields = section.querySelectorAll('[name^="billing_"]');
+            var data = new FormData();
+            for (var field of fields) {
+                var required = field.closest('.validate-required');
+                if (field.type !== 'hidden' && ((required && !field.value.trim()) || !field.checkValidity())) {
+                    var focus = field.classList.contains('select2-hidden-accessible')
+                        ? field.parentElement.querySelector('.select2-selection') : field;
+                    if (focus) focus.focus();
+                    if (typeof jQuery !== 'undefined') jQuery(field).trigger('validate');
+                    field.reportValidity();
+                    return;
+                }
+                data.append(field.name, field.value);
+            }
+            data.append('action', 'dg_save_checkout_billing');
+            data.append('nonce', config.saveNonce || '');
+            if (summary) {
+                summary.classList.add('is-saving-billing');
+                summary.setAttribute('aria-busy', 'true');
+            }
+            button.disabled = true;
+            button.setAttribute('aria-busy', 'true');
+            label.textContent = strings.saving || 'Saving…';
+            try {
+                var response = await fetch(config.saveUrl, { method: 'POST', body: data, credentials: 'same-origin' });
+                var result = await response.json();
+                if (!response.ok || !result.success) throw new Error(result.data && result.data.message || strings.network);
+                // Commit the submitted snapshot, even if fields changed during the request.
+                savedBilling = new URLSearchParams();
+                data.forEach(function (value, key) {
+                    if (key.indexOf('billing_') === 0) savedBilling.set(key, value);
+                });
+                window.DGToast.show({ tone: 'success', text: result.data.message }).classList.add('dg-toast--billing');
+                if (typeof jQuery !== 'undefined') {
+                    refreshing = true;
+                    jQuery(document.body).trigger('update_checkout');
+                }
+            } catch (error) {
+                window.DGToast.show({ tone: 'error', text: error.message || strings.network || 'Unable to save. Please try again.' }).classList.add('dg-toast--billing');
+            } finally {
+                if (!refreshing) finishSaving();
+            }
+        });
+    }
+
+    /** Keep WooCommerce totals on the last saved address until Save succeeds. */
+    function bindAddressTotals() {
+        if (typeof jQuery === 'undefined' || !document.querySelector('[data-dg-save-billing]')) return;
+        document.querySelectorAll('form.checkout [name^="billing_"]').forEach(function (field) {
+            savedBilling.set(field.name, field.value);
+        });
+        // Use the public AJAX prefilter rather than removing WC's private handlers.
+        // Country/state UI and validation still work; only totals receive committed values.
+        jQuery.ajaxPrefilter(function (options) {
+            if (!/[?&]wc-ajax=update_order_review(?:&|$)/.test(options.url)) return;
+            var params = new URLSearchParams(options.data);
+            var postData = new URLSearchParams(params.get('post_data') || '');
+            savedBilling.forEach(function (value, key) { postData.set(key, value); });
+            params.set('post_data', postData.toString());
+            var differentShipping = document.querySelector('#ship-to-different-address input');
+            ['country', 'state', 'postcode', 'city', 'address_1', 'address_2'].forEach(function (key) {
+                var value = savedBilling.get('billing_' + key) || '';
+                var requestKey = key === 'address_1' ? 'address' : key;
+                params.set(requestKey, value);
+                if (!differentShipping || !differentShipping.checked) params.set('s_' + requestKey, value);
+            });
+            options.data = params.toString();
+        });
+    }
+
     // ── Re-bind after each WooCommerce AJAX refresh ──────────────────────
     function bindWooCommerceEvents() {
         if (typeof jQuery === 'undefined') {
@@ -243,6 +348,8 @@
         bindCreateAccount();
         bindPaymentSelection();
         bindWooCommerceEvents();
+        bindAddressTotals();
+        bindBillingSave();
         customizeSelect2Placeholders();
         bindNumericOnly();
         bindCheckoutSelectionBar();

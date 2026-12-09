@@ -13,8 +13,8 @@ defined( 'ABSPATH' ) || exit;
 $limits = dg_accessibility_limitations_data();
 ?>
 <section class="dg-accessibility-section" id="section-5">
-	<h2 class="dg-accessibility-section-title"><span class="dg-accessibility-section-num">05</span> Known limitations</h2>
-	<p>Despite our efforts, some limitations remain:</p>
+	<h2 class="dg-accessibility-section-title"><span class="dg-accessibility-section-num">05</span> <?php esc_html_e( 'Known limitations', 'dragon-glow' ); ?></h2>
+	<p><?php esc_html_e( 'Despite our efforts, some limitations remain:', 'dragon-glow' ); ?></p>
 	<?php if ( ! empty( $limits ) ) : ?>
 		<ul>
 			<?php foreach ( $limits as $limit ) : ?>
@@ -22,5 +22,5 @@ $limits = dg_accessibility_limitations_data();
 			<?php endforeach; ?>
 		</ul>
 	<?php endif; ?>
-	<p>We are working to resolve these and welcome your reports.</p>
+	<p><?php esc_html_e( 'We are working to resolve these and welcome your reports.', 'dragon-glow' ); ?></p>
 </section>

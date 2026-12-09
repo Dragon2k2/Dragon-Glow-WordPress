@@ -68,17 +68,31 @@
 	position: relative;
 	display: flex;
 	align-items: center;
-	gap: 0.85rem;
-	border-bottom: 1px solid var(--faq-ink);
-	padding: 0.85rem 0;
-	margin-bottom: clamp(2.5rem, 6vw, 4rem);
-	max-width: 36rem;
+	gap: var(--faq-search-gap);
+	border: 1px solid var(--faq-search-border);
+	border-radius: var(--faq-search-radius);
+	background: var(--faq-search-bg);
+	box-shadow: var(--faq-search-shadow);
+	padding: var(--faq-search-padding);
+	min-height: var(--faq-search-height);
+	margin-bottom: var(--faq-search-margin);
+	max-width: var(--faq-search-width);
 	margin-left: auto;
 	margin-right: auto;
+	transition: border-color var(--faq-search-transition) ease, box-shadow var(--faq-search-transition) ease;
+}
+@media (hover: hover) {
+	.dg-faq-search:hover {
+		border-color: var(--faq-search-border-hover);
+	}
+}
+.dg-faq-search:focus-within {
+	border-color: var(--faq-search-focus);
+	box-shadow: var(--faq-search-ring), var(--faq-search-shadow);
 }
 .dg-faq-search-icon {
-	font-size: 1.35rem;
-	color: var(--faq-muted);
+	font-size: var(--faq-search-icon-size);
+	color: var(--faq-search-icon);
 	flex: none;
 	font-family: "Material Symbols Outlined", sans-serif;
 	font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
@@ -89,14 +103,21 @@
 	border: 0;
 	background: transparent;
 	font-family: inherit;
-	font-size: clamp(1rem, 1.8vw, 1.15rem);
+	font-size: var(--faq-search-font-size);
 	font-weight: 400;
-	color: var(--faq-ink);
+	line-height: 1.5;
+	color: var(--faq-search-text);
+	caret-color: var(--faq-search-focus);
+	min-height: var(--faq-search-touch-size);
 	padding: 0;
+	border-radius: 0;
+	appearance: none;
+	-webkit-appearance: none;
+	box-shadow: none;
 }
 .dg-faq-search-input::placeholder {
-	color: var(--faq-muted);
-	opacity: 0.7;
+	color: var(--faq-search-muted);
+	opacity: 1;
 }
 .dg-faq-search-input:focus {
 	outline: none;
@@ -108,40 +129,20 @@
 	caret-color: var(--faq-ink);
 	transition: background-color 600000s 0s, color 600000s 0s;
 }
-.dg-faq-search-input::-webkit-search-cancel-button {
-	-webkit-appearance: none;
-	appearance: none;
-}
-.dg-faq-search-clear {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 2rem;
-	height: 2rem;
-	border: 0;
-	background: transparent;
-	color: var(--faq-muted);
-	cursor: pointer;
-	flex: none;
-	transition: color 0.2s ease;
-}
-.dg-faq-search-clear:hover {
-	color: var(--faq-ink);
-}
-.dg-faq-search-clear .material-symbols-outlined {
-	font-family: "Material Symbols Outlined", sans-serif;
-	font-size: 1.25rem;
-	font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
-}
+/* The clear button is the shared `.dg-search-clear` component — see
+   assets/css/search-clear.css and dg_render_search_clear_button(). That file
+   also suppresses the browser's native `::-webkit-search-cancel-button`, so
+   there is exactly one X inside this field. Nothing page-specific lives here
+   any more. */
 .dg-faq-search-status {
 	position: absolute;
-	top: calc(100% + 0.6rem);
-	left: 0;
-	font-size: 0.7rem;
-	font-weight: 500;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-	color: var(--faq-muted);
+	top: calc(100% + var(--faq-search-status-gap));
+	left: var(--faq-search-gap);
+	right: var(--faq-search-gap);
+	font-size: var(--faq-search-status-size);
+	font-weight: 400;
+	line-height: 1.5;
+	color: var(--faq-search-muted);
 	margin: 0;
 }
 
@@ -391,40 +392,76 @@
    ═══════════════════════════════════════════ */
 .dg-faq-empty {
 	text-align: center;
-	padding: clamp(3rem, 8vw, 5rem) 0;
+	max-width: var(--faq-empty-width);
+	margin: 0 auto;
+	padding: var(--faq-empty-padding);
+	background: var(--faq-empty-bg);
+	border: 1px solid var(--faq-empty-border);
+	border-radius: var(--faq-empty-radius);
+	box-shadow: var(--faq-empty-shadow);
+}
+.dg-faq-empty-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--faq-empty-icon-container);
+	height: var(--faq-empty-icon-container);
+	margin-bottom: var(--faq-empty-gap);
+	border-radius: var(--faq-empty-icon-radius);
+	background: var(--faq-empty-icon-bg);
+	color: var(--faq-empty-accent);
+	font-family: "Material Symbols Outlined", sans-serif;
+	font-size: var(--faq-empty-icon-size);
+	font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
 }
 .dg-faq-empty[hidden] {
 	display: none;
 }
 .dg-faq-empty-title {
-	font-size: clamp(1.5rem, 4vw, 2.25rem);
-	font-weight: 300;
-	letter-spacing: -0.02em;
-	color: var(--faq-ink);
-	margin: 0 0 0.75rem;
+	font-size: var(--faq-empty-title-size);
+	font-weight: 500;
+	line-height: 1.4;
+	color: var(--faq-empty-accent);
+	margin: 0 0 var(--faq-empty-title-gap);
 }
 .dg-faq-empty-text {
-	font-size: 1rem;
-	font-weight: 300;
-	color: var(--faq-muted);
-	margin: 0 auto 2rem;
-	max-width: 36ch;
+	font-size: var(--faq-empty-text-size);
+	font-weight: 400;
+	line-height: 1.6;
+	color: var(--faq-empty-text-color);
+	margin: 0 auto var(--faq-empty-action-gap);
+	max-width: var(--faq-empty-text-width);
 }
 .dg-faq-empty-link {
-	display: inline-block;
-	font-size: 0.72rem;
-	font-weight: 500;
-	letter-spacing: 0.2em;
-	text-transform: uppercase;
-	color: var(--faq-ink);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--faq-empty-action-height);
+	max-width: 100%;
+	padding: var(--faq-empty-action-padding);
+	font-size: var(--faq-empty-action-size);
+	font-weight: 600;
+	line-height: 1.5;
+	color: var(--faq-empty-accent);
 	text-decoration: none;
-	border-bottom: 1px solid var(--faq-ink);
-	padding-bottom: 0.4rem;
-	transition: color 0.3s ease, border-color 0.3s ease;
+	background: var(--faq-empty-action-bg);
+	border: 1px solid var(--faq-empty-border);
+	border-radius: var(--faq-empty-action-radius);
+	transition: background-color var(--faq-empty-transition) ease;
 }
-.dg-faq-empty-link:hover {
-	color: var(--faq-gold);
-	border-color: var(--faq-gold);
+@media (hover: hover) {
+	.dg-faq-empty-link:hover {
+		background: var(--faq-empty-action-hover-bg);
+	}
+}
+.dg-faq-empty-link:focus-visible {
+	outline: var(--faq-empty-focus-width) solid var(--faq-empty-accent);
+	outline-offset: var(--faq-empty-focus-offset);
+}
+@media (prefers-reduced-motion: reduce) {
+	.dg-faq-empty-link {
+		transition: none;
+	}
 }
 
 /* ═══════════════════════════════════════════
@@ -550,6 +587,7 @@
 	.dg-js .dg-faq [data-sr] {
 		opacity: 1 !important;
 	}
+	.dg-faq-search,
 	.dg-faq-card,
 	.dg-faq-q,
 	.dg-faq-icon,
@@ -558,6 +596,8 @@
 	.dg-faq-cta-arrow {
 		transition: none !important;
 	}
+	/* The clear button is the shared `.dg-search-clear` component; its own
+	   reduced-motion block in search-clear.css freezes the chip and glyph. */
 	.dg-faq-card.is-open .dg-faq-icon {
 		transform: rotate(180deg);
 	}

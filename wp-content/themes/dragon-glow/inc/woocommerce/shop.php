@@ -217,7 +217,9 @@ function dg_apply_dropdown_filters_to_shop_query( WP_Query $q ): void {
 	$min_price = isset( $_GET['min_price'] ) && '' !== $_GET['min_price'] ? (float) $_GET['min_price'] : null;
 	$max_price = isset( $_GET['max_price'] ) && '' !== $_GET['max_price'] ? (float) $_GET['max_price'] : null;
 	if ( null !== $min_price || null !== $max_price ) {
-		$price_clause = array( 'key' => '_price', 'type' => 'NUMERIC' );
+		$min_price = null === $min_price ? null : dg_currency_to_base( $min_price );
+		$max_price = null === $max_price ? null : dg_currency_to_base( $max_price );
+		$price_clause = array( 'key' => '_price', 'type' => 'DECIMAL(20,6)' );
 		if ( null !== $min_price && null !== $max_price ) {
 			$price_clause['value']   = array( $min_price, $max_price );
 			$price_clause['compare'] = 'BETWEEN';

@@ -347,6 +347,24 @@
     color: var(--hero-sticker-2-text);
 }
 
+/* German copy needs smaller labels to keep the opposing stickers separated.
+   Target the label class so the pulse dot and movie icon retain their sizes. */
+html:lang(de) .dg-home-hero .dg-home-hero__sticker .font-label-sm {
+    font-size: var(--hero-sticker-de-font-size);
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+    html:lang(de) .dg-home-hero .dg-home-hero__sticker .font-label-sm {
+        font-size: var(--hero-sticker-de-font-size-narrow);
+    }
+}
+
+@media (max-width: 639px) {
+    html:lang(de) .dg-home-hero .dg-home-hero__sticker .font-label-sm {
+        font-size: var(--hero-sticker-de-font-size-mobile);
+    }
+}
+
 /* Hover state for stickers (only on devices with hover).
    Triggered by the whole visual column, so hovering the product frame, a
    sticker or the orb plays every hover effect (image zoom + stickers) together. */
@@ -400,6 +418,43 @@
     .dg-home-hero {
         gap: 3rem;
         align-items: center;
+    }
+}
+
+/* German proof figures use the same size across viewport widths. */
+html:lang(de) .dg-home-hero .dg-home-hero__stat-value {
+    font-size: var(--hero-stat-value-size-de);
+}
+
+/* Reserve room for the longer German proof labels in the desktop copy column. */
+@media (min-width: 1024px) {
+    html:lang(de) .dg-home-hero .dg-home-hero__stats {
+        display: grid;
+        grid-template-columns: var(--hero-stats-de-columns);
+        column-gap: var(--hero-stats-de-gap);
+    }
+
+    html:lang(de) .dg-home-hero .dg-home-hero__stat {
+        min-width: 0;
+    }
+
+    html:lang(de) .dg-home-hero .dg-home-hero__stat-label {
+        font-size: var(--hero-stat-label-size-de);
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+    html:lang(de) .dg-home-hero .dg-home-hero__stats {
+        column-gap: var(--hero-stats-de-gap-narrow);
+    }
+
+    html:lang(de) .dg-home-hero .dg-home-hero__stat-label {
+        font-size: var(--hero-stat-label-size-de-narrow);
+    }
+
+    /* The caption already includes the review count; avoid overflowing its track. */
+    html:lang(de) .dg-home-hero .dg-home-hero__stat--rating .dg-stars__count {
+        display: none;
     }
 }
 
@@ -801,6 +856,17 @@
     min-height: var(--home-tap-size);
 }
 
+/* Keep the longer German shop link and its arrow together on mobile. */
+@media (max-width: 639px) {
+    html:lang(de) .dg-home-favorites__view-all {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        padding-inline: var(--home-view-all-padding-inline-de-mobile);
+    }
+}
+
 /* ═══════════════════════════════════════
    6. BRAND STORY
    ═══════════════════════════════════════ */
@@ -1007,6 +1073,11 @@
     color: var(--info-card-restock-text);
 }
 
+/* Keep wrapped German restock lines aligned with the price above. */
+html:lang(de) .dg-home-hero .dg-info-card-restock {
+    text-align: right;
+}
+
 /* Compact info card title styling */
 .dg-home-hero__info-card h4 {
     font-size: var(--info-card-title-font-size) !important;
@@ -1028,6 +1099,25 @@
 
 .dg-glaze-orb-text {
     color: var(--orb-text-color);
+}
+
+/* German translation is longer than the English seal label.
+   Match each orb size without changing the English typography or badge geometry. */
+html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
+    font-size: var(--orb-de-font-size);
+    letter-spacing: var(--orb-de-letter-spacing);
+}
+
+@media (width: 1024px) {
+    html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
+        font-size: var(--orb-de-font-size-laptop);
+    }
+}
+
+@media (max-width: 639px) {
+    html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
+        font-size: var(--orb-de-font-size-mobile);
+    }
 }
 
 /* ========== Hero Headline Gradient Text Wrapper ========== */

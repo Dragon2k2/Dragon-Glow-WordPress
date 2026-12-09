@@ -234,7 +234,7 @@ function dg_build_order_items( WC_Order $order ): array {
 		$total        = $item->get_total();
 
 		// Format price — strip HTML tags AND decode entities for plain text.
-		$price_html = wc_price( $total );
+		$price_html = wc_price( $total, array( 'currency' => $order->get_currency() ) );
 		$price_text = html_entity_decode( wp_strip_all_tags( $price_html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 
 		$items[] = array(
@@ -301,8 +301,8 @@ function dg_build_payment_summary( WC_Order $order ): array {
 	}
 
 	// Helper function to format price as plain text (no HTML entities).
-	$format_price = function( $amount ) {
-		$price_html = wc_price( $amount );
+	$format_price = function( $amount ) use ( $order ) {
+		$price_html = wc_price( $amount, array( 'currency' => $order->get_currency() ) );
 		return html_entity_decode( wp_strip_all_tags( $price_html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 	};
 

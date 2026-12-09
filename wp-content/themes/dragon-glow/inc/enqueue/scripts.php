@@ -28,6 +28,10 @@ function dg_enqueue_scripts_assets(): void {
         false
     );
 
+    // Shared money formatting must precede page scripts that render amounts.
+    wp_enqueue_script( 'dg-money', DG_URI . '/assets/js/lib/money.js', array(), DG_VERSION, true );
+    wp_localize_script( 'dg-money', 'dgMoneyConfig', dg_currency_js_data() );
+
     // Main JS (scroll reveal, parallax, carousel)
     wp_enqueue_script(
         'dg-main',
@@ -36,6 +40,25 @@ function dg_enqueue_scripts_assets(): void {
         DG_VERSION,
         true
     );
+
+    // Language disclosure: pointer, keyboard and touch interactions.
+    wp_enqueue_script(
+        'dg-language-switcher',
+        DG_URI . '/assets/js/language-switcher.js',
+        array( 'dg-main' ),
+        DG_VERSION,
+        true
+    );
+
+    if ( is_user_logged_in() ) {
+        wp_enqueue_script(
+            'dg-nav-account',
+            DG_URI . '/assets/js/nav-account.js',
+            array( 'dg-main' ),
+            DG_VERSION,
+            true
+        );
+    }
 
     // Mobile Menu Animation — slide-in drawer with Motion vanilla API
     // ES module (import Motion từ CDN) — load site-wide for mobile/tablet nav
@@ -173,6 +196,18 @@ function dg_enqueue_scripts_assets(): void {
         true
     );
 
+    // Shared search-field clear button. Classic script (no Motion import) so
+    // it keeps working when the ES-module CDNs are blocked; it discovers its
+    // buttons via `[data-dg-search-clear]` and re-fires input/change so each
+    // page's existing debounced filter runs unchanged.
+    wp_enqueue_script(
+        'dg-search-clear',
+        DG_URI . '/assets/js/lib/search-clear.js',
+        array( 'dg-main' ),
+        DG_VERSION,
+        true
+    );
+
     // Page-specific JS (WooCommerce conditionals)
     if ( dg_is_woocommerce_active() ) {
         if ( is_product() ) {
@@ -249,7 +284,7 @@ function dg_enqueue_scripts_assets(): void {
 
             // Enqueue WooCommerce country select (enables Select2 for State field)
             wp_enqueue_script( 'wc-country-select' );
-            wp_enqueue_script( 'dg-checkout', DG_URI . '/assets/js/checkout.js', array( 'dg-main', 'wc-country-select' ), DG_VERSION, true );
+            wp_enqueue_script( 'dg-checkout', DG_URI . '/assets/js/checkout.js', array( 'dg-main', 'dg-toast', 'wc-country-select', 'wc-checkout' ), DG_VERSION, true );
 
             // Localize checkout-page strings for the "Show all items" affordance
             // on the Order Summary card. Used by bindCheckoutSelectionBar() in
@@ -258,7 +293,10 @@ function dg_enqueue_scripts_assets(): void {
                 'dg-checkout',
                 'dgCheckoutSelection',
                 array(
+                    'saveUrl' => admin_url( 'admin-ajax.php' ),
+                    'saveNonce' => wp_create_nonce( 'dg_save_checkout_billing' ),
                     'i18n' => array(
+                        'saving' => __( 'Saving…', 'dragon-glow' ),
                         'network'      => __( 'Network error. Please try again.', 'dragon-glow' ),
                         'bagUnavailable' => __( 'Your bag is currently unavailable. Please try again later.', 'dragon-glow' ),
                         'cleared'      => __( 'Showing every item in your bag.', 'dragon-glow' ),
@@ -383,6 +421,12 @@ function dg_enqueue_scripts_assets(): void {
 						'maxName'  => dg_register_name_max_length(),
 						'messages' => dg_register_messages(),
 						'labels'   => wp_list_pluck( dg_register_password_rules(), 'label' ),
+						'strength' => array(
+							'weak'   => __( 'Password Strength: Weak', 'dragon-glow' ),
+							'fair'   => __( 'Password Strength: Fair', 'dragon-glow' ),
+							'good'   => __( 'Password Strength: Good', 'dragon-glow' ),
+							'strong' => __( 'Password Strength: Strong', 'dragon-glow' ),
+						),
 					)
 				);
 
@@ -484,7 +528,7 @@ function dg_enqueue_scripts_assets(): void {
         // mobile filter sheet, active filter tags, URL-driven filter state.
         // Loaded on template-shop, is_shop(), and product taxonomy pages.
         if ( is_shop() || is_product_taxonomy() || is_page_template( 'page-templates/template-shop.php' ) ) {
-            wp_enqueue_script( 'dg-shop', DG_URI . '/assets/js/shop.js', array( 'dg-main' ), DG_VERSION, true );
+            wp_enqueue_script( 'dg-shop', DG_URI . '/assets/js/shop.js', array( 'dg-main', 'dg-money' ), DG_VERSION, true );
         }
     }
     if ( is_page_template( 'page-templates/template-contact.php' ) ) {
@@ -814,7 +858,7 @@ function dg_enqueue_scripts_assets(): void {
         wp_enqueue_script(
             'dg-gift-value',
             DG_URI . '/assets/js/lib/gift-value.js',
-            array(),
+            array( 'dg-money' ),
             DG_VERSION,
             true
         );

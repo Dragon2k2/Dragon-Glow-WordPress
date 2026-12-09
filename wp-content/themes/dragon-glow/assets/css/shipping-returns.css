@@ -926,48 +926,37 @@ textarea.dg-rm-input {
 	border-bottom-color: var(--color-primary);  /* was --sr-primary */
 }
 
-/* Status */
-.dg-rm-status {
-	font-family: inherit;
-	font-size: 13px;
-	font-weight: 500;
-	line-height: 1.5;
-	padding: 0.875rem 1rem 0.875rem 1.25rem;
-	border-radius: 0.5rem;
-	display: none;
-	position: relative;
+/* Keep DGToast behavior and match the established cart/wishlist glass palette. */
+.dg-toast.dg-toast--return {
+	background: var(--return-toast-bg);
+	border-color: var(--return-toast-border);
+	border-radius: var(--return-toast-radius);
+	color: var(--return-toast-text);
+	box-shadow: var(--return-toast-shadow);
+	backdrop-filter: blur(var(--return-toast-blur));
+	-webkit-backdrop-filter: blur(var(--return-toast-blur));
+	align-items: center;
+	animation: none;
 }
-
-.dg-rm-status::before {
-	content: '';
-	position: absolute;
-	left: 0;
-	top: 0;
-	bottom: 0;
-	width: 3px;
-	border-radius: 3px 0 0 3px;
+.dg-toast--return .dg-toast__text,
+.dg-toast--return .dg-toast__close {
+	color: var(--return-toast-text);
 }
-
-.dg-rm-status[data-state="success"] {
-	display: block;
-	background: rgba(39, 174, 96, 0.08);
-	color: var(--color-success);
-	border: 1px solid rgba(39, 174, 96, 0.25);
+.dg-toast--return .dg-toast__icon {
+	display: grid;
+	place-items: center;
+	width: var(--return-toast-icon-size);
+	height: var(--return-toast-icon-size);
+	border-radius: 50%;
+	font-size: var(--return-toast-glyph-size);
 }
-
-.dg-rm-status[data-state="success"]::before {
-	background: #27ae60;
+.dg-toast.dg-toast--return[data-tone="success"] .dg-toast__icon {
+	color: var(--return-toast-success);
+	background: var(--return-toast-success-bg);
 }
-
-.dg-rm-status[data-state="error"] {
-	display: block;
-	background: rgba(192, 57, 43, 0.06);
-	color: var(--color-error);
-	border: 1px solid rgba(192, 57, 43, 0.22);
-}
-
-.dg-rm-status[data-state="error"]::before {
-	background: #c0392b;
+.dg-toast.dg-toast--return[data-tone="error"] .dg-toast__icon {
+	color: var(--return-toast-error);
+	background: var(--return-toast-error-bg);
 }
 
 /* Actions */

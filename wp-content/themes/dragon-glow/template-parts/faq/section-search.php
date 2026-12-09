@@ -19,15 +19,7 @@ defined( 'ABSPATH' ) || exit;
 		aria-describedby="dg-faq-search-status"
 		autocomplete="off"
 	/>
-	<button
-		type="button"
-		id="dg-faq-search-clear"
-		class="dg-faq-search-clear"
-		aria-label="<?php esc_attr_e( 'Clear search', 'dragon-glow' ); ?>"
-		hidden
-	>
-		<span class="material-symbols-outlined" aria-hidden="true">close</span>
-	</button>
+	<?php echo dg_render_search_clear_button( 'dg-faq-search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper returns escaped markup. ?>
 
 	<?php // Thông báo số kết quả cho cả người dùng lẫn screen reader. ?>
 	<p id="dg-faq-search-status" class="dg-faq-search-status" role="status" aria-live="polite"></p>

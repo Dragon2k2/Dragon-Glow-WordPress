@@ -24,6 +24,8 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 
+<?php // WC checkout.js replaces this complete fragment after update_order_review. ?>
+<div class="woocommerce-checkout-review-order-table dg-review-order">
 <?php /* ── Cart line items (image + name + qty + price) ────────────── */ ?>
 <?php do_action( 'woocommerce_review_order_before_cart_contents' ); ?>
 
@@ -127,93 +129,60 @@ if ( function_exists( 'dg_has_active_selection' ) ) {
 		<span><?php esc_html_e( 'Shipping', 'dragon-glow' ); ?></span>
 		<span class="text-primary font-medium">
 			<?php
-			/*
-			 * Hide every WC "calculated at next step" / shipping-method
-			 * <select> — the mock always shows "FREE" or "Calculated at next step"
-			 * as a flat label and never lets the shopper pick a method here.
-			 */
-			$dg_cart_total = ( WC()->cart && method_exists( WC()->cart, 'get_subtotal' ) ) ? (float) WC()->cart->get_subtotal() : 0.0;
-			if ( $dg_cart_total >= 75 ) {
-				esc_html_e( 'FREE', 'dragon-glow' );
+			if ( dg_cart_has_shipping_quote() ) {
+				$shipping = (float) WC()->cart->get_shipping_total();
+				if ( WC()->cart->display_prices_including_tax() ) {
+					$shipping += (float) WC()->cart->get_shipping_tax();
+				}
+				echo wp_kses_post( wc_price( $shipping ) );
 			} else {
-				esc_html_e( 'Calculated at next step', 'dragon-glow' );
+				esc_html_e( 'Enter your address to calculate shipping', 'dragon-glow' );
 			}
 			?>
 		</span>
 	</div>
 
-	<div class="flex justify-between text-sm text-on-surface-variant dg-review-tax">
-		<span><?php esc_html_e( 'Tax', 'dragon-glow' ); ?></span>
-		<span><?php esc_html_e( 'Calculated at next step', 'dragon-glow' ); ?></span>
+	<?php foreach ( WC()->cart->get_coupons() as $coupon ) : ?>
+	<div class="flex justify-between text-on-surface-variant">
+		<span><?php wc_cart_totals_coupon_label( $coupon ); ?></span>
+		<span><?php wc_cart_totals_coupon_html( $coupon ); ?></span>
 	</div>
+	<?php endforeach; ?>
+
+	<?php foreach ( WC()->cart->get_fees() as $fee ) : ?>
+	<div class="flex justify-between text-on-surface-variant">
+		<span><?php echo esc_html( $fee->name ); ?></span>
+		<span><?php wc_cart_totals_fee_html( $fee ); ?></span>
+	</div>
+	<?php endforeach; ?>
+
+	<?php if ( wc_tax_enabled() && ! WC()->cart->display_prices_including_tax() ) : ?>
+		<?php if ( 'itemized' === get_option( 'woocommerce_tax_total_display' ) ) : ?>
+			<?php foreach ( WC()->cart->get_tax_totals() as $tax ) : ?>
+	<div class="flex justify-between text-sm text-on-surface-variant dg-review-tax">
+		<span><?php echo esc_html( $tax->label ); ?></span>
+		<span><?php echo wp_kses_post( $tax->formatted_amount ); ?></span>
+	</div>
+			<?php endforeach; ?>
+		<?php else : ?>
+	<div class="flex justify-between text-sm text-on-surface-variant dg-review-tax">
+		<span><?php echo esc_html( WC()->countries->tax_or_vat() ); ?></span>
+		<span><?php wc_cart_totals_taxes_total_html(); ?></span>
+	</div>
+		<?php endif; ?>
+	<?php endif; ?>
 
 	<?php do_action( 'woocommerce_review_order_before_order_total' ); ?>
 
 	<div class="flex justify-between font-bold text-lg text-primary pt-3 border-t border-outline-variant/20">
 		<span><?php esc_html_e( 'Estimated Total', 'dragon-glow' ); ?></span>
-		<span><?php
-			// Custom total calculation for Buy Now / "checkout with
-			// selected" checkouts. The standard
-			// `wc_cart_totals_order_total_html()` uses the cached
-			// cart total which still contains the items we set to
-			// `price = 0` via `woocommerce_before_calculate_totals`,
-			// so we recompute the visible total from the surviving
-			// line items here. The two `if` branches are mutually
-			// exclusive: Buy Now takes precedence because the
-			// cart can only be in one mode at a time (a Buy Now
-			// flow drops the regular items before reaching
-			// checkout).
-			
-			$cart = WC()->cart;
-			$has_buy_now = false;
-			
-			// Check if Buy Now items exist.
-			foreach ( $cart->get_cart() as $item ) {
-				if ( ! empty( $item['dg_is_buy_now'] ) ) {
-					$has_buy_now = true;
-					break;
-				}
-			}
-			
-			if ( $has_buy_now ) {
-				// Calculate total from Buy Now items only.
-				$buy_now_total = 0;
-				foreach ( $cart->get_cart() as $cart_item ) {
-					if ( ! empty( $cart_item['dg_is_buy_now'] ) ) {
-						$product = $cart_item['data'];
-						$buy_now_total += (float) $product->get_price() * (int) $cart_item['quantity'];
-					}
-				}
-				
-				// Format and display.
-				echo wp_kses_post( wc_price( $buy_now_total ) );
-			} elseif ( $dg_has_selection ) {
-				// Calculate total from the selection only. Mirrors
-				// the Buy Now branch but uses the session list as
-				// the filter rather than the per-item flag.
-				$selection_total = 0.0;
-				foreach ( $cart->get_cart() as $cart_item_key => $cart_item ) {
-					$item_is_selected = function_exists( 'dg_is_cart_item_selected' )
-						? dg_is_cart_item_selected( $cart_item_key )
-						: in_array( $cart_item_key, (array) WC()->session->get( 'dg_checkout_selection' ), true );
-					if ( ! $item_is_selected ) {
-						continue;
-					}
-					$product = $cart_item['data'];
-					if ( ! $product ) {
-						continue;
-					}
-					$selection_total += (float) $product->get_price() * (int) $cart_item['quantity'];
-				}
-				echo wp_kses_post( wc_price( $selection_total ) );
-			} else {
-				// Standard checkout — use WC default.
-				wc_cart_totals_order_total_html();
-			}
-		?></span>
+		<?php // Checkout isolation hooks already exclude unselected items before WC calculates taxes and totals. ?>
+		<span><?php wc_cart_totals_order_total_html(); ?></span>
 	</div>
 
 	<?php do_action( 'woocommerce_review_order_after_order_total' ); ?>
+</div>
+
 </div>
 
 <?php

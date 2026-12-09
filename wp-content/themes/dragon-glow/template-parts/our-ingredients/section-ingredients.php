@@ -14,7 +14,7 @@ $ingredients = $data['ingredients'];
 ?>
 <section class="dg-oi-ingredients" aria-label="Ingredients">
 	<div class="dg-oi-ingredients-header" data-sr>
-		<h2 class="dg-oi-ingredients-heading">What we work with</h2>
+		<h2 class="dg-oi-ingredients-heading"><?php esc_html_e( 'What we work with', 'dragon-glow' ); ?></h2>
 	</div>
 
 	<div class="dg-oi-ingredients-grid">

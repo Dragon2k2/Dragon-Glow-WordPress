@@ -290,9 +290,9 @@ function dg_restore_selection_prices_after_totals( $cart ): void {
 		if ( ! $product ) {
 			continue;
 		}
-		$original_product = wc_get_product( $cart_item['product_id'] );
+		$original_product = wc_get_product( ( $cart_item['variation_id'] ?? 0 ) ?: $cart_item['product_id'] );
 		if ( $original_product ) {
-			$product->set_price( $original_product->get_price() );
+			$product->set_price( $original_product->get_price( 'edit' ) );
 		}
 	}
 }

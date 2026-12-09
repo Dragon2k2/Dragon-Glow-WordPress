@@ -126,8 +126,8 @@ if ( dg_is_woocommerce_active() ) {
 				   step="10"
 				   class="dg-filter-glass-slider" />
 			<div class="dg-filter-glass-price-labels">
-				<span>$0</span>
-				<span>$<span id="price-max-label"><?php echo (int) $selected_max_price; ?></span></span>
+				<span><?php echo esc_html( dg_currency_format( 0 ) ); ?></span>
+				<span id="price-max-label"><?php echo esc_html( dg_currency_format( (float) $selected_max_price ) ); ?></span>
 			</div>
 		</div>
 	</section>

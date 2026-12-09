@@ -255,7 +255,6 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 	function initReturnModal() {
 		const modal    = document.getElementById( 'dg-return-modal' );
 		const form     = document.getElementById( 'dg-return-form' );
-		const status   = document.getElementById( 'dg-return-status' );
 		const submitBtn = document.getElementById( 'dg-return-submit' );
 		const triggers = root.querySelectorAll( '[data-return-trigger]' );
 		const closers  = modal ? modal.querySelectorAll( '[data-rm-close]' ) : [];
@@ -270,8 +269,6 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 		function open() {
 			lastFocus = document.activeElement;
 
-			status.textContent = '';
-			status.removeAttribute( 'data-state' );
 			if ( form ) { form.reset(); }
 
 			modal.removeAttribute( 'hidden' );
@@ -361,13 +358,8 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 			}
 		}
 
-		function setStatus( msg, state ) {
-			status.textContent = msg || '';
-			if ( state ) {
-				status.setAttribute( 'data-state', state );
-			} else {
-				status.removeAttribute( 'data-state' );
-			}
+		function notify( message, tone ) {
+			window.DGToast.show( { text: message, tone: tone } ).classList.add( 'dg-toast--return' );
 		}
 
 		function setLoading( loading ) {
@@ -408,7 +400,7 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 			const emailField = form.querySelector( '#dg-rm-email' );
 			const email      = ( emailField && emailField.value.trim() ) || '';
 			if ( ! email || ! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test( email ) ) {
-				setStatus( t( 'invalid_email', 'Please enter a valid email address.' ), 'error' );
+				notify( t( 'invalid_email', 'Please enter a valid email address.' ), 'error' );
 				emailField && emailField.focus();
 				return;
 			}
@@ -416,7 +408,7 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 			const reasonField = form.querySelector( '#dg-rm-reason' );
 			const reason      = ( reasonField && reasonField.value ) || '';
 			if ( ! reason ) {
-				setStatus( t( 'reason_required', 'Please select a reason for return.' ), 'error' );
+				notify( t( 'reason_required', 'Please select a reason for return.' ), 'error' );
 				const reasonTrigger = form.querySelector( '#dg-rm-reason-trigger' );
 				if ( reasonTrigger ) {
 					reasonTrigger.setAttribute( 'aria-invalid', 'true' );
@@ -426,8 +418,6 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 			}
 
 			setLoading( true );
-			setStatus( t( 'sending_status', 'Submitting your request...' ) );
-
 			const formData = new FormData( form );
 			const ajaxData = ( window.dgAjax ) || {};
 			const url      = ajaxData.url || '/wp-admin/admin-ajax.php';
@@ -451,18 +441,18 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 						const msg = ( payload.data && payload.data.message )
 							? payload.data.message
 							: t( 'success', 'Your return request has been submitted.' );
-						setStatus( msg, 'success' );
+						notify( msg, 'success' );
 						form.reset();
-						setTimeout( close, 2600 );
+						close();
 					} else {
 						const msg = ( payload && payload.data && payload.data.message )
 							? payload.data.message
 							: t( 'error', 'Something went wrong. Please try again.' );
-						setStatus( msg, 'error' );
+						notify( msg, 'error' );
 					}
 				} )
 				.catch( function () {
-					setStatus( t( 'network', 'Network error. Please check your connection and try again.' ), 'error' );
+					notify( t( 'network', 'Network error. Please check your connection and try again.' ), 'error' );
 				} )
 				.finally( function () {
 					setLoading( false );

@@ -1,0 +1,14 @@
+[
+ "Please enter the date, time and location (or video link) for the interview.",
+ "Date format must be YYYY-MM-DD.",
+ "Time format must be HH:MM (24h).",
+ "Interview invitation sent to the candidate.",
+ "We could not send the email automatically. Please reply directly to the candidate.",
+ "Rejection email sent to the candidate.",
+ "For the lab portion of the interview, please bring any sample formulations or stability data you would like to walk us through.",
+ "The first interview is a portfolio walkthrough — bring case studies from your strongest brand partnerships.",
+ "The interview will run for about 45 minutes and cover your background, the role, and next steps.",
+ "After careful consideration, we have decided not to move forward with your application at this time.",
+ "Approval template is missing. Please contact the site administrator.",
+ "Approval"
+]

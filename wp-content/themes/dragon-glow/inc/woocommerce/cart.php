@@ -11,6 +11,40 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Format cart line subtotals without the tax label used by the summary.
+ *
+ * @param WC_Product $product  Cart product.
+ * @param int        $quantity Cart quantity.
+ * @return string
+ */
+function dg_cart_line_subtotal_html( WC_Product $product, int $quantity ): string {
+    $html = WC()->cart->get_product_subtotal( $product, $quantity );
+    return (string) preg_replace( '/\s*<small\b[^>]*\bclass=["\'][^"\']*\btax_label\b[^"\']*["\'][^>]*>.*?<\/small>/is', '', $html );
+}
+
+/**
+ * Whether every shipping package has a currently available chosen rate.
+ *
+ * @return bool
+ */
+function dg_cart_has_shipping_quote(): bool {
+    if ( ! WC()->cart->needs_shipping() ) {
+        return true;
+    }
+    $packages = WC()->shipping()->get_packages();
+    $chosen   = WC()->session->get( 'chosen_shipping_methods', array() );
+    if ( empty( $packages ) ) {
+        return false;
+    }
+    foreach ( $packages as $index => $package ) {
+        if ( ! isset( $chosen[ $index ], $package['rates'][ $chosen[ $index ] ] ) ) {
+            return false;
+        }
+    }
+    return true;
+}
+
+/**
  * Numeric pricing snapshot for immediate quantity feedback.
  * WooCommerce remains authoritative for discounts, shipping, fees and taxes.
  *
@@ -29,14 +63,19 @@ function dg_cart_quantity_pricing(): array {
             'quantity' => $quantity,
             'subtotal' => $subtotal,
             'total'    => (float) $item['line_total'] + (float) $item['line_tax'],
+            'tax'      => (float) $item['line_tax'],
         );
     }
+    $price_args = apply_filters( 'wc_price_args', array(
+        'decimal_separator'  => wc_get_price_decimal_separator(),
+        'thousand_separator' => wc_get_price_thousand_separator(),
+    ) );
     return array(
         'subtotal' => (float) $cart->get_displayed_subtotal(),
         'total'    => (float) $cart->get_total( 'edit' ),
         'decimals' => wc_get_price_decimals(),
-        'decimal'  => wc_get_price_decimal_separator(),
-        'thousand' => wc_get_price_thousand_separator(),
+        'decimal'  => $price_args['decimal_separator'],
+        'thousand' => $price_args['thousand_separator'],
         'lines'    => $lines,
     );
 }
@@ -51,7 +90,7 @@ function dg_cart_count_fragment( array $fragments ): array {
     if ( ! isset( WC()->cart ) ) {
         return $fragments;
     }
-    $count = WC()->cart->get_cart_contents_count();
+    $count = dg_get_cart_item_count();
     $fragments['.dg-cart-count'] = dg_render_cart_count_badge( $count );
     return $fragments;
 }

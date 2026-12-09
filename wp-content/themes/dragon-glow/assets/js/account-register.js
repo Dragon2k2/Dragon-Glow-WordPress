@@ -113,22 +113,22 @@
 		// Strength algorithm: length + character diversity
 		if (len < 8) {
 			level = 1;
-			label = 'Password Strength: Weak';
+			label = window.dgRegister?.strength?.weak || 'Password Strength: Weak';
 			color = '#D32F2F'; // Red
 		} else if (len < 12 || !hasAllTypes) {
 			// 8-11 chars OR missing required types = Fair (not acceptable for registration)
 			level = 2;
-			label = 'Password Strength: Fair';
+			label = window.dgRegister?.strength?.fair || 'Password Strength: Fair';
 			color = '#F57C00'; // Orange
 		} else if (len < 16) {
 			// 12-15 chars + all types = Good (minimum acceptable)
 			level = 3;
-			label = 'Password Strength: Good';
+			label = window.dgRegister?.strength?.good || 'Password Strength: Good';
 			color = '#1976D2'; // Blue
 		} else {
 			// 16+ chars + all types = Strong (recommended)
 			level = 4;
-			label = 'Password Strength: Strong';
+			label = window.dgRegister?.strength?.strong || 'Password Strength: Strong';
 			color = '#388E3C'; // Green
 		}
 

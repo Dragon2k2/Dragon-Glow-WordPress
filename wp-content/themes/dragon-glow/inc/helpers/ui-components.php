@@ -457,6 +457,45 @@ function dg_inject_mobile_menu_items( string $items, object $args ): string {
 add_filter( 'wp_nav_menu_items', 'dg_inject_mobile_menu_items', 10, 2 );
 
 /**
+ * Resolve authenticated header data without requiring WooCommerce.
+ *
+ * @return array{name:string,initial:string,items:array<int,array{label:string,icon:string,url:string}>,logout:string}
+ */
+function dg_nav_account_data(): array {
+	$customer = wp_get_current_user();
+	$name     = trim( (string) $customer->first_name );
+	if ( '' === $name ) {
+		$name = trim( (string) $customer->display_name ) ?: (string) $customer->user_login;
+	}
+	$initial = function_exists( 'mb_substr' ) ? mb_substr( $name, 0, 1, 'UTF-8' ) : wp_html_excerpt( $name, 1, '' );
+	$items   = array();
+
+	if ( dg_is_woocommerce_active() ) {
+		// Share labels, icons and endpoints with the account sidebar.
+		foreach ( dg_account_nav_items() as $item ) {
+			$items[] = array(
+				'label' => $item['label'],
+				'icon'  => $item['icon'],
+				'url'   => dg_language_url( dg_account_endpoint_url( $item['endpoint'] ) ),
+			);
+		}
+	} else {
+		$items[] = array(
+			'label' => __( 'Profile', 'dragon-glow' ),
+			'icon'  => 'person',
+			'url'   => get_edit_profile_url( (int) $customer->ID ),
+		);
+	}
+
+	return array(
+		'name'    => $name,
+		'initial' => $initial,
+		'items'   => $items,
+		'logout'  => wp_logout_url( home_url( '/' ) ),
+	);
+}
+
+/**
  * Render global sign-out confirmation dialog.
  *
  * Displays the same modal on all pages when a user is logged in.
@@ -526,4 +565,35 @@ function dg_render_global_signout_modal(): void {
 		</div>
 	</div>
 	<?php
+}
+
+/**
+ * Render the clear button for a live-search field.
+ *
+ * One helper for all live-search bars (FAQ, Help Center, Privacy Policy) so
+ * the markup, the accessible name and the id convention can never drift
+ * apart. Styling lives in assets/css/search-clear.css and is driven by the
+ * --search-clear-* tokens; behaviour is wired by assets/js/lib/search-clear.js,
+ * which finds the button via `[data-dg-search-clear]` and reads the paired
+ * input from `data-dg-search-input`.
+ *
+ * The button starts `hidden` and is revealed by JS as soon as the field has a
+ * value — with CSS hiding it there is nothing to flash, and with JS disabled
+ * it never appears (there is nothing it could do).
+ *
+ * @param string $input_id ID of the <input> this button clears.
+ * @param string $label    Accessible name. Defaults to "Clear search".
+ * @return string
+ */
+function dg_render_search_clear_button( string $input_id, string $label = '' ): string {
+	$label = '' !== $label ? $label : __( 'Clear search', 'dragon-glow' );
+
+	return sprintf(
+		'<button type="button" id="%1$s" class="dg-search-clear" data-dg-search-clear data-dg-search-input="%2$s" aria-label="%3$s" aria-controls="%2$s" hidden>' .
+			'<span class="material-symbols-outlined" aria-hidden="true">close</span>' .
+		'</button>',
+		esc_attr( $input_id . '-clear' ),
+		esc_attr( $input_id ),
+		esc_attr( $label )
+	);
 }

@@ -87,6 +87,18 @@ function dg_enqueue_styles(): void {
         DG_VERSION
     );
 
+    // Shared search-field clear button — used by the FAQ, Help Center and
+    // Privacy Policy search bars. Global for the same reason as the zoom
+    // lightbox below: the trigger markup is rendered by three templates, the
+    // rules are entirely scoped to `.dg-search-clear`, and one shared file
+    // beats duplicating ~90 lines into three page stylesheets.
+    wp_enqueue_style(
+        'dg-search-clear',
+        DG_URI . '/assets/css/search-clear.css',
+        array( 'dg-main' ),
+        DG_VERSION
+    );
+
     // Header Navigation CSS (global, loaded on all pages)
     // Includes responsive mobile menu with icons, desktop nav styling
     wp_enqueue_style(

@@ -717,6 +717,7 @@
         var totalRows = document.querySelectorAll('.dg-cart-row').length;
         var wouldEmpty = rows.length >= totalRows;
 
+        var quantitySettled = stopQtyForRemoval();
         setBusy(true);
 
         // Optimistic UI: show success toast + fade-out IMMEDIATELY for instant feedback.
@@ -744,7 +745,9 @@
             swapToEmptyState();
         }
 
-        window.DGCart.removeMany({ cartItemKeys: keys })
+        quantitySettled.then(function () {
+            return window.DGCart.removeMany({ cartItemKeys: keys });
+        })
             .then(function (response) {
                 if (response === 0 || response === '0' || response === '' || response === null) {
                     dgLog('warn', '[Dragon Glow] bulkRemove: server returned empty/unknown response. Check that the dg_ajax_remove_cart_items action is registered and the nonce is valid.');
@@ -819,6 +822,7 @@
             return;
         }
 
+        var quantitySettled = stopQtyForRemoval();
         setBusy(true);
 
         // Optimistic UI: show success toast + remove rows + show empty state IMMEDIATELY.
@@ -832,7 +836,9 @@
         resetSelection();
         swapToEmptyState();
 
-        window.DGCart.clear()
+        quantitySettled.then(function () {
+            return window.DGCart.clear();
+        })
             .then(function (response) {
                 if (response === 0 || response === '0' || response === '' || response === null) {
                     dgLog('warn', '[Dragon Glow] clearCart: server returned empty/unknown response. Check that the dg_ajax_clear_cart action is registered.');
@@ -993,6 +999,16 @@
     var qtyBound = false;
     var qtyLockedControls = [];
     var qtyPricing = null;
+    var qtyRequest = null;
+    var qtyStopped = false;
+
+    /** Drain the active session write before removing items; discard unsent edits. */
+    function stopQtyForRemoval() {
+        qtyStopped = true;
+        clearTimeout(qtyTimer);
+        setQtyPending(false);
+        return qtyRequest || Promise.resolve();
+    }
 
     function readQtyPricing() {
         var subtotal = document.getElementById('dg-cart-subtotal');
@@ -1048,6 +1064,7 @@
                 total += line.total / line.quantity * quantity;
             }
         });
+        // Shipping is quoted at checkout; cart selection totals cover products only.
         paintMoney(document.getElementById('dg-cart-subtotal'), subtotal);
         paintMoney(document.getElementById('dg-cart-total'), total);
     }
@@ -1063,7 +1080,7 @@
 
     function setQtyPending(pending) {
         if (pending && !qtyLockedControls.length) {
-            document.querySelectorAll('[data-dg-cart-checkout-with-selected], [data-dg-cart-clear-selection], [data-dg-cart-bulk-remove], [data-dg-cart-clear-all], [data-dg-cart-select], [data-dg-cart-select-all], .dg-promo-apply-btn').forEach(function (button) {
+            document.querySelectorAll('[data-dg-cart-checkout-with-selected], [data-dg-cart-clear-selection], .dg-promo-apply-btn').forEach(function (button) {
                 qtyLockedControls.push({ button: button, disabled: button.disabled });
                 button.disabled = true;
             });
@@ -1079,7 +1096,7 @@
     }
 
     function sendQty() {
-        if (qtySending) return;
+        if (qtyStopped || qtySending) return;
         var state;
         qtyStates.forEach(function (candidate) {
             if (!state && candidate.wanted !== candidate.confirmed) state = candidate;
@@ -1092,12 +1109,13 @@
         fd.append('nonce', getNonce());
         fd.append('cart_item_key', state.stepper.dataset.cartKey);
         fd.append('quantity', sent);
-        fetch(getAjaxUrl(), { method: 'POST', body: fd, credentials: 'same-origin' })
+        qtyRequest = fetch(getAjaxUrl(), { method: 'POST', body: fd, credentials: 'same-origin' })
             .then(function (response) {
                 if (!response.ok) throw new Error(i18n.network || 'Network error. Please try again.');
                 return response.json();
             })
             .then(function (response) {
+                if (qtyStopped) return;
                 var data = response && response.data;
                 if (!response.success || !data || data.quantity === undefined || typeof data.summary_html !== 'string' || typeof data.total_html !== 'string') {
                     throw new Error((data && data.message) || i18n.network || 'Could not update quantity. Please try again.');
@@ -1121,6 +1139,7 @@
                 if (data.cart_count !== undefined) updateCartCountBadge(data.cart_count);
             })
             .catch(function (error) {
+                if (qtyStopped) return;
                 state.wanted = state.confirmed;
                 paintQtyPricing();
                 paintQty(state, state.confirmed);
@@ -1139,11 +1158,18 @@
             if (event.target.id === 'dg-cart-form' && (qtySending || qtyLockedControls.length)) event.preventDefault();
         });
         document.addEventListener('click', function (e) {
-            var btn = e.target.closest('.dg-qty-stepper-btn');
-            if (!btn) return;
-
-            var stepper = btn.closest('.dg-qty-stepper');
+            var stepper = e.target.closest('.dg-qty-stepper');
             if (!stepper) return;
+
+            var row = stepper.closest('.dg-cart-row');
+            var checkbox = row && row.querySelector('[data-dg-cart-select]');
+            if (checkbox && !checkbox.checked && !checkbox.disabled) {
+                checkbox.checked = true;
+                checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+
+            var btn = e.target.closest('.dg-qty-stepper-btn');
+            if (!btn || btn.disabled) return;
 
             var cartKey = stepper.dataset.cartKey;
             var current = parseInt(stepper.dataset.qty, 10) || 1;

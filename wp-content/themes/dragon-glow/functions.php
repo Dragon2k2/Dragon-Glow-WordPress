@@ -10,11 +10,13 @@
 defined( 'ABSPATH' ) || exit;
 
 // Define theme constants
-define( 'DG_VERSION',   '1.18.9' );
+define( 'DG_VERSION',   '1.19.59' );
 define( 'DG_DIR',       get_template_directory() );
 define( 'DG_URI',       get_template_directory_uri() );
 
 // Load core files
+require_once DG_DIR . '/inc/language.php';
+require_once DG_DIR . '/inc/currency.php';
 require_once DG_DIR . '/inc/setup.php';
 require_once DG_DIR . '/inc/nav-setup.php';
 require_once DG_DIR . '/inc/helpers.php';           // Must load first — all other files depend on dg_is_woocommerce_active()

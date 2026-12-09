@@ -59,6 +59,52 @@
    Two-column structure: billing/shipping fields (left) + order summary card (right).
    ========================================= */
 
+/* WC checkout.js adds BlockUI children while refreshing this fragment.
+   Keep the interaction guard, but do not wash out the order summary.
+   !important overrides BlockUI's runtime inline opacity; form/payment guards stay intact. */
+.woocommerce-checkout .dg-review-order > .blockUI {
+    opacity: 0 !important;
+}
+
+/* Save-driven overlay belongs to the stable card, not the replaced WC fragment. */
+.dg-checkout-summary.is-saving-billing::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: var(--checkout-summary-saving-overlay);
+    cursor: wait;
+}
+
+/* A CSS spinner avoids another icon-font dependency during saving. */
+.dg-checkout-summary.is-saving-billing::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    width: var(--checkout-summary-spinner-size);
+    height: var(--checkout-summary-spinner-size);
+    box-sizing: border-box;
+    border: var(--checkout-summary-spinner-border) solid var(--checkout-summary-spinner-track);
+    border-top-color: var(--checkout-summary-spinner-color);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: dg-checkout-summary-spin var(--checkout-summary-spinner-duration) linear infinite;
+}
+
+@keyframes dg-checkout-summary-spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dg-checkout-summary.is-saving-billing::before {
+        animation: none;
+    }
+}
+
 /* Keep specificity above Tailwind's runtime .py-12 utility. */
 main.dg-checkout {
     padding-bottom: var(--checkout-page-padding-bottom);
@@ -445,6 +491,101 @@ main.dg-checkout {
 
 .woocommerce-checkout .dg-place-order-wrap {
     padding: 1rem 0 0;
+}
+
+/* Keep DGToast behavior; match the established cart/wishlist glass palette. */
+.dg-toast.dg-toast--billing {
+    background: var(--billing-toast-bg);
+    border-color: var(--billing-toast-border);
+    border-radius: var(--billing-toast-radius);
+    color: var(--billing-toast-text);
+    box-shadow: var(--billing-toast-shadow);
+    backdrop-filter: blur(var(--billing-toast-blur));
+    -webkit-backdrop-filter: blur(var(--billing-toast-blur));
+    align-items: center;
+    animation: none;
+}
+.dg-toast--billing .dg-toast__text,
+.dg-toast--billing .dg-toast__close {
+    color: var(--billing-toast-text);
+}
+.dg-toast--billing .dg-toast__icon {
+    display: grid;
+    place-items: center;
+    width: var(--billing-toast-icon-size);
+    height: var(--billing-toast-icon-size);
+    border-radius: 50%;
+    font-size: var(--billing-toast-glyph-size);
+}
+.dg-toast.dg-toast--billing[data-tone="success"] .dg-toast__icon {
+    color: var(--billing-toast-success);
+    background: var(--billing-toast-success-bg);
+}
+.dg-toast.dg-toast--billing[data-tone="error"] .dg-toast__icon {
+    color: var(--billing-toast-error);
+    background: var(--billing-toast-error-bg);
+}
+
+/* Billing save uses the standard WC billing hook, before the section closes. */
+.dg-billing-save {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--billing-save-gap);
+    margin-top: var(--billing-save-margin);
+}
+.woocommerce-checkout .dg-billing-save__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    gap: var(--billing-save-gap);
+    min-height: var(--billing-save-height);
+    padding: var(--billing-save-padding);
+    border: 0;
+    border-radius: var(--billing-save-radius);
+    background: var(--billing-save-bg);
+    color: var(--billing-save-text);
+    font: inherit;
+    font-size: var(--billing-save-font-size);
+    font-weight: 700;
+    letter-spacing: var(--billing-save-tracking);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity var(--billing-save-duration) ease;
+}
+.dg-billing-save__button .material-symbols-outlined { font-size: var(--billing-save-icon-size); }
+/* Reuse the existing aria-busy lifecycle through save and totals refresh. */
+.dg-billing-save__button[aria-busy="true"] .material-symbols-outlined {
+    display: none;
+}
+.dg-billing-save__button[aria-busy="true"]::before {
+    content: '';
+    width: var(--billing-save-icon-size);
+    height: var(--billing-save-icon-size);
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    border: var(--billing-save-spinner-border) solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: dg-billing-save-spin var(--billing-save-spinner-duration) linear infinite;
+}
+@keyframes dg-billing-save-spin {
+    to { transform: rotate(360deg); }
+}
+.dg-billing-save__button:hover { opacity: 0.9; }
+.dg-billing-save__button:disabled { opacity: 0.6; cursor: wait; }
+.dg-billing-save__button:focus-visible {
+    outline: var(--billing-save-focus-width) solid var(--billing-save-focus);
+    outline-offset: var(--billing-save-focus-offset);
+}
+@media (max-width: 639px) {
+    .woocommerce-checkout .dg-billing-save__button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .woocommerce-checkout .dg-billing-save__button { transition: none; }
+    .dg-billing-save__button[aria-busy="true"]::before { animation: none; }
 }
 
 .woocommerce-checkout #payment #place_order,

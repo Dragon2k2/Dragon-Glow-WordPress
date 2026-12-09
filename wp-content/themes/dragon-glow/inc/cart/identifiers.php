@@ -41,13 +41,13 @@ function dg_wc_find_variation_by_size( WC_Product_Variable $product, string $siz
 }
 
 /**
- * Get the total item count from WooCommerce cart.
+ * Count cart product lines for badges, independently of their quantities.
  *
  * @return int
  */
 function dg_get_cart_item_count(): int {
 	if ( dg_is_woocommerce_active() && isset( WC()->cart ) ) {
-		return WC()->cart->get_cart_contents_count();
+		return count( WC()->cart->get_cart() );
 	}
 	return 0;
 }

@@ -165,7 +165,6 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 	/* ── Live search: lọc item + ẩn group rỗng + empty-state ───────────────── */
 	function initSearch() {
 		const input = document.getElementById( 'dg-faq-search' );
-		const clear = document.getElementById( 'dg-faq-search-clear' );
 		const status = document.getElementById( 'dg-faq-search-status' );
 		const empty = document.getElementById( 'dg-faq-empty' );
 		if ( ! input ) {
@@ -184,7 +183,6 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 		function run() {
 			const q = normalise( input.value.trim() );
 			const hasQuery = q.length > 0;
-			clear.hidden = ! hasQuery;
 
 			let visible = 0;
 			items.forEach( function ( it, i ) {
@@ -212,13 +210,9 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 			window.clearTimeout( timer );
 			timer = window.setTimeout( run, 120 );
 		} );
-		if ( clear ) {
-			clear.addEventListener( 'click', function () {
-				input.value = '';
-				input.focus();
-				run();
-			} );
-		}
+		// Clear button is the shared `.dg-search-clear` component
+		// (assets/js/lib/search-clear.js): it empties the field and re-fires
+		// input/change, so the debounced `run()` above handles the reset.
 	}
 
 	function normalise( str ) {

@@ -29,7 +29,164 @@
 	opacity: 0;
 }
 
-/* ── Wrap ─────────────────────────────────── */
+	/* ── Search ─────────────────────────────────────── */
+	.dg-privacy-search {
+		max-width: var(--priv-content-width);
+		margin-top: clamp(1.5rem, 4vw, 2.5rem);
+	}
+
+	.dg-privacy-search-container {
+		display: flex;
+		align-items: center;
+		gap: var(--hc-search-gap);
+		border: 1px solid var(--hc-search-border);
+		border-radius: var(--hc-search-radius);
+		background: var(--hc-search-bg);
+		box-shadow: var(--hc-search-shadow);
+		padding: var(--hc-search-padding);
+		min-height: var(--hc-search-height);
+		transition: border-color var(--hc-search-transition) ease, box-shadow var(--hc-search-transition) ease;
+	}
+
+	@media (hover: hover) {
+		.dg-privacy-search-container:hover {
+			border-color: var(--hc-search-border-hover);
+		}
+	}
+
+	.dg-privacy-search-container:focus-within {
+		border-color: var(--hc-search-focus);
+		box-shadow: var(--hc-search-ring), var(--hc-search-shadow);
+	}
+
+	.dg-privacy-search-icon {
+		font-size: var(--hc-search-icon-size);
+		color: var(--hc-search-icon);
+		flex: none;
+		font-family: "Material Symbols Outlined", sans-serif;
+		font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+	}
+
+	.dg-privacy-search-input {
+		flex: 1;
+		min-width: 0;
+		border: 0;
+		background: transparent;
+		font-family: inherit;
+		font-size: var(--hc-search-font-size);
+		font-weight: 400;
+		line-height: 1.5;
+		color: var(--hc-search-text);
+		caret-color: var(--hc-search-focus);
+		min-height: var(--hc-search-touch-size);
+		padding: 0;
+		border-radius: 0;
+		appearance: none;
+		-webkit-appearance: none;
+		box-shadow: none;
+	}
+
+	.dg-privacy-search-input:focus {
+		outline: none;
+	}
+
+	.dg-privacy-search-input::placeholder {
+		color: var(--hc-search-muted);
+		opacity: 1;
+	}
+
+	.dg-privacy-search-status {
+		font-size: var(--hc-search-status-size);
+		font-weight: 400;
+		line-height: 1.5;
+		color: var(--hc-search-muted);
+		margin: var(--hc-search-status-gap) 0 0;
+	}
+
+	.dg-privacy-empty {
+		text-align: center;
+		max-width: var(--faq-empty-width);
+		margin: var(--hc-search-status-gap) auto 0;
+		padding: var(--faq-empty-padding);
+		background: var(--faq-empty-bg);
+		border: 1px solid var(--faq-empty-border);
+		border-radius: var(--faq-empty-radius);
+		box-shadow: var(--faq-empty-shadow);
+	}
+
+	.dg-privacy-empty[hidden] {
+		display: none;
+	}
+
+	.dg-privacy-empty-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--faq-empty-icon-container);
+		height: var(--faq-empty-icon-container);
+		margin-bottom: var(--faq-empty-gap);
+		border-radius: var(--faq-empty-icon-radius);
+		background: var(--faq-empty-icon-bg);
+		color: var(--faq-empty-accent);
+		font-family: "Material Symbols Outlined", sans-serif;
+		font-size: var(--faq-empty-icon-size);
+		font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+	}
+
+	.dg-privacy-empty-title {
+		font-size: var(--faq-empty-title-size);
+		font-weight: 500;
+		line-height: 1.4;
+		color: var(--faq-empty-accent);
+		margin: 0 0 var(--faq-empty-title-gap);
+	}
+
+	.dg-privacy-empty-text {
+		font-size: var(--faq-empty-text-size);
+		font-weight: 400;
+		line-height: 1.6;
+		color: var(--faq-empty-text-color);
+		margin: 0 auto var(--faq-empty-action-gap);
+		max-width: var(--faq-empty-text-width);
+	}
+
+	.dg-privacy-empty-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: var(--faq-empty-action-height);
+		max-width: 100%;
+		padding: var(--faq-empty-action-padding);
+		font-size: var(--faq-empty-action-size);
+		font-weight: 600;
+		line-height: 1.5;
+		color: var(--faq-empty-accent);
+		text-decoration: none;
+		background: var(--faq-empty-action-bg);
+		border: 1px solid var(--faq-empty-border);
+		border-radius: var(--faq-empty-action-radius);
+		transition: background-color var(--faq-empty-transition) ease;
+	}
+
+	@media (hover: hover) {
+		.dg-privacy-empty-link:hover {
+			background: var(--faq-empty-action-hover-bg);
+		}
+	}
+
+	.dg-privacy-empty-link:focus-visible {
+		outline: var(--faq-empty-focus-width) solid var(--faq-empty-accent);
+		outline-offset: var(--faq-empty-focus-offset);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.dg-privacy-search-container,
+		.dg-privacy-empty-link {
+			transition: none;
+		}
+	}
+
+	/* ── End Search ─────────────────────────────────── */
 .dg-privacy-wrap {
 	max-width: 1280px;
 	margin: 0 auto;

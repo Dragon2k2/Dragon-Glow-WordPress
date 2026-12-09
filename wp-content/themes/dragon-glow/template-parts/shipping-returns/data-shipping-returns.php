@@ -49,7 +49,7 @@ function dg_shipping_returns_data(): array {
 				'icon'  => 'flight_takeoff',
 				'title' => 'Express',
 				'time'  => '1–2 business days',
-				'price' => '$25 flat',
+				'price' => dg_currency_display_text( dg_translate_german( '$25 flat' ) ),
 			),
 		),
 

@@ -1,0 +1,19 @@
+[
+ "WooCommerce is not active.",
+ "Please enable WooCommerce to enable cart and checkout functionality.",
+ "Checkout not available.",
+ "Please ensure WooCommerce is properly configured with a checkout page set.",
+ "The Collection",
+ "%d Product",
+ "%d Products",
+ "No Products",
+ "Sort By",
+ "Popularity",
+ "Average rating",
+ "Newest Arrivals",
+ "Price: Low to High",
+ "Price: High to Low",
+ "No products found",
+ "We could not find any products matching your selection. Try adjusting your filters.",
+ "Clear Filters"
+]

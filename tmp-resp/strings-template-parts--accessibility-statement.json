@@ -1,0 +1,23 @@
+[
+ "Accessibility",
+ "We believe everyone should be able to browse, learn, and shop with ease. Accessibility is part of how we build and maintain this website, not an afterthought. We review and improve it over time.",
+ "Consider accessibility when we design and build new pages.",
+ "Use semantic HTML and ARIA roles to convey structure and meaning.",
+ "Test keyboard navigation and visible focus on interactive elements.",
+ "Respect the operating system setting for reduced motion.",
+ "Review colour contrast and text sizing.",
+ "Semantic HTML structure with clear headings and landmarks.",
+ "ARIA labels and roles on menus, accordions, and interactive controls.",
+ "Full keyboard navigation, with a visible focus outline on every interactive element.",
+ "Reduced-motion support: when your device requests reduced motion, animations are turned off and content still appears.",
+ "Descriptive alternative text for meaningful images.",
+ "Screen-reader-only text that adds context where the visual layout alone is not enough.",
+ "A responsive layout that supports zoom and reflow without loss of content.",
+ "A few third-party components, such as embedded payment or shipping widgets, may not fully meet the standard; these are controlled by their providers.",
+ "Some older content and images may lack complete alternative text; we are reviewing them.",
+ "Certain complex interactions are still being refined for assistive technology.",
+ "Email:",
+ "Customer care:",
+ "Postal:",
+ "We aim to respond within five business days."
+]

@@ -235,7 +235,7 @@ $has_items  = ! empty( $cart_items );
                             <!-- Price (subtotal for this line) -->
                             <td class="dg-cart-row__price-cell py-7 text-right" data-label="<?php esc_attr_e( 'Price', 'dragon-glow' ); ?>">
                                 <span class="font-body text-[18px] text-primary">
-                                    <?php echo apply_filters( 'woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal( $_product, $cart_item['quantity'] ), $cart_item, $cart_item_key ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+                                    <?php echo apply_filters( 'woocommerce_cart_item_subtotal', dg_cart_line_subtotal_html( $_product, (int) $cart_item['quantity'] ), $cart_item, $cart_item_key ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
                                 </span>
                             </td>
 

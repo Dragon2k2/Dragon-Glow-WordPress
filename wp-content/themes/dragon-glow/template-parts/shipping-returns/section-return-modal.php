@@ -6,7 +6,7 @@
  * Collects: email (required), order number (optional), return reason (required).
  * Sends admin notification email on submission.
  *
- * Accessibility: focus trap, ESC to close, aria-modal, live status.
+ * Accessibility: focus trap, ESC to close, aria-modal, shared toast announcements.
  * Motion: overlay fade + dialog slide-up (Motion vanilla API).
  * Graceful degradation: modal hidden until JS opens; no JS = no modal.
  *
@@ -144,14 +144,6 @@ defined( 'ABSPATH' ) || exit;
 				);
 				?>
 			</p>
-
-			<!-- Status message -->
-			<div
-				class="dg-rm-status"
-				id="dg-return-status"
-				role="status"
-				aria-live="polite"
-			></div>
 
 			<!-- Actions -->
 			<div class="dg-rm-actions">

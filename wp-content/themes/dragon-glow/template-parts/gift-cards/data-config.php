@@ -123,12 +123,21 @@ function dg_gift_cards_data(): array {
 }
 
 /**
- * Format số tiền theo locale hiện tại. Mặc định USD ($).
+ * Format gift card prices, optionally omitting an all-zero fractional part.
  *
- * @param int $amount
+ * @param int  $amount     Base-currency denomination.
+ * @param bool $trim_zeros Whether to omit zero decimals in value labels.
  * @return string
  */
-function dg_gift_cards_format_price( int $amount ): string {
-	$symbol = '$';
-	return $symbol . number_format( $amount );
+function dg_gift_cards_format_price( int $amount, bool $trim_zeros = false ): string {
+	$formatted = dg_currency_format( (float) $amount, true );
+	$decimals  = function_exists( 'wc_get_price_decimals' ) ? wc_get_price_decimals() : 2;
+
+	if ( $trim_zeros && $decimals > 0 ) {
+		$separator = 'de' === dg_language() ? ',' : ( function_exists( 'wc_get_price_decimal_separator' ) ? wc_get_price_decimal_separator() : '.' );
+		$pattern   = '/' . preg_quote( $separator, '/' ) . str_repeat( '0', $decimals ) . '(?=[^0-9]*$)/u';
+		$formatted = preg_replace( $pattern, '', $formatted );
+	}
+
+	return $formatted;
 }

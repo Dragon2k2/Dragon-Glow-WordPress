@@ -1,8 +1,7 @@
 <?php
 /**
  * Dragon Glow — Help Center: Search
- * Underline mở rộng thành Ivory container khi focus (Stitch pattern).
- * Logic filter ở assets/js/help-center.js.
+ * Rounded search surface with filtering handled by assets/js/help-center.js.
  *
  * @package Dragon_Glow
  */
@@ -23,6 +22,7 @@ $search = dg_hc_data()['search'];
 			aria-describedby="dg-hc-search-status"
 			autocomplete="off"
 		/>
+		<?php echo dg_render_search_clear_button( 'dg-hc-search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper returns escaped markup. ?>
 	</div>
 	<p id="dg-hc-search-status" class="dg-hc-search-status" role="status" aria-live="polite"></p>
 </section>

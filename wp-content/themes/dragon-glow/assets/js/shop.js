@@ -155,7 +155,7 @@
             priceSlider.addEventListener('input', function () {
                 var val = priceSlider.value;
                 activeFilters.maxPrice = parseInt(val, 10);
-                if (priceMaxLabel) priceMaxLabel.textContent = val;
+                if (priceMaxLabel) priceMaxLabel.textContent = window.DGMoney.format(val);
                 if (priceMinLabel) priceMinLabel.textContent = '0';
             });
         }
@@ -272,7 +272,7 @@
                 tags.push({ label: activeFilters.minRating + '★ & Up', key: 'rating', value: activeFilters.minRating });
             }
             if (activeFilters.maxPrice !== null) {
-                tags.push({ label: '$0 - $' + activeFilters.maxPrice, key: 'price', value: activeFilters.maxPrice });
+                tags.push({ label: window.DGMoney.format(0) + ' - ' + window.DGMoney.format(activeFilters.maxPrice), key: 'price', value: activeFilters.maxPrice });
             }
             if (tags.length === 0) return;
 
@@ -318,7 +318,7 @@
                 activeFilters.maxPrice = null;
                 if (priceSlider) {
                     priceSlider.value = 200;
-                    if (priceMaxLabel) priceMaxLabel.textContent = '200';
+                    if (priceMaxLabel) priceMaxLabel.textContent = window.DGMoney.format(200);
                 }
             }
             applyFilters();
@@ -341,7 +341,7 @@
             document.querySelectorAll('[data-rating-filter]').forEach(function (r) { r.checked = false; });
             if (priceSlider) {
                 priceSlider.value = 200;
-                if (priceMaxLabel) priceMaxLabel.textContent = '200';
+                if (priceMaxLabel) priceMaxLabel.textContent = window.DGMoney.format(200);
             }
             if (navigate) {
                 // A product-category archive keeps its taxonomy constraint in the URL path.

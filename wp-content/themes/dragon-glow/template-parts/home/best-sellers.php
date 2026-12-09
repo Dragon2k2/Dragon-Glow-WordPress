@@ -227,7 +227,7 @@ $fallback_products = array(
                 <div class="px-2">
                     <div class="flex justify-between items-start gap-3 mb-2">
                         <h4 class="min-w-0 flex-1 font-bold text-lg text-primary"><?php echo esc_html( $fp['name'] ); ?></h4>
-                        <span class="shrink-0 whitespace-nowrap font-serif font-bold text-tertiary"><?php echo esc_html( $fp['price'] ); ?></span>
+                        <span class="shrink-0 whitespace-nowrap font-serif font-bold text-tertiary"><?php echo esc_html( dg_currency_display_text( $fp['price'] ) ); ?></span>
                     </div>
 
                     <p class="text-sm text-on-surface-variant mb-4"><?php echo esc_html( $fp['desc'] ); ?></p>
@@ -253,7 +253,7 @@ $fallback_products = array(
         <!-- View All Link -->
         <?php $shop_url = dg_is_woocommerce_active() ? (string) get_permalink( wc_get_page_id( 'shop' ) ) : '#'; ?>
         <div class="text-center mt-12 reveal">
-            <a href="<?php echo esc_url( $shop_url ); ?>" class="btn-ghost">
+            <a href="<?php echo esc_url( $shop_url ); ?>" class="btn-ghost dg-home-favorites__view-all">
                 <?php esc_html_e( 'View All Products', 'dragon-glow' ); ?>
                 <span class="material-symbols-outlined align-middle ml-2">arrow_forward</span>
             </a>

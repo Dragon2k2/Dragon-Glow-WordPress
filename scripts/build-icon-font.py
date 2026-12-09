@@ -18,7 +18,9 @@ def build():
     font = TTFont(io.BytesIO(urllib.request.urlopen(request, timeout=60).read()))
     # Include all names referenced by PHP, JS and CSS, including dynamic states,
     # data arrays and pseudo-elements. Match against upstream ligature names.
-    words = set()
+    # Keep baseline icons even when a template temporarily stops referencing them.
+    required = {'person', 'favorite', 'shopping_bag', 'menu', 'check', 'visibility_off', 'translate', 'save'}
+    words = set(required)
     codepoints = set()
     for path in THEME.rglob('*'):
         if path.suffix not in {'.php', '.js', '.css'} or path.name == 'material-symbols.css':
@@ -42,8 +44,8 @@ def build():
                         glyphs.add(ligature.LigGlyph)
                         glyphs.update([first] + ligature.Component)
                         names.add(name)
-    if not {'person', 'favorite', 'shopping_bag', 'menu', 'check', 'visibility_off'} <= names:
-        raise RuntimeError('Required theme icons missing from upstream font')
+    if not required <= names:
+        raise RuntimeError('Required theme icons missing from upstream font: ' + ', '.join(sorted(required - names)))
     options = subset.Options()
     options.flavor = 'woff2'
     options.layout_features = ['*']

@@ -26,7 +26,7 @@ get_header();
     <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
 
         <!-- Product Visual (Left Column) -->
-        <div class="lg:col-span-5 order-2 lg:order-1 flex flex-col justify-center items-center">
+        <div class="lg:col-span-5 order-1 lg:order-1 flex flex-col justify-center items-center">
             <div class="relative group w-full aspect-[4/5] bg-surface-container-low flex items-center justify-center overflow-hidden">
                 <img alt="<?php esc_attr_e( 'Dragon Glow Essence Serum', 'dragon-glow' ); ?>"
                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -48,7 +48,7 @@ get_header();
         </div>
 
         <!-- Contact Form (Right Column) -->
-        <div class="dg-contact-panel lg:col-span-7 order-1 lg:order-2">
+        <div class="dg-contact-panel lg:col-span-7 order-2 lg:order-2">
             <div class="dg-contact-card">
                 <form class="dg-contact-form" id="dg-contact-form">
                     <?php wp_nonce_field( 'dg_contact_nonce', 'dg_nonce_field' ); ?>

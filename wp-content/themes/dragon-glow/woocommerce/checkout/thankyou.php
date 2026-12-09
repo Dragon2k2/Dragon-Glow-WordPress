@@ -193,12 +193,12 @@ do_action( 'woocommerce_before_thankyou', $order->get_id() );
                                         /* translators: 1: quantity, 2: formatted unit price. */
                                         esc_html__( '%1$s × %2$s', 'dragon-glow' ),
                                         esc_html( $item->get_quantity() ),
-                                        wc_price( $line_unit_price )
+                                        wc_price( $line_unit_price, array( 'currency' => $order->get_currency() ) )
                                     ) );
                                     ?>
                                 </p>
                             </div>
-                            <span class="dg-thankyou-item-price"><?php echo wp_kses_post( wc_price( $item->get_subtotal() ) ); ?></span>
+                            <span class="dg-thankyou-item-price"><?php echo wp_kses_post( wc_price( $item->get_subtotal(), array( 'currency' => $order->get_currency() ) ) ); ?></span>
                         </div>
                     <?php } ?>
                 </div>

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "constants": { "WP_DEBUG": true, "WP_DEBUG_DISPLAY": true },
+  "steps": [
+    { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" }, "options": { "activate": true } },
+    { "step": "setSiteOptions", "options": { "woocommerce_currency": "USD", "woocommerce_default_country": "US:CA", "woocommerce_calc_taxes": "no", "woocommerce_enable_coupons": "yes" } },
+    { "step": "activateTheme", "themeFolderName": "dragon-glow" },
+    { "step": "writeFile", "path": "/wordpress/currency-verify.php", "data": { "resource": "literal", "name": "currency-verify.php", "contents": "<?php require '/verification/currency-live.php';" } },
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; update_option('dg_currency_ecb_rates', array('date'=>gmdate('Y-m-d'),'fetched_at'=>time(),'rates'=>array('EUR'=>1.0,'USD'=>1.25))); set_transient('dg_currency_ecb_rates',get_option('dg_currency_ecb_rates'),86400); $product = new WC_Product_Simple(); $product->set_name('Currency verification product'); $product->set_regular_price('100'); $product->set_status('publish'); $product->save(); update_option('dg_currency_verify_product', $product->get_id()); $coupon=new WC_Coupon(); $coupon->set_code('currency-fixed'); $coupon->set_discount_type('fixed_cart'); $coupon->set_amount(10); $coupon->save(); WC_Install::create_pages();" }
+  ]
+}

@@ -77,7 +77,7 @@ $default_amount = $values[1]['amount']; // $100 (giống reference)
 					data-amount="<?php echo esc_attr( $value['amount'] ); ?>"
 					data-slug="<?php echo esc_attr( $value['slug'] ); ?>"
 				>
-					<?php echo esc_html( dg_gift_cards_format_price( (int) $value['amount'] ) ); ?>
+					<?php echo esc_html( dg_gift_cards_format_price( (int) $value['amount'], true ) ); ?>
 				</button>
 			<?php endforeach; ?>
 		</div>

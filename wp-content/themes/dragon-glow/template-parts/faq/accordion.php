@@ -57,8 +57,9 @@ $faq = dg_faq_data();
 
 	<?php // Empty-state — hiện khi search không khớp gì. ?>
 	<div class="dg-faq-empty" id="dg-faq-empty" hidden>
-		<p class="dg-faq-empty-title"><?php esc_html_e( 'Nothing here, yet.', 'dragon-glow' ); ?></p>
-		<p class="dg-faq-empty-text"><?php esc_html_e( 'No answer meets those words. We will write one.', 'dragon-glow' ); ?></p>
+		<span class="material-symbols-outlined dg-faq-empty-icon" aria-hidden="true">search_off</span>
+		<p class="dg-faq-empty-title"><?php esc_html_e( 'Nothing here, yet', 'dragon-glow' ); ?></p>
+		<p class="dg-faq-empty-text"><?php esc_html_e( 'No answer meets those words. We will write one', 'dragon-glow' ); ?></p>
 		<a class="dg-faq-empty-link" href="<?php echo esc_url( $faq['contact_url'] ); ?>">
 			<?php esc_html_e( 'Reach the concierge', 'dragon-glow' ); ?>
 		</a>

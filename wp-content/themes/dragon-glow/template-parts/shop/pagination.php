@@ -41,7 +41,7 @@ $base_url = remove_query_arg( 'paged' );
 <div class="mt-20 flex items-center justify-center gap-4 reveal-on-scroll" id="dg-shop-pagination">
 
 	<!-- ── Navigation row: Prev | dots | Next ─────────── -->
-	<div class="flex items-center gap-4">
+	<div class="dg-shop-pagination__row flex items-center gap-4">
 
 		<!-- PREVIOUS button -->
 		<?php if ( $current > 1 ) : ?>
@@ -64,7 +64,7 @@ $base_url = remove_query_arg( 'paged' );
 		<?php endif; ?>
 
 		<!-- Page number pills -->
-		<div class="flex items-center gap-2 mx-2">
+		<div class="dg-shop-pagination__numbers flex items-center gap-2 mx-2">
 			<?php foreach ( $pages_to_show as $page_num ) : ?>
 				<?php if ( '…' === $page_num ) : ?>
 					<span class="dg-page-ellipsis" aria-hidden="true">···</span>

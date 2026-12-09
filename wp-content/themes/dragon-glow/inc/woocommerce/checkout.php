@@ -144,6 +144,12 @@ function dg_customize_checkout_fields( array $fields ): array {
 }
 add_filter( 'woocommerce_checkout_fields', 'dg_customize_checkout_fields', 20 );
 
+/** Render the save action inside the standard WooCommerce billing section. */
+function dg_checkout_billing_save_action(): void {
+    get_template_part( 'template-parts/checkout/billing-save' );
+}
+add_action( 'woocommerce_after_checkout_billing_form', 'dg_checkout_billing_save_action' );
+
 /**
  * Force the classic (shortcode-based) checkout by short-circuiting the
  * `woocommerce_has_block_template` check that the WooCommerce Blocks plugin
@@ -284,7 +290,7 @@ function dg_render_wc_checkout(): void {
 				</div>
 
 				<div class="lg:col-span-1">
-					<div class="bg-white rounded-3xl shadow-sm p-8 sticky top-24">
+					<div class="dg-checkout-summary bg-white rounded-3xl shadow-sm p-8 sticky top-24">
 						<h2 class="font-headline text-xl text-primary mb-6">
 							<?php esc_html_e( 'Order Summary', 'dragon-glow' ); ?>
 						</h2>

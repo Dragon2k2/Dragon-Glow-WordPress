@@ -22,6 +22,21 @@
 	}
 }
 
+/* German editorial title: keep long italic words inside the mobile copy gutter.
+   The ID also takes precedence over the Tailwind CDN typography utilities. */
+@media (max-width: 639px) {
+	html:lang(de) #dg-shop-hero h1 {
+		font-size: var(--shop-hero-de-title-mobile-size);
+	}
+
+	/* Preserve the full German label on one line without consuming the copy gutters. */
+	html:lang(de) #dg-shop-hero .btn-luxury--filled {
+		padding-left: var(--shop-hero-de-cta-mobile-padding-inline);
+		padding-right: var(--shop-hero-de-cta-mobile-padding-inline);
+		white-space: nowrap;
+	}
+}
+
 /* Material symbols base */
 .material-symbols-outlined {
 	font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
@@ -1208,6 +1223,17 @@ a.dg-product-stretched-link {
 	font-size: 14px;
 	letter-spacing: 2px;
 	user-select: none;
+}
+
+/* German mobile labels need tighter internal spacing to preserve page gutters. */
+@media (max-width: 639px) {
+	html:lang(de) #dg-shop-pagination .dg-shop-pagination__row {
+		gap: var(--shop-pagination-de-mobile-gap);
+	}
+
+	html:lang(de) #dg-shop-pagination .dg-shop-pagination__numbers {
+		margin-inline: 0;
+	}
 }
 
 /* ── Responsive ──────────────────────────────── */

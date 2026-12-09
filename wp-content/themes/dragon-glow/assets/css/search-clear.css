@@ -1,0 +1,138 @@
+/* ═══════════════════════════════════════════
+   DRAGON GLOW — SEARCH FIELD CLEAR BUTTON
+   Shared by the FAQ, Help Center and Privacy Policy search bars.
+   Markup: dg_render_search_clear_button() in inc/helpers/ui-components.php.
+   Tokens: --search-clear-* in style.css :root.
+   ═══════════════════════════════════════════ */
+
+/* ── Suppress the browser's own clear button ────────────────────────────────
+   Chrome, Edge and Safari paint a native X inside every `input[type="search"]`
+   via the non-standard `::-webkit-search-cancel-button` pseudo-element. It is
+   an OS-chrome glyph — blue on Windows, off-brand next to the gold palette —
+   and it does the SAME job as `.dg-search-clear`, so the field ends up showing
+   two X icons side by side.
+
+   The FAQ bar already carried this reset locally in faq.css, which is exactly
+   why that page looked right while Help Center and Privacy Policy showed the
+   duplicate. The reset now lives here, beside the component that replaces the
+   native control.
+
+   The input classes are listed explicitly instead of blanketing every
+   `[type="search"]`: a search field that has no `.dg-search-clear` companion
+   should keep the browser's affordance rather than lose its only way to clear.
+   `:is()` is avoided on purpose — older WebKit ignores vendor pseudo-elements
+   chained through it, so the rules would silently stop working there.
+   When a fourth live-search bar is added, add its input class below. */
+.dg-faq-search-input::-webkit-search-cancel-button,
+.dg-hc-search-input::-webkit-search-cancel-button,
+.dg-privacy-search-input::-webkit-search-cancel-button,
+.dg-faq-search-input::-webkit-search-decoration,
+.dg-hc-search-input::-webkit-search-decoration,
+.dg-privacy-search-input::-webkit-search-decoration {
+	-webkit-appearance: none;
+	appearance: none;
+	display: none;
+}
+
+/* Sizing and palette all come from tokens so the three consumers stay in
+   lockstep. The button is a 44px tap target (WCAG 2.5.5) with a 32px
+   circular chip painted on ::before: the chip gives the control a visible
+   affordance at rest (it used to be fully transparent until hover) while
+   keeping the optical weight low inside a thin, on-brand search bar. */
+.dg-search-clear {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--search-clear-hit-size);
+	height: var(--search-clear-hit-size);
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--search-clear-ink);
+	cursor: pointer;
+	flex: none;
+	padding: 0;
+	transition: color var(--search-clear-transition) ease;
+}
+
+/* The chip. Centred with translate(-50%, -50%) from a 50%/50% origin, so it
+   is exactly concentric with the tap target at every size — no manual maths,
+   no dependence on the parent's padding. */
+.dg-search-clear::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: var(--search-clear-chip-size);
+	height: var(--search-clear-chip-size);
+	transform: translate(-50%, -50%);
+	border-radius: 50%;
+	border: 1px solid var(--search-clear-outline);
+	background: var(--search-clear-chip-bg);
+	transition: background-color var(--search-clear-transition) ease,
+		border-color var(--search-clear-transition) ease,
+		transform var(--search-clear-transition) ease;
+}
+
+/* The global `.hidden` utility (and any [hidden] reset) must win over
+   display: inline-flex, otherwise the button stays visible on an empty
+   field. Kept explicit rather than relying on source order. */
+.dg-search-clear[hidden] {
+	display: none;
+}
+
+/* Hover guarded: touch devices keep the resting state so a tap never leaves
+   the control stuck in a hover look. */
+@media (hover: hover) {
+	.dg-search-clear:hover {
+		color: var(--search-clear-ink-hover);
+	}
+	.dg-search-clear:hover::before {
+		background: var(--search-clear-chip-bg-hover);
+		border-color: var(--search-clear-outline-hover);
+		transform: translate(-50%, -50%) scale(var(--search-clear-chip-scale-hover));
+	}
+	.dg-search-clear:hover .material-symbols-outlined {
+		transform: scale(var(--search-clear-icon-scale-hover));
+	}
+}
+
+/* Keyboard focus ring sits outside the chip so it never clips it. */
+.dg-search-clear:focus-visible {
+	outline: 2px solid var(--search-clear-focus, var(--gold-dark));
+	outline-offset: 2px;
+	border-radius: 50%;
+}
+
+/* Press feedback exists on every pointer type, so a tap on mobile confirms
+   the hit instead of silently doing nothing visible. */
+.dg-search-clear:active::before {
+	transform: translate(-50%, -50%) scale(var(--search-clear-press-scale));
+}
+
+.dg-search-clear .material-symbols-outlined {
+	position: relative;
+	display: block;
+	font-family: "Material Symbols Outlined", sans-serif;
+	font-size: var(--search-clear-icon-size);
+	/* wght 400 at opsz 20 keeps the X crisp at 18px; 300 looked thin and read
+	   as decoration rather than an action. */
+	font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20;
+	line-height: 1;
+	transition: transform var(--search-clear-transition) ease;
+}
+
+/* Reduced motion: freeze every transition on the button, the pseudo-element
+   and the glyph, and pin the transforms so nothing shifts on hover. */
+@media (prefers-reduced-motion: reduce) {
+	.dg-search-clear,
+	.dg-search-clear .material-symbols-outlined {
+		transition: none !important;
+		transform: none !important;
+	}
+	.dg-search-clear::before {
+		transition: none !important;
+		transform: translate(-50%, -50%) !important;
+	}
+}

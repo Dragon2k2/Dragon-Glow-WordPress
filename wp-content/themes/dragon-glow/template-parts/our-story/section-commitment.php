@@ -38,6 +38,9 @@ $variant_class = array(
 			$title_class = 'dark' === $tile['variant'] ? 'text-white' : 'text-primary';
 			$pad_class   = 'p-12 flex flex-col justify-center reveal-on-scroll';
 			$variant_bg  = isset( $variant_class[ $tile['variant'] ] ) ? $variant_class[ $tile['variant'] ] : $variant_class['light'];
+			if ( 'light' === $tile['variant'] && 1 === $span_int ) {
+				$pad_class .= ' dg-story-commitment__tile--compact';
+			}
 			?>
 			<div class="<?php echo esc_attr( $span_class . ' ' . $variant_bg . ' ' . $pad_class ); ?>">
 				<h3 class="font-serif text-xl mb-6 leading-tight <?php echo esc_attr( $title_class ); ?>">

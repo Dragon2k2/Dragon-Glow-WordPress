@@ -319,8 +319,6 @@
     if (cartForm && addToCartBtn) {
         var originalText = addToCartBtn.textContent;
         var addedCartItemKey = '';
-        var addedCartItemQuantity = 0;
-
         function showCartLoading(label) {
             var icon = document.createElement('span');
             icon.className = 'material-symbols-outlined dg-product-cart__loading-icon';
@@ -349,8 +347,7 @@
 
             var addedText = addToCartBtn.textContent;
             showCartLoading((window.dgProduct && window.dgProduct.i18n && window.dgProduct.i18n.removing) || 'Removing...');
-            var removedQuantity = addedCartItemQuantity;
-            window.DGCartBadge.bump(-removedQuantity);
+            window.DGCartBadge.bump(-1);
 
             window.DGCart.removeMany({ cartItemKeys: [addedCartItemKey] })
             .then(function (data) {
@@ -361,12 +358,11 @@
                 addToCartBtn.classList.remove('added');
                 addToCartBtn.textContent = originalText;
                 addedCartItemKey = '';
-                addedCartItemQuantity = 0;
                 reconcileCartBadge(data.data);
                 document.body.dispatchEvent(new CustomEvent('removed_from_cart'));
             })
             .catch(function (error) {
-                window.DGCartBadge.bump(removedQuantity);
+                window.DGCartBadge.bump(1);
                 addToCartBtn.textContent = addedText;
                 alert(error.message || 'Unable to remove item. Please try again.');
             })
@@ -426,8 +422,7 @@
             }
             
             // Paint immediately; reconcile with the response or roll back on failure.
-            var addedQuantity = Math.max(1, parseInt(quantity, 10) || 1);
-            window.DGCartBadge.bump(addedQuantity);
+            window.DGCartBadge.bump(1);
 
             // AJAX add to cart via theme endpoint
             fetch(window.dgAjax.url, {
@@ -440,7 +435,6 @@
             .then(function (data) {
                 if (data.success) {
                     addedCartItemKey = data.data.cart_item_key;
-                    addedCartItemQuantity = parseInt(data.data.cart_item_quantity, 10) || addedQuantity;
                     reconcileCartBadge(data.data);
                     // Trigger WooCommerce added_to_cart event
                     document.body.dispatchEvent(new CustomEvent('added_to_cart', {
@@ -472,7 +466,7 @@
             })
             .catch(function (error) {
                 console.error('Add to cart error:', error);
-                window.DGCartBadge.bump(-addedQuantity);
+                window.DGCartBadge.bump(-1);
                 
                 // Restore button state
                 addToCartBtn.classList.remove('loading');

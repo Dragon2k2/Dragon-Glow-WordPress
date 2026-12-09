@@ -786,6 +786,28 @@
    RESPONSIVE (640 / 768 / 1024)
    ══════════════════════════════════════════════ */
 @media (max-width: 767px) {
+	/* Keep the long German intro word inside the existing content gutters. */
+	[data-page="sustainability"] .dg-sus-intro-text:lang(de) {
+		font-size: var(--sus-intro-font-size-de-mobile);
+	}
+
+	/* Reserve room for the longer German hero CTA without wrapping its label. */
+	[data-page="sustainability"] .dg-sus-hero-content .dg-sus-btn:lang(de) {
+		padding-inline: var(--sus-hero-cta-padding-inline-de-mobile);
+		letter-spacing: var(--sus-hero-cta-tracking-de-mobile);
+		white-space: nowrap;
+	}
+
+	/* Keep the long German word within the mobile content gutter. */
+	[data-page="sustainability"] .dg-sus-sourcing-headline:lang(de) {
+		font-size: var(--sus-sourcing-headline-size-de-mobile);
+	}
+
+	/* Fit the German refill heading without breaking words on mobile. */
+	[data-page="sustainability"] .dg-sus-refill-headline:lang(de) {
+		font-size: var(--sus-refill-headline-size-de-mobile);
+	}
+
 	.dg-sus-intro-inner,
 	.dg-sus-commitments,
 	.dg-sus-sourcing,

@@ -758,6 +758,44 @@
 	}
 }
 
+/* Full currency labels need two columns on phones, including decimal places. */
+@media (max-width: 639px) {
+	.dg-gift-value-row {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.dg-gift-value {
+		min-height: var(--gift-value-mobile-min-height);
+		overflow: visible;
+		text-overflow: clip;
+	}
+
+	/* Keep the German action label and localized price together on phones. */
+	:lang(de) .dg-gift-submit {
+		flex-wrap: nowrap;
+		gap: var(--gift-submit-de-mobile-gap);
+		padding-inline: var(--gift-submit-de-mobile-padding-inline);
+		font-size: var(--gift-submit-de-mobile-font-size);
+		min-height: var(--gift-submit-de-mobile-min-height);
+	}
+
+	:lang(de) .dg-gift-submit-label,
+	:lang(de) .dg-gift-submit-amount {
+		white-space: nowrap;
+		flex-shrink: 0;
+	}
+
+	:lang(de) .dg-gift-value-row {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	:lang(de) .dg-gift-value {
+		font-size: var(--gift-value-de-mobile-font-size);
+		min-height: var(--gift-value-de-mobile-min-height);
+		overflow: visible;
+		text-overflow: clip;
+	}
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    ZOOM LIGHTBOX — trigger trên card preview
    Toàn bộ style của modal lightbox + rule của nút `.dg-zoom-btn` dùng chung

@@ -25,6 +25,7 @@ defined( 'ABSPATH' ) || exit;
 require_once DG_DIR . '/inc/ajax/newsletter.php';
 require_once DG_DIR . '/inc/ajax/contact.php';
 require_once DG_DIR . '/inc/ajax/cart.php';
+require_once DG_DIR . '/inc/ajax/checkout.php';
 require_once DG_DIR . '/inc/ajax/reviews.php';
 require_once DG_DIR . '/inc/ajax/returns.php';
 require_once DG_DIR . '/inc/ajax/brevo.php';       // Must load before careers.php (careers uses dg_send_brevo_email()).

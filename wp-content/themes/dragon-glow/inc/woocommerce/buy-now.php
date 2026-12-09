@@ -174,9 +174,9 @@ function dg_restore_prices_after_checkout_totals( $cart ): void {
 		if ( empty( $cart_item['dg_is_buy_now'] ) ) {
 			$product = $cart_item['data'];
 			// Force reload original price from product.
-			$original_product = wc_get_product( $cart_item['product_id'] );
+			$original_product = wc_get_product( ( $cart_item['variation_id'] ?? 0 ) ?: $cart_item['product_id'] );
 			if ( $original_product ) {
-				$original_price = $original_product->get_price();
+				$original_price = $original_product->get_price( 'edit' );
 				$product->set_price( $original_price );
 				$restored_count++;
 			}

@@ -137,7 +137,6 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     
     /* ----- Typography: primitive body fonts (Layer 1 — reusable across semantic tokens) ----- */
     --font-body: 'Plus Jakarta Sans', sans-serif;  /* Primary body font for UI text */
-    
     /* ----- Secondary Brand ----- */
     --color-secondary: var(--secondary-700);
     --color-on-secondary: var(--neutral-0);
@@ -169,6 +168,24 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --btn-gold-gradient-end: var(--gold-600);
     --btn-gold-gradient: linear-gradient(135deg, var(--btn-gold-gradient-start) 0%, var(--btn-gold-gradient-end) 100%);
     --btn-gold-text: var(--primary-900);
+
+    /* Checkout billing save action. */
+    --billing-save-bg: var(--btn-gold-gradient);
+    --billing-save-text: var(--btn-gold-text);
+    --billing-save-focus: var(--gold-600);
+    --billing-save-success: var(--success-500);
+    --billing-save-error: var(--error-500);
+    --billing-save-gap: 0.75rem;
+    --billing-save-margin: 1.5rem;
+    --billing-save-height: 2.75rem;
+    --billing-save-padding: 0.75rem 1.5rem;
+    --billing-save-radius: 0.875rem;
+    --billing-save-font-size: 0.8125rem;
+    --billing-save-icon-size: 1.125rem;
+    --billing-save-tracking: 0.08em;
+    --billing-save-focus-width: 2px;
+    --billing-save-focus-offset: 3px;
+    --billing-save-duration: 0.2s;
     --cart-empty-shop-text: var(--btn-gold-text);
     --cart-empty-shop-text-hover-brightness: 1.2;
 
@@ -276,6 +293,11 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     /* ========== Hero Sticker Badges (Floating Elements) ========== */
     /* Maps to demo sticker colors from Stitch design system */
     
+    /* German sticker labels: fit both translated labels within the hero frame. */
+    --hero-sticker-de-font-size: 0.625rem;
+    --hero-sticker-de-font-size-narrow: 0.4375rem;
+    --hero-sticker-de-font-size-mobile: clamp(0.375rem, calc(2.857vw - 0.1964rem), 0.5rem);
+
     /* Sticker 1: "100% Juicy Bounce" (Glassmorphism Pill) */
     /* Demo uses: bg-surface-container-lowest/90 + bg-secondary-container + text-secondary */
     --hero-sticker-1-bg: rgba(255, 255, 255, 0.9);     /* surface-container-lowest at 90% */
@@ -334,6 +356,11 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --orb-gradient-to: #fd7455;                         /* vibrant coral (demo secondary-container) */
     --orb-gradient: linear-gradient(to bottom right, var(--orb-gradient-from) 0%, var(--orb-gradient-to) 100%);
     --orb-text-color: #ffffff;                          /* white text (on-primary) */
+    /* German seal: reserve breathing room for the longer translated label. */
+    --orb-de-font-size: 0.625rem;
+    --orb-de-font-size-laptop: 0.53125rem;
+    --orb-de-font-size-mobile: 0.5rem;
+    --orb-de-letter-spacing: 0em;
     --orb-position-bottom: -1.5rem;                     /* distance from bottom (-bottom-6 = -1.5rem) */
     --orb-position-right: -4.375rem;                      /* shifted right for visual balance (was -right-6 = -1.5rem) */
 
@@ -365,6 +392,15 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --hero-badge-padding-mobile: 0.375rem 0.625rem;             /* 6px vertical × 10px horizontal (desktop 6px × 16px) */
     --hero-stack-gap-mobile: 1.5rem;                           /* 24px — vertical rhythm between the stacked hero blocks on mobile (matches the desktop column gap-6) */
     --hero-frame-bottom-gap-mobile: 0.5rem;                    /* 8px — extra breathing room under the product frame, keeping the frame → headline gap at 2rem like the old grid gap-8 */
+    /* German desktop proof labels: two readable lines without truncation. */
+    --hero-stats-de-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.85fr);
+    --hero-stats-de-gap: 1rem;
+    --hero-stats-de-gap-narrow: 0.625rem;
+    --story-commitment-padding-inline-de-tablet: 1rem;
+    --home-view-all-padding-inline-de-mobile: 1.25rem;
+    --hero-stat-value-size-de: 1.3125rem;                      /* 21px German proof figures */
+    --hero-stat-label-size-de: 0.875rem;
+    --hero-stat-label-size-de-narrow: 0.6875rem;
     --hero-stats-gap-mobile: 0.625rem;                          /* 10px column gap — 3 stats share one row */
     --hero-stat-value-size-mobile: 1.125rem;                    /* 18px stat figures (+98.4%, 72 Hrs) */
     --hero-stat-value-line-height-mobile: 1.2;                  /* Tight figure leading */
@@ -898,10 +934,46 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --toast-viewport-offset: 24px;
     --toast-viewport-width: 380px;
 
+    /* Return request toast — matches the cart/wishlist glass palette. */
+    --return-toast-bg: rgba(255, 255, 255, 0.96);
+    --return-toast-border: rgba(255, 255, 255, 0.55);
+    --return-toast-text: var(--color-on-surface);
+    --return-toast-success: #2e7d32;
+    --return-toast-success-bg: rgba(46, 125, 50, 0.12);
+    --return-toast-error: var(--color-error);
+    --return-toast-error-bg: rgba(186, 26, 26, 0.12);
+    --return-toast-shadow: var(--cart-shadow-lift), 0 2px 8px rgba(0, 0, 0, 0.06);
+    --return-toast-blur: 1.25rem;
+    --return-toast-radius: 1.125rem;
+    --return-toast-icon-size: 2rem;
+    --return-toast-glyph-size: 1.125rem;
+
     /* ========== Account Component ========== */
     /* My Account dashboard — sidebar nav, glass cards, stat tiles */
     --account-sidebar-width: 280px;
     --account-address-action-loading-opacity: 0.72;
+    --checkout-summary-saving-overlay: rgba(255, 255, 255, 0.6);
+    --checkout-summary-spinner-size: 2rem;
+    --checkout-summary-spinner-border: 0.1875rem;
+    --checkout-summary-spinner-track: rgba(var(--gold-dark-rgb), 0.2);
+    --checkout-summary-spinner-color: var(--gold-dark);
+    --checkout-summary-spinner-duration: 0.8s;
+    --billing-save-spinner-border: 0.125rem;
+    --cart-summary-estimate-color: var(--gold-800);
+    --billing-save-spinner-duration: 0.8s;
+    /* Billing toast palette matches the existing cart/wishlist glass notifications. */
+    --billing-toast-bg: rgba(255, 255, 255, 0.96);
+    --billing-toast-border: rgba(255, 255, 255, 0.55);
+    --billing-toast-text: var(--color-on-surface);
+    --billing-toast-success: #2e7d32;
+    --billing-toast-success-bg: rgba(46, 125, 50, 0.12);
+    --billing-toast-error: var(--color-error);
+    --billing-toast-error-bg: rgba(186, 26, 26, 0.12);
+    --billing-toast-shadow: var(--cart-shadow-lift), 0 2px 8px rgba(0, 0, 0, 0.06);
+    --billing-toast-blur: 1.25rem;
+    --billing-toast-radius: 1.125rem;
+    --billing-toast-icon-size: 2rem;
+    --billing-toast-glyph-size: 1.125rem;
     --loading-link-opacity: 0.72;
     --loading-link-spin-duration: 0.8s;
     --account-radius: 24px;
@@ -1171,6 +1243,9 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     
     /* ========== Shop Component ========== */
     /* Shop page — filters, product grid, pagination */
+    --shop-hero-de-title-mobile-size: clamp(3rem, calc(2rem + 5vw), 4rem);
+    --shop-hero-de-cta-mobile-padding-inline: 1rem;
+    --shop-pagination-de-mobile-gap: 0.5rem;
     --shop-hero-mobile-padding-top: 2.5rem;
     --shop-hero-mobile-padding-bottom: 3.5rem;
     --shop-scrollbar-thumb: rgba(115, 92, 0, 0.2);
@@ -1455,7 +1530,98 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --nav-container-padding-x-tablet: 1.5rem;
     --nav-container-padding-x-desktop: 2rem;
     --nav-container-padding-y: 1rem;
-    
+
+    /* German signed-in navigation at the 1024px laptop viewport. */
+    --nav-de-laptop-min-height: 7rem;
+    --nav-de-laptop-group-gap: 1.5rem;
+    --nav-de-laptop-logo-size: 3rem;
+    --nav-de-laptop-brand-size: 1.5rem;
+    --nav-de-laptop-brand-gap: 0.5rem;
+    --nav-de-laptop-menu-size: 0.875rem;
+    --nav-de-laptop-menu-gap: 1rem;
+    --nav-de-laptop-actions-gap: 0.5rem;
+    --nav-de-laptop-icon-size: 1.25rem;
+    --nav-de-laptop-account-name-width: 3rem;
+
+    /* Desktop action links — account, wishlist and cart */
+    --nav-action-size: 2.75rem;
+    --nav-action-icon-size: 1.5rem;
+    --nav-action-radius: 0.625rem;
+    --nav-action-border-width: 1px;
+    --nav-action-border: rgba(var(--primary-rgb), 0.3);
+    --nav-action-border-hover: rgba(var(--primary-rgb), 0.65);
+    --nav-action-bg: rgba(var(--primary-rgb), 0.025);
+    --nav-action-bg-hover: rgba(var(--primary-rgb), 0.09);
+    --nav-action-text: var(--color-primary);
+    --nav-action-focus: var(--color-primary);
+    --nav-action-focus-width: 2px;
+    --nav-action-focus-offset: 3px;
+    --nav-action-transition: 0.2s ease;
+    --nav-language-width: 4.5rem;
+    --nav-language-gap: 0.375rem;
+    --nav-language-font-size: 0.6875rem;
+    --nav-language-flag-width: 1.875rem;
+    --nav-language-flag-height: 1.25rem;
+    --nav-language-flag-radius: 0.1875rem;
+    --nav-language-mobile-gap: 0.375rem;
+    --nav-language-drawer-padding: 0.75rem 1.5rem;
+    --nav-language-drawer-height: 3rem;
+    --nav-language-drawer-trigger-padding: 0.625rem 1.25rem;
+    --nav-language-panel-bg: var(--neutral-50);
+    --nav-language-panel-text: var(--neutral-800);
+    --nav-language-panel-muted: var(--neutral-600);
+    --nav-language-panel-active: var(--champagne-100);
+    --nav-language-panel-border: var(--champagne-300);
+    --nav-language-panel-check: var(--gold-800);
+    --nav-language-panel-focus: var(--gold-800);
+    --nav-language-panel-width: 12rem;
+    --nav-language-panel-radius: 0.75rem;
+    --nav-language-option-radius: 0.625rem;
+    --nav-language-panel-padding: 0.25rem;
+    --nav-language-panel-offset: 0.5rem;
+    --nav-language-option-gap: 0.625rem;
+    --nav-language-option-padding: 0.375rem 0.625rem;
+    --nav-language-option-height: var(--nav-action-size);
+    --nav-language-option-flag-width: 1.5rem;
+    --nav-language-option-flag-height: 1rem;
+    --nav-language-name-size: 0.875rem;
+    --nav-language-code-size: 0.6875rem;
+    --nav-language-check-size: 1rem;
+    --nav-language-panel-shadow: 0 0.5rem 1.5rem rgba(var(--gold-rgb), 0.14);
+
+    /* Header account disclosure — ivory, champagne and warm gold. */
+    --nav-account-bg: linear-gradient(135deg, var(--heritage-ivory-0), var(--champagne-100));
+    --nav-account-bg-hover: var(--champagne-100);
+    --nav-account-border: var(--champagne-300);
+    --nav-account-border-hover: var(--gold-500);
+    --nav-account-text: var(--heritage-brown-700);
+    --nav-account-panel-bg: var(--heritage-ivory-0);
+    --nav-account-panel-text: var(--heritage-brown-700);
+    --nav-account-danger: var(--error-500);
+    --nav-account-danger-hover-bg: rgba(var(--error-rgb), 0.07);
+    --nav-account-hover-bg: var(--champagne-100);
+    --nav-account-avatar-bg: linear-gradient(135deg, var(--champagne-100), var(--champagne-300));
+    --nav-account-avatar-text: var(--gold-900);
+    --nav-account-focus: var(--gold-800);
+    --nav-account-height: var(--nav-action-size);
+    --nav-account-avatar-size: 1.75rem;
+    --nav-account-gap: 0.5rem;
+    --nav-account-padding: 0.625rem;
+    --nav-account-radius: 0.625rem;
+    --nav-account-font-size: 0.875rem;
+    --nav-account-name-width: 7rem;
+    --nav-account-chevron-size: 1.125rem;
+    --nav-account-panel-width: 12rem;
+    --nav-account-panel-offset: 0.5rem;
+    --nav-account-panel-radius: 0.75rem;
+    --nav-account-panel-padding: 0.25rem;
+    --nav-account-item-height: 2.75rem;
+    --nav-account-item-gap: 0.625rem;
+    --nav-account-item-padding: 0.625rem;
+    --nav-account-item-font-size: 0.875rem;
+    --nav-account-icon-size: 1.25rem;
+    --nav-account-panel-shadow: 0 0.75rem 2rem rgba(var(--gold-dark-rgb), 0.14);
+
     /* Auth Buttons — Desktop */
     --nav-auth-gap: 0.5rem;
     --nav-auth-gap-mobile: 0.5rem;
@@ -1509,6 +1675,8 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --c-section-gap: clamp(5rem, 12vw, 10rem);
     --c-margin-desk: 80px;
     --c-margin-mob: 20px;
+    --c-hero-gutter-tablet: clamp(1.5rem, 3.125vw, 2.5rem);
+    --c-hero-title-size-de-tablet: clamp(4.25rem, 8.85vw, 5rem);
     --c-closing-button-margin-bottom: 1.5rem;
     --c-gutter: 24px;
     --c-page-max: 1280px;
@@ -1571,6 +1739,26 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --cookie-toc-item-active-bg: rgba(var(--gold-rgb), 0.1);
     --cookie-toc-item-active-text: var(--color-primary);
 
+    /* ========== Search Field Clear Button (shared) ========== */
+    /* One component, three consumers: FAQ / Help Center / Privacy Policy search
+       bars. Markup comes from dg_render_search_clear_button(); the rules live
+       in assets/css/search-clear.css (enqueued globally because the triggers
+       appear on more than one template). Source of truth for every value here
+       — page CSS files must never re-declare these. */
+    --search-clear-hit-size: 2.75rem; /* 44px tap target, WCAG 2.5.5 */
+    --search-clear-chip-size: 2rem;
+    --search-clear-chip-bg: rgba(var(--gold-rgb), 0.1);
+    --search-clear-chip-bg-hover: rgba(var(--gold-rgb), 0.18);
+    --search-clear-outline: rgba(var(--gold-rgb), 0.22);
+    --search-clear-outline-hover: rgba(var(--gold-rgb), 0.45);
+    --search-clear-ink: var(--color-on-surface-variant);
+    --search-clear-ink-hover: var(--gold-dark);
+    --search-clear-icon-size: 1.125rem;
+    --search-clear-icon-scale-hover: 1.12;
+    --search-clear-chip-scale-hover: 1.06;
+    --search-clear-press-scale: 0.92;
+    --search-clear-transition: 0.2s;
+
     /* ========== FAQ Component ========== */
     /* Token chuyển từ assets/css/faq.css → style.css :root (single source of truth). */
     --faq-surface: var(--color-surface, #fbf9f5);
@@ -1588,6 +1776,28 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --faq-q-color-open: var(--color-primary, var(--gold-dark));
     --faq-cta-btn-pad-x-mobile: 1rem;
     --faq-cta-btn-tracking-mobile: 0.1em;
+    /* Search field: isolated surface, focus and sizing tokens. */
+    --faq-search-bg: rgba(255, 255, 255, 0.88);
+    --faq-search-border: rgba(var(--gold-rgb), 0.32);
+    --faq-search-border-hover: rgba(var(--gold-rgb), 0.6);
+    --faq-search-focus: var(--gold-dark);
+    --faq-search-ring: 0 0 0 0.1875rem rgba(var(--gold-rgb), 0.16);
+    --faq-search-shadow: 0 0.375rem 1.5rem rgba(var(--gold-rgb), 0.06);
+    --faq-search-text: var(--faq-ink);
+    --faq-search-muted: var(--faq-muted);
+    --faq-search-icon: var(--gold-dark);
+    --faq-search-radius: 1rem;
+    --faq-search-width: 40rem;
+    --faq-search-height: 3.75rem;
+    --faq-search-padding: 0.375rem clamp(0.75rem, 2vw, 1.125rem);
+    --faq-search-gap: clamp(0.5rem, 1.5vw, 0.875rem);
+    --faq-search-margin: clamp(3.25rem, 6vw, 4.25rem);
+    --faq-search-icon-size: 1.5rem;
+    --faq-search-font-size: 1rem;
+    --faq-search-touch-size: 2.75rem;
+    --faq-search-status-gap: 0.625rem;
+    --faq-search-status-size: 0.8125rem;
+    --faq-search-transition: 0.2s;
 
     /* ========== Gift Cards Component ========== */
     /* Token chuyển từ assets/css/gift-cards.css → style.css :root (single source of truth). */
@@ -1615,6 +1825,11 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --gift-radius-full: 9999px;
     --gift-easing: cubic-bezier(0.22, 1, 0.36, 1);
     --gift-duration: 500ms;
+    --gift-value-mobile-min-height: 2.75rem;
+    --gift-submit-de-mobile-font-size: 0.875rem;
+    --gift-submit-de-mobile-padding-inline: 0.5rem;
+    --gift-submit-de-mobile-gap: 0.25rem;
+    --gift-submit-de-mobile-min-height: 2.75rem;
 
     /* ========== Shared Image Lightbox Component ========== */
     /* Token dùng chung cho lightbox ảnh (single product + gift cards).
@@ -1637,6 +1852,79 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --zoom-duration: 300ms;
     --zoom-easing: cubic-bezier(0.22, 1, 0.36, 1);
     --zoom-focus-ring: var(--color-primary);
+
+    /* Help Center search — independent tokens matching the FAQ search surface. */
+    --hc-search-bg: rgba(255, 255, 255, 0.88);
+    --hc-search-border: rgba(var(--gold-rgb), 0.32);
+    --hc-search-border-hover: rgba(var(--gold-rgb), 0.6);
+    --hc-search-focus: var(--gold-dark);
+    --hc-search-ring: 0 0 0 0.1875rem rgba(var(--gold-rgb), 0.16);
+    --hc-search-shadow: 0 0.375rem 1.5rem rgba(var(--gold-rgb), 0.06);
+    --hc-search-text: var(--color-on-surface);
+    --hc-search-muted: var(--color-on-surface-variant);
+    --hc-search-icon: var(--gold-dark);
+    --hc-search-radius: 1rem;
+    --hc-search-width: 40rem;
+    --hc-search-gutter-mobile: 1.25rem;
+    --hc-search-gutter-desktop: 5rem;
+    --hc-search-height: 3.75rem;
+    --hc-search-padding: 0.375rem clamp(0.75rem, 2vw, 1.125rem);
+    --hc-search-gap: clamp(0.5rem, 1.5vw, 0.875rem);
+    --hc-search-margin: clamp(3.25rem, 6vw, 4.25rem);
+    --hc-search-icon-size: 1.5rem;
+    --hc-search-font-size: 1rem;
+    --hc-search-touch-size: 2.75rem;
+    --hc-search-status-gap: 0.5rem;
+    --hc-search-status-size: 0.8125rem;
+    --hc-search-transition: 0.2s;
+
+    /* FAQ no-results card. */
+    --faq-empty-bg: rgba(255, 255, 255, 0.88);
+    --faq-empty-border: rgba(var(--gold-rgb), 0.24);
+    --faq-empty-shadow: 0 0.75rem 2.5rem rgba(var(--gold-rgb), 0.06);
+    --faq-empty-radius: 1.5rem;
+    --faq-empty-width: 36rem;
+    --faq-empty-padding: clamp(1.5rem, 4vw, 3rem);
+    --faq-empty-icon-bg: rgba(var(--gold-rgb), 0.1);
+    --faq-empty-accent: var(--gold-800);
+    --faq-empty-icon-size: 1.75rem;
+    --faq-empty-icon-container: 3.5rem;
+    --faq-empty-icon-radius: 50%;
+    --faq-empty-gap: 1.25rem;
+    --faq-empty-title-size: clamp(1.5rem, 3vw, 1.875rem);
+    --faq-empty-title-gap: 0.625rem;
+    --faq-empty-text-size: 1rem;
+    --faq-empty-text-color: var(--heritage-brown-500);
+    --faq-empty-text-width: 36ch;
+    --faq-empty-action-gap: 1.5rem;
+    --faq-empty-action-bg: rgba(var(--gold-rgb), 0.08);
+    --faq-empty-action-hover-bg: rgba(var(--gold-rgb), 0.16);
+    --faq-empty-action-radius: 0.75rem;
+    --faq-empty-action-padding: 0.75rem 1.25rem;
+    --faq-empty-action-size: 0.875rem;
+    --faq-empty-action-height: 2.75rem;
+    --faq-empty-focus-width: 0.125rem;
+    --faq-empty-focus-offset: 0.1875rem;
+    --faq-empty-transition: 0.2s;
+
+    /* Help Center no-results card. */
+    --hc-empty-bg: rgba(255, 255, 255, 0.88);
+    --hc-empty-border: rgba(var(--gold-rgb), 0.24);
+    --hc-empty-shadow: 0 0.75rem 2.5rem rgba(var(--gold-rgb), 0.06);
+    --hc-empty-radius: 1.5rem;
+    --hc-empty-width: 40rem;
+    --hc-empty-padding: clamp(1.5rem, 5vw, 3rem);
+    --hc-empty-icon-bg: rgba(var(--gold-rgb), 0.1);
+    --hc-empty-icon-color: var(--gold-dark);
+    --hc-empty-icon-size: 1.75rem;
+    --hc-empty-icon-container: 3.5rem;
+    --hc-empty-icon-radius: 50%;
+    --hc-empty-gap: 1.25rem;
+    --hc-empty-title-size: clamp(1.5rem, 3vw, 1.875rem);
+    --hc-empty-title-color: var(--gold-800);
+    --hc-empty-title-gap: 0.625rem;
+    --hc-empty-text-size: 1rem;
+    --hc-empty-text-color: var(--heritage-brown-500);
 
     /* ========== Help Center Component ========== */
     /* Token chuyển từ assets/css/help-center.css → style.css :root (single source of truth). */
@@ -1715,6 +2003,12 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
 
     /* ========== Sustainability Component ========== */
     /* Token chuyển từ assets/css/sustainability.css → style.css :root (single source of truth). */
+    /* Keep the long German sourcing heading within the mobile gutter. */
+    --sus-sourcing-headline-size-de-mobile: clamp(2rem, 9vw, 3rem);
+    --sus-refill-headline-size-de-mobile: clamp(2rem, 9vw, 3rem);
+    --sus-intro-font-size-de-mobile: clamp(1.75rem, 8.75vw, 2rem);
+    --sus-hero-cta-padding-inline-de-mobile: 1rem;
+    --sus-hero-cta-tracking-de-mobile: 0.06em;
     --sus-margin-mobile: 24px;
     --sus-margin-desktop: 64px;
     --sus-gutter: 24px;

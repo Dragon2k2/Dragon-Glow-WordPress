@@ -179,6 +179,10 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 			groups.forEach(function (g) {
 				const any = g.querySelector('[data-hc-item]:not([hidden])') !== null;
 				g.hidden = !any;
+				const section = g.closest('.dg-hc-section');
+				if (section) {
+					section.hidden = !any;
+				}
 			});
 
 			if (empty) {

@@ -1,0 +1,65 @@
+{
+  "faq": {
+    "empty": {
+      "barH": 60,
+      "barTop": 458.58,
+      "barW": 640,
+      "statusPos": "absolute",
+      "statusH": 0,
+      "statusTop": 527.58,
+      "statusMarginTop": "0px",
+      "statusFontSize": "13px",
+      "statusColor": "rgb(80, 68, 68)"
+    },
+    "withResults": {
+      "barH": 60,
+      "barTop": 458.58,
+      "statusH": 19.5,
+      "statusText": "2 results"
+    },
+    "gapBelowBar": null,
+    "gapBelowBarWithResults": null
+  },
+  "help-center": {
+    "empty": {
+      "barH": 60,
+      "barTop": 414.98,
+      "barW": 640,
+      "statusPos": "static",
+      "statusH": 0,
+      "statusTop": 482.98,
+      "statusMarginTop": "8px",
+      "statusFontSize": "13px",
+      "statusColor": "rgb(80, 68, 68)"
+    },
+    "withResults": {
+      "barH": 60,
+      "barTop": 414.98,
+      "statusH": 19.5,
+      "statusText": "1 result"
+    },
+    "gapBelowBar": 68,
+    "gapBelowBarWithResults": 95.5
+  },
+  "privacy": {
+    "empty": {
+      "barH": 60,
+      "barTop": 541.56,
+      "barW": 720,
+      "statusPos": "static",
+      "statusH": 0,
+      "statusTop": 609.56,
+      "statusMarginTop": "8px",
+      "statusFontSize": "13px",
+      "statusColor": "rgb(80, 68, 68)"
+    },
+    "withResults": {
+      "barH": 60,
+      "barTop": 541.56,
+      "statusH": 19.5,
+      "statusText": "5 sections found"
+    },
+    "gapBelowBar": null,
+    "gapBelowBarWithResults": null
+  }
+}

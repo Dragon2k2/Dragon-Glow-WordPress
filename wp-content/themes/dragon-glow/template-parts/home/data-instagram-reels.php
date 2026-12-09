@@ -71,11 +71,9 @@ function dg_instagram_reels_get_product_by_name( string $product_name ): array {
 
 	$product = reset( $products );
 	$price    = wc_get_price_to_display( $product );
-	$currency = get_woocommerce_currency_symbol();
-
 	return array(
 		'product_name'  => $product->get_name(),
-		'product_price' => $currency . number_format( $price, 2 ),
+		'product_price' => dg_currency_format( (float) $price ),
 		'product_url'   => $product->get_permalink(),
 	);
 }

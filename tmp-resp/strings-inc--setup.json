@@ -1,0 +1,13 @@
+[
+ "Primary Navigation",
+ "Footer — Shop Links",
+ "Footer — Company Links",
+ "Footer — Help Links",
+ "Dragon Glow Theme:",
+ "To ensure WooCommerce My Account pages work correctly (orders, addresses, etc.), please go to Settings → Permalinks and click \"Save Changes\" to regenerate rewrite rules.",
+ "Your permalinks are currently set to \"Plain\". We recommend choosing \"Post name\" or \"Custom Structure\" for better SEO and WooCommerce compatibility.",
+ "Go to Permalinks Settings",
+ "Flush Rewrite Rules Now",
+ "You do not have permission to perform this action.",
+ "Rewrite rules have been flushed and W3 Total Cache purged. Please test your My Account pages now."
+]

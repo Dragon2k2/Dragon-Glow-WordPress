@@ -46,7 +46,7 @@
 
 	/* Định dạng giá giống hàm PHP `dg_gift_cards_format_price()` (number_format). */
 	function formatPrice(amount) {
-		return '$' + amount.toLocaleString('en-US');
+		return window.DGMoney.format(amount, true);
 	}
 
 	/* Ảnh thẻ theo mệnh giá — đọc data-card-{amount} trên container preview. */

@@ -139,14 +139,14 @@ function dg_ajax_update_cart(): void {
 	$total = ob_get_clean();
 	$lines = array();
 	foreach ( WC()->cart->get_cart() as $key => $line ) {
-		$lines[ $key ] = WC()->cart->get_product_subtotal( $line['data'], $line['quantity'] );
+		$lines[ $key ] = dg_cart_line_subtotal_html( $line['data'], (int) $line['quantity'] );
 	}
 	wp_send_json_success( array(
 		'quantity'      => WC()->cart->get_cart_item( $cart_item_key )['quantity'],
 		'summary_html'  => $summary,
 		'total_html'    => $total,
 		'line_totals'   => $lines,
-		'cart_count'    => WC()->cart->get_cart_contents_count(),
+		'cart_count'    => dg_get_cart_item_count(),
 	) );
 }
 add_action( 'wp_ajax_dg_ajax_update_cart', 'dg_ajax_update_cart' );
@@ -278,7 +278,7 @@ function dg_ajax_remove_cart_items(): void {
 		array(
 			'removed'    => $removed,
 			'requested'  => count( $requested_keys ),
-			'count'      => WC()->cart->get_cart_contents_count(),
+			'count'      => dg_get_cart_item_count(),
 			'cart_hash'  => WC()->cart->get_cart_hash(),
 			'fragments'  => apply_filters( 'woocommerce_add_to_cart_fragments', array() ),
 			'message'    => sprintf(
@@ -309,7 +309,7 @@ function dg_ajax_clear_cart(): void {
 		);
 	}
 
-	$previous_count = WC()->cart->get_cart_contents_count();
+	$previous_count = dg_get_cart_item_count();
 	if ( $previous_count <= 0 ) {
 		wp_send_json_success(
 			array(
@@ -428,7 +428,7 @@ function dg_ajax_apply_cart_selection(): void {
 		dg_clear_session_selection();
 		wp_send_json_success(
 			array(
-				'count'        => $cart->get_cart_contents_count(),
+				'count'        => dg_get_cart_item_count(),
 				'cart_hash'    => $cart->get_cart_hash(),
 				'fragments'    => apply_filters( 'woocommerce_add_to_cart_fragments', array() ),
 				'redirect'     => null,
@@ -448,7 +448,7 @@ function dg_ajax_apply_cart_selection(): void {
 		dg_clear_session_selection();
 		wp_send_json_success(
 			array(
-				'count'        => $cart->get_cart_contents_count(),
+				'count'        => dg_get_cart_item_count(),
 				'cart_hash'    => $cart->get_cart_hash(),
 				'fragments'    => apply_filters( 'woocommerce_add_to_cart_fragments', array() ),
 				'redirect'     => null,
@@ -503,7 +503,7 @@ function dg_ajax_apply_cart_selection(): void {
 	// Step 4 — uniform fragments payload (count does not change, but
 	// the contract stays simple for the client).
 	$payload = array(
-		'count'        => $cart->get_cart_contents_count(),
+		'count'        => dg_get_cart_item_count(),
 		'cart_hash'    => $cart->get_cart_hash(),
 		'fragments'    => apply_filters( 'woocommerce_add_to_cart_fragments', array() ),
 		'redirect'     => function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : home_url( '/checkout/' ),
@@ -552,7 +552,7 @@ function dg_ajax_clear_cart_selection(): void {
 
 	wp_send_json_success(
 		array(
-			'count'     => WC()->cart->get_cart_contents_count(),
+			'count'     => dg_get_cart_item_count(),
 			'cart_hash' => WC()->cart->get_cart_hash(),
 			'message'   => __( 'Showing every item in your bag.', 'dragon-glow' ),
 		)

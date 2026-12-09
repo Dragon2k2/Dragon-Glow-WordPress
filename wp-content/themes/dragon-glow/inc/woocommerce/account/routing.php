@@ -50,7 +50,8 @@ function dg_account_endpoint_url( string $endpoint ): string {
 	$base    = '';
 
 	if ( $page_id > 0 ) {
-		$base = (string) get_permalink( $page_id );
+		// Locale filters may add a query string; append endpoints to the path only.
+		$base = remove_query_arg( 'dg_lang', (string) get_permalink( $page_id ) );
 		// `get_permalink()` can return false/'' OR a "?page_id=N" string
 		// when WP permalinks aren't pretty (default permalinks) or when
 		// the post cache is stale. Only accept clean permalinks —

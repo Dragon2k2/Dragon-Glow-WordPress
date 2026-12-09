@@ -42,51 +42,51 @@ require_once locate_template( 'template-parts/accessibility-statement/data-acces
 					aria-expanded="false"
 					aria-controls="dg-a11y-toc-list"
 				>
-					<span class="dg-a11y-toc-btn-label" id="dg-a11y-toc-label">1. Our commitment</span>
+					<span class="dg-a11y-toc-btn-label" id="dg-a11y-toc-label">1. <?php esc_html_e( 'Our commitment', 'dragon-glow' ); ?></span>
 					<span class="material-symbols-outlined dg-accessibility-toc-icon" aria-hidden="true">expand_more</span>
 				</button>
 				<ul class="dg-a11y-toc-list dg-scrollbar--tablet" id="dg-a11y-toc-list" role="listbox" aria-labelledby="dg-a11y-toc-label" hidden>
-					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-1" role="option" aria-selected="true"><a class="dg-a11y-toc-link" href="#section-1">1. Our commitment</a></li>
-					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-2" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-2">2. Conformance status</a></li>
-					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-3" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-3">3. Measures we take</a></li>
-					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-4" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-4">4. Accessibility features of this site</a></li>
-					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-5" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-5">5. Known limitations</a></li>
-					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-6" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-6">6. Compatibility</a></li>
-					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-7" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-7">7. Technical specifications</a></li>
-					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-8" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-8">8. How we assess accessibility</a></li>
-					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-9" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-9">9. Feedback and contact</a></li>
-					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-10" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-10">10. Formal complaints</a></li>
+					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-1" role="option" aria-selected="true"><a class="dg-a11y-toc-link" href="#section-1">1. <?php esc_html_e( 'Our commitment', 'dragon-glow' ); ?></a></li>
+					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-2" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-2">2. <?php esc_html_e( 'Conformance status', 'dragon-glow' ); ?></a></li>
+					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-3" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-3">3. <?php esc_html_e( 'Measures we take', 'dragon-glow' ); ?></a></li>
+					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-4" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-4">4. <?php esc_html_e( 'Accessibility features of this site', 'dragon-glow' ); ?></a></li>
+					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-5" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-5">5. <?php esc_html_e( 'Known limitations', 'dragon-glow' ); ?></a></li>
+					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-6" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-6">6. <?php esc_html_e( 'Compatibility', 'dragon-glow' ); ?></a></li>
+					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-7" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-7">7. <?php esc_html_e( 'Technical specifications', 'dragon-glow' ); ?></a></li>
+					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-8" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-8">8. <?php esc_html_e( 'How we assess accessibility', 'dragon-glow' ); ?></a></li>
+					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-9" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-9">9. <?php esc_html_e( 'Feedback and contact', 'dragon-glow' ); ?></a></li>
+					<li class="dg-a11y-toc-item" id="dg-a11y-toc-opt-10" role="option" aria-selected="false"><a class="dg-a11y-toc-link" href="#section-10">10. <?php esc_html_e( 'Formal complaints', 'dragon-glow' ); ?></a></li>
 				</ul>
 				<noscript>
 					<ul class="dg-a11y-toc-noscript">
-						<li><a href="#section-1">1. Our commitment</a></li>
-						<li><a href="#section-2">2. Conformance status</a></li>
-						<li><a href="#section-3">3. Measures we take</a></li>
-						<li><a href="#section-4">4. Accessibility features of this site</a></li>
-						<li><a href="#section-5">5. Known limitations</a></li>
-						<li><a href="#section-6">6. Compatibility</a></li>
-						<li><a href="#section-7">7. Technical specifications</a></li>
-						<li><a href="#section-8">8. How we assess accessibility</a></li>
-						<li><a href="#section-9">9. Feedback and contact</a></li>
-						<li><a href="#section-10">10. Formal complaints</a></li>
+						<li><a href="#section-1">1. <?php esc_html_e( 'Our commitment', 'dragon-glow' ); ?></a></li>
+						<li><a href="#section-2">2. <?php esc_html_e( 'Conformance status', 'dragon-glow' ); ?></a></li>
+						<li><a href="#section-3">3. <?php esc_html_e( 'Measures we take', 'dragon-glow' ); ?></a></li>
+						<li><a href="#section-4">4. <?php esc_html_e( 'Accessibility features of this site', 'dragon-glow' ); ?></a></li>
+						<li><a href="#section-5">5. <?php esc_html_e( 'Known limitations', 'dragon-glow' ); ?></a></li>
+						<li><a href="#section-6">6. <?php esc_html_e( 'Compatibility', 'dragon-glow' ); ?></a></li>
+						<li><a href="#section-7">7. <?php esc_html_e( 'Technical specifications', 'dragon-glow' ); ?></a></li>
+						<li><a href="#section-8">8. <?php esc_html_e( 'How we assess accessibility', 'dragon-glow' ); ?></a></li>
+						<li><a href="#section-9">9. <?php esc_html_e( 'Feedback and contact', 'dragon-glow' ); ?></a></li>
+						<li><a href="#section-10">10. <?php esc_html_e( 'Formal complaints', 'dragon-glow' ); ?></a></li>
 					</ul>
 				</noscript>
 			</div>
 
 			<!-- Desktop: Sticky Sidebar Navigation -->
 			<aside class="dg-accessibility-sidebar">
-				<nav class="dg-accessibility-nav" aria-label="Accessibility Statement sections">
+				<nav class="dg-accessibility-nav" aria-label="<?php esc_attr_e( 'Accessibility Statement sections', 'dragon-glow' ); ?>">
 					<p class="dg-accessibility-nav-label"><?php esc_html_e( 'Table of Contents', 'dragon-glow' ); ?></p>
-					<a class="dg-accessibility-nav-link is-active" href="#section-1">1. Our commitment</a>
-					<a class="dg-accessibility-nav-link" href="#section-2">2. Conformance status</a>
-					<a class="dg-accessibility-nav-link" href="#section-3">3. Measures we take</a>
-					<a class="dg-accessibility-nav-link" href="#section-4">4. Accessibility features of this site</a>
-					<a class="dg-accessibility-nav-link" href="#section-5">5. Known limitations</a>
-					<a class="dg-accessibility-nav-link" href="#section-6">6. Compatibility</a>
-					<a class="dg-accessibility-nav-link" href="#section-7">7. Technical specifications</a>
-					<a class="dg-accessibility-nav-link" href="#section-8">8. How we assess accessibility</a>
-					<a class="dg-accessibility-nav-link" href="#section-9">9. Feedback and contact</a>
-					<a class="dg-accessibility-nav-link" href="#section-10">10. Formal complaints</a>
+					<a class="dg-accessibility-nav-link is-active" href="#section-1">1. <?php esc_html_e( 'Our commitment', 'dragon-glow' ); ?></a>
+					<a class="dg-accessibility-nav-link" href="#section-2">2. <?php esc_html_e( 'Conformance status', 'dragon-glow' ); ?></a>
+					<a class="dg-accessibility-nav-link" href="#section-3">3. <?php esc_html_e( 'Measures we take', 'dragon-glow' ); ?></a>
+					<a class="dg-accessibility-nav-link" href="#section-4">4. <?php esc_html_e( 'Accessibility features of this site', 'dragon-glow' ); ?></a>
+					<a class="dg-accessibility-nav-link" href="#section-5">5. <?php esc_html_e( 'Known limitations', 'dragon-glow' ); ?></a>
+					<a class="dg-accessibility-nav-link" href="#section-6">6. <?php esc_html_e( 'Compatibility', 'dragon-glow' ); ?></a>
+					<a class="dg-accessibility-nav-link" href="#section-7">7. <?php esc_html_e( 'Technical specifications', 'dragon-glow' ); ?></a>
+					<a class="dg-accessibility-nav-link" href="#section-8">8. <?php esc_html_e( 'How we assess accessibility', 'dragon-glow' ); ?></a>
+					<a class="dg-accessibility-nav-link" href="#section-9">9. <?php esc_html_e( 'Feedback and contact', 'dragon-glow' ); ?></a>
+					<a class="dg-accessibility-nav-link" href="#section-10">10. <?php esc_html_e( 'Formal complaints', 'dragon-glow' ); ?></a>
 				</nav>
 			</aside>
 

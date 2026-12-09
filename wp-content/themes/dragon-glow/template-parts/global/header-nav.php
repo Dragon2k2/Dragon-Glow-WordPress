@@ -37,7 +37,7 @@ $wishlist_url = get_permalink( get_page_by_path( 'wishlist' ) ) ?: home_url( '/w
 		</div>
 
 		<!-- Primary Nav Menu (hidden on mobile/tablet, shown on desktop) -->
-		<div class="hidden lg:flex gap-6">
+		<div class="dg-nav-primary hidden lg:flex gap-6">
 			<?php
 			if ( has_nav_menu( 'primary' ) ) {
 				wp_nav_menu( array(
@@ -77,25 +77,22 @@ $wishlist_url = get_permalink( get_page_by_path( 'wishlist' ) ) ?: home_url( '/w
 		<!-- Right side: Icons or Toggle Button -->
 		<?php if ( is_user_logged_in() ) : ?>
 		<div class="dg-nav-actions flex items-center gap-3">
-			<a href="<?php echo esc_url( dg_is_woocommerce_active() ? dg_account_endpoint_url( '' ) : wp_login_url() ); ?>"
-			   class="hidden lg:block p-2 cursor-pointer hover:bg-primary-container/20 rounded-full transition-all text-primary"
-			   aria-label="<?php esc_attr_e( 'Account', 'dragon-glow' ); ?>">
-				<span class="material-symbols-outlined">person</span>
+			<?php get_template_part( 'template-parts/global/language-switcher' ); ?>
+			<a href="<?php echo esc_url( dg_get_cart_url() ); ?>"
+			   class="dg-nav-actions__link"
+			   aria-label="<?php esc_attr_e( 'Cart', 'dragon-glow' ); ?>">
+				<span class="material-symbols-outlined">shopping_bag</span>
+				<?php echo dg_render_cart_count_badge( $cart_count ); ?>
 			</a>
 
 			<a href="<?php echo esc_url( $wishlist_url ); ?>"
-			   class="hidden lg:block p-2 cursor-pointer hover:bg-primary-container/20 rounded-full transition-all text-primary relative"
+			   class="dg-nav-actions__link"
 			   aria-label="<?php esc_attr_e( 'Wishlist', 'dragon-glow' ); ?>">
 				<span class="material-symbols-outlined">favorite</span>
 				<?php echo dg_render_wishlist_count_badge( $wishlist_count ); ?>
 			</a>
 
-			<a href="<?php echo esc_url( dg_get_cart_url() ); ?>"
-			   class="hidden lg:block relative p-2 cursor-pointer hover:bg-primary-container/20 rounded-full transition-all text-primary"
-			   aria-label="<?php esc_attr_e( 'Cart', 'dragon-glow' ); ?>">
-				<span class="material-symbols-outlined">shopping_bag</span>
-				<?php echo dg_render_cart_count_badge( $cart_count ); ?>
-			</a>
+			<?php get_template_part( 'template-parts/global/account-menu' ); ?>
 
 			<?php
 			/* Combined counter badge on the mobile/tablet menu toggle.
@@ -147,6 +144,7 @@ $wishlist_url = get_permalink( get_page_by_path( 'wishlist' ) ) ?: home_url( '/w
 		<?php else : ?>
 		<!-- Auth Buttons: Log In / Sign Up (visible on all breakpoints when logged out) -->
 		<div class="dg-nav-auth-group">
+			<?php get_template_part( 'template-parts/global/language-switcher' ); ?>
 			<a href="<?php echo esc_url( dg_auth_gate_url_with_return() ); ?>"
 			   class="dg-nav-auth-btn dg-nav-auth-btn--login">
 				<?php esc_html_e( 'Log in', 'dragon-glow' ); ?>
@@ -193,6 +191,12 @@ $wishlist_url = get_permalink( get_page_by_path( 'wishlist' ) ) ?: home_url( '/w
 		'item_spacing'   => 'discard',
 	) );
 	?>
+
+	<?php if ( is_user_logged_in() ) : ?>
+	<div class="dg-mobile-menu__language">
+		<?php get_template_part( 'template-parts/global/language-switcher' ); ?>
+	</div>
+	<?php endif; ?>
 
 	<!-- Sign Out Button — Logged-In Users Only -->
 	<?php if ( is_user_logged_in() ) : ?>

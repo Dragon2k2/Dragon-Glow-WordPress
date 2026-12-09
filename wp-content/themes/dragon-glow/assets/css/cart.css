@@ -5,6 +5,11 @@
    Shared WooCommerce styles come from woocommerce.css.
    ============================================================ */
 
+/* Pending tax/shipping quotes share a readable, warm brand tone. */
+.dg-cart-summary__estimate {
+    color: var(--cart-summary-estimate-color);
+}
+
 /* Checkout feedback uses compositor-friendly rotation, independent of CDN utilities. */
 .dg-cart-checkout__spinner {
     font-size: var(--cart-checkout-spinner-size);
