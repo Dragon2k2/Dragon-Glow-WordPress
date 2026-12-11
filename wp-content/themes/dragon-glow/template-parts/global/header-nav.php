@@ -78,18 +78,18 @@ $wishlist_url = get_permalink( get_page_by_path( 'wishlist' ) ) ?: home_url( '/w
 		<?php if ( is_user_logged_in() ) : ?>
 		<div class="dg-nav-actions flex items-center gap-3">
 			<?php get_template_part( 'template-parts/global/language-switcher' ); ?>
-			<a href="<?php echo esc_url( dg_get_cart_url() ); ?>"
-			   class="dg-nav-actions__link"
-			   aria-label="<?php esc_attr_e( 'Cart', 'dragon-glow' ); ?>">
-				<span class="material-symbols-outlined">shopping_bag</span>
-				<?php echo dg_render_cart_count_badge( $cart_count ); ?>
-			</a>
-
 			<a href="<?php echo esc_url( $wishlist_url ); ?>"
 			   class="dg-nav-actions__link"
 			   aria-label="<?php esc_attr_e( 'Wishlist', 'dragon-glow' ); ?>">
 				<span class="material-symbols-outlined">favorite</span>
 				<?php echo dg_render_wishlist_count_badge( $wishlist_count ); ?>
+			</a>
+
+			<a href="<?php echo esc_url( dg_get_cart_url() ); ?>"
+			   class="dg-nav-actions__link"
+			   aria-label="<?php esc_attr_e( 'Cart', 'dragon-glow' ); ?>">
+				<span class="material-symbols-outlined">shopping_bag</span>
+				<?php echo dg_render_cart_count_badge( $cart_count ); ?>
 			</a>
 
 			<?php get_template_part( 'template-parts/global/account-menu' ); ?>

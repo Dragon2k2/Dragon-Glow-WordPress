@@ -740,6 +740,77 @@
 }
 
 /* =========================================
+   4b-1. LOGGED-OUT HEADER — MOBILE ONLY (< 640px): compact row
+   Measured on the live site at 320px: brand name + language trigger + Log in
+   + Sign up need 11px more than the container has, so the row overflowed and
+   the groups sat flush against each other (brand→auth gap = 0px) while the
+   brand name clipped to "Dragon…". At 360px the same row had exactly 0px of
+   slack. The fix is type and control sizing, not spacing alone: every element
+   gets smaller so the 8px gutter survives even on the narrowest phone, and
+   the language trigger — whose width is a fixed token — shrinks with it.
+   Tablet (≥ 640px) and desktop keep the sizes declared above untouched.
+   Only the logged-out header is affected; `.dg-nav-auth-group` exists there
+   alone, so the logged-in grid layout never sees these rules.
+   ========================================= */
+
+@media (max-width: 639.98px) {
+	/* Keep a guaranteed gutter between brand and auth group instead of
+	   relying on space-between, which collapses to 0 when the row is full. */
+	.header-nav:not(.header-nav--logged-in) .dg-nav-container {
+		column-gap: var(--nav-compact-column-gap);
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-name {
+		font-size: var(--nav-compact-brand-name-size);
+		letter-spacing: -0.005em;
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-nav-auth-group {
+		gap: var(--nav-compact-auth-gap);
+		flex-wrap: nowrap;
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-nav-auth-btn {
+		padding: var(--nav-compact-btn-padding);
+		font-size: var(--nav-compact-btn-size);
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-language-switch {
+		width: var(--nav-compact-language-width);
+		gap: var(--nav-compact-language-gap);
+		font-size: var(--nav-compact-language-size);
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-language-switch__flag {
+		width: var(--nav-compact-language-flag-width);
+		height: var(--nav-compact-language-flag-height);
+	}
+}
+
+/* Narrowest phones (≤ 359.98px): one more step down. The German labels
+   ("Anmelden" / "Registrieren") are markedly wider than "Log in" / "Sign up",
+   so the English-tuned sizes above still overflow there. */
+@media (max-width: 359.98px) {
+	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-name {
+		font-size: var(--nav-compact-brand-name-size-narrow);
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-nav-auth-btn {
+		padding: var(--nav-compact-btn-padding-narrow);
+		font-size: var(--nav-compact-btn-size-narrow);
+		letter-spacing: -0.01em;
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-language-switch {
+		width: var(--nav-compact-language-width-narrow);
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-group {
+		gap: var(--nav-logo-brand-gap-narrow);
+	}
+}
+
+/* =========================================
    4c. LOGGED-IN HEADER (mobile + tablet) — centered brand name
    Below 1024px, logged-in users see: logo | brand name | menu toggle.
    An auto / minmax(0, 1fr) / auto grid lets the brand shrink safely
@@ -1133,11 +1204,31 @@
 	}
 }
 
+/* =========================================
+   7a. AUTH ROW — one control height (logged-out header only)
+   The logged-out row pairs a language trigger with two auth pills. The
+   trigger inherited `height: var(--nav-action-size)` (2.75rem / 44px) from
+   the desktop icon-button square, while the pills measured 39px from their
+   padding, so the row read as misaligned at every breakpoint.
+   These rules pin both to `--nav-auth-control-height`. Scoped to the
+   logged-out header (`.dg-nav-auth-group` only exists there) so the
+   logged-in action row — language trigger beside the 44px cart and wishlist
+   icon buttons — keeps its own square geometry.
+   ========================================= */
+
+.header-nav:not(.header-nav--logged-in) .dg-language-switch {
+	box-sizing: border-box;
+	height: var(--nav-auth-control-height);
+}
+
 /* Base button styles */
 .dg-nav-auth-btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	/* Safety net for the compact tiers: a smaller font must never shrink the
+	   tap target below the shared row height. */
+	min-height: var(--nav-auth-control-height);
 	padding: var(--nav-auth-btn-padding);
 	border: 1px solid transparent;
 	border-radius: var(--nav-auth-btn-radius);
