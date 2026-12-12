@@ -1,0 +1,2987 @@
+﻿<!DOCTYPE html>
+<html class="dg-js">
+<head>
+<meta charset="utf-8">
+<title>drawer contact</title>
+<style>
+  body { margin: 0; background: #f7f4ee; font-family: system-ui, sans-serif; }
+  /* Stand-in for the drawer shell so the list renders where it really does. */
+  .dg-mobile-menu { width: 375px; background: #fff; }
+:root {
+  --primary-900: #241a00;
+  --primary-800: #554300;
+  --primary-rgb: 115, 92, 0;
+  --gold-dark: #735c00;
+  --gold-dark-rgb: 115, 92, 0;
+  --gold-200: #ffe182;
+  --gold-400: #d4af37;
+  --gold-400-rgb: 212, 175, 55;
+  --gold-500: #c9a24b;
+  --gold-600: #a67c1e;
+  --gold-700: #8c6d23;
+  --gold-800: #715509;
+  --gold-900: #5b4300;
+  --gold-rgb: 201, 162, 75;
+  --gold-fixed: #ffe088;
+  --champagne-100: #f3ead5;
+  --champagne-300: #dfc997;
+  --warm-reddish-brown: #a9371e;
+  --warm-coral: #fd7455;
+  --warm-gold: #d4af37;
+  --gold-bright: #f1ca50;
+  --secondary-700: #5c5d6e;
+  --secondary-600: #6f5f59;
+  --neutral-0: #ffffff;
+  --neutral-50: #fbf9f5;
+  --neutral-100: #f7f4ee;
+  --neutral-200: #efeeea;
+  --neutral-300: #eae8e4;
+  --neutral-400: #d4c2c2;
+  --neutral-500: #827473;
+  --neutral-550: #77696a;
+  --neutral-600: #504444;
+  --neutral-700: #1b1c1a;
+  --neutral-800: #1e1b17;
+  --neutral-900: #313030;
+  --neutral-warm-50: #fcf9f8;
+  --neutral-warm-100: #faf9f6;
+  --error-500: #ba1a1a;
+  --error-700: #93000a;
+  --error-rgb: 186, 26, 26;
+  --success-500: #3b7a38;
+  --warning-500: #ffc107;
+  --heritage-ivory-0: #fffdf9;
+  --heritage-ivory-100: #faf7f0;
+  --heritage-ivory-150: #faf5e8;
+  --heritage-ivory-200: #f5eee0;
+  --heritage-brown-300: #9f917b;
+  --heritage-brown-500: #665b47;
+  --heritage-brown-600: #4a3c23;
+  --heritage-brown-700: #251a00;
+  --color-primary: var(--gold-dark);
+  --color-primary-dark: var(--primary-800);
+  --color-on-primary: var(--neutral-0);
+  --color-on-primary-container: var(--primary-800);
+  --color-accent: var(--gold-400);
+  --color-accent-alt: var(--gold-500);
+  --color-background: var(--neutral-50);
+  --color-background-warm: var(--neutral-warm-50);
+  --color-surface: var(--neutral-50);
+  --color-surface-container: var(--neutral-200);
+  --color-surface-container-low: var(--neutral-100);
+  --color-surface-container-high: var(--neutral-300);
+  --color-on-background: var(--neutral-700);
+  --color-on-surface: var(--neutral-700);
+  --color-on-surface-variant: var(--neutral-600);
+  --home-page-bg: var(--neutral-100);
+  --color-outline: var(--neutral-500);
+  --color-outline-variant: var(--neutral-400);
+  --color-error: var(--error-500);
+  --color-on-error: var(--neutral-0);
+  --color-success: var(--success-500);
+  --font-price: 'Bodoni Moda', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --color-secondary: var(--secondary-700);
+  --color-on-secondary: var(--neutral-0);
+  --color-secondary-container: #f0dbd3;
+  --color-on-secondary-container: var(--secondary-600);
+  --color-primary-container: #f4c2c2;
+  --color-tertiary: var(--gold-dark);
+  --color-on-tertiary: var(--neutral-0);
+  --color-tertiary-container: #f1ca50;
+  --color-on-tertiary-container: var(--gold-800);
+  --color-checkout-icon: var(--warning-500);
+  --color-gold: var(--gold-400);
+  --btn-gold-gradient-start: var(--gold-400);
+  --btn-gold-gradient-end: var(--gold-600);
+  --btn-gold-gradient: linear-gradient(135deg, var(--btn-gold-gradient-start) 0%, var(--btn-gold-gradient-end) 100%);
+  --btn-gold-text: var(--primary-900);
+  --billing-save-bg: var(--btn-gold-gradient);
+  --billing-save-text: var(--btn-gold-text);
+  --billing-save-focus: var(--gold-600);
+  --billing-save-success: var(--success-500);
+  --billing-save-error: var(--error-500);
+  --billing-save-gap: 0.75rem;
+  --billing-save-margin: 1.5rem;
+  --billing-save-height: 2.75rem;
+  --billing-save-padding: 0.75rem 1.5rem;
+  --billing-save-radius: 0.875rem;
+  --billing-save-font-size: 0.8125rem;
+  --billing-save-icon-size: 1.125rem;
+  --billing-save-tracking: 0.08em;
+  --billing-save-focus-width: 2px;
+  --billing-save-focus-offset: 3px;
+  --billing-save-duration: 0.2s;
+  --cart-empty-shop-text: var(--btn-gold-text);
+  --cart-empty-shop-text-hover-brightness: 1.2;
+  --cta-gold-bg: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+  --cta-gold-bg-hover: linear-gradient(135deg, var(--gold-bright), var(--gold-400));
+  --cta-gold-ink: var(--neutral-0);
+  --cta-gold-border: rgba(var(--gold-dark-rgb), 0.28);
+  --cta-gold-shadow: 0 10px 24px -10px rgba(var(--gold-dark-rgb), 0.45);
+  --cta-gold-shadow-hover: 0 16px 32px -12px rgba(var(--gold-dark-rgb), 0.55);
+  --cta-gold-arrow-gap: 0.5rem;
+  --cta-gold-radius: 9999px;
+  --cta-gold-tracking: 0.12em;
+  --hero-gradient: linear-gradient(to right, var(--warm-reddish-brown), var(--warm-coral), var(--warm-gold));
+  --hero-gradient-underline: var(--warm-coral);
+  --hero-sheen-color: rgba(255, 255, 255, 0.85);
+  --hero-sheen-gradient: linear-gradient(105deg, transparent 38%, var(--hero-sheen-color) 50%, transparent 62%);
+  --hero-sheen-size: 300% 100%;
+  --hero-sheen-duration: 0.8s;
+  --hero-sheen-easing: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  --cta-primary-gradient: linear-gradient(to right, var(--warm-coral), var(--warm-reddish-brown), var(--gold-dark));
+  --cta-primary-text: var(--neutral-0);
+  --hero-section-bg: var(--color-surface-container-low);
+  --trust-badges-bg: var(--color-surface-container-low);
+  --trust-badges-padding-y: 3rem;
+  --trust-badges-gap: 2rem;
+  --trust-badges-gutter: clamp(1.25rem, 4vw, 4rem);
+  --trust-badges-padding-y-mobile: 1rem;
+  --trust-badges-row-gap-mobile: 1.25rem;
+  --trust-badges-col-gap-mobile: 0.625rem;
+  --trust-badges-item-gap-mobile: 0.5rem;
+  --trust-badges-icon-size-mobile: 1.125rem;
+  --trust-badges-title-size-mobile: clamp(0.6875rem, 3.2vw, 0.75rem);
+  --trust-badges-desc-size-mobile: clamp(0.5625rem, 2.7vw, 0.625rem);
+  --trust-badges-text-leading-mobile: 1.3;
+  --trust-badges-padding-y-tablet: 1rem;
+  --trust-badges-col-gap-tablet: 1rem;
+  --trust-badges-item-gap-tablet: 0.625rem;
+  --trust-badges-icon-size-tablet: 1.5rem;
+  --trust-badges-title-size-tablet: clamp(0.8125rem, 1.75vw, 1rem);
+  --trust-badges-desc-size-tablet: clamp(0.6875rem, 1.42vw, 0.875rem);
+  --trust-badges-text-leading-tablet: 1.4;
+  --hero-sticker-de-font-size: 0.625rem;
+  --hero-sticker-de-font-size-narrow: 0.4375rem;
+  --hero-sticker-de-font-size-mobile: clamp(0.375rem, calc(2.857vw - 0.1964rem), 0.5rem);
+  --hero-sticker-1-bg: rgba(255, 255, 255, 0.9);
+  --hero-sticker-1-dot-bg: #fd7455;
+  --hero-sticker-1-text: #a9371e;
+  --hero-sticker-1-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+  --hero-sticker-2-bg: #a9371e;
+  --hero-sticker-2-text: #ffffff;
+  --hero-sticker-2-icon: #ffffff;
+  --hero-sticker-2-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  --badge-vibrant-from: #fd7455;
+  --badge-vibrant-to: #d4af37;
+  --star-color: #f1ca50;
+  --star-size: 16px;
+  --star-gap: 0.125rem;
+  --badge-vibrant-gradient: linear-gradient(135deg, var(--badge-vibrant-from) 0%, var(--badge-vibrant-to) 100%);
+  --badge-vibrant-shadow: 0 4px 12px rgba(253, 116, 85, 0.2);
+  --badge-icon-color: #ffffff;
+  --info-card-price-text: #a9371e;
+  --info-card-restock-text: #8c4d39;
+  --info-card-padding: 0.625rem;
+  --info-card-gap: 0.5rem;
+  --info-card-icon-size: 40px;
+  --info-card-title-font-size: 15px;
+  --info-card-title-line-height: 1.25;
+  --info-card-desc-font-size: 13px;
+  --info-card-desc-line-height: 1.25;
+  --orb-gradient-from: #ffe088;
+  --orb-gradient-to: #fd7455;
+  --orb-gradient: linear-gradient(to bottom right, var(--orb-gradient-from) 0%, var(--orb-gradient-to) 100%);
+  --orb-text-color: #ffffff;
+  --orb-de-font-size: 0.625rem;
+  --orb-de-font-size-laptop: 0.53125rem;
+  --orb-de-font-size-mobile: 0.5rem;
+  --orb-de-letter-spacing: 0em;
+  --orb-position-bottom: -1.5rem;
+  --orb-position-right: -4.375rem;
+  --emoji-accent-size: 72px;
+  --hero-frame-height-laptop: 40.625rem;
+  --hero-visual-inset-laptop: 3rem;
+  --hero-orb-size-laptop: 5rem;
+  --hero-orb-font-size-laptop: 0.625rem;
+  --hero-title-size-compact: clamp(2rem, 8vw, 3.75rem);
+  --hero-title-line-height-compact: 1.1;
+  --hero-emoji-size-compact: 0.85em;
+  --hero-padding-bottom-compact: 2.5rem;
+  --hero-desc-size-mobile: 1rem;
+  --hero-cta-min-height: 2.75rem;
+  --hero-badge-radius-mobile: 1.25rem;
+  --hero-badge-sep-offset: -2px;
+  --hero-badge-sep-offset-mobile: -1px;
+  --hero-badge-font-size-mobile: 0.5rem;
+  --hero-badge-gap-mobile: 0.25rem;
+  --hero-badge-padding-mobile: 0.375rem 0.625rem;
+  --hero-stack-gap-mobile: 1.5rem;
+  --hero-frame-bottom-gap-mobile: 0.5rem;
+  --hero-stats-de-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.85fr);
+  --hero-stats-de-gap: 1rem;
+  --hero-stats-de-gap-narrow: 0.625rem;
+  --story-commitment-padding-inline-de-tablet: 1rem;
+  --home-view-all-padding-inline-de-mobile: 1.25rem;
+  --hero-stat-value-size-de: 1.3125rem;
+  --hero-stat-label-size-de: 0.875rem;
+  --hero-stat-label-size-de-narrow: 0.6875rem;
+  --hero-stats-gap-mobile: 0.625rem;
+  --hero-stat-value-size-mobile: 1.125rem;
+  --hero-stat-value-line-height-mobile: 1.2;
+  --hero-stat-label-size-mobile: clamp(0.625rem, 0.125rem + 2.5vw, 0.6875rem);
+  --hero-stat-label-line-height-mobile: 1.35;
+  --hero-stat-caption-size-mobile: 0.625rem;
+  --hero-stat-caption-letter-spacing-mobile: 0.02em;
+  --hero-stat-star-size-mobile: 0.8125rem;
+  --hero-sticker-font-size-mobile: 0.5rem;
+  --hero-sticker-line-height-mobile: 1;
+  --hero-sticker-padding-mobile: 0.25rem 0.5rem;
+  --hero-sticker-inset-mobile: 0.75rem;
+  --hero-sticker-1-top-mobile: 0.75rem;
+  --hero-sticker-2-top-mobile: 1rem;
+  --hero-card-inset-mobile: 0.75rem;
+  --hero-sticker-rotate-mobile: 6deg;
+  --hero-sticker-gap-mobile: 0.25rem;
+  --hero-sticker-icon-size-mobile: 0.625rem;
+  --hero-sticker-dot-size-mobile: 0.25rem;
+  --hero-sticker-letter-spacing-mobile: 0.04em;
+  --hero-info-padding-mobile: 0.5rem 0.625rem;
+  --hero-info-gap-mobile: 0.5rem;
+  --hero-info-icon-size-mobile: 1.75rem;
+  --hero-info-icon-glyph-mobile: 0.875rem;
+  --hero-info-text-line-height-mobile: 1.25;
+  --hero-info-price-size-mobile: 0.875rem;
+  --hero-info-restock-size-mobile: 0.5rem;
+  --hero-visual-max-width-mobile: 520px;
+  --hero-frame-margin-top-mobile: 0.5rem;
+  --hero-orb-size-mobile: 4.5rem;
+  --hero-orb-top-mobile: 42%;
+  --hero-orb-right-mobile: -0.5rem;
+  --hero-orb-padding-mobile: 0.25rem;
+  --hero-orb-font-size-mobile: 0.5625rem;
+  --hero-orb-letter-spacing-mobile: 0.05em;
+  --hero-info-title-size-mobile: 0.8125rem;
+  --hero-info-desc-size-mobile: 0.6875rem;
+  --hero-visual-max-width-tablet: 520px;
+  --hero-orb-right-tablet: -5.3125rem;
+  --hero-stack-gap-tablet: 1.5rem;
+  --hero-frame-bottom-gap-tablet: 0.5rem;
+  --instagram-button-bg-default: rgba(255, 255, 255, 0.9);
+  --instagram-button-bg-hover: rgba(255, 255, 255, 1);
+  --instagram-button-backdrop-blur: 12px;
+  --instagram-button-padding-y: 0.75rem;
+  --instagram-button-padding-x: 1rem;
+  --instagram-button-radius: 1rem;
+  --instagram-button-text-primary: rgb(28, 27, 27);
+  --instagram-button-text-secondary: rgb(169, 55, 30);
+  --instagram-button-text-transform: uppercase;
+  --instagram-button-letter-spacing: 0.125em;
+  --instagram-button-font-weight-name: 700;
+  --instagram-button-font-weight-price: 700;
+  --instagram-button-font-size: 0.6875rem;
+  --instagram-button-shadow-default: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --instagram-button-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --instagram-button-shadow-active: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --instagram-button-motion-duration: 0.15s;
+  --instagram-button-motion-easing: ease-in-out;
+  --instagram-button-hover-lift: 0;
+  --instagram-button-padding-x-compact: 0.625rem;
+  --instagram-button-gap-compact: 0.375rem;
+  --instagram-button-letter-spacing-compact: 0.05em;
+  --instagram-reel-overlay-gap: 1.5rem;
+  --instagram-reel-quote-font-family: "Playfair Display", Georgia, serif;
+  --instagram-reel-quote-font-size: 1rem;
+  --instagram-reel-quote-line-height: 1.5;
+  --instagram-reel-quote-font-weight: 400;
+  --instagram-reel-quote-color: rgb(255, 255, 255);
+  --instagram-reel-quote-margin-top: 0.25rem;
+  --instagram-reel-audio-label-display: flex;
+  --instagram-reel-audio-label-align: center;
+  --instagram-reel-audio-label-gap: 0.25rem;
+  --instagram-reel-audio-label-whitespace: nowrap;
+  --instagram-reel-audio-label-font-family: "Montserrat", sans-serif;
+  --instagram-reel-audio-label-font-size: 0.625rem;
+  --instagram-reel-audio-label-color: rgba(255, 255, 255, 0.8);
+  --instagram-reel-audio-icon-size: 0.6875rem;
+  --home-story-eyebrow-color: var(--gold-bright);
+  --home-story-icon-bg: rgba(var(--gold-400-rgb), 0.3);
+  --home-story-icon-color: var(--gold-dark);
+  --home-testimonial-star-size: 0.875rem;
+  --home-testimonial-star-gap: 0.25rem;
+  --instagram-section-padding-top: 3.375rem;
+  --instagram-header-text-color: rgb(169, 55, 30);
+  --instagram-header-headline-color: var(--gold-dark);
+  --instagram-header-eyebrow-color: var(--gold-bright);
+  --instagram-header-eyebrow-font-size: 0.75rem;
+  --instagram-header-eyebrow-font-weight: 600;
+  --instagram-header-eyebrow-letter-spacing: 0.2em;
+  --instagram-header-description-size-laptop: 0.875rem;
+  --instagram-header-cta-size-laptop: 0.5625rem;
+  --instagram-header-cta-font-size: 0.625rem;
+  --instagram-header-cta-font-weight: 600;
+  --instagram-header-cta-letter-spacing: 0.125em;
+  --instagram-header-cta-hover-opacity: 0.8;
+  --instagram-header-cta-transition: opacity 0.2s ease-in-out;
+  --instagram-header-cta-icon-primary-size: 0.9375rem;
+  --instagram-header-cta-icon-secondary-size: 1rem;
+  --hero-image-hover-scale: 1.05;
+  --hero-image-hover-shadow-color: rgba(var(--gold-rgb), 0.15);
+  --hero-image-overlay-tint: rgba(var(--warm-coral), 0.08);
+  --filter-glass-bg: linear-gradient(135deg, 
+                        rgba(var(--gold-rgb), 0.05) 0%, 
+                        rgba(253, 252, 249, 0.95) 100%);
+  --filter-glass-border: rgba(var(--gold-rgb), 0.2);
+  --filter-card-bg: rgba(255, 255, 255, 0.6);
+  --filter-card-bg-hover: rgba(255, 255, 255, 0.75);
+  --filter-card-border: rgba(var(--gold-rgb), 0.2);
+  --filter-card-border-hover: rgba(var(--gold-rgb), 0.3);
+  --filter-card-shadow-hover: 0 4px 12px rgba(var(--gold-rgb), 0.08);
+  --filter-item-bg: rgba(255, 255, 255, 0.5);
+  --filter-item-bg-hover: rgba(255, 255, 255, 0.9);
+  --filter-item-bg-active: rgba(var(--gold-rgb), 0.1);
+  --filter-item-bg-active-hover: rgba(var(--gold-rgb), 0.15);
+  --filter-item-border: transparent;
+  --filter-item-border-hover: rgba(var(--gold-rgb), 0.2);
+  --filter-item-text-active: var(--color-accent);
+  --filter-item-count-active: var(--color-accent);
+  --filter-item-font-weight-active: 600;
+  --filter-item-gap-mobile: 4px;
+  --filter-item-padding-mobile: 7px 10px;
+  --filter-item-radius-mobile: 6px;
+  --filter-item-font-size-mobile: 13px;
+  --filter-item-count-font-size-mobile: 10px;
+  --filter-item-count-gap-mobile: 6px;
+  --filter-checkbox-bg: rgba(var(--gold-rgb), 0.05);
+  --filter-checkbox-checked-bg: rgba(var(--gold-rgb), 0.15);
+  --filter-checkbox-focus: rgba(var(--gold-rgb), 0.5);
+  --filter-slider-track-bg: rgba(var(--gold-rgb), 0.15);
+  --filter-slider-thumb-gradient: linear-gradient(135deg, var(--gold-500) 0%, var(--gold-600) 100%);
+  --filter-slider-thumb-shadow: 0 2px 8px rgba(var(--gold-rgb), 0.3);
+  --filter-slider-thumb-shadow-hover: 0 4px 12px rgba(var(--gold-rgb), 0.4);
+  --filter-btn-bg: linear-gradient(135deg, var(--gold-500) 0%, var(--gold-600) 100%);
+  --filter-btn-border: rgba(var(--gold-rgb), 0.3);
+  --filter-btn-padding-mobile: 12px 4px;
+  --filter-btn-font-size-mobile: 11px;
+  --filter-btn-letter-spacing-mobile: 0.04em;
+  --filter-divider: rgba(var(--gold-rgb), 0.15);
+  --filter-clear-border: rgba(var(--gold-rgb), 0.2);
+  --filter-clear-bg-hover: rgba(var(--gold-rgb), 0.08);
+  --filter-clear-border-hover: rgba(var(--gold-rgb), 0.3);
+  --filter-clear-active-shadow: 0 4px 12px rgba(var(--gold-rgb), 0.2);
+  --filter-clear-active-shadow-hover: 0 6px 16px rgba(var(--gold-rgb), 0.3);
+  --sus-cta-loading-gap: 0.5rem;
+  --mobile-nav-primary-icon: var(--color-accent-alt);
+  --mobile-nav-primary-text: var(--color-on-surface);
+  --mobile-nav-primary-text-hover: var(--color-primary);
+  --mobile-nav-primary-bg-hover: linear-gradient(90deg, 
+                                    rgba(var(--gold-rgb), 0.06) 0%, 
+                                    rgba(var(--gold-rgb), 0.12) 100%);
+  --mobile-nav-primary-font-weight: 500;
+  --mobile-nav-secondary-icon: var(--color-primary);
+  --mobile-nav-secondary-text: var(--color-on-surface-variant);
+  --mobile-nav-secondary-text-hover: var(--color-primary);
+  --mobile-nav-secondary-bg-hover: rgba(var(--gold-rgb), 0.08);
+  --mobile-nav-secondary-border-hover: rgba(var(--gold-rgb), 0.15);
+  --mobile-nav-secondary-font-weight: 400;
+  --mobile-nav-active-bg: linear-gradient(90deg, 
+                            rgba(var(--gold-rgb), 0.12) 0%, 
+                            rgba(var(--gold-rgb), 0.18) 100%);
+  --mobile-nav-active-text: var(--color-primary);
+  --mobile-nav-active-icon: var(--gold-600);
+  --mobile-nav-active-font-weight: 600;
+  --mobile-nav-active-border: rgba(var(--gold-rgb), 0.55);
+  --mobile-nav-divider: rgba(var(--gold-rgb), 0.35);
+  --mobile-nav-focus-ring: var(--color-primary);
+  --mobile-nav-focus-ring-offset: 2px;
+  --auth-bg: var(--neutral-100);
+  --auth-panel-bg: var(--heritage-ivory-0);
+  --auth-panel-border: rgba(217, 196, 150, 0.8);
+  --auth-showcase-gradient: linear-gradient(180deg, 
+                              #faf6ef 0%, 
+                              var(--heritage-ivory-200) 55%, 
+                              rgba(239, 229, 208, 0.6) 100%);
+  --recovery-icon-size: 2.5rem;
+  --recovery-gap: 1.5rem;
+  --recovery-hint-size: 0.8125rem;
+  --recovery-hint-gap: 0.625rem;
+  --recovery-back-font-size: 1rem;
+  --recovery-back-min-height: 2.75rem;
+  --recovery-back-padding-inline: 1rem;
+  --recovery-back-gap: 0.5rem;
+  --recovery-back-padding-block: 0.625rem;
+  --recovery-back-radius: 999px;
+  --recovery-back-bg: var(--heritage-ivory-100);
+  --recovery-back-bg-hover: var(--heritage-ivory-200);
+  --recovery-back-border: var(--auth-panel-border);
+  --recovery-back-border-hover: var(--gold-600);
+  --recovery-back-text: var(--gold-800);
+  --recovery-back-text-hover: var(--gold-900);
+  --recovery-back-font-family: 'Plus Jakarta Sans', sans-serif;
+  --recovery-back-label-size: 0.8125rem;
+  --recovery-back-icon-size: 1.125rem;
+  --recovery-back-line-height: 1.5;
+  --recovery-back-transition: 180ms;
+  --recovery-sent-content-width: 28rem;
+  --recovery-sent-actions-gap: 0.5rem;
+  --recovery-action-width: 22rem;
+  --recovery-action-radius: 0.75rem;
+  --recovery-action-border-width: 1px;
+  --recovery-action-bg: var(--heritage-ivory-0);
+  --recovery-action-bg-hover: var(--heritage-ivory-200);
+  --recovery-action-border: var(--auth-panel-border);
+  --recovery-action-text: var(--gold-800);
+  --recovery-action-focus: var(--gold-700);
+  --recovery-action-focus-width: 2px;
+  --recovery-action-focus-offset: 3px;
+  --recovery-sent-body-size: 0.875rem;
+  --auth-heading: var(--heritage-brown-700);
+  --auth-eyebrow: var(--gold-800);
+  --auth-body: var(--heritage-brown-500);
+  --auth-label: var(--heritage-brown-600);
+  --auth-divider: var(--gold-400);
+  --auth-input-bg: var(--heritage-ivory-100);
+  --auth-input-bg-focus: var(--heritage-ivory-0);
+  --auth-input-border: #d9caaf;
+  --auth-input-border-focus: var(--gold-600);
+  --auth-input-shadow-focus: 0 0 0 3px rgba(166, 124, 30, 0.15);
+  --auth-input-placeholder: var(--heritage-brown-300);
+  --auth-icon-muted: #a8987d;
+  --auth-btn-border: #856312;
+  --auth-btn-text: #fffdf6;
+  --auth-btn-shadow: 0 4px 16px rgba(181, 140, 40, 0.28);
+  --auth-btn-shadow-hover: 0 6px 22px rgba(181, 140, 40, 0.4);
+  --auth-viewport-frame-outer: rgba(212, 175, 55, 0.4);
+  --auth-viewport-frame-inner: rgba(197, 155, 39, 0.2);
+  --auth-corner-flourish: rgba(197, 155, 39, 0.6);
+  --auth-checkbox-size: 18px;
+  --auth-checkbox-bg: var(--heritage-ivory-0);
+  --auth-checkbox-bg-hover: rgba(232, 212, 168, 0.15);
+  --auth-checkbox-bg-checked: rgba(166, 124, 30, 0.12);
+  --auth-checkbox-bg-checked-hover: rgba(166, 124, 30, 0.18);
+  --auth-checkbox-border: var(--gold-400);
+  --auth-checkbox-border-hover: var(--gold-600);
+  --auth-checkbox-border-checked: var(--gold-700);
+  --auth-checkbox-checkmark: var(--gold-700);
+  --auth-checkbox-shadow-focus: 0 0 0 3px rgba(166, 124, 30, 0.15);
+  --auth-footer-padding-top: 47px;
+  --auth-footer-padding-top-mobile: 35px;
+  --auth-footer-padding-x-mobile: 28px;
+  --auth-footer-location-size-mobile: clamp(11px, 3.6vw, 13px);
+  --auth-footer-location-tracking-mobile: 0.1em;
+  --auth-footer-copyright-size-mobile: clamp(10px, 2.9vw, 11px);
+  --auth-footer-copyright-tracking-mobile: 0.06em;
+  --auth-medallion-bg: var(--heritage-ivory-150);
+  --auth-brand-title-text: var(--gold-600);
+  --login-eyebrow-text: var(--gold-800);
+  --login-eyebrow-font: 'Plus Jakarta Sans', sans-serif;
+  --login-eyebrow-size-desktop: 11px;
+  --login-eyebrow-size-mobile: clamp(10px, 3.1vw, 11px);
+  --login-eyebrow-weight: 700;
+  --login-eyebrow-tracking-desktop: 0.2em;
+  --login-eyebrow-tracking-mobile: clamp(0.06em, 2vw - 5.8px, 0.2em);
+  --login-member-badge-bg: linear-gradient(135deg, rgba(255, 253, 249, 0.95) 0%, rgba(var(--gold-rgb), 0.14) 100%);
+  --login-member-badge-text: var(--gold-800);
+  --login-member-badge-border: rgba(var(--gold-rgb), 0.45);
+  --login-member-badge-shadow: 0 1px 2px rgba(var(--gold-rgb), 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --login-member-badge-blur: 6px;
+  --login-member-badge-font: 'Plus Jakarta Sans', sans-serif;
+  --login-member-badge-size-desktop: 11px;
+  --login-member-badge-size-mobile: clamp(9px, 2.8vw, 10px);
+  --login-member-badge-padding-desktop: 5px 12px 5px 10px;
+  --login-member-badge-padding-mobile: 4px 10px 4px 8px;
+  --login-member-badge-gap: 7px;
+  --login-member-badge-gap-mobile: 6px;
+  --login-member-badge-weight: 600;
+  --login-member-badge-tracking: 0.06em;
+  --login-member-badge-tracking-mobile: 0.04em;
+  --login-pulse-dot-size: 6px;
+  --login-pulse-dot-color: var(--gold-500);
+  --login-pulse-dot-halo: rgba(var(--gold-rgb), 0.45);
+  --login-pulse-dot-halo-size: 6px;
+  --auth-portal-padding-top: clamp(1.25rem, 3vw, 2rem);
+  --auth-brand-logo-size: 7rem;
+  --auth-brand-logo-size-mobile: 6rem;
+  --auth-brand-logo-gap: 0.75rem;
+  --auth-brand-logo-shine: #fff6da;
+  --auth-brand-title-size: clamp(28px, 9vw, 44px);
+  --auth-input-font-size-mobile: 16px;
+  --auth-input-placeholder-size-mobile: clamp(9px, 0.4rem + 0.6vw, 14px);
+  --auth-input-icon-padding-mobile: 34px;
+  --auth-input-padding-x-mobile: 10px;
+  --auth-input-toggle-padding: 44px;
+  --auth-input-toggle-padding-mobile: 38px;
+  --auth-touch-target: 44px;
+  --auth-row-label-size-mobile: clamp(12px, 3.9vw, 14px);
+  --auth-row-link-size-mobile: clamp(12px, 3.6vw, 13px);
+  --auth-register-prompt-size-mobile: clamp(12px, 3.75vw, 15px);
+  --auth-register-link-size-mobile: clamp(13px, 4.1vw, 17px);
+  --auth-brand-tagline-size-mobile: clamp(8px, 2.6vw, 11px);
+  --auth-brand-tagline-tracking-mobile: clamp(0.1em, 1.7vw - 4.2px, 0.28em);
+  --auth-touch-hit-inset: -6px -8px;
+  --auth-sub-font-size-mobile: clamp(8.5px, 2.4vw, 9.5px);
+  --auth-title-size-mobile: clamp(22px, 6.4vw, 28px);
+  --auth-title-tracking-mobile: 0.01em;
+  --register-bg: var(--neutral-100);
+  --register-surface: #fff8f3;
+  --register-surface-container: #f4ede6;
+  --register-surface-container-low: #faf2eb;
+  --register-surface-container-lowest: var(--neutral-0);
+  --register-text-primary: var(--neutral-800);
+  --register-text-secondary: #4d4638;
+  --register-text-heading: #2a1e02;
+  --register-text-eyebrow: var(--gold-800);
+  --register-gold-primary: var(--gold-800);
+  --register-spec-label-text: #735700;
+  --register-gold-variant: var(--gold-900);
+  --register-outline: #7f7666;
+  --register-border-primary: rgba(212, 175, 55, 0.35);
+  --register-border-secondary: rgba(197, 155, 39, 0.6);
+  --register-input-border: rgb(197 155 39 / 0.35);
+  --register-input-border-focus: var(--gold-600);
+  --register-input-bg: rgba(255, 255, 255, 0.9);
+  --register-input-bg-focus: var(--heritage-ivory-0);
+  --register-input-shadow-focus: var(--auth-input-shadow-focus);
+  --register-btn-gradient: linear-gradient(135deg, #dbb13b 0%, var(--gold-600) 50%, #b3871d 100%);
+  --register-btn-border: rgba(255, 225, 130, 0.5);
+  --register-btn-text: #1f1c18;
+  --register-btn-shadow: 0 8px 20px rgba(197, 155, 39, 0.3);
+  --register-btn-shadow-hover: 0 12px 28px rgba(197, 155, 39, 0.4);
+  --register-strength-bg: rgba(127, 118, 102, 0.4);
+  --register-strength-weak: #D32F2F;
+  --register-strength-fair: #F57C00;
+  --register-strength-good: #1976D2;
+  --register-strength-strong: #388E3C;
+  --register-error-text: var(--error-700);
+  --register-error-icon: var(--error-500);
+  --register-error-bg: rgba(var(--error-rgb), 0.08);
+  --register-error-border: rgba(var(--error-rgb), 0.35);
+  --register-error-input-border: var(--error-500);
+  --register-error-input-shadow: 0 0 0 3px rgba(var(--error-rgb), 0.15);
+  --register-crest-line-width-mobile: clamp(16px, 10vw - 8px, 48px);
+  --register-eyebrow-tracking-mobile: clamp(0.1em, 1.5vw - 2.8px, 0.22em);
+  --register-divider-tracking-mobile: clamp(0.1em, 1.6vw - 3px, 0.24em);
+  --register-submit-font-size-mobile: clamp(11px, 3.3vw, 13px);
+  --register-submit-tracking-mobile: clamp(0px, 0.5vw - 1.6px, 0.52px);
+  --register-showcase-eyebrow-size-mobile: clamp(10px, 3.1vw, 11px);
+  --register-showcase-eyebrow-tracking-mobile: clamp(0.06em, 2vw - 5.8px, 0.2em);
+  --register-member-badge-size-mobile: clamp(9px, 2.8vw, 10px);
+  --register-member-badge-padding-mobile: 4px 9px 4px 8px;
+  --register-member-badge-gap-mobile: 5px;
+  --register-member-badge-tracking-mobile: 0.03em;
+  --register-member-badge-bg: linear-gradient(135deg, rgba(255, 253, 249, 0.95) 0%, rgba(var(--gold-rgb), 0.14) 100%);
+  --register-member-badge-text: var(--gold-800);
+  --register-member-badge-border: rgba(var(--gold-rgb), 0.45);
+  --register-member-badge-shadow: 0 1px 2px rgba(var(--gold-rgb), 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --register-member-badge-blur: 6px;
+  --register-member-badge-font: 'Plus Jakarta Sans', sans-serif;
+  --register-member-badge-size-desktop: 11px;
+  --register-member-badge-padding-desktop: 5px 12px 5px 10px;
+  --register-member-badge-gap: 7px;
+  --register-member-badge-weight: 600;
+  --register-member-badge-tracking: 0.06em;
+  --register-pulse-dot-size: 6px;
+  --register-pulse-dot-color: var(--gold-500);
+  --register-pulse-dot-halo: rgba(var(--gold-rgb), 0.45);
+  --register-pulse-dot-halo-size: 6px;
+  --register-showcase-title-size-mobile: clamp(19px, 6vw, 22px);
+  --register-privilege-title-size-mobile: clamp(12px, 3.75vw, 13px);
+  --register-privilege-title-tracking-mobile: 0.06em;
+  --register-panel-grid-margin-mobile: 8px;
+  --register-panel-grid-padding-mobile: 14px;
+  --register-form-title-size-mobile: clamp(22px, 7.4vw, 26px);
+  --register-form-subtitle-size-mobile: clamp(11.5px, 3.6vw, 14px);
+  --register-form-subtitle-max-width-mobile: 340px;
+  --register-checkbox-text-size-mobile: clamp(11px, 3.4vw, 12.5px);
+  --register-footer-padding-x-mobile: 28px;
+  --register-footer-location-size-mobile: clamp(11px, 3.5vw, 13px);
+  --register-footer-copyright-size-mobile: clamp(10px, 2.9vw, 11px);
+  --register-footer-copyright-tracking-mobile: 0.06em;
+  --register-card-bg: rgba(250, 242, 235, 0.7);
+  --register-card-border: rgba(212, 175, 55, 0.25);
+  --register-arch-border-gradient: linear-gradient(180deg, #E5C168 0%, rgba(184, 142, 40, 0.4) 50%, rgba(229, 193, 104, 0.2) 100%);
+  --register-arch-border-shadow: 0 4px 12px rgba(var(--gold-rgb), 0.1);
+  --register-arch-overlay-gradient: linear-gradient(to top, rgba(31, 28, 24, 0.6) 0%, transparent 50%);
+  --register-arch-label-eyebrow: #FFE8A3;
+  --register-arch-label-name: #FFF7EC;
+  --register-badge-bg: rgba(232, 193, 111, 0.4);
+  --register-glow-tl: radial-gradient(circle at top left, 
+                        rgba(255, 223, 158, 0.25) 0%, 
+                        rgba(254, 206, 87, 0.1) 40%, 
+                        transparent 70%);
+  --register-glow-br: radial-gradient(circle at bottom right, 
+                        rgba(255, 223, 158, 0.2) 0%, 
+                        rgba(241, 225, 189, 0.1) 40%, 
+                        transparent 70%);
+  --register-frame-outer: rgba(212, 175, 55, 0.4);
+  --register-frame-inner: rgba(197, 155, 39, 0.2);
+  --register-flourish: rgba(197, 155, 39, 0.6);
+  --register-trust-font-family: var(--font-body);
+  --register-trust-text: #A67C1E;
+  --register-trust-text-opacity: 0.8;
+  --register-trust-icon-size: 16px;
+  --register-trust-font-size: 13px;
+  --register-trust-tracking: 0.2em;
+  --register-trust-gap: 1.5rem;
+  --register-trust-badge-gap: 0.375rem;
+  --toast-neon-success-rgb: 57, 255, 20;
+  --toast-neon-error-rgb: 255, 41, 117;
+  --toast-neon-info-rgb: 56, 189, 248;
+  --toast-bg: #0a0a0f;
+  --toast-text: #e8ffe8;
+  --toast-text-muted: rgba(232, 255, 232, 0.7);
+  --toast-border-success: rgba(var(--toast-neon-success-rgb), 1);
+  --toast-border-error: rgba(var(--toast-neon-error-rgb), 1);
+  --toast-border-info: rgba(var(--toast-neon-info-rgb), 1);
+  --toast-glow-success: 0 0 12px rgba(var(--toast-neon-success-rgb), 0.5), 0 0 2px rgba(var(--toast-neon-success-rgb), 0.8) inset;
+  --toast-glow-error: 0 0 12px rgba(var(--toast-neon-error-rgb), 0.5), 0 0 2px rgba(var(--toast-neon-error-rgb), 0.8) inset;
+  --toast-glow-info: 0 0 12px rgba(var(--toast-neon-info-rgb), 0.5), 0 0 2px rgba(var(--toast-neon-info-rgb), 0.8) inset;
+  --toast-glow-success-flicker: 0 0 18px rgba(var(--toast-neon-success-rgb), 0.7), 0 0 3px rgba(var(--toast-neon-success-rgb), 1) inset;
+  --toast-glow-error-flicker: 0 0 18px rgba(var(--toast-neon-error-rgb), 0.7), 0 0 3px rgba(var(--toast-neon-error-rgb), 1) inset;
+  --toast-glow-info-flicker: 0 0 18px rgba(var(--toast-neon-info-rgb), 0.7), 0 0 3px rgba(var(--toast-neon-info-rgb), 1) inset;
+  --toast-icon-success: #39ff14;
+  --toast-icon-error: #ff2975;
+  --toast-icon-info: #38bdf8;
+  --toast-radius: 10px;
+  --toast-gap: 12px;
+  --toast-viewport-offset: 24px;
+  --toast-viewport-width: 380px;
+  --return-toast-bg: rgba(255, 255, 255, 0.96);
+  --return-toast-border: rgba(255, 255, 255, 0.55);
+  --return-toast-text: var(--color-on-surface);
+  --return-toast-success: #2e7d32;
+  --return-toast-success-bg: rgba(46, 125, 50, 0.12);
+  --return-toast-error: var(--color-error);
+  --return-toast-error-bg: rgba(186, 26, 26, 0.12);
+  --return-toast-shadow: var(--cart-shadow-lift), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --return-toast-blur: 1.25rem;
+  --return-toast-radius: 1.125rem;
+  --return-toast-icon-size: 2rem;
+  --return-toast-glyph-size: 1.125rem;
+  --account-sidebar-width: 280px;
+  --account-address-action-loading-opacity: 0.72;
+  --checkout-summary-saving-overlay: rgba(255, 255, 255, 0.6);
+  --checkout-summary-spinner-size: 2rem;
+  --checkout-summary-spinner-border: 0.1875rem;
+  --checkout-summary-spinner-track: rgba(var(--gold-dark-rgb), 0.2);
+  --checkout-summary-spinner-color: var(--gold-dark);
+  --checkout-summary-spinner-duration: 0.8s;
+  --billing-save-spinner-border: 0.125rem;
+  --cart-summary-estimate-color: var(--gold-800);
+  --billing-save-spinner-duration: 0.8s;
+  --billing-toast-bg: rgba(255, 255, 255, 0.96);
+  --billing-toast-border: rgba(255, 255, 255, 0.55);
+  --billing-toast-text: var(--color-on-surface);
+  --billing-toast-success: #2e7d32;
+  --billing-toast-success-bg: rgba(46, 125, 50, 0.12);
+  --billing-toast-error: var(--color-error);
+  --billing-toast-error-bg: rgba(186, 26, 26, 0.12);
+  --billing-toast-shadow: var(--cart-shadow-lift), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --billing-toast-blur: 1.25rem;
+  --billing-toast-radius: 1.125rem;
+  --billing-toast-icon-size: 2rem;
+  --billing-toast-glyph-size: 1.125rem;
+  --loading-link-opacity: 0.72;
+  --loading-link-spin-duration: 0.8s;
+  --account-radius: 24px;
+  --account-shadow: 0 8px 32px rgba(123, 84, 85, 0.06);
+  --account-border: rgba(255, 255, 255, 0.55);
+  --account-bg-gradient-tl: rgba(212, 175, 55, 0.06);
+  --account-bg-gradient-br: rgba(244, 194, 194, 0.10);
+  --account-hero-gradient: linear-gradient(135deg, rgba(115, 92, 0, 0.95), rgba(212, 175, 55, 0.95));
+  --account-hero-glow-top: rgba(255, 255, 255, 0.30);
+  --account-hero-glow-bottom: rgba(255, 255, 255, 0.20);
+  --account-avatar-border: rgba(255, 255, 255, 0.85);
+  --account-avatar-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  --account-avatar-edit-bg: var(--color-primary);
+  --account-avatar-edit-text: var(--color-on-primary);
+  --account-avatar-edit-size: 1.75rem;
+  --account-avatar-edit-icon-size: 1rem;
+  --account-avatar-focus: var(--color-primary);
+  --account-avatar-camera-hit-size: 2.75rem;
+  --account-avatar-editor-width: 30rem;
+  --account-avatar-editor-preview-size: 20rem;
+  --account-avatar-editor-padding: 1.5rem;
+  --account-avatar-editor-gap: 1rem;
+  --account-avatar-editor-radius: 1.5rem;
+  --account-avatar-editor-backdrop: rgba(0, 0, 0, 0.65);
+  --account-avatar-editor-backdrop-blur: 6px;
+  --account-avatar-editor-surface: var(--neutral-0);
+  --account-avatar-editor-text: var(--color-on-surface);
+  --account-avatar-editor-title-size: 1.5rem;
+  --account-avatar-editor-body-size: 0.875rem;
+  --account-avatar-editor-close-bg: rgba(var(--gold-rgb), 0.14);
+  --account-avatar-editor-close-hover-bg: rgba(var(--gold-rgb), 0.24);
+  --account-avatar-editor-close-text: var(--gold-dark);
+  --account-avatar-status-gap: 1rem;
+  --account-avatar-status-bg: var(--neutral-0);
+  --account-avatar-status-text: var(--color-on-surface);
+  --account-avatar-status-error: var(--color-error);
+  --account-avatar-status-radius: 0.75rem;
+  --account-avatar-status-padding: 0.625rem 0.875rem;
+  --account-avatar-status-font-size: 0.8125rem;
+  --account-tier-bg: rgba(0, 0, 0, 0.65);
+  --account-tier-lumiere: linear-gradient(135deg, #735c00, #d4af37);
+  --account-tier-aria: linear-gradient(135deg, #5c5d6e, #bba3c2);
+  --account-tier-glow: rgba(0, 0, 0, 0.6);
+  --account-nav-bg: rgba(115, 92, 0, 0.06);
+  --account-nav-bg-active: linear-gradient(135deg, rgba(115, 92, 0, 0.12), rgba(212, 175, 55, 0.18));
+  --account-nav-border-active: rgba(115, 92, 0, 0.18);
+  --account-nav-bg-hover: rgba(115, 92, 0, 0.10);
+  --account-nav-mobile-padding: 0.25rem;
+  --account-nav-mobile-radius: 1rem;
+  --account-nav-mobile-item-radius: 0.75rem;
+  --account-nav-mobile-control-height: 2.75rem;
+  --account-nav-mobile-item-padding: 0.5rem 0.625rem;
+  --account-nav-mobile-gap: 0.5rem;
+  --account-nav-mobile-font-size: 0.75rem;
+  --account-nav-mobile-icon-size: 1.125rem;
+  --account-nav-mobile-line-height: 1.5;
+  --account-nav-tablet-padding: 0.375rem;
+  --account-nav-tablet-radius: 1.125rem;
+  --account-nav-tablet-item-radius: 0.75rem;
+  --account-nav-tablet-control-height: 2.75rem;
+  --account-nav-tablet-item-padding: 0.5rem 0.75rem;
+  --account-nav-tablet-gap: 0.625rem;
+  --account-nav-tablet-font-size: 0.8125rem;
+  --account-nav-tablet-icon-size: 1.25rem;
+  --account-nav-tablet-line-height: 1.5;
+  --address-card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.42));
+  --address-card-border: rgba(var(--gold-rgb), 0.22);
+  --address-card-radius: 24px;
+  --address-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 18px 40px rgba(var(--gold-dark-rgb), 0.08);
+  --address-card-icon-size: 54px;
+  --address-card-icon-bg-shipping: linear-gradient(135deg, rgba(244, 194, 194, 0.60), rgba(var(--gold-rgb), 0.26));
+  --address-card-icon-color-shipping: #734e4e;
+  --address-card-badge-bg: linear-gradient(135deg, rgba(59, 122, 56, 0.14), rgba(76, 175, 80, 0.20));
+  --address-card-badge-text: #2e7d32;
+  --address-card-badge-border: rgba(76, 175, 80, 0.28);
+  --address-card-panel-bg: rgba(255, 255, 255, 0.42);
+  --address-card-panel-bg-hover: rgba(255, 255, 255, 0.58);
+  --address-card-panel-border: rgba(255, 255, 255, 0.55);
+  --address-card-label-width: 140px;
+  --address-card-label-color: var(--gold-600);
+  --address-card-action-primary-bg: linear-gradient(135deg, var(--gold-dark) 0%, var(--primary-800) 100%);
+  --account-snapshot-label-color: var(--gold-600);
+  --account-card-shadow: 0 12px 28px rgba(123, 84, 85, 0.08);
+  --account-card-shadow-hover: 0 8px 18px rgba(123, 84, 85, 0.06);
+  --account-empty-icon-color: var(--gold-600);
+  --account-empty-shop-hover-brightness: 1.2;
+  --account-address-add-text-hover-brightness: 1.2;
+  --account-btn-primary-shadow: 0 6px 16px rgba(115, 92, 0, 0.20);
+  --account-btn-primary-shadow-hover: 0 10px 22px rgba(115, 92, 0, 0.28);
+  --account-btn-secondary-border: rgba(115, 92, 0, 0.30);
+  --account-table-shadow: 0 4px 16px rgba(115, 92, 0, 0.08);
+  --account-orders-card-radius: 16px;
+  --account-orders-card-border: rgba(115, 92, 0, 0.14);
+  --account-orders-card-bg: rgba(255, 255, 255, 0.55);
+  --account-orders-card-shadow: 0 4px 16px rgba(115, 92, 0, 0.08);
+  --account-orders-card-header-bg: rgba(255, 255, 255, 0.42);
+  --account-orders-card-header-divider: rgba(115, 92, 0, 0.16);
+  --account-orders-cell-divider: rgba(115, 92, 0, 0.08);
+  --account-orders-cell-min-height: 44px;
+  --account-orders-button-min-height: 44px;
+  --account-order-row-padding: 16px;
+  --account-order-row-gap: 12px;
+  --account-order-row-radius: 16px;
+  --account-order-row-bg: rgba(255, 255, 255, 0.72);
+  --account-order-row-border: rgba(115, 92, 0, 0.14);
+  --account-order-row-shadow: 0 2px 10px rgba(115, 92, 0, 0.06);
+  --account-order-row-divider: rgba(115, 92, 0, 0.10);
+  --account-order-row-icon-size: 40px;
+  --account-order-row-icon-bg: rgba(115, 92, 0, 0.08);
+  --account-order-row-total-size: 16px;
+  --account-order-row-action-min-height: 44px;
+  --account-order-row-padding-tablet: 20px 24px;
+  --account-order-row-total-size-tablet: 18px;
+  --account-order-row-num-size-tablet: 16px;
+  --account-order-row-padding-desktop: 16px 24px;
+  --account-order-row-gap-desktop: 24px;
+  --account-order-col-total: 104px;
+  --account-order-col-status: 148px;
+  --account-order-col-action: 72px;
+  --account-order-row-total-size-desktop: 16px;
+  --account-order-row-hover-border: rgba(115, 92, 0, 0.32);
+  --account-order-row-hover-shadow: 0 8px 24px rgba(115, 92, 0, 0.12);
+  --account-order-row-hover-bg: rgba(255, 255, 255, 0.9);
+  --account-password-feedback-gap: 0.375rem;
+  --account-password-feedback-size: 0.75rem;
+  --account-password-feedback-icon-size: 1.125rem;
+  --account-password-match-color: var(--color-success);
+  --account-password-error-color: var(--color-error);
+  --account-badge-shadow: 0 6px 18px rgba(115, 92, 0, 0.28);
+  --account-downloads-shadow: 0 14px 32px rgba(123, 84, 85, 0.10);
+  --account-downloads-badge-bg: linear-gradient(135deg, rgba(115, 92, 0, 0.18), rgba(212, 175, 55, 0.22));
+  --account-downloads-badge-bg-hover: linear-gradient(135deg, rgba(115, 92, 0, 0.20), rgba(212, 175, 55, 0.25));
+  --account-address-divider: rgba(115, 92, 0, 0.10);
+  --account-address-btn-shadow: 0 6px 14px rgba(115, 92, 0, 0.10);
+  --account-address-btn-shadow-focus: 0 4px 12px rgba(115, 92, 0, 0.18);
+  --account-payment-border: rgba(115, 92, 0, 0.16);
+  --account-payment-bg-gradient: linear-gradient(135deg, rgba(115, 92, 0, 0.14), rgba(212, 175, 55, 0.22));
+  --account-pagination-gap: 8px;
+  --account-pagination-pill-min: 36px;
+  --account-pagination-pill-height: 36px;
+  --account-pagination-pill-font: 14px;
+  --account-pagination-ellipsis-color: var(--color-on-surface-variant);
+  --account-pagination-ellipsis-font: 14px;
+  --account-pagination-ellipsis-min: 22px;
+  --account-subscription-border: rgba(115, 92, 0, 0.22);
+  --account-subscription-bg-hover: rgba(115, 92, 0, 0.08);
+  --account-subscription-shadow: 0 6px 16px rgba(115, 92, 0, 0.22);
+  --account-subscription-shadow-hover: 0 10px 22px rgba(115, 92, 0, 0.30);
+  --signout-icon-bg: linear-gradient(135deg, rgba(var(--error-rgb), 0.10), rgba(var(--error-rgb), 0.20));
+  --signout-icon-color: var(--color-error);
+  --signout-eyebrow-color: var(--color-error);
+  --signout-btn-bg: linear-gradient(135deg, var(--error-500), var(--error-700));
+  --signout-btn-shadow: 0 6px 16px rgba(var(--error-rgb), 0.24);
+  --signout-btn-shadow-hover: 0 10px 22px rgba(var(--error-rgb), 0.34);
+  --signout-focus-ring: var(--color-error);
+  --signout-nav-bg-hover: rgba(var(--error-rgb), 0.08);
+  --signout-user-bg: rgba(var(--gold-dark-rgb), 0.06);
+  --signout-user-border: rgba(var(--gold-dark-rgb), 0.14);
+  --signout-overlay-bg: rgba(27, 28, 26, 0.48);
+  --signout-enter-duration: 0.32s;
+  --signout-exit-duration: 0.2s;
+  --signout-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --signout-dialog-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(255, 248, 230, 0.90));
+  --signout-dialog-border: rgba(var(--gold-dark-rgb), 0.16);
+  --signout-dialog-shadow: 0 1px 0 rgba(255, 255, 255, 0.75) inset, 0 28px 56px rgba(27, 28, 26, 0.20);
+  --signout-btn-ghost-bg: rgba(255, 255, 255, 0.70);
+  --signout-btn-ghost-border: rgba(var(--gold-dark-rgb), 0.22);
+  --signout-btn-ghost-bg-hover: rgba(var(--gold-dark-rgb), 0.08);
+  --account-rewards-empty-bg: rgba(115, 92, 0, 0.04);
+  --account-review-shadow: 0 12px 32px rgba(115, 92, 0, 0.12);
+  --account-review-input-bg-focus: rgba(115, 92, 0, 0.15);
+  --account-loyalty-shadow: 0 8px 24px rgba(115, 92, 0, 0.06);
+  --account-loyalty-tier-border: rgba(115, 92, 0, 0.14);
+  --account-loyalty-tier-border-current: rgba(115, 92, 0, 0.45);
+  --account-referral-link-shadow: 0 4px 12px rgba(115, 92, 0, 0.16);
+  --wl-glass-shadow: 0 8px 32px rgba(123, 84, 85, 0.06);
+  --wl-hero-border: rgba(115, 92, 0, 0.20);
+  --wl-hero-gradient: linear-gradient(135deg, rgba(115, 92, 0, 0.94), rgba(212, 175, 55, 0.94));
+  --wl-btn-shadow: 0 4px 16px rgba(115, 92, 0, 0.20);
+  --wl-btn-shadow-hover: 0 8px 22px rgba(115, 92, 0, 0.30);
+  --wl-btn-border: rgba(115, 92, 0, 0.55);
+  --wl-chip-bg: rgba(115, 92, 0, 0.06);
+  --wl-chip-shadow-active: 0 2px 10px rgba(115, 92, 0, 0.30);
+  --wl-share-border: rgba(115, 92, 0, 0.40);
+  --wl-card-shadow: 0 2px 8px rgba(115, 92, 0, 0.06);
+  --wl-card-shadow-hover: 0 4px 16px rgba(115, 92, 0, 0.15);
+  --wl-card-shadow-focus: 0 6px 20px rgba(115, 92, 0, 0.18);
+  --wl-card-shadow-lift: 0 20px 48px rgba(115, 92, 0, 0.18);
+  --wl-card-badge-shadow: 0 2px 8px rgba(115, 92, 0, 0.08);
+  --wl-modal-shadow: 0 24px 48px -20px rgba(123, 84, 85, 0.18);
+  --wl-modal-btn-shadow: 0 8px 20px rgba(115, 92, 0, 0.25);
+  --wl-empty-border: rgba(115, 92, 0, 0.25);
+  --wl-empty-shadow: 0 12px 36px rgba(123, 84, 85, 0.16);
+  --wl-empty-bullets-indent-mobile: 0px;
+  --wl-empty-bullets-icon-size-mobile: 28px;
+  --wl-empty-bullets-gap-mobile: 10px;
+  --wl-empty-bullets-row-gap-mobile: 12px;
+  --wl-empty-bullets-font-size-mobile: 13px;
+  --wl-noresult-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.48));
+  --wl-noresult-border: rgba(115, 92, 0, 0.25);
+  --wl-noresult-shadow: 0 8px 32px rgba(123, 84, 85, 0.06);
+  --wl-noresult-icon-size: 72px;
+  --wl-noresult-icon-glyph-size: 32px;
+  --wl-noresult-icon-bg: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95), rgba(212, 175, 55, 0.18));
+  --wl-noresult-icon-ring: rgba(212, 175, 55, 0.35);
+  --wl-noresult-icon-shadow: 0 8px 24px rgba(115, 92, 0, 0.14);
+  --wl-noresult-text-size: 15px;
+  --wl-input-focus-ring: rgba(115, 92, 0, 0.12);
+  --wl-fab-shadow: 0 16px 40px rgba(123, 84, 85, 0.18);
+  --shop-hero-de-title-mobile-size: clamp(3rem, calc(2rem + 5vw), 4rem);
+  --shop-hero-de-cta-mobile-padding-inline: 1rem;
+  --shop-pagination-de-mobile-gap: 0.5rem;
+  --shop-hero-mobile-padding-top: 2.5rem;
+  --shop-hero-mobile-padding-bottom: 3.5rem;
+  --shop-scrollbar-thumb: rgba(115, 92, 0, 0.2);
+  --shop-scrollbar-thumb-hover: rgba(115, 92, 0, 0.4);
+  --shop-shadow-luxury: 0 20px 60px rgba(115, 92, 0, 0.13);
+  --shop-shadow-card: 0 8px 30px -8px rgba(123, 84, 85, 0.08);
+  --shop-shadow-card-hover: 0 1px 4px rgba(123, 84, 85, 0.08);
+  --shop-cat-divider: rgba(115, 92, 0, 0.35);
+  --shop-pagination-shadow: 0 1px 4px rgba(123, 84, 85, 0.06);
+  --product-btn-gradient: linear-gradient(135deg, #c9a96e 0%, #e8d5a3 45%, #c9a96e 75%, #a07840 100%);
+  --product-btn-added-bg: linear-gradient(135deg, var(--champagne-100) 0%, var(--champagne-300) 100%);
+  --product-btn-added-text: var(--primary-800);
+  --product-tabs-gap-mobile: 48px;
+  --product-trust-column-gap: 0.5rem;
+  --product-trust-icon-gap: 0.25rem;
+  --product-trust-label-size: 0.75rem;
+  --product-trust-label-size-tablet: 0.875rem;
+  --product-trust-column-gap-tablet: 1rem;
+  --product-trust-label-size-narrow: 0.6875rem;
+  --product-trust-icon-size: 1rem;
+  --product-trust-label-size-wide: 0.875rem;
+  --product-trust-icon-size-wide: 1.25rem;
+  --product-trust-column-gap-wide: 1.25rem;
+  --product-qty-border: rgba(123, 84, 85, 0.12);
+  --product-qty-shadow: 0 1px 3px rgba(123, 84, 85, 0.06);
+  --product-qty-shadow-focus: 0 2px 6px rgba(123, 84, 85, 0.1);
+  --product-qty-btn-shadow: 0 1px 2px rgba(123, 84, 85, 0.08);
+  --product-qty-btn-shadow-hover: 0 1px 3px rgba(123, 84, 85, 0.06);
+  --product-qty-btn-shadow-active: 0 2px 8px rgba(123, 84, 85, 0.1);
+  --cart-shadow-card: 0 4px 24px rgba(115, 92, 0, 0.06);
+  --cart-shadow-lift: 0 12px 32px rgba(115, 92, 0, 0.18);
+  --cart-input-border: rgba(115, 92, 0, 0.40);
+  --cart-input-focus-ring: rgba(115, 92, 0, 0.10);
+  --cart-btn-gradient: linear-gradient(90deg, rgba(115, 92, 0, 0.04), transparent 70%);
+  --cart-checkout-shadow: 0 18px 48px rgba(123, 84, 85, 0.22);
+  --cart-coupon-border: rgba(115, 92, 0, 0.30);
+  --promo-input-bg: rgba(var(--gold-dark-rgb), 0.04);
+  --promo-input-bg-hover: rgba(var(--gold-dark-rgb), 0.07);
+  --promo-input-bg-focus: var(--neutral-0);
+  --promo-input-border: var(--cart-coupon-border);
+  --promo-input-border-hover: var(--cart-input-border);
+  --promo-input-border-focus: var(--gold-dark);
+  --promo-input-focus-ring: 0 0 0 4px var(--cart-input-focus-ring);
+  --promo-input-text: var(--color-on-surface);
+  --promo-input-placeholder: var(--color-outline);
+  --promo-input-radius: 12px;
+  --promo-input-min-height: 44px;
+  --promo-input-padding: 0 16px;
+  --promo-input-font-size: 14px;
+  --promo-input-font-weight: 600;
+  --promo-input-letter-spacing: 0.12em;
+  --promo-input-transition: 0.2s ease;
+  --cart-checkout-group-gap: 10px;
+  --cart-cta-pill-padding: 10px 16px;
+  --cart-cta-pill-gap: 6px;
+  --cart-cta-pill-border-width: 1.5px;
+  --cart-cta-pill-font-size: 12px;
+  --cart-cta-pill-line-height: 1.4;
+  --cart-cta-pill-letter-spacing: 0.06em;
+  --cart-row-card-bg: rgba(255, 255, 255, 0.72);
+  --cart-row-card-border: rgba(115, 92, 0, 0.18);
+  --cart-row-card-border-selected: rgba(115, 92, 0, 0.65);
+  --cart-row-card-bg-selected: rgba(255, 248, 226, 0.88);
+  --cart-row-card-selected-accent: inset 3px 0 0 var(--gold-dark);
+  --cart-row-card-radius: 1rem;
+  --cart-row-card-padding: 0.75rem;
+  --cart-row-card-gap: 1rem;
+  --cart-row-card-border-width: 1px;
+  --cart-panel-tablet-padding: 1.5rem;
+  --cart-panel-desktop-padding: 2rem;
+  --cart-header-divider-bleed: 2px;
+  --cart-header-divider-color: rgba(var(--gold-rgb), 0.32);
+  --cart-panel-mobile-padding: 1.25rem;
+  --cart-page-padding-bottom-compact: 1.5rem;
+  --cart-select-all-mobile-divider-bleed: 2px;
+  --cart-select-all-mobile-divider: var(--cart-header-divider-color);
+  --cart-select-all-mobile-check-left: 5px;
+  --cart-select-all-mobile-indeterminate-left: 3px;
+  --cart-row-mobile-check-left: 5px;
+  --cart-row-mobile-gap: 0.75rem;
+  --cart-row-mobile-padding: 1rem;
+  --cart-row-mobile-label-size: 0.75rem;
+  --cart-row-mobile-touch-size: 2.75rem;
+  --cart-row-mobile-select-width: 1.75rem;
+  --cart-checkout-mobile-padding-inline: 1rem;
+  --cart-checkout-laptop-padding-inline: 1rem;
+  --cart-checkout-laptop-font-size: 0.625rem;
+  --cart-checkout-desktop-font-size: 0.625rem;
+  --cart-checkout-spinner-size: 1.25rem;
+  --cart-checkout-spinner-duration: 800ms;
+  --checkout-order-spinner-duration: 800ms;
+  --cart-cta-pill-icon-size: 16px;
+  --cart-hint-idle-padding: 6px 12px;
+  --cart-hint-idle-gap: 8px;
+  --cart-hint-idle-border-width: 1px;
+  --cart-hint-idle-font-size: 11px;
+  --cart-hint-mobile-font-size: clamp(0.5625rem, 2.8vw, 0.625rem);
+  --cart-hint-mobile-padding-inline: 0.375rem;
+  --cart-hint-mobile-gap: 0.25rem;
+  --cart-hint-mobile-text-width: 34ch;
+  --checkout-page-padding-bottom: 6rem;
+  --checkout-shipping-laptop-gap: 1rem;
+  --color-payment-primary: var(--gold-dark);
+  --color-payment-primary-rgb: 115, 92, 0;
+  --color-payment-accent: var(--gold-400);
+  --color-payment-accent-rgb: 212, 175, 55;
+  --color-payment-on-primary: #ffffff;
+  --order-modal-border: rgba(201, 162, 75, 0.3);
+  --order-modal-header-border: rgba(201, 162, 75, 0.2);
+  --order-modal-header-bg: linear-gradient(180deg, rgba(201, 162, 75, 0.1) 0%, rgba(201, 162, 75, 0.05) 100%);
+  --order-modal-summary-bg: rgba(201, 162, 75, 0.05);
+  --order-modal-progress-fill: rgba(201, 162, 75, 0.5);
+  --order-modal-number-font-family: 'Plus Jakarta Sans', sans-serif;
+  --main-header-shadow: 0 4px 30px rgba(123, 84, 85, 0.05);
+  --main-header-shadow-scroll: 0 20px 40px -15px rgba(123, 84, 85, 0.10);
+  --main-brand-gap: 0.625rem;
+  --main-brand-mark-size: 4rem;
+  --main-brand-mark-size-mobile: 3rem;
+  --main-brand-mark-radius: 0.625rem;
+  --main-brand-mark-transition: transform 0.3s ease;
+  --main-brand-mark-scale-hover: 1.06;
+  --main-dropdown-shadow: 0 2px 8px rgba(115, 92, 0, 0.12);
+  --main-dropdown-shadow-hover: 0 4px 16px rgba(115, 92, 0, 0.16);
+  --announcement-bar-bg: var(--gold-dark);
+  --announcement-bar-text: var(--gold-fixed);
+  --announcement-bar-icon: var(--announcement-bar-text);
+  --announcement-bar-shadow: 0 1px 6px rgba(0, 0, 0, 0.03);
+  --announcement-bar-padding-y: 0.25rem;
+  --announcement-bar-gap: 0.5rem;
+  --announcement-bar-item-padding-x: 1.5rem;
+  --announcement-bar-separator-size: 4px;
+  --announcement-bar-separator-opacity: 0.5;
+  --announcement-bar-duration: 60s;
+  --announcement-bar-font-family: var(--font-body);
+  --announcement-bar-font-size: 10px;
+  --announcement-bar-font-weight: 700;
+  --announcement-bar-line-height: 1.2;
+  --announcement-bar-letter-spacing: 0.1em;
+  --announcement-bar-icon-size: 14px;
+  --wc-input-shadow: 0 2px 8px rgba(123, 84, 85, 0.10);
+  --wc-input-shadow-focus: 0 4px 14px rgba(123, 84, 85, 0.16);
+  --wc-tabs-shadow: 0 4px 10px rgba(115, 92, 0, 0.25);
+  --thankyou-btn-shadow: 0 4px 12px rgba(115, 92, 0, 0.2);
+  --thankyou-btn-shadow-hover: 0 8px 24px rgba(115, 92, 0, 0.3);
+  --thankyou-bacs-amount-font-family: var(--font-price);
+  --responsive-modal-shadow: 0 4px 20px rgba(123, 84, 85, 0.1);
+  --contact-panel-glow-gold: radial-gradient(closest-side, rgba(var(--gold-rgb), 0.35), transparent);
+  --contact-panel-glow-rose: radial-gradient(closest-side, rgba(244, 194, 194, 0.55), transparent);
+  --contact-card-bg: rgba(255, 255, 255, 0.55);
+  --contact-card-bg-solid: var(--neutral-0);
+  --contact-card-border: rgba(255, 255, 255, 0.7);
+  --contact-card-radius: 1.5rem;
+  --contact-card-shadow: 0 20px 50px rgba(var(--gold-dark-rgb), 0.12);
+  --contact-card-blur: blur(18px);
+  --contact-field-bg: rgba(255, 255, 255, 0.45);
+  --contact-field-bg-focus: rgba(255, 255, 255, 0.85);
+  --contact-field-border: rgba(var(--gold-rgb), 0.3);
+  --contact-field-border-focus: var(--gold-dark);
+  --contact-field-border-error: var(--color-error);
+  --contact-field-radius: 0.75rem;
+  --contact-field-ring: 0 0 0 4px rgba(var(--gold-rgb), 0.18);
+  --contact-field-text: var(--color-on-surface);
+  --contact-label-color: var(--color-on-surface-variant);
+  --contact-label-color-float: var(--gold-dark);
+  --contact-btn-bg: linear-gradient(135deg, var(--gold-700), var(--gold-dark));
+  --contact-btn-text: var(--color-on-primary);
+  --contact-btn-radius: 0.75rem;
+  --contact-btn-shadow: 0 8px 20px rgba(var(--gold-dark-rgb), 0.25);
+  --contact-btn-shadow-hover: 0 12px 28px rgba(var(--gold-dark-rgb), 0.35);
+  --contact-btn-bg-success: var(--color-success);
+  --contact-msg-success: var(--color-success);
+  --contact-msg-error: var(--color-error);
+  --contact-count-warn: var(--color-error);
+  --contact-menu-bg: rgba(255, 255, 255, 0.72);
+  --contact-menu-bg-solid: var(--neutral-0);
+  --contact-menu-border: rgba(var(--gold-rgb), 0.28);
+  --contact-menu-blur: blur(20px) saturate(160%);
+  --contact-menu-radius: 1rem;
+  --contact-menu-padding: 0.5rem;
+  --contact-menu-offset: 0.5rem;
+  --contact-menu-shadow: 0 24px 48px rgba(var(--gold-dark-rgb), 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --contact-menu-duration: 0.2s;
+  --contact-option-radius: 0.625rem;
+  --contact-option-padding: 0.75rem 1rem;
+  --contact-option-text: var(--color-on-surface);
+  --contact-option-text-muted: var(--color-on-surface-variant);
+  --contact-option-bg-hover: rgba(var(--gold-rgb), 0.12);
+  --contact-option-bg-selected: rgba(var(--gold-rgb), 0.2);
+  --contact-option-text-selected: var(--gold-dark);
+  --contact-option-check: var(--gold-dark);
+  --nav-logo-size-mobile: 2rem;
+  --nav-brand-name-font-size-mobile: 16px;
+  --nav-logo-brand-gap-mobile: 0.375rem;
+  --nav-logged-in-column-gap: 0.5rem;
+  --nav-logged-in-brand-name-font-size-mobile: 22px;
+  --nav-logged-in-logo-size-mobile: 2.625rem;
+  --nav-logged-in-toggle-icon-size-tablet: 32px;
+  --nav-brand-gap-tablet: 0.75rem;
+  --nav-auth-control-height: 2.4375rem;
+  --nav-compact-column-gap: 0.5rem;
+  --nav-compact-brand-name-size: 0.8125rem;
+  --nav-compact-brand-name-size-narrow: 0.75rem;
+  --nav-compact-auth-gap: 0.375rem;
+  --nav-compact-btn-padding: 0.5rem 0.5rem;
+  --nav-compact-btn-size: 0.6875rem;
+  --nav-compact-language-width: 3.25rem;
+  --nav-compact-language-gap: 0.25rem;
+  --nav-compact-language-size: 0.625rem;
+  --nav-compact-language-flag-width: 1.375rem;
+  --nav-compact-language-flag-height: 0.9375rem;
+  --nav-compact-btn-padding-narrow: 0.4375rem 0.375rem;
+  --nav-compact-btn-size-narrow: 0.625rem;
+  --nav-compact-language-width-narrow: 2.875rem;
+  --nav-logo-brand-gap-narrow: 0.25rem;
+  --nav-container-padding-x-mobile: 1rem;
+  --nav-container-padding-x-tablet: 1.5rem;
+  --nav-container-padding-x-desktop: 2rem;
+  --nav-container-padding-y: 1rem;
+  --nav-de-laptop-min-height: 7rem;
+  --nav-de-laptop-group-gap: 1.5rem;
+  --nav-de-laptop-logo-size: 3rem;
+  --nav-de-laptop-brand-size: 1.5rem;
+  --nav-de-laptop-brand-gap: 0.5rem;
+  --nav-de-laptop-menu-size: 0.875rem;
+  --nav-de-laptop-menu-gap: 1rem;
+  --nav-de-laptop-actions-gap: 0.5rem;
+  --nav-de-laptop-icon-size: 1.25rem;
+  --nav-de-laptop-account-name-width: 3rem;
+  --nav-action-size: 2.75rem;
+  --nav-action-icon-size: 1.5rem;
+  --nav-action-radius: 0.625rem;
+  --nav-action-border-width: 1px;
+  --nav-action-border: rgba(var(--primary-rgb), 0.3);
+  --nav-action-border-hover: rgba(var(--primary-rgb), 0.65);
+  --nav-action-bg: rgba(var(--primary-rgb), 0.025);
+  --nav-action-bg-hover: rgba(var(--primary-rgb), 0.09);
+  --nav-action-text: var(--color-primary);
+  --nav-action-focus: var(--color-primary);
+  --nav-action-focus-width: 2px;
+  --nav-action-focus-offset: 3px;
+  --nav-action-transition: 0.2s ease;
+  --nav-language-width: 4.5rem;
+  --nav-language-gap: 0.375rem;
+  --nav-language-font-size: 0.6875rem;
+  --nav-language-flag-width: 1.875rem;
+  --nav-language-flag-height: 1.25rem;
+  --nav-language-flag-radius: 0.1875rem;
+  --nav-language-mobile-gap: 0.375rem;
+  --nav-language-drawer-padding: 0.75rem 1.5rem;
+  --nav-language-drawer-height: 3rem;
+  --nav-language-drawer-trigger-padding: 0.625rem 1.25rem;
+  --nav-language-panel-bg: var(--neutral-50);
+  --nav-language-panel-text: var(--neutral-800);
+  --nav-language-panel-muted: var(--neutral-600);
+  --nav-language-panel-active: var(--champagne-100);
+  --nav-language-panel-border: var(--champagne-300);
+  --nav-language-panel-check: var(--gold-800);
+  --nav-language-panel-focus: var(--gold-800);
+  --nav-language-panel-width: 12rem;
+  --nav-language-panel-radius: 0.75rem;
+  --nav-language-option-radius: 0.625rem;
+  --nav-language-panel-padding: 0.25rem;
+  --nav-language-panel-offset: 0.5rem;
+  --nav-language-option-gap: 0.625rem;
+  --nav-language-option-padding: 0.375rem 0.625rem;
+  --nav-language-option-height: var(--nav-action-size);
+  --nav-language-option-flag-width: 1.5rem;
+  --nav-language-option-flag-height: 1rem;
+  --nav-language-name-size: 0.875rem;
+  --nav-language-code-size: 0.6875rem;
+  --nav-language-check-size: 1rem;
+  --nav-language-panel-shadow: 0 0.5rem 1.5rem rgba(var(--gold-rgb), 0.14);
+  --nav-account-bg: linear-gradient(135deg, var(--heritage-ivory-0), var(--champagne-100));
+  --nav-account-bg-hover: var(--champagne-100);
+  --nav-account-border: var(--champagne-300);
+  --nav-account-border-hover: var(--gold-500);
+  --nav-account-text: var(--heritage-brown-700);
+  --nav-account-panel-bg: var(--heritage-ivory-0);
+  --nav-account-panel-text: var(--heritage-brown-700);
+  --nav-account-danger: var(--error-500);
+  --nav-account-danger-hover-bg: rgba(var(--error-rgb), 0.07);
+  --nav-account-hover-bg: var(--champagne-100);
+  --nav-account-avatar-bg: linear-gradient(135deg, var(--champagne-100), var(--champagne-300));
+  --nav-account-avatar-text: var(--gold-900);
+  --nav-account-focus: var(--gold-800);
+  --nav-account-height: var(--nav-action-size);
+  --nav-account-avatar-size: 1.75rem;
+  --nav-account-gap: 0.5rem;
+  --nav-account-padding: 0.625rem;
+  --nav-account-radius: 0.625rem;
+  --nav-account-font-size: 0.875rem;
+  --nav-account-name-width: 7rem;
+  --nav-account-chevron-size: 1.125rem;
+  --nav-account-panel-width: 12rem;
+  --nav-account-panel-offset: 0.5rem;
+  --nav-account-panel-radius: 0.75rem;
+  --nav-account-panel-padding: 0.25rem;
+  --nav-account-item-height: 2.75rem;
+  --nav-account-item-gap: 0.625rem;
+  --nav-account-item-padding: 0.625rem;
+  --nav-account-item-font-size: 0.875rem;
+  --nav-account-icon-size: 1.25rem;
+  --nav-account-panel-shadow: 0 0.75rem 2rem rgba(var(--gold-dark-rgb), 0.14);
+  --nav-auth-gap: 0.5rem;
+  --nav-auth-gap-mobile: 0.5rem;
+  --nav-auth-gap-tablet: 0.5rem;
+  --nav-auth-btn-padding: 0.5rem 1rem;
+  --nav-auth-btn-padding-mobile: 0.5rem 0.75rem;
+  --nav-auth-btn-font-size: 0.875rem;
+  --nav-auth-btn-font-size-mobile: 0.75rem;
+  --nav-auth-btn-font-weight: 600;
+  --nav-auth-btn-radius: 999px;
+  --nav-auth-login-text: var(--color-primary);
+  --nav-auth-login-bg: rgba(var(--primary-rgb), 0.08);
+  --nav-auth-login-bg-hover: rgba(var(--primary-rgb), 0.14);
+  --nav-auth-signup-text: var(--color-on-primary);
+  --nav-auth-signup-bg: var(--primary-800);
+  --nav-auth-signup-bg-hover: color-mix(in srgb, var(--primary-800) 85%, white 15%);
+  --nav-auth-focus-ring: var(--color-primary);
+  --a11y-radius: 0.25rem;
+  --a11y-sidebar-w: 280px;
+  --a11y-content-w: 720px;
+  --a11y-gutter: 40px;
+  --a11y-toc-panel-bg: var(--neutral-warm-100-alpha-95);
+  --a11y-toc-panel-border: var(--color-outline-variant);
+  --a11y-toc-panel-shadow: 0 16px 40px rgb(26 26 26 / 0.14);
+  --a11y-toc-panel-radius: 1rem;
+  --scrollbar-gold-size: 8px;
+  --scrollbar-gold-thumb-inset: 2px;
+  --scrollbar-gold-track-inset: 0.75rem;
+  --scrollbar-gold-track: var(--neutral-warm-100);
+  --scrollbar-gold-thumb: var(--gold-500);
+  --scrollbar-gold-thumb-hover: var(--gold-600);
+  --a11y-toc-item-active-bg: rgba(var(--gold-rgb), 0.1);
+  --a11y-toc-item-active-text: var(--color-primary);
+  --c-section-gap: clamp(5rem, 12vw, 10rem);
+  --c-margin-desk: 80px;
+  --c-margin-mob: 20px;
+  --c-hero-gutter-tablet: clamp(1.5rem, 3.125vw, 2.5rem);
+  --c-hero-title-size-de-tablet: clamp(4.25rem, 8.85vw, 5rem);
+  --c-closing-button-margin-bottom: 1.5rem;
+  --c-gutter: 24px;
+  --c-page-max: 1280px;
+  --a-bg: var(--neutral-0);
+  --a-ink: var(--color-on-surface);
+  --a-ink-variant: var(--color-on-surface-variant);
+  --a-tertiary: var(--gold-600);
+  --a-surface-low: var(--neutral-warm-100);
+  --a-outline: var(--neutral-400);
+  --a-outline-strong: var(--neutral-500);
+  --a-radius: 8px;
+  --a-dialog-radius: 1.5rem;
+  --a-submit-gap: 0.5rem;
+  --a-pad-x: clamp(24px, 5vw, 40px);
+  --a-pad-y: clamp(32px, 6vw, 48px);
+  --a-shadow: 0 24px 64px rgba(28, 27, 27, 0.18),
+	                  0 8px 24px rgba(28, 27, 27, 0.12);
+  --a-backdrop: rgba(28, 27, 27, 0.55);
+  --cookie-radius: 0.25rem;
+  --cookie-table-tablet-cell-padding: 0.625rem;
+  --cookie-table-tablet-header-size: 0.625rem;
+  --cookie-table-tablet-header-tracking: 0.08em;
+  --cookie-table-tablet-header-padding-inline: 0.25rem;
+  --cookie-table-tablet-type-max-width: 7rem;
+  --cookie-table-tablet-name-width: 39%;
+  --cookie-table-tablet-provider-width: 12%;
+  --cookie-table-tablet-purpose-width: 18%;
+  --cookie-table-tablet-type-width: 19%;
+  --cookie-table-tablet-duration-width: 12%;
+  --cookie-table-laptop-cell-padding: 0.625rem;
+  --cookie-table-laptop-header-size: 0.625rem;
+  --cookie-table-laptop-header-tracking: 0.08em;
+  --cookie-table-laptop-header-padding-inline: 0.25rem;
+  --cookie-table-laptop-name-width: 37%;
+  --cookie-table-laptop-provider-width: 13%;
+  --cookie-table-laptop-purpose-width: 20%;
+  --cookie-table-laptop-type-width: 18%;
+  --cookie-table-laptop-duration-width: 12%;
+  --cookie-table-laptop-type-tracking: 0.08em;
+  --cookie-table-mobile-gap: 1rem;
+  --cookie-table-mobile-padding: 1rem;
+  --cookie-table-mobile-field-gap: 0.375rem;
+  --cookie-table-mobile-field-padding: 0.75rem;
+  --cookie-table-mobile-label-size: 0.6875rem;
+  --cookie-table-mobile-label-tracking: 0.08em;
+  --cookie-table-mobile-border: var(--color-outline);
+  --cookie-table-mobile-bg: var(--color-surface-container-low);
+  --cookie-table-mobile-text: var(--color-on-surface-variant);
+  --cookie-sidebar-w: 280px;
+  --cookie-content-w: 720px;
+  --cookie-gutter: 40px;
+  --cookie-toc-panel-bg: var(--neutral-warm-100-alpha-95);
+  --cookie-toc-panel-border: var(--color-outline-variant);
+  --cookie-toc-panel-shadow: 0 16px 40px rgb(26 26 26 / 0.14);
+  --cookie-toc-panel-radius: 1rem;
+  --cookie-toc-panel-scrollbar-inset: 0.75rem;
+  --cookie-toc-item-active-bg: rgba(var(--gold-rgb), 0.1);
+  --cookie-toc-item-active-text: var(--color-primary);
+  --search-clear-hit-size: 2.75rem;
+  --search-clear-chip-size: 2rem;
+  --search-clear-chip-bg: rgba(var(--gold-rgb), 0.1);
+  --search-clear-chip-bg-hover: rgba(var(--gold-rgb), 0.18);
+  --search-clear-outline: rgba(var(--gold-rgb), 0.22);
+  --search-clear-outline-hover: rgba(var(--gold-rgb), 0.45);
+  --search-clear-ink: var(--color-on-surface-variant);
+  --search-clear-ink-hover: var(--gold-dark);
+  --search-clear-icon-size: 1.125rem;
+  --search-clear-icon-scale-hover: 1.12;
+  --search-clear-chip-scale-hover: 1.06;
+  --search-clear-press-scale: 0.92;
+  --search-clear-transition: 0.2s;
+  --search-placeholder: var(--neutral-550);
+  --faq-surface: var(--color-surface, #fbf9f5);
+  --faq-ink: var(--color-on-surface, #1b1c1a);
+  --faq-muted: var(--color-on-surface-variant, #504444);
+  --faq-line: var(--color-outline-variant, #d4c2c2);
+  --faq-gold: var(--color-tertiary, var(--gold-dark));
+  --faq-radius: 0.75rem;
+  --faq-line-soft: rgba(212, 194, 194, 0.5);
+  --faq-gold-bright: var(--gold-400);
+  --faq-glass: rgba(251, 249, 245, 0.8);
+  --faq-card-border-left-hover: rgba(var(--gold-rgb), 0.4);
+  --faq-card-bg-open: linear-gradient(90deg, rgba(var(--gold-rgb), 0.06) 0%, var(--faq-surface) 40%);
+  --faq-card-shadow-open: 0 4px 20px rgba(var(--gold-rgb), 0.1);
+  --faq-q-color-open: var(--color-primary, var(--gold-dark));
+  --faq-cta-btn-pad-x-mobile: 1rem;
+  --faq-cta-btn-tracking-mobile: 0.1em;
+  --search-bg: rgba(255, 255, 255, 0.88);
+  --search-border: rgba(var(--gold-rgb), 0.32);
+  --search-border-hover: rgba(var(--gold-rgb), 0.6);
+  --search-focus: var(--gold-dark);
+  --search-ring: 0 0 0 0.1875rem rgba(var(--gold-rgb), 0.16);
+  --search-shadow: 0 0.375rem 1.5rem rgba(var(--gold-rgb), 0.06);
+  --search-text: var(--color-on-surface);
+  --search-muted: var(--color-on-surface-variant);
+  --search-icon: var(--gold-dark);
+  --search-radius: 1rem;
+  --search-width: 40rem;
+  --search-height: 3.75rem;
+  --search-padding: 0.375rem clamp(0.75rem, 2vw, 1.125rem);
+  --search-gap: clamp(0.5rem, 1.5vw, 0.875rem);
+  --search-margin: clamp(3.25rem, 6vw, 4.25rem);
+  --search-icon-size: 1.5rem;
+  --search-font-size: 1rem;
+  --search-touch-size: 2.75rem;
+  --search-status-gap: 0.625rem;
+  --search-status-size: 0.8125rem;
+  --search-transition: 0.2s;
+  --search-area-width: var(--search-width);
+  --search-area-gutter: 0px;
+  --search-gutter-mobile: 1.25rem;
+  --search-gutter-desktop: 5rem;
+  --search-empty-width: 36rem;
+  --search-empty-bg: rgba(255, 255, 255, 0.88);
+  --search-empty-border: rgba(var(--gold-rgb), 0.24);
+  --search-empty-shadow: 0 0.75rem 2.5rem rgba(var(--gold-rgb), 0.06);
+  --search-empty-radius: 1.5rem;
+  --search-empty-padding: clamp(1.5rem, 4vw, 3rem);
+  --search-empty-margin: var(--search-status-gap);
+  --search-empty-icon-bg: rgba(var(--gold-rgb), 0.1);
+  --search-empty-icon-color: var(--gold-800);
+  --search-empty-icon-size: 1.75rem;
+  --search-empty-icon-box: 3.5rem;
+  --search-empty-icon-radius: 50%;
+  --search-empty-gap: 1.25rem;
+  --search-empty-title-size: clamp(1.5rem, 3vw, 1.875rem);
+  --search-empty-title-color: var(--gold-800);
+  --search-empty-title-gap: 0.625rem;
+  --search-empty-text-size: 1rem;
+  --search-empty-text-color: var(--heritage-brown-500);
+  --search-empty-text-width: 36ch;
+  --search-empty-action-gap: 1.5rem;
+  --search-empty-action-bg: rgba(var(--gold-rgb), 0.08);
+  --search-empty-action-bg-hover: rgba(var(--gold-rgb), 0.16);
+  --search-empty-action-radius: 0.75rem;
+  --search-empty-action-padding: 0.75rem 1.25rem;
+  --search-empty-action-size: 0.875rem;
+  --search-empty-action-height: 2.75rem;
+  --search-empty-focus-width: 0.125rem;
+  --search-empty-focus-offset: 0.1875rem;
+  --search-empty-transition: 0.2s;
+  --gift-bg: var(--color-background);
+  --gift-surface: var(--color-surface);
+  --gift-surface-low: var(--color-surface-container-low);
+  --gift-surface-container: var(--color-surface-container);
+  --gift-ink: var(--color-on-surface);
+  --gift-muted: var(--color-on-surface-variant);
+  --gift-line: var(--color-outline-variant);
+  --gift-line-soft: rgba(229, 226, 225, 0.5);
+  --gift-pink: var(--color-secondary);
+  --gift-pink-soft: rgba(185, 7, 96, 0.06);
+  --gift-pink-glow: rgba(185, 7, 96, 0.08);
+  --gift-gold: var(--color-primary);
+  --gift-gold-soft-bg: var(--color-primary-container);
+  --gift-gold-soft-ink: var(--color-on-primary-container);
+  --gift-tag-bg: rgba(255, 255, 255, 0.82);
+  --gift-tag-border: rgba(var(--gold-rgb), 0.4);
+  --gift-tag-ink: var(--gift-gold-soft-ink);
+  --gift-glass-bg-strong: rgba(255, 255, 255, 0.8);
+  --gift-error-glow: rgba(186, 26, 26, 0.08);
+  --gift-radius-md: 0.5rem;
+  --gift-radius-lg: 0.75rem;
+  --gift-radius-full: 9999px;
+  --gift-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --gift-duration: 500ms;
+  --gift-value-mobile-min-height: 2.75rem;
+  --gift-submit-de-mobile-font-size: 0.875rem;
+  --gift-submit-de-mobile-padding-inline: 0.5rem;
+  --gift-submit-de-mobile-gap: 0.25rem;
+  --gift-submit-de-mobile-min-height: 2.75rem;
+  --zoom-z-index: 9999;
+  --zoom-backdrop: rgba(0, 0, 0, 0.9);
+  --zoom-backdrop-blur: 16px;
+  --zoom-control-bg: rgba(255, 255, 255, 0.1);
+  --zoom-control-bg-hover: rgba(255, 255, 255, 0.2);
+  --zoom-control-ink: #ffffff;
+  --zoom-control-size: 3rem;
+  --zoom-control-offset: 1rem;
+  --zoom-counter-padding-y: 0.5rem;
+  --zoom-counter-padding-x: 1rem;
+  --zoom-counter-font-size: 0.875rem;
+  --zoom-counter-gap: 1.25rem;
+  --zoom-stage-padding: 1rem;
+  --zoom-radius: 0.75rem;
+  --zoom-image-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  --zoom-duration: 300ms;
+  --zoom-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --zoom-focus-ring: var(--color-primary);
+  --hc-cta-loading-gap: 0.5rem;
+  --hc-faq-cta-bg: linear-gradient(135deg, var(--gold-200), var(--gold-fixed));
+  --hc-faq-cta-hover-bg: linear-gradient(135deg, var(--gold-fixed), var(--gold-bright));
+  --hc-faq-cta-text: var(--gold-900);
+  --hc-radius-sm: 0.25rem;
+  --hc-radius-md: 0.5rem;
+  --hc-shadow-hover: 0 20px 40px rgba(45, 45, 45, 0.03);
+  --hc-shadow-icon: 0 10px 20px rgba(45, 45, 45, 0.02);
+  --hc-gutter: 32px;
+  --hc-ease: cubic-bezier(0.2, 0, 0, 1);
+  --oi-cta-loading-gap: 0.5rem;
+  --oi-margin-mobile: 20px;
+  --oi-margin-desktop: 64px;
+  --oi-gutter: 24px;
+  --oi-section-gap: 120px;
+  --oi-traceable-halo: 0 0 8px rgba(252, 249, 248, 1), 0 0 18px rgba(252, 249, 248, 0.95), 0 0 32px rgba(252, 249, 248, 0.8);
+  --oi-traceable-halo-wide: 0 0 10px rgba(252, 249, 248, 1), 0 0 24px rgba(252, 249, 248, 0.95), 0 0 48px rgba(252, 249, 248, 0.85);
+  --oi-traceable-text: var(--color-on-surface);
+  --oi-traceable-text-muted: var(--color-on-surface-variant);
+  --oi-traceable-rule: rgba(28, 27, 27, 0.35);
+  --oi-traceable-footnote: rgba(28, 27, 27, 0.92);
+  --priv-radius: 0.25rem;
+  --priv-sidebar-width: 280px;
+  --priv-content-width: 720px;
+  --priv-gutter: 40px;
+  --priv-toc-panel-bg: var(--neutral-warm-100-alpha-95);
+  --priv-toc-panel-border: var(--color-outline-variant);
+  --priv-toc-panel-shadow: 0 16px 40px rgb(26 26 26 / 0.14);
+  --priv-toc-panel-radius: 1rem;
+  --priv-toc-item-active-bg: rgba(var(--gold-rgb), 0.1);
+  --priv-toc-item-active-text: var(--color-primary);
+  --sr-faq-icon-size: 1.5rem;
+  --sr-faq-icon-gap: 1rem;
+  --sr-faq-icon-duration: 320ms;
+  --sr-faq-icon-ease: cubic-bezier(0.2, 0, 0, 1);
+  --sr-return-submit-gap: 0.5rem;
+  --sr-reason-panel-bg: var(--neutral-warm-100-alpha-95);
+  --sr-reason-panel-border: var(--color-outline-variant);
+  --sr-reason-panel-shadow: 0 16px 40px rgb(26 26 26 / 0.14);
+  --sr-dialog-radius: 1.5rem;
+  --sr-reason-panel-radius: 1rem;
+  --sr-reason-panel-padding: 0.375rem;
+  --sr-reason-panel-offset: 0.25rem;
+  --sr-reason-panel-blur: 10px;
+  --sr-reason-list-height: min(15rem, 35vh);
+  --sr-reason-option-padding: 0.625rem 0.875rem 0.625rem 1rem;
+  --sr-reason-option-size: 0.875rem;
+  --sr-reason-icon-size: 1.125rem;
+  --sr-reason-option-min-height: 2.75rem;
+  --sr-reason-option-text: var(--color-on-surface-variant);
+  --sr-reason-option-active-bg: rgba(var(--gold-rgb), 0.1);
+  --sr-reason-option-active-text: var(--color-primary);
+  --sr-reason-option-rule: 2px;
+  --luxury-bezier: cubic-bezier(0.16, 1, 0.3, 1);
+  --sus-sourcing-headline-size-de-mobile: clamp(2rem, 9vw, 3rem);
+  --sus-refill-headline-size-de-mobile: clamp(2rem, 9vw, 3rem);
+  --sus-intro-font-size-de-mobile: clamp(1.75rem, 8.75vw, 2rem);
+  --sus-hero-cta-padding-inline-de-mobile: 1rem;
+  --sus-hero-cta-tracking-de-mobile: 0.06em;
+  --sus-margin-mobile: 24px;
+  --sus-margin-desktop: 64px;
+  --sus-gutter: 24px;
+  --sus-section-gap: 120px;
+  --sus-container-max: 1440px;
+  --sus-hero-pad-top-mobile: 32px;
+  --sus-numbers-font-mobile: 12px;
+  --sus-numbers-tracking-mobile: 0.04em;
+  --sus-numbers-gap-mobile: 1.25rem;
+  --sus-numbers-dot-gap-mobile: 0.5rem;
+  --product-thumbnails-scrollbar-size: 8px;
+  --product-thumbnails-scrollbar-thumb-inset: 2px;
+  --product-thumbnails-scrollbar-track-inset: 0.75rem;
+  --product-thumbnails-scrollbar-track: var(--neutral-warm-100);
+  --product-thumbnails-scrollbar-thumb: var(--gold-500);
+  --product-thumbnails-scrollbar-thumb-hover: var(--gold-600);
+  --terms-radius: 0.25rem;
+  --terms-sidebar-width: 280px;
+  --terms-content-width: 720px;
+  --terms-gutter: 40px;
+  --terms-toc-panel-bg: var(--neutral-warm-100-alpha-95);
+  --terms-toc-panel-border: var(--color-outline-variant);
+  --terms-toc-panel-shadow: 0 16px 40px rgb(26 26 26 / 0.14);
+  --terms-toc-panel-radius: 1rem;
+  --terms-toc-item-active-bg: rgba(var(--gold-rgb), 0.1);
+  --terms-toc-item-active-text: var(--color-primary);
+  --dg-bacs-qr-accent: var(--color-payment-accent);
+  --dg-bacs-qr-accent-rgb: var(--color-payment-accent-rgb);
+  --dg-bacs-qr-primary-rgb: var(--color-payment-primary-rgb);
+  --wl-bg: var(--color-background);
+  --wl-surface: var(--color-surface);
+  --wl-ink: var(--color-on-surface);
+  --wl-muted: var(--color-on-surface-variant);
+  --wl-line: var(--color-outline-variant);
+  --wl-error: var(--color-error);
+  --wl-primary: var(--color-primary);
+  --wl-on-primary: var(--color-on-primary);
+  --wl-primary-container: var(--color-primary-container);
+  --wl-on-primary-container: var(--color-on-primary-container);
+  --wl-surface-container: var(--color-surface-container);
+  --wl-checkbox-bg: #fff;
+  --wl-checkbox-border: rgba(115, 92, 0, 0.40);
+  --wl-checkbox-mark-color: var(--wl-on-primary, #fff);
+  --wl-checkbox-mark-font: system-ui, 'Segoe UI Symbol', 'Apple Symbols', sans-serif;
+  --wl-checkbox-size: 18px;
+  --wl-checkbox-dash-width: 10px;
+  --wl-checkbox-dash-height: 2px;
+  --wl-focus-ring: rgba(201, 162, 75, 0.35);
+  --wl-glass-bg: rgba(255, 255, 255, 0.55);
+  --wl-glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --wl-glass-border: rgba(255, 255, 255, 0.55);
+  --wl-radius-sm: 12px;
+  --wl-radius-md: 18px;
+  --wl-radius-lg: 24px;
+  --wl-radius-xl: 32px;
+  --wl-radius-full: 9999px;
+  --wl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================
+   DRAGON GLOW — HEADER NAV STYLES
+   Global glass nav + mobile slide-in drawer.
+   Loaded site-wide via `dg-header-nav` handle
+   (see inc/enqueue/styles.php).
+   ========================================= */
+
+/* =========================================
+   1. HEADER NAV CONTAINER — Responsive padding
+   Main nav container with responsive horizontal
+   padding that scales from mobile → tablet → desktop.
+   ========================================= */
+
+.header-nav .dg-nav-container {
+	/* Mobile: use narrow margin from theme */
+	padding-left: var(--nav-container-padding-x-mobile);
+	padding-right: var(--nav-container-padding-x-mobile);
+	padding-top: var(--nav-container-padding-y);
+	padding-bottom: var(--nav-container-padding-y);
+}
+
+@media (min-width: 640px) and (max-width: 767.98px) {
+	.header-nav .dg-nav-container {
+		padding-left: var(--nav-container-padding-x-tablet);
+		padding-right: var(--nav-container-padding-x-tablet);
+	}
+}
+
+@media (min-width: 768px) {
+	.header-nav .dg-nav-container {
+		padding-left: var(--nav-container-padding-x-desktop);
+		padding-right: var(--nav-container-padding-x-desktop);
+	}
+}
+
+/* =========================================
+   1a. MOBILE DRAWER BACKDROP
+   Fixed scrim behind the drawer. Visibility is
+   toggled by mobile-menu.js via inline style +
+   `.active` class — this CSS only defines the
+   resting (hidden) state and the transition.
+   ========================================= */
+
+#dg-mobile-menu-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 200;
+	background: var(--signout-overlay-bg);
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+#dg-mobile-menu-backdrop.active {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transition: opacity 0.3s ease;
+}
+
+/* =========================================
+   2. MOBILE DRAWER SHELL
+   Off-canvas panel sliding in from the right.
+   Resting state is off-screen + hidden; JS sets
+   inline `transform`/`visibility` when opening,
+   which overrides these declarations.
+   ========================================= */
+
+#dg-mobile-menu {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	width: min(86vw, 22.5rem);
+	z-index: 201;
+	display: flex;
+	flex-direction: column;
+	background: var(--color-surface);
+	background: var(--neutral-0);
+	border-left: 1px solid var(--mobile-nav-divider);
+	box-shadow: var(--responsive-modal-shadow);
+	visibility: hidden;
+	transform: translateX(100%);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+/* =========================================
+   3. DRAWER HEADER — logo | brand | close
+   Markup: template-parts/global/header-nav.php
+   ========================================= */
+
+.dg-mobile-menu__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.875rem 1.25rem;
+	border-bottom: 1px solid var(--mobile-nav-divider);
+	position: sticky;
+	top: 0;
+	background: var(--neutral-0);
+	z-index: 1;
+}
+
+.dg-mobile-menu__logo {
+	display: inline-flex;
+	align-items: center;
+	flex-shrink: 0;
+	border-radius: 0.5rem;
+}
+
+.dg-mobile-menu__logo-mark {
+	display: block;
+	width: 2.5rem;
+	height: 2.5rem;
+	object-fit: contain;
+	flex-shrink: 0;
+}
+
+.dg-mobile-menu__logo:focus-visible {
+	outline: 2px solid var(--mobile-nav-focus-ring);
+	outline-offset: var(--mobile-nav-focus-ring-offset);
+}
+
+.dg-mobile-menu__brand-name {
+	flex: 1;
+	text-align: center;
+	font-family: "Playfair Display", Georgia, serif;
+	font-size: 1.125rem;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: var(--color-primary);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.dg-mobile-menu__close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	flex-shrink: 0;
+	border-radius: 9999px;
+	color: var(--color-primary);
+	transition: background-color 0.2s ease;
+}
+
+.dg-mobile-menu__close:hover {
+	background: rgba(var(--gold-rgb), 0.1);
+}
+
+.dg-mobile-menu__close:focus-visible {
+	outline: 2px solid var(--mobile-nav-focus-ring);
+	outline-offset: var(--mobile-nav-focus-ring-offset);
+}
+
+/* =========================================
+   4. DRAWER MENU LIST
+   Primary items (Home/Shop/Our Story/Contact)
+   use --mobile-nav-primary-* tokens; injected
+   secondary items (Account/Wishlist/Cart) use
+   --mobile-nav-secondary-* tokens.
+   ========================================= */
+
+.dg-mobile-menu__list {
+	list-style: none;
+	margin: 0;
+	flex-grow: 1;  /* Take up available space so auth buttons stick below */
+}
+
+.dg-mobile-menu__list .menu-item {
+	margin: 0;
+}
+
+.dg-mobile-menu__list a {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.6875rem 1.25rem;
+	border: 1px solid var(--mobile-nav-divider);
+	border-radius: 0.75rem;
+	color: var(--mobile-nav-primary-text);
+	font-weight: var(--mobile-nav-primary-font-weight);
+	text-decoration: none;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.dg-mobile-menu__list a:hover {
+	color: var(--mobile-nav-primary-text-hover);
+	background: var(--mobile-nav-primary-bg-hover);
+	border-color: var(--mobile-nav-active-border);
+}
+
+.dg-mobile-menu__list .dg-mobile-menu-item--account a,
+.dg-mobile-menu__list .dg-mobile-menu-item--wishlist a,
+.dg-mobile-menu__list .dg-mobile-menu-item--cart a {
+	color: var(--mobile-nav-secondary-text);
+	font-weight: var(--mobile-nav-secondary-font-weight);
+}
+
+.dg-mobile-menu__list .dg-mobile-menu-item--account a:hover,
+.dg-mobile-menu__list .dg-mobile-menu-item--wishlist a:hover,
+.dg-mobile-menu__list .dg-mobile-menu-item--cart a:hover {
+	color: var(--mobile-nav-secondary-text-hover);
+	background: var(--mobile-nav-secondary-bg-hover);
+	border-color: var(--mobile-nav-secondary-border-hover);
+}
+
+.dg-mobile-menu__list .current-menu-item > a,
+.dg-mobile-menu__list .current_page_item > a {
+	color: var(--mobile-nav-active-text);
+	font-weight: var(--mobile-nav-active-font-weight);
+	background: var(--mobile-nav-active-bg);
+	border-color: var(--mobile-nav-active-border);
+	box-shadow: inset 0 0 0 1px var(--mobile-nav-active-border);
+}
+
+/* 4c-1. LABEL COLOUR — the label is wrapped in a <span> carrying the
+   Tailwind `text-on-surface` utility, which sets `color` on the span
+   itself and therefore beats the colour the drawer sets on the <a>.
+   Result without this rule: the background, border and icon turn gold but
+   the text stays dark, so the active item looks half-styled.
+   Scoped to the active state on purpose — the resting and hover colours
+   are untouched, so no other state changes appearance.
+   `> a >` keeps nested markup (the count badges) out of reach. */
+.dg-mobile-menu__list .current-menu-item > a > .dg-mobile-menu__label,
+.dg-mobile-menu__list .current_page_item > a > .dg-mobile-menu__label {
+	color: var(--mobile-nav-active-text);
+	font-weight: var(--mobile-nav-active-font-weight);
+}
+
+.dg-mobile-menu__list a:focus-visible {
+	outline: 2px solid var(--mobile-nav-focus-ring);
+	outline-offset: var(--mobile-nav-focus-ring-offset);
+}
+
+/* 4a. ITEM ICONS — drawer only (scoped to .dg-mobile-menu__list).
+   Icon font comes from the full CDN set (`dg-material-symbols-nav`
+   handle), so any outline glyph works here — unlike the self-hosted
+   subset in main.css. Decorative only: screen readers ignore
+   ::before content, so no aria markup is needed.
+   NOTE: selectors MUST stay scoped — the icon classes live on <li>
+   elements and the desktop menu shares the same `primary` location,
+   so unscoped selectors leak glyphs onto desktop. */
+.dg-mobile-menu__list a::before {
+	font-family: 'Material Symbols Outlined';
+	font-weight: normal;
+	font-style: normal;
+	font-size: 1.375rem;
+	line-height: 1;
+	letter-spacing: normal;
+	text-transform: none;
+	display: inline-block;
+	white-space: nowrap;
+	direction: ltr;
+	-webkit-font-smoothing: antialiased;
+	font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+	flex-shrink: 0;
+	color: var(--mobile-nav-primary-icon);
+	transition: color 0.2s ease;
+}
+
+.dg-mobile-menu__list .dg-mobile-menu-item--home a::before {
+	content: 'home';
+}
+
+.dg-mobile-menu__list .dg-mobile-menu-item--shop a::before {
+	content: 'storefront';
+}
+
+.dg-mobile-menu__list .dg-mobile-menu-item--our-story a::before {
+	content: 'auto_stories';
+}
+
+.dg-mobile-menu__list .dg-mobile-menu-item--contact a::before {
+	content: 'mail';
+}
+
+.dg-mobile-menu__list a:hover::before {
+	color: var(--mobile-nav-primary-text-hover);
+}
+
+.dg-mobile-menu__list .dg-mobile-menu-item--account a::before,
+.dg-mobile-menu__list .dg-mobile-menu-item--wishlist a::before,
+.dg-mobile-menu__list .dg-mobile-menu-item--cart a::before {
+	color: var(--mobile-nav-secondary-icon);
+}
+
+.dg-mobile-menu__list .dg-mobile-menu-item--account a::before {
+	content: 'person';
+}
+
+.dg-mobile-menu__list .dg-mobile-menu-item--wishlist a::before {
+	content: 'favorite';
+}
+
+.dg-mobile-menu__list .dg-mobile-menu-item--cart a::before {
+	content: 'shopping_bag';
+}
+
+.dg-mobile-menu__list .dg-mobile-menu-item--account a:hover::before,
+.dg-mobile-menu__list .dg-mobile-menu-item--wishlist a:hover::before,
+.dg-mobile-menu__list .dg-mobile-menu-item--cart a:hover::before {
+	color: var(--mobile-nav-secondary-text-hover);
+}
+
+.dg-mobile-menu__list .current-menu-item > a::before,
+.dg-mobile-menu__list .current_page_item > a::before {
+	color: var(--mobile-nav-active-icon);
+	font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.dg-mobile-menu-item--divider {
+	list-style: none;
+}
+
+/* Desktop action links: keep badges outside the rounded-square border. */
+.dg-nav-actions__link,
+.dg-language-switch {
+	display: none;
+	position: relative;
+	box-sizing: border-box;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: var(--nav-action-size);
+	height: var(--nav-action-size);
+	padding: 0;
+	border: var(--nav-action-border-width) solid var(--nav-action-border);
+	border-radius: var(--nav-action-radius);
+	background-color: var(--nav-action-bg);
+	color: var(--nav-action-text);
+	text-decoration: none;
+	transition: border-color var(--nav-action-transition), background-color var(--nav-action-transition);
+}
+
+.dg-nav-actions__link > .material-symbols-outlined {
+	font-size: var(--nav-action-icon-size);
+	line-height: 1;
+}
+
+.dg-language {
+	position: relative;
+	flex: 0 0 auto;
+	font-family: var(--font-body);
+}
+
+.dg-language > summary {
+	list-style: none;
+	cursor: pointer;
+}
+
+.dg-language > summary::-webkit-details-marker {
+	display: none;
+}
+
+.dg-language__panel {
+	position: absolute;
+	inset-inline-end: 0;
+	top: calc(100% + var(--nav-language-panel-offset));
+	z-index: 50;
+	box-sizing: border-box;
+	width: var(--nav-language-panel-width);
+	max-width: calc(100vw - 2rem);
+	padding: var(--nav-language-panel-padding);
+	border: var(--nav-action-border-width) solid var(--nav-language-panel-border);
+	border-radius: var(--nav-language-panel-radius);
+	background: var(--nav-language-panel-bg);
+	color: var(--nav-language-panel-text);
+	box-shadow: var(--nav-language-panel-shadow);
+}
+
+/* Bridge the visual gap so the pointer can reach the panel continuously. */
+.dg-language__panel::before {
+	content: '';
+	position: absolute;
+	inset-inline: 0;
+	bottom: 100%;
+	height: var(--nav-language-panel-offset);
+}
+
+.dg-language__option {
+	display: flex;
+	align-items: center;
+	gap: var(--nav-language-option-gap);
+	box-sizing: border-box;
+	min-height: var(--nav-language-option-height);
+	padding: var(--nav-language-option-padding);
+	border: 1px solid transparent;
+	border-radius: var(--nav-language-option-radius);
+	color: var(--nav-language-panel-text);
+	text-decoration: none;
+}
+
+.dg-language__option .dg-language-switch__flag {
+	width: var(--nav-language-option-flag-width);
+	height: var(--nav-language-option-flag-height);
+}
+
+.dg-language__option[aria-current],
+.dg-language__option:hover,
+.dg-language__option:focus-visible {
+	background: var(--nav-language-panel-active);
+	border-color: var(--nav-language-panel-border);
+}
+
+.dg-language__option:focus-visible {
+	outline: var(--nav-action-focus-width) solid var(--nav-language-panel-focus);
+	outline-offset: var(--nav-action-focus-offset);
+}
+
+.dg-language__text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	text-align: start;
+	line-height: 1.4;
+}
+
+.dg-language__name {
+	font-size: var(--nav-language-name-size);
+	font-weight: 600;
+}
+
+.dg-language__code {
+	font-size: var(--nav-language-code-size);
+	color: var(--nav-language-panel-muted);
+}
+
+.dg-language__check {
+	color: var(--nav-language-panel-check);
+	font-size: var(--nav-language-check-size);
+}
+
+.dg-language-switch {
+	display: inline-flex;
+	width: var(--nav-language-width);
+	gap: var(--nav-language-gap);
+	font-family: var(--font-body);
+	font-size: var(--nav-language-font-size);
+	font-weight: 600;
+}
+
+.dg-language-switch__flag {
+	display: block;
+	flex: 0 0 auto;
+	width: var(--nav-language-flag-width);
+	height: var(--nav-language-flag-height);
+	border-radius: var(--nav-language-flag-radius);
+	object-fit: cover;
+}
+
+/* Keep page-level icon base styles from revealing the compact trigger chevron. */
+.dg-language-switch__name,
+.dg-language-switch .dg-language-switch__chevron { display: none; }
+
+.dg-mobile-menu__language {
+	padding: var(--nav-language-drawer-padding);
+}
+
+.dg-mobile-menu__language .dg-language { width: 100%; }
+
+.dg-mobile-menu__language .dg-language-switch {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: var(--nav-language-drawer-height);
+	justify-content: flex-start;
+	gap: var(--nav-language-option-gap);
+	padding: var(--nav-language-drawer-trigger-padding);
+	font-size: var(--nav-language-name-size);
+	color: var(--nav-language-panel-text);
+	background: var(--nav-language-panel-bg);
+}
+
+.dg-mobile-menu__language .dg-language-switch__label { display: none; }
+.dg-mobile-menu__language .dg-language-switch__name { display: block; }
+.dg-mobile-menu__language .dg-language-switch__chevron {
+	display: block;
+	margin-inline-start: auto;
+	font-size: var(--nav-language-check-size);
+}
+.dg-mobile-menu__language .dg-language-switch__flag {
+	width: var(--nav-language-option-flag-width);
+	height: var(--nav-language-option-flag-height);
+}
+.dg-mobile-menu__language .dg-language[open] .dg-language-switch {
+	border-color: var(--nav-language-panel-border);
+	background: var(--nav-language-panel-active);
+}
+.dg-mobile-menu__language .dg-language[open] .dg-language-switch__chevron {
+	transform: rotate(180deg);
+}
+
+.dg-mobile-menu__language .dg-language__panel {
+	position: static;
+	width: 100%;
+	max-width: none;
+	margin-block-start: var(--nav-language-panel-offset);
+}
+
+.dg-mobile-menu__language .dg-language__panel::before { display: none; }
+
+@media (max-width: 1023.98px) {
+	.header-nav--logged-in .dg-nav-actions > .dg-language { display: none; }
+
+	.header-nav--logged-in .dg-nav-actions {
+		gap: var(--nav-language-mobile-gap);
+	}
+
+}
+
+@media (max-width: 639.98px) {
+	.dg-nav-auth-group {
+		flex-wrap: wrap;
+		justify-content: flex-end;
+	}
+}
+
+.dg-nav-actions__link:focus-visible,
+.dg-language-switch:focus-visible {
+	outline: var(--nav-action-focus-width) solid var(--nav-action-focus);
+	outline-offset: var(--nav-action-focus-offset);
+}
+
+@media (min-width: 1024px) {
+	.dg-nav-actions__link {
+		display: inline-flex;
+	}
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.dg-nav-actions__link:hover,
+	.dg-language-switch:hover {
+		border-color: var(--nav-action-border-hover);
+		background-color: var(--nav-action-bg-hover);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dg-nav-actions__link,
+	.dg-language-switch {
+		transition: none;
+	}
+}
+
+/* Account disclosure: native details keeps click/keyboard usable without JS. */
+.dg-nav-account {
+	display: none;
+	position: relative;
+	flex: 0 0 auto;
+	color: var(--nav-account-text);
+}
+
+.dg-nav-account__trigger {
+	display: flex;
+	align-items: center;
+	gap: var(--nav-account-gap);
+	min-height: var(--nav-account-height);
+	padding-inline: var(--nav-account-padding);
+	box-sizing: border-box;
+	border: var(--nav-action-border-width) solid var(--nav-account-border);
+	border-radius: var(--nav-account-radius);
+	background: var(--nav-account-bg);
+	color: var(--nav-account-text);
+	font-size: var(--nav-account-font-size);
+	list-style: none;
+	cursor: pointer;
+	transition: border-color var(--nav-action-transition), background-color var(--nav-action-transition);
+}
+
+.dg-nav-account[open] .dg-nav-account__trigger,
+.dg-nav-account__trigger:hover {
+	background: var(--nav-account-bg-hover);
+	border-color: var(--nav-account-border-hover);
+}
+
+.dg-nav-account__trigger::-webkit-details-marker { display: none; }
+
+.dg-nav-account__avatar {
+	display: grid;
+	place-items: center;
+	flex: 0 0 auto;
+	width: var(--nav-account-avatar-size);
+	height: var(--nav-account-avatar-size);
+	border-radius: 50%;
+	background: var(--nav-account-avatar-bg);
+	color: var(--nav-account-avatar-text);
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.dg-nav-account__name {
+	max-width: var(--nav-account-name-width);
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.dg-nav-account__chevron {
+	font-size: var(--nav-account-chevron-size);
+	transition: transform var(--nav-action-transition);
+}
+
+.dg-nav-account[open] .dg-nav-account__chevron { transform: rotate(180deg); }
+
+.dg-nav-account__panel {
+	position: absolute;
+	inset-inline-end: 0;
+	top: calc(100% + var(--nav-account-panel-offset));
+	z-index: 2;
+	box-sizing: border-box;
+	width: var(--nav-account-panel-width);
+	padding: var(--nav-account-panel-padding);
+	border: var(--nav-action-border-width) solid var(--nav-account-border);
+	border-radius: var(--nav-account-panel-radius);
+	background: var(--nav-account-panel-bg);
+	color: var(--nav-account-panel-text);
+	box-shadow: var(--nav-account-panel-shadow);
+}
+
+/* Bridge the visual gap so the pointer can enter the panel safely. */
+.dg-nav-account__panel::before {
+	content: '';
+	position: absolute;
+	inset-inline: 0;
+	bottom: 100%;
+	height: var(--nav-account-panel-offset);
+}
+
+.dg-nav-account__item {
+	display: flex;
+	align-items: center;
+	gap: var(--nav-account-item-gap);
+	box-sizing: border-box;
+	min-height: var(--nav-account-item-height);
+	padding: var(--nav-account-item-padding);
+	border-radius: var(--nav-account-radius);
+	color: var(--nav-account-panel-text);
+	font-size: var(--nav-account-item-font-size);
+	text-decoration: none;
+	transition: background-color var(--nav-action-transition);
+}
+
+.dg-nav-account__item > .material-symbols-outlined {
+	font-size: var(--nav-account-icon-size);
+	font-variation-settings: 'FILL' 1;
+}
+
+.dg-nav-account__item--logout { color: var(--nav-account-danger); }
+.dg-nav-account__item:hover,
+.dg-nav-account__item:active { background: var(--nav-account-hover-bg); }
+
+.dg-nav-account__item--logout:hover,
+.dg-nav-account__item--logout:active { background: var(--nav-account-danger-hover-bg); }
+
+.dg-nav-account__trigger:focus-visible,
+.dg-nav-account__item:focus-visible {
+	outline: var(--nav-action-focus-width) solid var(--nav-account-focus);
+	outline-offset: var(--nav-action-focus-offset);
+}
+
+@media (min-width: 1024px) {
+	.dg-nav-account { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dg-nav-account__trigger,
+	.dg-nav-account__chevron,
+	.dg-nav-account__item { transition: none; }
+}
+
+/* German labels need extra room at the requested 1024px laptop viewport.
+   Keep tablet, wider layouts and English navigation unchanged. */
+@media (width: 1024px) {
+	html[lang^="de"] .header-nav--logged-in .dg-nav-container {
+		min-height: var(--nav-de-laptop-min-height);
+		gap: var(--nav-de-laptop-group-gap);
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-brand-group,
+	html[lang^="de"] .header-nav--logged-in .dg-nav-primary {
+		flex-shrink: 0;
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-brand-group {
+		gap: var(--nav-de-laptop-brand-gap);
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-brand__mark {
+		width: var(--nav-de-laptop-logo-size);
+		height: var(--nav-de-laptop-logo-size);
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-brand-name {
+		font-size: var(--nav-de-laptop-brand-size);
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-primary > ul {
+		gap: var(--nav-de-laptop-menu-gap);
+		white-space: nowrap;
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-primary a span {
+		font-size: var(--nav-de-laptop-menu-size);
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-actions {
+		gap: var(--nav-de-laptop-actions-gap);
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-actions__link .material-symbols-outlined,
+	html[lang^="de"] .header-nav--logged-in .dg-language-switch .material-symbols-outlined,
+	html[lang^="de"] .header-nav--logged-in .dg-nav-account__chevron {
+		font-size: var(--nav-de-laptop-icon-size);
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-account__name {
+		max-width: var(--nav-de-laptop-account-name-width);
+	}
+}
+/* =========================================
+   4b. MOBILE ONLY — Logo & Brand Name Sizing
+   Responsive only on mobile (< 768px).
+   Tablet/desktop keep original lg:gap-3 layout.
+   ========================================= */
+
+@media (max-width: 767.98px) {
+	/* Shrink brand name on mobile to save space */
+	.header-nav .dg-nav-brand-name {
+		display: block;
+		flex: 0 1 auto;
+		min-width: 0;
+		font-size: var(--nav-brand-name-font-size-mobile);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		margin: 0;
+	}
+
+	/* Shrink logo on mobile */
+	.header-nav .dg-nav-brand__mark {
+		width: var(--nav-logo-size-mobile);
+		height: var(--nav-logo-size-mobile);
+	}
+
+	/* Reduce gap between logo and brand name on mobile */
+	.header-nav > div > div:first-child {
+		gap: var(--nav-logo-brand-gap-mobile);
+	}
+}
+
+/* =========================================
+   4b-1. LOGGED-OUT HEADER — MOBILE ONLY (< 640px): compact row
+   Measured on the live site at 320px: brand name + language trigger + Log in
+   + Sign up need 11px more than the container has, so the row overflowed and
+   the groups sat flush against each other (brand→auth gap = 0px) while the
+   brand name clipped to "Dragon…". At 360px the same row had exactly 0px of
+   slack. The fix is type and control sizing, not spacing alone: every element
+   gets smaller so the 8px gutter survives even on the narrowest phone, and
+   the language trigger — whose width is a fixed token — shrinks with it.
+   Tablet (≥ 640px) and desktop keep the sizes declared above untouched.
+   Only the logged-out header is affected; `.dg-nav-auth-group` exists there
+   alone, so the logged-in grid layout never sees these rules.
+   ========================================= */
+
+@media (max-width: 639.98px) {
+	/* Keep a guaranteed gutter between brand and auth group instead of
+	   relying on space-between, which collapses to 0 when the row is full. */
+	.header-nav:not(.header-nav--logged-in) .dg-nav-container {
+		column-gap: var(--nav-compact-column-gap);
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-name {
+		font-size: var(--nav-compact-brand-name-size);
+		letter-spacing: -0.005em;
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-nav-auth-group {
+		gap: var(--nav-compact-auth-gap);
+		flex-wrap: nowrap;
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-nav-auth-btn {
+		padding: var(--nav-compact-btn-padding);
+		font-size: var(--nav-compact-btn-size);
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-language-switch {
+		width: var(--nav-compact-language-width);
+		gap: var(--nav-compact-language-gap);
+		font-size: var(--nav-compact-language-size);
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-language-switch__flag {
+		width: var(--nav-compact-language-flag-width);
+		height: var(--nav-compact-language-flag-height);
+	}
+}
+
+/* Narrowest phones (≤ 359.98px): one more step down. The German labels
+   ("Anmelden" / "Registrieren") are markedly wider than "Log in" / "Sign up",
+   so the English-tuned sizes above still overflow there. */
+@media (max-width: 359.98px) {
+	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-name {
+		font-size: var(--nav-compact-brand-name-size-narrow);
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-nav-auth-btn {
+		padding: var(--nav-compact-btn-padding-narrow);
+		font-size: var(--nav-compact-btn-size-narrow);
+		letter-spacing: -0.01em;
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-language-switch {
+		width: var(--nav-compact-language-width-narrow);
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-group {
+		gap: var(--nav-logo-brand-gap-narrow);
+	}
+}
+
+/* =========================================
+   4c. LOGGED-IN HEADER (mobile + tablet) — centered brand name
+   Below 1024px, logged-in users see: logo | brand name | menu toggle.
+   An auto / minmax(0, 1fr) / auto grid lets the brand shrink safely
+   between the logo and the language/menu controls on narrow screens.
+   `display: contents` lifts the logo + name out of their wrapper so
+   they become direct grid items.
+   Scoped to `.header-nav--logged-in` (added in header-nav.php) so the
+   desktop layout and the logged-out header stay untouched.
+   ========================================= */
+
+@media (max-width: 1023.98px) {
+	.header-nav--logged-in .dg-nav-container {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		column-gap: var(--nav-logged-in-column-gap);
+	}
+
+	.header-nav--logged-in .dg-nav-brand-group {
+		display: contents;
+	}
+
+	.header-nav--logged-in .dg-nav-logo {
+		justify-self: start;
+	}
+
+	.header-nav--logged-in .dg-nav-brand-name {
+		justify-self: center;
+		text-align: center;
+	}
+
+	.header-nav--logged-in .dg-nav-actions {
+		justify-self: end;
+	}
+}
+
+/* 4c-1. Mobile only (< 768px) — larger brand name + logo mark.
+   Declared after 4b so it overrides the shared mobile sizes for
+   logged-in users only; tablet keeps its current sizes. The menu
+   toggle icon keeps its default 24px size. */
+@media (max-width: 767.98px) {
+	.header-nav--logged-in .dg-nav-brand-name {
+		font-size: var(--nav-logged-in-brand-name-font-size-mobile);
+	}
+
+	.header-nav--logged-in .dg-nav-brand__mark {
+		width: var(--nav-logged-in-logo-size-mobile);
+		height: var(--nav-logged-in-logo-size-mobile);
+	}
+}
+
+/* 4c-2. Tablet only (768px–1023px) — larger menu toggle icon.
+   Mobile keeps the default 24px glyph; at 1024px+ the toggle is hidden
+   (`lg:hidden`), so desktop is unaffected. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+	.header-nav--logged-in .dg-nav-toggle .material-symbols-outlined {
+		font-size: var(--nav-logged-in-toggle-icon-size-tablet);
+	}
+}
+
+/* 4d. Tablet only (768px–1023px), logged-out — logo/brand gap.
+   Markup only sets `lg:gap-3` (1024px+), so tablet had no gap. This
+   applies the same value for logged-out users; logged-in users are
+   excluded (their brand group uses `display: contents`), and mobile
+   keeps its own gap from 4b. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-group {
+		gap: var(--nav-brand-gap-tablet);
+	}
+}
+
+/* =========================================
+   4d-1. COMBINED COUNT BADGE ON THE MENU TOGGLE (mobile + tablet)
+   Below 1024px the desktop heart and bag icons are hidden (`hidden lg:block`),
+   so this 40×40px toggle is the only element that can surface a counter at a
+   glance. It can only carry one pill, so it shows bag + wishlist COMBINED.
+
+   The badge markup is produced by `dg_render_nav_count_badge()` and carries
+   the `.dg-nav-badge` class — deliberately NOT `.dg-cart-count`, because
+   `DGCartBadge.paint()` writes the cart count into every `.dg-cart-count`
+   element and would overwrite the combined total.
+
+   Layout rules are scoped to `.dg-nav-toggle`. The desktop cart badge in
+   `.dg-nav-actions` shares the same animation states and keyframes, so cart
+   count updates give consistent feedback across breakpoints.
+
+   Animation contract mirrors the wishlist badge (`.dg-wishlist-count` in
+   woocommerce.css):
+     - `is-pulse`      → count changed → subtle scale pop
+     - `is-first-show` → badge appeared for the first time → stronger entrance
+   ========================================= */
+.dg-nav-toggle {
+	/* Anchor for the absolutely positioned badge. */
+	position: relative;
+}
+
+.dg-nav-toggle .dg-nav-badge {
+	position: absolute;
+	top: -0.25rem;
+	right: -0.25rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	/* Match the wishlist badge sizing (`min-w` + `px-1`) so a 2- or 3-digit
+	   count grows the pill instead of clipping. */
+	width: auto;
+	min-width: 20px;
+	padding-left: 4px;
+	padding-right: 4px;
+	/* Solid ring so the badge separates from the menu glyph underneath. */
+	box-shadow: 0 0 0 2px var(--color-surface, #fbf9f5);
+	transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+/* The `hidden` utility (Tailwind, specificity 0,1,0) loses against the
+   `display` declaration above (0,2,0) — without this explicit override the
+   badge would stay visible when the combined count drops back to 0. */
+.dg-nav-toggle .dg-nav-badge.hidden {
+	display: none;
+}
+
+.dg-nav-actions .dg-cart-count.is-pulse,
+.dg-nav-toggle .dg-nav-badge.is-pulse {
+	animation: dgCartBadgePop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dg-nav-actions .dg-cart-count.is-first-show,
+.dg-nav-toggle .dg-nav-badge.is-first-show {
+	animation: dgCartBadgeFirstShow 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dgCartBadgePop {
+	0%   { transform: scale(1); }
+	35%  { transform: scale(1.35); }
+	60%  { transform: scale(0.94); }
+	100% { transform: scale(1); }
+}
+
+@keyframes dgCartBadgeFirstShow {
+	0%   { transform: scale(0); opacity: 0; }
+	60%  { transform: scale(1.45); opacity: 1; }
+	100% { transform: scale(1); opacity: 1; }
+}
+
+/* Reduced motion — disable all badge animations (CLAUDE.md §8). */
+@media (prefers-reduced-motion: reduce) {
+	.dg-nav-actions .dg-cart-count.is-pulse,
+	.dg-nav-actions .dg-cart-count.is-first-show,
+	.dg-nav-toggle .dg-nav-badge.is-pulse,
+	.dg-nav-toggle .dg-nav-badge.is-first-show {
+		animation: none;
+	}
+}
+
+/* =========================================
+   4d-2. COUNT BADGES ON THE DRAWER ITEMS (mobile + tablet)
+   The drawer list is the only place below 1024px where "Cart" and "Wishlist"
+   entries are visible, so the bag size and the saved-item count belong next
+   to those labels too.
+
+   Unlike the toggle badge (absolutely positioned over the glyph), the
+   drawer badges sit in the normal flow at the end of the row — the anchor
+   is already a flex row, so `margin-left: auto` pushes the pill to the far
+   right and the number reads like a quantity column.
+
+   Same markup as the desktop badges (`.dg-cart-count` / `.dg-wishlist-count`)
+   → `DGCartBadge.paint()` and the wishlist badge painter update and animate
+   all of them together.
+   ========================================= */
+.dg-mobile-menu__list .dg-mobile-menu-item--cart a,
+.dg-mobile-menu__list .dg-mobile-menu-item--wishlist a {
+	/* Keep the label on the left and the count pill on the right. */
+	gap: 0.5rem;
+}
+
+.dg-mobile-menu__list .dg-mobile-menu-item--cart .dg-cart-count,
+.dg-mobile-menu__list .dg-mobile-menu-item--wishlist .dg-wishlist-count {
+	/* Reset the absolute positioning inherited from the shared badge class
+	   — inside the drawer the pill belongs in the flow, not over the glyph. */
+	position: static;
+	top: auto;
+	right: auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	/* Push the pill to the trailing edge of the row. */
+	margin-left: auto;
+	/* Same flexible sizing as the toggle badge so 2-3 digit counts grow the
+	   pill instead of clipping. */
+	width: auto;
+	min-width: 20px;
+	padding-left: 4px;
+	padding-right: 4px;
+	/* No ring needed — the badge sits on its own, not over an icon. */
+	box-shadow: none;
+	flex-shrink: 0;
+	transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+/* The `hidden` utility (Tailwind, 0,1,0) loses against the `display`
+   declaration above (0,3,0) — without this the pill would stay visible
+   when the count drops back to 0. */
+.dg-mobile-menu__list .dg-mobile-menu-item--cart .dg-cart-count.hidden,
+.dg-mobile-menu__list .dg-mobile-menu-item--wishlist .dg-wishlist-count.hidden {
+	display: none;
+}
+
+.dg-mobile-menu__list .dg-mobile-menu-item--cart .dg-cart-count.is-pulse,
+.dg-mobile-menu__list .dg-mobile-menu-item--wishlist .dg-wishlist-count.is-pulse {
+	animation: dgCartBadgePop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dg-mobile-menu__list .dg-mobile-menu-item--cart .dg-cart-count.is-first-show,
+.dg-mobile-menu__list .dg-mobile-menu-item--wishlist .dg-wishlist-count.is-first-show {
+	animation: dgCartBadgeFirstShow 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reduced motion — disable all badge animations (CLAUDE.md §8). */
+@media (prefers-reduced-motion: reduce) {
+	.dg-mobile-menu__list .dg-mobile-menu-item--cart .dg-cart-count.is-pulse,
+	.dg-mobile-menu__list .dg-mobile-menu-item--cart .dg-cart-count.is-first-show,
+	.dg-mobile-menu__list .dg-mobile-menu-item--wishlist .dg-wishlist-count.is-pulse,
+	.dg-mobile-menu__list .dg-mobile-menu-item--wishlist .dg-wishlist-count.is-first-show {
+		animation: none;
+	}
+}
+
+/* =========================================
+   5. DESKTOP SAFETY — drawer never shows
+   at lg+ even if Tailwind CDN fails.
+   Breakpoint 1024px matches theme standard.
+   ========================================= */
+
+@media (min-width: 1024px) {
+	#dg-mobile-menu,
+	#dg-mobile-menu-backdrop {
+		display: none !important;
+	}
+}
+
+/* =========================================
+   5. AUTH BUTTONS (mobile only) — Log In / Sign Up
+   Below menu items, only shown when logged out.
+   Two-column layout on smaller viewports; full-width stacked on ultra-small.
+   Uses design tokens: --mobile-nav-auth-* and semantic --color-* fallbacks.
+   ========================================= */
+
+.dg-mobile-menu__auth-group {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	padding: 1rem 1.25rem;
+	border-top: 1px solid var(--mobile-nav-divider);
+}		
+
+.dg-mobile-menu__auth-btn {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 0.75rem;
+	width: 100%;
+	padding: 0.75rem 1.25rem;
+	border: 1px solid transparent;
+	border-radius: 0.75rem;
+	font-family: var(--font-body);
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.5;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Login button — secondary / outline style */
+.dg-mobile-menu__auth-btn--login {
+	color: var(--color-primary);
+	background: transparent;
+	border-color: var(--color-primary);
+}
+
+.dg-mobile-menu__auth-btn--login:hover {
+	background: var(--color-primary);
+	color: var(--color-on-primary);
+}
+
+.dg-mobile-menu__auth-btn--login:focus-visible {
+	outline: 2px solid var(--mobile-nav-focus-ring);
+	outline-offset: var(--mobile-nav-focus-ring-offset);
+}
+
+/* Sign up button — primary / solid style */
+.dg-mobile-menu__auth-btn--signup {
+	color: var(--color-on-primary);
+	background: var(--color-primary);
+	border-color: var(--color-primary);
+}
+
+.dg-mobile-menu__auth-btn--signup:hover {
+	background: var(--color-primary-dark);
+	border-color: var(--color-primary-dark);
+}
+
+.dg-mobile-menu__auth-btn--signup:focus-visible {
+	outline: 2px solid var(--mobile-nav-focus-ring);
+	outline-offset: var(--mobile-nav-focus-ring-offset);
+}
+
+/* Sign out button — primary / solid style (logged-in users only)
+   Full-width: inherits from base .dg-mobile-menu__auth-btn
+   Color matches Sign Up button: solid primary background */
+.dg-mobile-menu__auth-btn--logout {
+	color: var(--color-on-primary);
+	background: var(--color-primary);
+	border-color: var(--color-primary);
+}
+
+.dg-mobile-menu__auth-btn--logout:hover {
+	background: var(--color-primary-dark);
+	border-color: var(--color-primary-dark);
+}
+
+.dg-mobile-menu__auth-btn--logout:focus-visible {
+	outline: 2px solid var(--mobile-nav-focus-ring);
+	outline-offset: var(--mobile-nav-focus-ring-offset);
+}
+
+/* Icon styling for auth buttons */
+.dg-mobile-menu__auth-btn::before {
+	content: '';  /* Placeholder — actual icon rendered by <span> with Material Symbols */
+	display: none;
+}
+
+.dg-mobile-menu__auth-btn .material-symbols-outlined {
+	font-size: 1.375rem;
+	flex-shrink: 0;
+}
+
+/* =========================================
+   5a. AUTH GROUP DIVIDER (visual separation)
+   Only show if there are menu items above — the border-top
+   already exists via .dg-mobile-menu__auth-group CSS.
+   ========================================= */
+
+/* Fallback text styling for inline <span> inside auth buttons
+   Note: Icon spans (.material-symbols-outlined) excluded.
+   Text spans inherit button's color token (--color-on-primary / --color-primary)
+   and do NOT expand to fill space (flex: none). */
+.dg-mobile-menu__auth-btn span:not(.material-symbols-outlined) {
+	font-weight: 600;
+	flex: none;
+	text-align: left;
+}
+
+/* =========================================
+   6. REDUCED MOTION — auth buttons included
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+	#dg-mobile-menu-backdrop,
+	.dg-mobile-menu__close,
+	.dg-mobile-menu__list a,
+	.dg-mobile-menu__list a::before,
+	.dg-mobile-menu__auth-btn {
+		transition: none;
+	}
+}
+
+/* =========================================
+   7. DESKTOP AUTH BUTTONS (when not logged in)
+   Right side of header: Log In / Sign Up.
+   Hidden on mobile/tablet; shown on desktop (lg+).
+   Reuses design tokens from main.css .dg-auth-group.
+   ========================================= */
+
+.dg-nav-auth-group {
+	display: flex;
+	align-items: center;
+	gap: var(--nav-auth-gap);
+	flex-shrink: 0;
+}
+
+/* Responsive gap — mobile/tablet use consistent spacing */
+	@media (max-width: 767.98px) {
+		.dg-nav-auth-group {
+			gap: var(--nav-auth-gap-mobile);
+		}
+	}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+	.dg-nav-auth-group {
+		gap: var(--nav-auth-gap-tablet);
+	}
+}
+
+/* =========================================
+   7a. AUTH ROW — one control height (logged-out header only)
+   The logged-out row pairs a language trigger with two auth pills. The
+   trigger inherited `height: var(--nav-action-size)` (2.75rem / 44px) from
+   the desktop icon-button square, while the pills measured 39px from their
+   padding, so the row read as misaligned at every breakpoint.
+   These rules pin both to `--nav-auth-control-height`. Scoped to the
+   logged-out header (`.dg-nav-auth-group` only exists there) so the
+   logged-in action row — language trigger beside the 44px cart and wishlist
+   icon buttons — keeps its own square geometry.
+   ========================================= */
+
+.header-nav:not(.header-nav--logged-in) .dg-language-switch {
+	box-sizing: border-box;
+	height: var(--nav-auth-control-height);
+}
+
+/* Base button styles */
+.dg-nav-auth-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	/* Safety net for the compact tiers: a smaller font must never shrink the
+	   tap target below the shared row height. */
+	min-height: var(--nav-auth-control-height);
+	padding: var(--nav-auth-btn-padding);
+	border: 1px solid transparent;
+	border-radius: var(--nav-auth-btn-radius);
+	font-family: var(--font-body);
+	font-size: var(--nav-auth-btn-font-size);
+	font-weight: var(--nav-auth-btn-font-weight);
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Mobile sizing — optimized padding and font size for cramped spaces */
+@media (max-width: 639.98px) {
+	.dg-nav-auth-btn {
+		padding: var(--nav-auth-btn-padding-mobile);
+		font-size: var(--nav-auth-btn-font-size-mobile);
+		font-weight: 600;
+	}
+}
+
+/* Tablet sizing — balanced padding between mobile and desktop */
+@media (min-width: 640px) and (max-width: 767.98px) {
+	.dg-nav-auth-btn {
+		padding: var(--nav-auth-btn-padding-mobile);
+		font-size: var(--nav-auth-btn-font-size-mobile);
+	}
+}
+
+.dg-nav-auth-btn:focus-visible {
+	outline: 2px solid var(--nav-auth-focus-ring);
+	outline-offset: 2px;
+}
+
+/* Log In button — outline style */
+.dg-nav-auth-btn--login {
+	color: var(--nav-auth-login-text);
+	background: var(--nav-auth-login-bg);
+	border-color: transparent;
+}
+
+.dg-nav-auth-btn--login:hover {
+	background: var(--nav-auth-login-bg-hover);
+}
+
+/* Sign Up button — solid style with shimmer */
+.dg-nav-auth-btn--signup {
+	position: relative;
+	overflow: hidden;
+	color: var(--nav-auth-signup-text);
+	background: var(--nav-auth-signup-bg);
+	border-color: transparent;
+}
+
+.dg-nav-auth-btn--signup:hover {
+	background: var(--nav-auth-signup-bg-hover);
+	color: var(--nav-auth-signup-text);
+}
+
+/* Shimmer effect — text wrapper */
+.dg-nav-auth-btn--signup span {
+	position: relative;
+	z-index: 1;
+}
+
+/* Shimmer highlight overlay */
+.dg-nav-auth-btn--signup::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -60%;
+	width: 40%;
+	height: 100%;
+	background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+	animation: dg-nav-auth-shimmer 2.8s ease-in-out infinite;
+	pointer-events: none;
+}
+
+/* Shimmer animation keyframes */
+@keyframes dg-nav-auth-shimmer {
+	0% { left: -60%; }
+	100% { left: 130%; }
+}
+
+/* Reduced motion — disable shimmer */
+@media (prefers-reduced-motion: reduce) {
+	.dg-nav-auth-btn--signup::after {
+		animation: none;
+	}
+}
+
+/* =========================================
+   8. ANNOUNCEMENT BAR — auto-scrolling promo marquee above the nav
+   Markup: template-parts/global/announcement-bar.php
+   Data:   template-parts/global/data-announcement-bar.php
+   Tokens: --announcement-bar-* (style.css). Dedicated tokens so
+   nothing else in the theme is affected by changes here.
+   Static strip (not sticky): it scrolls away, the nav stays sticky.
+   Direction: right → left (standard for LTR reading languages).
+   Loop: the track holds two identical groups; translating the track by
+   -50% lands exactly on the start of the second group = seamless loop.
+   ========================================= */
+
+.dg-announcement-bar {
+	width: 100%;
+	overflow: hidden;
+	padding-block: var(--announcement-bar-padding-y);
+	background: var(--announcement-bar-bg);
+	box-shadow: var(--announcement-bar-shadow);
+}
+
+.dg-announcement-bar__track {
+	display: flex;
+	width: max-content;
+	animation: dg-announcement-bar-scroll var(--announcement-bar-duration) linear infinite;
+	will-change: transform;
+}
+
+/* Pause while the visitor reads / interacts */
+.dg-announcement-bar:hover .dg-announcement-bar__track,
+.dg-announcement-bar:focus-within .dg-announcement-bar__track {
+	animation-play-state: paused;
+}
+
+.dg-announcement-bar__group {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.dg-announcement-bar__item {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: var(--announcement-bar-gap);
+	padding-inline: var(--announcement-bar-item-padding-x);
+	white-space: nowrap;
+}
+
+/* Dot divider between messages (decorative, drawn in CSS) */
+.dg-announcement-bar__item::after {
+	content: "";
+	flex-shrink: 0;
+	width: var(--announcement-bar-separator-size);
+	height: var(--announcement-bar-separator-size);
+	margin-inline-start: var(--announcement-bar-item-padding-x);
+	border-radius: 50%;
+	background: var(--announcement-bar-text);
+	opacity: var(--announcement-bar-separator-opacity);
+}
+
+.dg-announcement-bar__icon {
+	flex-shrink: 0;
+	font-size: var(--announcement-bar-icon-size);
+	color: var(--announcement-bar-icon);
+}
+
+.dg-announcement-bar__text {
+	font-family: var(--announcement-bar-font-family);
+	font-size: var(--announcement-bar-font-size);
+	font-weight: var(--announcement-bar-font-weight);
+	line-height: var(--announcement-bar-line-height);
+	letter-spacing: var(--announcement-bar-letter-spacing);
+	text-transform: uppercase;
+	color: var(--announcement-bar-text);
+}
+
+@keyframes dg-announcement-bar-scroll {
+	from { transform: translateX(0); }
+	to   { transform: translateX(-50%); }
+}
+
+/* Reduced motion — stop the marquee, show the first message only, centered */
+@media (prefers-reduced-motion: reduce) {
+	.dg-announcement-bar__track {
+		width: 100%;
+		justify-content: center;
+		animation: none;
+		will-change: auto;
+	}
+
+	.dg-announcement-bar__group--clone,
+	.dg-announcement-bar__item--secondary,
+	.dg-announcement-bar__item::after {
+		display: none;
+	}
+
+	.dg-announcement-bar__item {
+		white-space: normal;
+		text-align: center;
+	}
+}
+
+/* Auth portal (login / register) is a distraction-free screen — hide the strip
+   together with the rest of the site chrome (see main.css §0 + login.css §0a). */
+body.dg-hide-site-chrome .dg-announcement-bar {
+	display: none;
+}
+
+</style>
+</head>
+<body>
+<div class="dg-mobile-menu" id="dg-mobile-menu">
+<ul id="menu-primary-navigation-1" class="dg-mobile-menu__list flex flex-col px-margin-mobile py-4 gap-4 border-t border-outline-variant/20"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-0 dg-mobile-menu-item--home"><a href="https://example.test/?dg_lang=en"><span class="dg-mobile-menu__label font-body text-body-md text-on-surface">Home</span></a></li><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-0 dg-mobile-menu-item--shop"><a href="https://example.test/shop/?dg_lang=en"><span class="dg-mobile-menu__label font-body text-body-md text-on-surface">Shop</span></a></li><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-0 dg-mobile-menu-item--our-story"><a href="https://example.test/our-story/?dg_lang=en"><span class="dg-mobile-menu__label font-body text-body-md text-on-surface">Our Story</span></a></li><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-0 current-menu-item dg-mobile-menu-item--contact"><a href="https://example.test/contact/?dg_lang=en" aria-current="page"><span class="dg-mobile-menu__label font-body text-body-md text-on-surface">Contact</span></a></li></ul>
+</div>
+</body>
+</html>

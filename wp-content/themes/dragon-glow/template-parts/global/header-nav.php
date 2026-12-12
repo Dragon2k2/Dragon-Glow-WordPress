@@ -186,7 +186,11 @@ $wishlist_url = get_permalink( get_page_by_path( 'wishlist' ) ) ?: home_url( '/w
 		'container'      => false,
 		'menu_class'     => 'dg-mobile-menu__list flex flex-col px-margin-mobile py-4 gap-4 border-t border-outline-variant/20',
 		'fallback_cb'    => false,
-		'link_before'    => '<span class="font-body text-body-md text-on-surface">',
+		/* `dg-mobile-menu__label` is the drawer's own hook for the label
+		   colour — see §4 of header-nav.css. `text-on-surface` stays for
+		   the resting look; the active state overrides through the label
+		   class instead of fighting Tailwind on the <a>. */
+		'link_before'    => '<span class="dg-mobile-menu__label font-body text-body-md text-on-surface">',
 		'link_after'     => '</span>',
 		'item_spacing'   => 'discard',
 	) );

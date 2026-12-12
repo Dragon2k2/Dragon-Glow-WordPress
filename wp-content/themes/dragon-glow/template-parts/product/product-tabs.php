@@ -41,11 +41,14 @@ if ( 0.0 === $rating && 0 === $review_count ) {
 	$rating       = dg_get_mock_rating( $product->get_id() );
 	$review_count = dg_get_mock_review_count( $product->get_id() );
 }
+
+// Full digits on tablet/desktop, abbreviated on mobile — see dg_get_review_count_variants().
+$review_counts = dg_get_review_count_variants( (int) $review_count );
 ?>
 <section class="mt-section-gap" id="product-tabs">
     <!-- Tab Navigation -->
     <div class="border-b border-outline-variant mb-8">
-        <nav class="flex gap-8 -mb-px overflow-x-auto custom-scrollbar" role="tablist">
+        <nav class="dg-tab-nav flex gap-8 -mb-px overflow-x-auto custom-scrollbar" role="tablist">
             <button type="button"
                     role="tab"
                     aria-selected="true"
@@ -85,8 +88,8 @@ if ( 0.0 === $rating && 0 === $review_count ) {
                     class="dg-tab-btn text-on-surface-variant font-medium pb-4 whitespace-nowrap transition-colors hover:text-primary">
                 <?php
                 printf(
-                    esc_html__( 'Reviews (%d)', 'dragon-glow' ),
-                    esc_html( $review_count )
+                    esc_html__( 'Reviews (%s)', 'dragon-glow' ),
+                    dg_render_count_variants( $review_counts['full'], $review_counts['short'] ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper escapes both forms
                 );
                 ?>
             </button>
@@ -172,7 +175,7 @@ if ( 0.0 === $rating && 0 === $review_count ) {
         <div id="tab-reviews" class="dg-tab-pane hidden" role="tabpanel">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
                 <!-- Review Summary Card -->
-                <div class="glass-card rounded-2xl p-8 text-center">
+                <div class="dg-product-review-card glass-card rounded-2xl p-8 text-center">
                     <!-- Rating number -->
                     <div class="text-6xl font-headline text-primary mb-4">
                         <?php echo number_format( $rating, 1 ); ?>
@@ -182,18 +185,13 @@ if ( 0.0 === $rating && 0 === $review_count ) {
                     <div class="flex items-center justify-center gap-3 dg-stars mt-4 mb-4">
                         <?php echo dg_mock_stars( $rating ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper returns pre-escaped HTML ?>
                         <span class="text-sm text-on-surface-variant">
-                            (<?php
-                                printf(
-                                    esc_html( _n( '%d verified review', '%d verified reviews', $review_count, 'dragon-glow' ) ),
-                                    (int) $review_count
-                                );
-                            ?>)
+                            (<?php echo dg_render_verified_review_count( $review_count ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper returns pre-escaped HTML ?>)
                         </span>
                     </div>
 
                     <!-- CTA or verdict -->
                     <?php if ( $review_count > 0 ) : ?>
-                    <a href="#reviews-list" class="btn-primary mt-6 inline-block">
+                    <a href="#reviews-list" class="dg-product-review-card__cta btn-primary mt-6 inline-block">
                         <?php esc_html_e( 'Read Reviews', 'dragon-glow' ); ?>
                     </a>
                     <?php else : ?>

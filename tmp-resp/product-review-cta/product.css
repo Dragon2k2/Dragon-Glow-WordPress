@@ -1,0 +1,104 @@
+﻿/* =========================================
+   DRAGON GLOW â€” SINGLE PRODUCT PAGE STYLES
+   Loaded only on is_product() pages
+   Depends on: main.css (tokens, .glass-card), Tailwind (utilities)
+   ========================================= */
+
+/* â”€â”€ Decorative background blobs â”€â”€ */
+.dg-product-blob {
+	position: absolute;
+	z-index: -1;
+	filter: blur(60px);
+	opacity: 0.3;
+	border-radius: 50%;
+	pointer-events: none;
+}
+
+
+/* â”€â”€ Gallery thumbnails â€” active state (initial) â”€â”€
+   product.js also toggles Tailwind border/opacity classes on click;
+   .is-active is the initial-state fallback. */
+.dg-thumb-btn {
+	transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+.dg-thumb-btn.is-active {
+	border-color: var(--gold-dark);
+	opacity: 1;
+}
+
+/* â”€â”€ Main product image fade transition (driven by product.js) â”€â”€ */
+#dg-main-image {
+	transition: opacity 0.15s ease-out;
+}
+
+/* â”€â”€ Size selector buttons â”€â”€ */
+.dg-size-btn {
+	transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.dg-size-btn.is-active {
+	border-color: var(--gold-dark);
+	background-color: rgba(212, 175, 55, 0.1);
+	color: var(--gold-dark);
+	font-weight: 700;
+}
+
+/* â”€â”€ Sticky add-to-bag bar â”€â”€
+   product.js adds .shadow-lg after 600px scroll; transition is on the
+   base element so the slide-in animates smoothly. */
+#sticky-add-to-bag {
+	transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* â”€â”€ Related product card hover effect â”€â”€ */
+.dg-related-card .dg-related-quick-view {
+	opacity: 0;
+	transform: translateY(12px);
+	transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.dg-related-card:hover .dg-related-quick-view {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* â”€â”€ Tab navigation fallback (product-tabs.php drives via JS) â”€â”€ */
+.dg-tab-btn {
+	padding: 1rem 0;
+	margin-right: 2rem;
+	border-bottom: 2px solid transparent;
+	white-space: nowrap;
+	transition: color 0.2s ease, border-color 0.2s ease;
+}
+.dg-tab-btn.is-active {
+	color: var(--gold-dark);
+	font-weight: 700;
+	border-bottom-color: #f1ca50;
+}
+
+/* â”€â”€ Product tabs section â€” mobile top spacing â”€â”€
+   .mt-section-gap (Tailwind CDN, inject runtime vÃ o <head>) Ä‘áº·t margin-top: 120px
+   á»Ÿ má»i breakpoint. TrÃªn mobile khoáº£ng trá»‘ng nÃ y quÃ¡ lá»›n â†’ ghi Ä‘Ã¨ báº±ng giÃ¡ trá»‹ nhá» hÆ¡n.
+   DÃ¹ng ID selector (specificity 1,0,0) Ä‘á»ƒ tháº¯ng utility class (0,1,0) cá»§a Tailwind,
+   vÃ¬ Tailwind CDN náº¡p sau cÃ¹ng cÃ¡c file CSS cá»§a theme.
+   Breakpoint 768px khá»›p vá»›i product.js (window.innerWidth < 768 = mobile),
+   nÃªn tablet (â‰¥768px) vÃ  desktop giá»¯ nguyÃªn 120px nhÆ° thiáº¿t káº¿. */
+@media (max-width: 767px) {
+	#product-tabs {
+		margin-top: var(--product-tabs-gap-mobile);
+	}
+}
+
+/* â”€â”€ "Read Reviews" CTA in the review summary card â”€â”€
+   The label is translated, so its width is not ours to fix: German
+   ("Bewertungen lesen"), French ("Lire les avis") and others are wider than
+   the English source string. At 320px the card content box is 214px wide and
+   .btn-primary's 40px horizontal padding pushes the pill to ~230px, so the
+   label breaks into two lines. Below 768px we narrow the horizontal padding
+   (fluid, still a comfortable touch target) and stop the label from wrapping.
+   Tablet (>=768px) and desktop keep .btn-primary exactly as shipped. */
+@media (max-width: 767px) {
+	.dg-review-summary__cta {
+		padding-inline: var(--product-review-cta-padding-inline-mobile);
+		white-space: nowrap;
+	}
+}
+

@@ -178,12 +178,7 @@ if ( 'project' === $use_source && ! empty( $detail_shots ) ) {
 		<div class="flex items-center gap-3 dg-stars">
 			<?php echo dg_mock_stars( $rating ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper returns pre-escaped HTML ?>
 			<a href="#product-tabs" class="text-sm text-on-surface-variant hover:text-primary transition-colors">
-				(<?php
-					printf(
-						esc_html( _n( '%d verified review', '%d verified reviews', $review_count, 'dragon-glow' ) ),
-						(int) $review_count
-					);
-				?>)
+				(<?php echo dg_render_verified_review_count( $review_count ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper returns pre-escaped HTML ?>)
 			</a>
 		</div>
 

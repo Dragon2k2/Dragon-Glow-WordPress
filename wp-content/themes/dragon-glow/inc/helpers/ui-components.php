@@ -249,6 +249,226 @@ function dg_mock_stars( float $rating, string $icon_size = '16px' ): string {
 }
 
 /**
+ * Two printable forms of a review count: full digits and (for counts in the
+ * millions) an abbreviated one.
+ *
+ * Both forms exist because the tab strip has a hard width budget at 320px:
+ * "Bewertungen (2.431.908)" measures 194.2px inside a 280px content box, next
+ * to "Beschreibung" (108.3px) and a 32px gap — it does not fit, so the strip
+ * would start scrolling again. "Bewertungen (2,4M)" is 155.4px, which fits
+ * once the mobile gap is narrowed (see product.css). Below one million the two
+ * forms are identical, so callers can render both unconditionally.
+ *
+ * @param int $count Raw review count (e.g. 2431908).
+ * @return array{full: string, short: string} Locale-formatted count strings.
+ */
+function dg_get_review_count_variants( int $count ): array {
+	$full = number_format_i18n( $count );
+
+	if ( $count < 1000000 ) {
+		return array(
+			'full'  => $full,
+			'short' => $full,
+		);
+	}
+
+	return array(
+		'full'  => $full,
+		/* translators: %s: number of millions, one decimal, e.g. "2.4". */
+		'short' => sprintf( __( '%sM', 'dragon-glow' ), number_format_i18n( $count / 1000000, 1 ) ),
+	);
+}
+
+/**
+ * Wrap the two count forms so CSS can pick one per breakpoint.
+ *
+ * `display: none` removes the losing form from the accessibility tree as well
+ * as the layout, so no hidden duplicate of the label is needed. When both
+ * forms match (counts under a million), the marker span is skipped entirely
+ * and the plain string is returned.
+ *
+ * @param string $full  Full-digit form, e.g. "2,431,908".
+ * @param string $short Abbreviated form, e.g. "2.4M".
+ * @return string Escaped HTML.
+ */
+function dg_render_count_variants( string $full, string $short ): string {
+	if ( $full === $short ) {
+		return esc_html( $full );
+	}
+
+	return '<span class="dg-count"><span class="dg-count__full">' . esc_html( $full )
+		. '</span><span class="dg-count__short">' . esc_html( $short ) . '</span></span>';
+}
+
+/**
+ * The "N verified reviews" label, in both count forms.
+ *
+ * Used by the product header and the review summary card, which must show the
+ * same wording. The caller supplies the surrounding punctuation.
+ *
+ * @param int $count Raw review count.
+ * @return string Escaped HTML with full and abbreviated variants.
+ */
+function dg_render_verified_review_count( int $count ): string {
+	$variants = dg_get_review_count_variants( $count );
+	$build    = static function ( string $number ) use ( $count ): string {
+		return sprintf(
+			_n( '%s verified review', '%s verified reviews', $count, 'dragon-glow' ),
+			$number
+		);
+	};
+
+	return dg_render_count_variants( $build( $variants['full'] ), $build( $variants['short'] ) );
+}
+
+/**
+ * Whether these wp_nav_menu() args target the mobile/tablet drawer.
+ *
+ * The drawer <ul> is the ONLY element that carries `dg-mobile-menu__list` in
+ * `menu_class`; the desktop menu shares the same `primary` location. Every
+ * drawer-only filter must go through this guard, otherwise its rules leak
+ * onto desktop (see the icon classes).
+ *
+ * @param object $args  Object of wp_nav_menu() arguments.
+ * @param int    $depth Item depth (0-based).
+ * @return bool
+ */
+function dg_mobile_menu_is_drawer( $args, int $depth = 0 ): bool {
+	if ( ! is_object( $args ) || ! isset( $args->theme_location ) ) {
+		return false;
+	}
+	if ( 'primary' !== $args->theme_location || 0 !== $depth ) {
+		return false;
+	}
+	return isset( $args->menu_class ) && false !== strpos( (string) $args->menu_class, 'dg-mobile-menu__list' );
+}
+
+/**
+ * Normalised request path used to resolve the current menu item.
+ *
+ * WordPress core matches `custom` menu items by comparing the item URL with
+ * `untrailingslashit( $_SERVER['REQUEST_URI'] )` — the query string is part of
+ * that comparison. This theme appends `?dg_lang=<locale>` to every nav link
+ * (and the host appends its own `?i=1`), so after any navigation the current
+ * item never matches and the drawer loses its active state. Comparing paths
+ * instead makes the match independent of the query string.
+ *
+ * `/page/N/` is folded back to the listing root so a paginated archive keeps
+ * its own entry highlighted, exactly like core's `post_type_archive` branch.
+ *
+ * @return string Path without leading/trailing slash (`''` for the front page).
+ */
+function dg_nav_menu_current_path(): string {
+	static $path = null;
+	if ( null !== $path ) {
+		return $path;
+	}
+
+	// `$wp->request` is already parsed and query-free; REQUEST_URI is the
+	// fallback for early calls and for permalink structures it cannot express.
+	$request = isset( $GLOBALS['wp']->request ) ? (string) $GLOBALS['wp']->request : '';
+	if ( '' === $request && isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ) {
+		$request = (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- parsed as a path only.
+	}
+
+	$path = trim( $request, '/' );
+
+	if ( preg_match( '~^(.*?)/?page/\d+$~', $path, $matches ) ) {
+		$path = $matches[1];
+	}
+
+	return $path;
+}
+
+/**
+ * Whether a menu item URL points at the current page.
+ *
+ * Two URLs match when their normalised paths are equal, so the language
+ * argument and any tracking query string are ignored.
+ *
+ * @param string $url Menu item URL.
+ * @return bool
+ */
+function dg_nav_menu_item_matches_path( string $url ): bool {
+	if ( '' === $url ) {
+		return false;
+	}
+
+	$item_path = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+
+	return $item_path === dg_nav_menu_current_path();
+}
+
+/**
+ * Mark the drawer item that points at the current page as current.
+ *
+ * Core only resolves items by object id (`post_type`, `taxonomy`) or by a
+ * literal URL comparison that the language query string defeats. Items added
+ * through the menu editor are `custom` here, so the theme resolves them from
+ * the request path. Classes and `aria-current` are set together — an active
+ * item without the attribute would be a WCAG 2.4.8 gap.
+ *
+ * Only `custom` items are touched: everything else is already resolved by core
+ * through its object, and overriding it here could double-mark a page.
+ *
+ * @param array    $classes Array of CSS classes assigned to the menu item.
+ * @param WP_Post  $item    The current menu item.
+ * @param stdClass $args    An object of wp_nav_menu() arguments.
+ * @param int      $depth   Depth of menu item (0-based).
+ * @return array
+ */
+function dg_mobile_menu_current_classes( array $classes, $item, $args, int $depth ): array {
+	if ( ! dg_mobile_menu_is_drawer( $args, $depth ) ) {
+		return $classes;
+	}
+	if ( ! is_object( $item ) || 'custom' !== ( $item->object ?? '' ) ) {
+		return $classes;
+	}
+	if ( in_array( 'current-menu-item', $classes, true ) ) {
+		return $classes;
+	}
+	if ( ! dg_nav_menu_item_matches_path( (string) ( $item->url ?? '' ) ) ) {
+		return $classes;
+	}
+
+	$classes[] = 'current-menu-item';
+
+	return $classes;
+}
+add_filter( 'nav_menu_css_class', 'dg_mobile_menu_current_classes', 10, 4 );
+
+/**
+ * Add `aria-current="page"` to the drawer link that points at the current page.
+ *
+ * Complements `dg_mobile_menu_current_classes()` so the visual active state is
+ * also announced to assistive technology. Left alone when core already set the
+ * attribute, so the two paths can never fight over it.
+ *
+ * @param array    $attributes The HTML attributes applied to the item's <a>.
+ * @param WP_Post  $item       The current menu item.
+ * @param stdClass $args       An object of wp_nav_menu() arguments.
+ * @param int      $depth      Depth of menu item (0-based).
+ * @return array
+ */
+function dg_mobile_menu_current_link_attributes( array $attributes, $item, $args, int $depth ): array {
+	if ( ! dg_mobile_menu_is_drawer( $args, $depth ) ) {
+		return $attributes;
+	}
+	if ( ! empty( $attributes['aria-current'] ) ) {
+		return $attributes;
+	}
+	if ( ! is_object( $item ) || 'custom' !== ( $item->object ?? '' ) ) {
+		return $attributes;
+	}
+	if ( dg_nav_menu_item_matches_path( (string) ( $item->url ?? '' ) ) ) {
+		$attributes['aria-current'] = 'page';
+	}
+
+	return $attributes;
+}
+add_filter( 'nav_menu_link_attributes', 'dg_mobile_menu_current_link_attributes', 10, 4 );
+
+/**
  * Add icon classes to mobile menu items.
  *
  * Maps menu item URLs to icon classes for the mobile navigation drawer.
@@ -263,14 +483,7 @@ function dg_mock_stars( float $rating, string $icon_size = '16px' ): string {
  * @return array
  */
 function dg_mobile_menu_item_icon_classes( array $classes, $item, $args, int $depth ): array {
-	// Only apply to primary menu in mobile drawer (depth 0 only).
-	// The drawer <ul> carries 'dg-mobile-menu__list' in menu_class —
-	// the desktop <ul> shares the same `primary` location, so without
-	// this guard the icon classes leak onto desktop items.
-	if ( 'primary' !== $args->theme_location || 0 !== $depth ) {
-		return $classes;
-	}
-	if ( ! isset( $args->menu_class ) || false === strpos( $args->menu_class, 'dg-mobile-menu__list' ) ) {
+	if ( ! dg_mobile_menu_is_drawer( $args, $depth ) ) {
 		return $classes;
 	}
 
@@ -368,7 +581,7 @@ function dg_inject_mobile_menu_items( string $items, object $args ): string {
 	$is_cart     = dg_is_woocommerce_active() && function_exists( 'is_cart' ) && is_cart();
 
 	$account = sprintf(
-		'<li class="menu-item dg-mobile-menu-item--account%s"><a href="%s"%s><span class="font-body text-body-md text-on-surface">%s</span></a></li>',
+		'<li class="menu-item dg-mobile-menu-item--account%s"><a href="%s"%s><span class="dg-mobile-menu__label font-body text-body-md text-on-surface">%s</span></a></li>',
 		$is_account ? ' current-menu-item' : '',
 		esc_url( dg_is_woocommerce_active() ? dg_account_endpoint_url( '' ) : wp_login_url() ),
 		$is_account ? ' aria-current="page"' : '',
@@ -403,7 +616,7 @@ function dg_inject_mobile_menu_items( string $items, object $args ): string {
 		);
 	}
 	$wishlist = sprintf(
-		'<li class="menu-item dg-mobile-menu-item--wishlist%s"><a href="%s"%s data-dg-label="%s" aria-label="%s"><span class="font-body text-body-md text-on-surface">%s</span>%s</a></li>',
+		'<li class="menu-item dg-mobile-menu-item--wishlist%s"><a href="%s"%s data-dg-label="%s" aria-label="%s"><span class="dg-mobile-menu__label font-body text-body-md text-on-surface">%s</span>%s</a></li>',
 		$is_wishlist ? ' current-menu-item' : '',
 		esc_url( get_permalink( get_page_by_path( 'wishlist' ) ) ?: home_url( '/wishlist/' ) ),
 		$is_wishlist ? ' aria-current="page"' : '',
@@ -439,7 +652,7 @@ function dg_inject_mobile_menu_items( string $items, object $args ): string {
 		);
 	}
 	$cart = sprintf(
-		'<li class="menu-item dg-mobile-menu-item--cart%s"><a href="%s"%s data-dg-label="%s" aria-label="%s"><span class="font-body text-body-md text-on-surface">%s</span>%s</a></li>',
+		'<li class="menu-item dg-mobile-menu-item--cart%s"><a href="%s"%s data-dg-label="%s" aria-label="%s"><span class="dg-mobile-menu__label font-body text-body-md text-on-surface">%s</span>%s</a></li>',
 		$is_cart ? ' current-menu-item' : '',
 		esc_url( dg_get_cart_url() ),
 		$is_cart ? ' aria-current="page"' : '',

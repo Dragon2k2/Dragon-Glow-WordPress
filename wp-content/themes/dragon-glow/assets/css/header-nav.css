@@ -219,6 +219,20 @@
 	box-shadow: inset 0 0 0 1px var(--mobile-nav-active-border);
 }
 
+/* 4c-1. LABEL COLOUR — the label is wrapped in a <span> carrying the
+   Tailwind `text-on-surface` utility, which sets `color` on the span
+   itself and therefore beats the colour the drawer sets on the <a>.
+   Result without this rule: the background, border and icon turn gold but
+   the text stays dark, so the active item looks half-styled.
+   Scoped to the active state on purpose — the resting and hover colours
+   are untouched, so no other state changes appearance.
+   `> a >` keeps nested markup (the count badges) out of reach. */
+.dg-mobile-menu__list .current-menu-item > a > .dg-mobile-menu__label,
+.dg-mobile-menu__list .current_page_item > a > .dg-mobile-menu__label {
+	color: var(--mobile-nav-active-text);
+	font-weight: var(--mobile-nav-active-font-weight);
+}
+
 .dg-mobile-menu__list a:focus-visible {
 	outline: 2px solid var(--mobile-nav-focus-ring);
 	outline-offset: var(--mobile-nav-focus-ring-offset);

@@ -103,14 +103,25 @@ function dg_get_mock_rating( int $product_id ): float {
 /**
  * Get mock review count for products that have no reviews yet.
  *
- * Generates deterministic count (12-89) based on product ID, so the same
- * product always shows the same mock count. Pairs with dg_get_mock_rating().
+ * Generates a deterministic count in the millions (1,200,000-9,799,999) based
+ * on product ID, so the same product always shows the same mock count. Pairs
+ * with dg_get_mock_rating().
+ *
+ * The range is deliberately seven digits: the storefront presents itself as a
+ * brand with a large existing customer base, and the figures stay inside the
+ * 1M-9.99M band so the abbreviated label (see dg_render_review_count()) is
+ * always a single leading digit plus one decimal.
  *
  * @param int $product_id Product ID.
- * @return int Mock review count between 12 and 89.
+ * @return int Mock review count between 1,200,000 and 9,799,999.
  */
 function dg_get_mock_review_count( int $product_id ): int {
-	return 12 + ( ( $product_id * 29 + 11 ) % 78 );
+	// 860 slice values -> 1,200,000 + 0..8,599,000 in 10,000 steps, plus a
+	// 0..999 remainder so the thousands digit is not always zero.
+	$slices    = ( $product_id * 7919 ) % 860;
+	$remainder = ( $product_id * 37 ) % 1000;
+
+	return 1200000 + ( $slices * 10000 ) + $remainder;
 }
 
 /**

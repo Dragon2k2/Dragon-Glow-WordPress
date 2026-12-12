@@ -1264,8 +1264,26 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --product-btn-gradient: linear-gradient(135deg, #c9a96e 0%, #e8d5a3 45%, #c9a96e 75%, #a07840 100%);
     --product-btn-added-bg: linear-gradient(135deg, var(--champagne-100) 0%, var(--champagne-300) 100%);
     --product-btn-added-text: var(--primary-800);
+    /* Cart CTA icon — leading Material Symbol on .single_add_to_cart_button.
+       Own tokens so the button's icon can never be changed by editing the
+       shared --product-trust-* / .dg-buy-now-* values (§8c isolation). */
+    --product-cart-icon-size: 1.25rem;
+    --product-cart-icon-size-mobile: 1.125rem;
+    --product-cart-icon-gap: 0.5rem;
     /* Khoảng cách trên của section #product-tabs ở mobile (ghi đè .mt-section-gap 120px) */
     --product-tabs-gap-mobile: 48px;
+    /* Horizontal padding of the "Read Reviews" CTA in the review summary card
+       at mobile only. .btn-primary ships 40px each side; translated labels
+       (German, French) need the pill to stay on one line inside a 320px card.
+       Fluid so the pill keeps .btn-primary's proportions as the viewport grows:
+       reaches .btn-primary's own 40px from ~500px up. */
+    --product-review-cta-padding-inline-mobile: clamp(1.25rem, 8vw, 2.5rem);
+    /* Gap between product tabs at mobile only. Tailwind's `gap-8` (32px) is
+       correct for short labels; with a seven-digit review count the widest
+       locale (German) needs 16px to keep both tabs inside the 280px content
+       box at 320px — measured: 108.3 + 16 + 155.4 = 279.7px. Below 16px the
+       labels would touch, so this is the floor, not a preference. */
+    --product-tabs-gap-mobile-tight: 16px;
 
     /* Product trust badges */
     --product-trust-column-gap: 0.5rem;
