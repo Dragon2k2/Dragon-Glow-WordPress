@@ -75,15 +75,7 @@ body.dg-hide-site-chrome {
 	border: 1px solid var(--auth-viewport-frame-inner);
 }
 
-@media (min-width: 640px) {
-	.dg-account-auth__viewport-frame--outer {
-		inset: 12px;
-	}
-
-	.dg-account-auth__viewport-frame--inner {
-		inset: 20px;
-	}
-}
+/* Viewport frame insets at ≥ 640px → consolidated 640px block at §RESPONSIVE. */
 
 .dg-account-auth__corner-flourish {
 	position: fixed;
@@ -115,27 +107,7 @@ body.dg-hide-site-chrome {
 	right: 16px;
 }
 
-@media (min-width: 640px) {
-	.dg-account-auth__corner-flourish--tl {
-		top: 24px;
-		left: 24px;
-	}
-
-	.dg-account-auth__corner-flourish--tr {
-		top: 24px;
-		right: 24px;
-	}
-
-	.dg-account-auth__corner-flourish--bl {
-		bottom: 24px;
-		left: 24px;
-	}
-
-	.dg-account-auth__corner-flourish--br {
-		bottom: 24px;
-		right: 24px;
-	}
-}
+/* Corner flourish offsets at ≥ 640px → consolidated 640px block at §RESPONSIVE. */
 
 /* =========================================
    1. BRAND HEADER (Atelier Imperial / Dragon Glow / Est. 2026)
@@ -152,11 +124,7 @@ body.dg-hide-site-chrome {
 	z-index: 20;
 }
 
-@media (min-width: 640px) {
-	.dg-login__brand-header {
-		padding: 4px 0 39px;
-	}
-}
+/* Brand header padding at ≥ 640px → consolidated 640px block at §RESPONSIVE. */
 
 /* Logo mark — centered above the eyebrow (decorative, not a link).
    Markup: login.php (.dg-login__brand-logo > .dg-login__brand-logo-img)
@@ -212,12 +180,7 @@ body.dg-hide-site-chrome {
 	background-position: 0% 0;
 }
 
-@media (max-width: 640px) {
-	.dg-login__brand-logo-img {
-		width: var(--auth-brand-logo-size-mobile);
-		height: var(--auth-brand-logo-size-mobile);
-	}
-}
+/* Brand logo size at ≤ 640px → §RESPONSIVE (640px max-width block). */
 
 .dg-login__brand-eyebrow {
 	display: flex;
@@ -238,11 +201,7 @@ body.dg-hide-site-chrome {
 	background: linear-gradient(to left, transparent, var(--register-border-secondary), var(--register-gold-primary));
 }
 
-@media (min-width: 640px) {
-	.dg-login__brand-line {
-		width: 80px;
-	}
-}
+/* Brand line width at ≥ 640px → consolidated 640px block at §RESPONSIVE. */
 
 .dg-login__brand-eyebrow-text {
 	display: flex;
@@ -320,23 +279,8 @@ body.dg-hide-site-chrome {
    desktop tracking and wrapped into two touching lines (line-height: 1)
    below ~430px. Keep the tagline on ONE line by easing the tracking and
    size fluidly (--auth-brand-tagline-*-mobile) instead of wrapping, and
-   stop the flanking rules from being squeezed by the text. */
-@media (max-width: 639px) {
-	.dg-login__brand-subtitle {
-		justify-content: center;
-		gap: 6px;
-	}
-
-	.dg-login__brand-subtitle .dg-account-auth__brand-rule {
-		flex-shrink: 0;
-	}
-
-	.dg-login__brand-subtitle p {
-		font-size: var(--auth-brand-tagline-size-mobile);
-		letter-spacing: var(--auth-brand-tagline-tracking-mobile);
-		white-space: nowrap;
-	}
-}
+   stop the flanking rules from being squeezed by the text.
+   → consolidated 639px block at §RESPONSIVE. */
 
 
 /* =========================================
@@ -354,11 +298,7 @@ body.dg-hide-site-chrome {
 	padding: 0 20px;
 }
 
-@media (min-width: 768px) {
-	.dg-account-auth {
-		padding: 0 32px;
-	}
-}
+/* Container gutters at ≥ 768px → consolidated 768px block at §RESPONSIVE. */
 
 /* `minmax(0, 1fr)` instead of `1fr` (= `minmax(auto, 1fr)`): lets the
    column shrink below its children's min-content width, so a single
@@ -374,11 +314,7 @@ body.dg-hide-site-chrome {
 	overflow: hidden;
 }
 
-@media (min-width: 1024px) {
-	.dg-login__frame {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
+/* Two-column frame at ≥ 1024px → consolidated 1024px block at §RESPONSIVE. */
 
 /* Outer inset gold filigree border — double inline border echoing the
    viewport pinstripe frame, drawn just inside the form panel edges
@@ -418,12 +354,7 @@ body.dg-hide-site-chrome {
 /* Stacked layout (< 1024px) follows DOM order: showcase on top, sign-in
    panel below, separated by the showcase's border-bottom above. DOM order
    = visual order = keyboard/AT order, so no `order` override is needed. */
-@media (min-width: 1024px) {
-	.dg-login__showcase {
-		border-bottom: 0;
-		border-right: 1px solid var(--auth-gold-300);
-	}
-}
+/* Divider border placement at ≥ 1024px → consolidated 1024px block at §RESPONSIVE. */
 
 .dg-login__showcase-top {
 	display: flex;
@@ -486,34 +417,7 @@ body.dg-hide-site-chrome {
 	text-overflow: ellipsis;
 }
 
-@media (max-width: 639px) {
-	.dg-login__showcase-top {
-		gap: 12px;
-	}
-
-	.dg-login__eyebrow {
-		font-size: var(--login-eyebrow-size-mobile);
-		letter-spacing: var(--login-eyebrow-tracking-mobile);
-		white-space: nowrap;
-	}
-
-	.dg-login__pulse-dot {
-		flex-shrink: 0;
-	}
-
-	/* Legacy tome-row mobile adjustments */
-	.dg-login__tome-row {
-		gap: 6px;
-	}
-
-	.dg-login__tome {
-		letter-spacing: 0.1em;
-	}
-
-	.dg-login__tome-sub {
-		font-size: 13px;
-	}
-}
+/* Showcase header + eyebrow at ≤ 639px → consolidated 639px block at §RESPONSIVE. */
 
 .dg-login__dot {
 	color: var(--auth-gold-600);
@@ -544,14 +448,7 @@ body.dg-hide-site-chrome {
 	white-space: nowrap;
 }
 
-@media (max-width: 639px) {
-	.dg-login__member-badge {
-		gap: var(--login-member-badge-gap-mobile);
-		padding: var(--login-member-badge-padding-mobile);
-		font-size: var(--login-member-badge-size-mobile);
-		letter-spacing: var(--login-member-badge-tracking-mobile);
-	}
-}
+/* Member badge compact at ≤ 639px → consolidated 639px block at §RESPONSIVE. */
 
 /* Pulse dot — status indicator (active member): solid core + expanding halo */
 .dg-login__pulse-dot {
@@ -573,13 +470,8 @@ body.dg-hide-site-chrome {
 	}
 }
 
-/* Respect prefers-reduced-motion: static dot with a faint fixed halo */
-@media (prefers-reduced-motion: reduce) {
-	.dg-login__pulse-dot {
-		animation: none;
-		box-shadow: 0 0 0 3px var(--login-pulse-dot-halo);
-	}
-}
+/* Respect prefers-reduced-motion: static dot with a faint fixed halo
+   → consolidated reduced-motion block at §RESPONSIVE. */
 
 /* --- Arch showcase --- */
 
@@ -757,23 +649,8 @@ body.dg-hide-site-chrome {
 /* Narrow screens: three ~70-90px cells. Keep the roman-numeral label on
    one line ("II. INFUSE" must not break after "II."), give text a bit
    more room via tighter side padding, and centre content vertically so
-   1-line and 2-line subs sit level across the row. */
-@media (max-width: 639px) {
-	.dg-login__steps {
-		gap: 6px;
-	}
-
-	.dg-login__step {
-		justify-content: center;
-		padding: 8px 4px;
-	}
-
-	.dg-login__step-label {
-		font-size: 11px;
-		letter-spacing: 0.04em;
-		white-space: nowrap;
-	}
-}
+   1-line and 2-line subs sit level across the row.
+   → consolidated 639px block at §RESPONSIVE. */
 
 /* =========================================
    4. RIGHT — SIGN IN / REGISTER PANEL
@@ -786,11 +663,7 @@ body.dg-hide-site-chrome {
 	flex-direction: column;
 }
 
-@media (min-width: 1024px) {
-	.dg-login__panel-col {
-		padding: 4rem;
-	}
-}
+/* Panel padding at ≥ 1024px → consolidated 1024px block at §RESPONSIVE. */
 
 .dg-login__head {
 	text-align: center;
@@ -834,14 +707,8 @@ body.dg-hide-site-chrome {
    at all mobile viewports (320px-767px). Font scales 22px → 28px and
    letter-spacing tightens from 0.02em to 0.01em to prevent wrapping.
    At 320px: 22px font + 0.01em tracking fits ~25 chars in ~236px content
-   box (320px - 64px padding). White-space: nowrap as final safety guard. */
-@media (max-width: 767px) {
-	.dg-login__title {
-		font-size: var(--auth-title-size-mobile);
-		letter-spacing: var(--auth-title-tracking-mobile);
-		white-space: nowrap;
-	}
-}
+   box (320px - 64px padding). White-space: nowrap as final safety guard.
+   → consolidated 767px block at §RESPONSIVE. */
 
 /* .dg-account-auth__title-rule stays shared — also used by register.php */
 .dg-account-auth__title-rule {
@@ -871,15 +738,8 @@ body.dg-hide-site-chrome {
    in the DOM and reachable for screen readers. At 375px (iPhone SE) = 9px,
    3 lines × line-height 1.5 ≈ 40.5px total; at 320px = 8.5px × 1.5 × 3
    ≈ 38.25px; at 767px = 9.5px × 1.5 × 3 ≈ 42.75px, preserving the
-   eyebrow / title / sub visual hierarchy. */
-@media (max-width: 767px) {
-	.dg-login__sub {
-		font-size: var(--auth-sub-font-size-mobile);
-		line-height: 1.5;
-		max-width: 100%;
-		text-align: center;
-	}
-}
+   eyebrow / title / sub visual hierarchy.
+   → consolidated 767px block at §RESPONSIVE. */
 
 /* --- Form --- */
 
@@ -922,38 +782,8 @@ body.dg-hide-site-chrome {
    always ONE line — label left, link right. Both sides are nowrap and
    font sizes scale fluidly (--auth-row-label-*-size-mobile) so the pair
    still fits the ~236px content box at 320px. Link hit area is enlarged
-   via an invisible ::after layer (--auth-touch-hit-inset), layout unchanged. */
-@media (max-width: 639px) {
-	.dg-login__panel-col .dg-account-field__row-label {
-		flex-wrap: nowrap;
-	}
-
-	.dg-login__panel-col .dg-account-field__row-label > label,
-	.dg-login__panel-col .dg-account-field__hint,
-	.dg-login__panel-col .dg-account-form__link {
-		white-space: nowrap;
-	}
-
-	.dg-login__panel-col .dg-account-field__row-label > label {
-		font-size: var(--auth-row-label-size-mobile);
-	}
-
-	.dg-login__panel-col .dg-account-field__hint,
-	.dg-login__panel-col .dg-account-form__link {
-		flex-shrink: 0;
-		font-size: var(--auth-row-link-size-mobile);
-	}
-
-	.dg-login__panel-col .dg-account-form__link {
-		position: relative;
-	}
-
-	.dg-login__panel-col .dg-account-form__link::after {
-		content: '';
-		position: absolute;
-		inset: var(--auth-touch-hit-inset);
-	}
-}
+   via an invisible ::after layer (--auth-touch-hit-inset), layout unchanged.
+   → consolidated 639px block at §RESPONSIVE. */
 
 .dg-login__panel-col .dg-account-field__wrap {
 	position: relative;
@@ -986,11 +816,7 @@ body.dg-hide-site-chrome {
 	padding-left: 40px;
 }
 
-@media (max-width: 767px) {
-	.dg-login__panel-col .dg-account-field__input {
-		font-size: var(--auth-input-font-size-mobile);
-	}
-}
+/* Input font size at ≤ 767px → consolidated 767px block at §RESPONSIVE. */
 
 .dg-login__panel-col .dg-account-field__input::placeholder {
 	color: var(--auth-input-placeholder);
@@ -1008,26 +834,8 @@ body.dg-hide-site-chrome {
    only offer ~182px at 320px, so they were hard-clipped mid-word.
    - Only the placeholder scales down; typed text keeps 16px (iOS no-zoom).
    - Slightly tighter side padding buys a few more pixels.
-   - Ellipsis is the last-resort fallback instead of a hard clip. */
-@media (max-width: 639px) {
-	.dg-login__panel-col .dg-account-field__input {
-		padding-right: var(--auth-input-padding-x-mobile);
-		padding-left: var(--auth-input-padding-x-mobile);
-		text-overflow: ellipsis;
-	}
-
-	.dg-login__panel-col .dg-account-field__input--icon {
-		padding-left: var(--auth-input-icon-padding-mobile);
-	}
-
-	.dg-login__panel-col .dg-account-field__input:has(+ .dg-account-field__toggle) {
-		padding-right: var(--auth-input-toggle-padding-mobile);
-	}
-
-	.dg-login__panel-col .dg-account-field__input::placeholder {
-		font-size: var(--auth-input-placeholder-size-mobile);
-	}
-}
+   - Ellipsis is the last-resort fallback instead of a hard clip.
+   → consolidated 639px block at §RESPONSIVE. */
 
 .dg-login__panel-col .dg-account-field__input:focus {
 	outline: none;
@@ -1236,12 +1044,7 @@ body.dg-hide-site-chrome {
 	box-shadow: var(--auth-checkbox-shadow-focus);
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.dg-login__panel-col .dg-account-checkbox input[type="checkbox"],
-	.dg-login__panel-col .dg-account-checkbox input[type="checkbox"]::after {
-		transition: none;
-	}
-}
+/* Checkbox transition opt-out → consolidated reduced-motion block at §RESPONSIVE. */
 
 /* --- Heritage seal submit button --- */
 
@@ -1364,13 +1167,8 @@ body.dg-hide-site-chrome {
    to ~16-20px, creating ~16-20px breathing room from panel edges. Without
    this constraint, lines hit their 24px min-width floor and right line
    touches the border (9.88px gap = too close). Max-width 40px prevents
-   over-expansion on larger viewports where text is shorter. */
-@media (max-width: 767px) {
-	.dg-login__alt-access-line {
-		max-width: 40px;
-		min-width: 16px;
-	}
-}
+   over-expansion on larger viewports where text is shorter.
+   → consolidated 767px block at §RESPONSIVE. */
 
 .dg-login__alt-access-line:last-child {
 	background: var(--register-border-secondary);
@@ -1421,11 +1219,7 @@ body.dg-hide-site-chrome {
 	transition: all 0.2s ease;
 }
 
-@media (max-width: 767px) {
-	.dg-login__social-btn {
-		height: var(--auth-touch-target);
-	}
-}
+/* Social button height on mobile → consolidated 767px block at §RESPONSIVE. */
 
 .dg-login__social-btn:focus-visible {
 	outline: 2px solid var(--register-input-border-focus);
@@ -1485,31 +1279,8 @@ body.dg-hide-site-chrome {
    font sizes scale fluidly (--auth-register-prompt-*-size-mobile) so the
    line still fits 320px. Baseline alignment keeps the 2 font families
    (Plus Jakarta Sans / Cormorant Garamond) on the same text line. The CTA
-   gains a larger tap area via the shared invisible ::after hit layer. */
-@media (max-width: 639px) {
-	.dg-login__register-prompt {
-		display: flex;
-		flex-wrap: nowrap;
-		justify-content: center;
-		align-items: baseline;
-		gap: 0.35em;
-		white-space: nowrap;
-		font-size: var(--auth-register-prompt-size-mobile);
-	}
-
-	.dg-login__register-link {
-		position: relative;
-		flex-shrink: 0;
-		margin-top: 0;
-		font-size: var(--auth-register-link-size-mobile);
-	}
-
-	.dg-login__register-link::after {
-		content: '';
-		position: absolute;
-		inset: var(--auth-touch-hit-inset);
-	}
-}
+   gains a larger tap area via the shared invisible ::after hit layer.
+   → consolidated 639px block at §RESPONSIVE. */
 
 /* --- Heritage Footer (Classical locations + copyright) --- */
 
@@ -1561,35 +1332,8 @@ body.dg-hide-site-chrome {
    uppercase lines, and a balanced 2-line copyright when it must wrap.
    Extended to 780px: the 3-location row still exceeds the content box at
    641–780px, so 641–780px keeps the exact 640px stacked look (dots hidden).
-   (register.css loads after this file and tunes its own values.) */
-@media (max-width: 780px) {
-	.dg-account-auth__heritage-locations {
-		flex-direction: column;
-		gap: 2px;
-		font-size: var(--auth-footer-location-size-mobile);
-		letter-spacing: var(--auth-footer-location-tracking-mobile);
-		line-height: 1.5;
-	}
-
-	.dg-account-auth__heritage-dot {
-		display: none;
-	}
-
-	.dg-account-auth__heritage-footer {
-		box-sizing: border-box;
-		padding: var(--auth-footer-padding-top-mobile) var(--auth-footer-padding-x-mobile) 16px;
-		gap: 8px;
-	}
-
-	.dg-account-auth__heritage-copyright {
-		max-width: 100%;
-		margin-top: 0;
-		font-size: var(--auth-footer-copyright-size-mobile);
-		letter-spacing: var(--auth-footer-copyright-tracking-mobile);
-		line-height: 1.6;
-		text-wrap: balance;
-	}
-}
+   (register.css loads after this file and tunes its own values.)
+   → consolidated 780px block at §RESPONSIVE. */
 
 /* --- Trust footnote (below register form, inside panel-col) --- */
 .dg-login__footnote {
@@ -1636,43 +1380,14 @@ body.dg-hide-site-chrome {
 
 /* Below 447px the two items wrap onto separate lines, so the bullet
    separator would dangle at the end of line one — hide it there.
-   From 447px up the row fits on one line, so the dot stays visible. */
-@media (max-width: 446px) {
-	.dg-login__footnote {
-		gap: 8px 16px;
-	}
-
-	.dg-login__footnote .dg-login__dot {
-		display: none;
-	}
-}
+   From 447px up the row fits on one line, so the dot stays visible.
+   → consolidated 446px block at §RESPONSIVE. */
 
 /* 447px – 639px: keep text + dot on ONE line. The two labels (~41 uppercase
    chars) + icons + gaps exceed the ~357px content box at 447px, so tighten
    type/spacing just enough to fit without wrapping or overflow.
-   `flex-wrap: nowrap` is the guarantee; the size trims remove the overflow. */
-@media (min-width: 445.5px) and (max-width: 639px) {
-	.dg-login__footnote {
-		flex-wrap: nowrap;
-		gap: 5px;
-		white-space: nowrap;
-	}
-
-	.dg-login__footnote-item {
-		flex-shrink: 0;
-		font-size: 11px;
-		letter-spacing: 0.04em;
-		gap: 4px;
-	}
-
-	.dg-login__footnote-item .material-symbols-outlined {
-		font-size: 15px;
-	}
-
-	.dg-login__footnote .dg-login__dot {
-		font-size: 11px;
-	}
-}
+   `flex-wrap: nowrap` is the guarantee; the size trims remove the overflow.
+   → consolidated 445.5–639px block at §RESPONSIVE. */
 
 /* =========================================
    4b. TRUST BADGES (Apothecary Authentication Micro-Badge)
@@ -1715,98 +1430,20 @@ body.dg-hide-site-chrome {
 	color: var(--register-trust-text);
 }
 
-/* Responsive — wrap badges on narrow screens (below 639px) */
-@media (max-width: 638px) {
-	.dg-login__trust-badges {
-		flex-wrap: wrap;
-		gap: 0.75rem; /* 12px — tighter on mobile */
-		font-size: 10px;
-		letter-spacing: 0.15em;
-		margin-top: 40px; /* Reduce from desktop 48px → 24px on mobile */
-	}
-
-	.dg-login__trust-badge .material-symbols-outlined {
-		font-size: 13px;
-	}
-
-	.dg-login__trust-badge {
-		gap: 0.25rem; /* 4px on mobile */
-	}
-
-	/* Hide separators on mobile to allow natural wrap */
-	.dg-login__trust-separator {
-		display: none;
-	}
-}
+/* Responsive — wrap badges on narrow screens (below 639px)
+   → consolidated 638px block at §RESPONSIVE. */
 
 /* 639px and up: single row like desktop. The three labels (~67 uppercase
    chars at 13px/0.2em) + icons + gaps exceed the ~559px content box at
    639px, so tighten type/spacing in two steps until the full desktop
    values fit at 1024px. `nowrap` + `flex-shrink: 0` is the guarantee;
-   the size trims remove the overflow (no wrap, no ellipsis). */
-@media (min-width: 639px) {
-	.dg-login__trust-badges {
-		flex-wrap: nowrap;
-		white-space: nowrap;
-	}
-
-	.dg-login__trust-badge {
-		flex-shrink: 0;
-		white-space: nowrap;
-	}
-
-	.dg-login__trust-separator {
-		flex-shrink: 0;
-	}
-}
-
-@media (min-width: 639px) and (max-width: 767px) {
-	.dg-login__trust-badges {
-		gap: 1rem; 
-		font-size: 10px;
-		letter-spacing: 0.012em;
-		margin-top: 32px; /* Reduce from desktop 48px → 32px on tablet */
-	}
-
-	.dg-login__trust-badge {
-		gap: 0.25rem; /* 4px */
-	}
-
-	.dg-login__trust-badge .material-symbols-outlined {
-		font-size: 12px;
-	}
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-	.dg-login__trust-badges {
-		gap: 1rem; 
-		font-size: 10px;
-		letter-spacing: 0.012em;
-		margin-top: 39px; /* Reduce from desktop 48px → 36px on tablet-lg */
-	}
-
-	.dg-login__trust-badge .material-symbols-outlined {
-		font-size: 13px;
-	}
-}
+   the size trims remove the overflow (no wrap, no ellipsis).
+   → consolidated ≥ 639px blocks at §RESPONSIVE. */
 
 /* =========================================
    5. REDUCED MOTION
+   → consolidated reduced-motion block at §RESPONSIVE (end of file).
    ========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-	.dg-account-auth *,
-	.dg-account-auth *::before,
-	.dg-account-auth *::after {
-		transition-duration: 0.001ms !important;
-		animation-duration: 0.001ms !important;
-	}
-
-	.dg-login__submit.dg-loading:not(.dg-loading--label)::after {
-		animation: none;
-		border-top-color: rgba(255, 253, 246, 0.45);
-	}
-}
 
 /* Recovery reuses the auth form controls and their responsive/focus states. */
 .dg-recovery {
@@ -1890,12 +1527,7 @@ body.dg-hide-site-chrome {
 	font-size: var(--recovery-back-icon-size);
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.dg-recovery .dg-recovery__back-link--return,
-	.dg-recovery .dg-recovery__back-link--alternate {
-		transition: none;
-	}
-}
+/* Return-link transition opt-out → consolidated reduced-motion block at §RESPONSIVE. */
 
 /* Keep the email confirmation and its actions in one compact reading column. */
 .dg-recovery--sent {
@@ -1991,4 +1623,434 @@ body.dg-hide-site-chrome {
 .dg-recovery a.dg-login__submit {
 	text-decoration: none;
 	text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE — CONSOLIDATED BREAKPOINT SECTIONS
+   Every media block in this file is grouped here by its exact prelude.
+   Blocks are ordered min-width (ascending) → max-width (widest first)
+   → bounded ranges → prefers-reduced-motion. Rules inside each block keep
+   their original relative order so the cascade resolves exactly as before.
+   Distinct preludes (640 vs 639, 780, 446 vs 445.5, 638 vs 639) are never
+   merged — each one keeps its own block.
+   ========================================= */
+
+/* --- ≥ 640px (viewport frame + brand chrome) --- */
+
+@media (min-width: 640px) {
+	.dg-account-auth__viewport-frame--outer {
+		inset: 12px;
+	}
+
+	.dg-account-auth__viewport-frame--inner {
+		inset: 20px;
+	}
+
+	.dg-account-auth__corner-flourish--tl {
+		top: 24px;
+		left: 24px;
+	}
+
+	.dg-account-auth__corner-flourish--tr {
+		top: 24px;
+		right: 24px;
+	}
+
+	.dg-account-auth__corner-flourish--bl {
+		bottom: 24px;
+		left: 24px;
+	}
+
+	.dg-account-auth__corner-flourish--br {
+		bottom: 24px;
+		right: 24px;
+	}
+
+	.dg-login__brand-header {
+		padding: 4px 0 39px;
+	}
+
+	.dg-login__brand-line {
+		width: 80px;
+	}
+}
+
+/* --- ≥ 768px --- */
+
+@media (min-width: 768px) {
+	.dg-account-auth {
+		padding: 0 32px;
+	}
+}
+
+/* --- ≥ 1024px (two-column frame) --- */
+
+@media (min-width: 1024px) {
+	.dg-login__frame {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.dg-login__showcase {
+		border-bottom: 0;
+		border-right: 1px solid var(--auth-gold-300);
+	}
+
+	.dg-login__panel-col {
+		padding: 4rem;
+	}
+}
+
+/* --- ≤ 780px (heritage footer stack) --- */
+
+@media (max-width: 780px) {
+	.dg-account-auth__heritage-locations {
+		flex-direction: column;
+		gap: 2px;
+		font-size: var(--auth-footer-location-size-mobile);
+		letter-spacing: var(--auth-footer-location-tracking-mobile);
+		line-height: 1.5;
+	}
+
+	.dg-account-auth__heritage-dot {
+		display: none;
+	}
+
+	.dg-account-auth__heritage-footer {
+		box-sizing: border-box;
+		padding: var(--auth-footer-padding-top-mobile) var(--auth-footer-padding-x-mobile) 16px;
+		gap: 8px;
+	}
+
+	.dg-account-auth__heritage-copyright {
+		max-width: 100%;
+		margin-top: 0;
+		font-size: var(--auth-footer-copyright-size-mobile);
+		letter-spacing: var(--auth-footer-copyright-tracking-mobile);
+		line-height: 1.6;
+		text-wrap: balance;
+	}
+}
+
+/* --- ≤ 767px (panel typography + social buttons) --- */
+
+@media (max-width: 767px) {
+	.dg-login__title {
+		font-size: var(--auth-title-size-mobile);
+		letter-spacing: var(--auth-title-tracking-mobile);
+		white-space: nowrap;
+	}
+
+	.dg-login__sub {
+		font-size: var(--auth-sub-font-size-mobile);
+		line-height: 1.5;
+		max-width: 100%;
+		text-align: center;
+	}
+
+	.dg-login__panel-col .dg-account-field__input {
+		font-size: var(--auth-input-font-size-mobile);
+	}
+
+	.dg-login__alt-access-line {
+		max-width: 40px;
+		min-width: 16px;
+	}
+
+	.dg-login__social-btn {
+		height: var(--auth-touch-target);
+	}
+}
+
+/* --- ≤ 640px (brand logo) --- */
+
+@media (max-width: 640px) {
+	.dg-login__brand-logo-img {
+		width: var(--auth-brand-logo-size-mobile);
+		height: var(--auth-brand-logo-size-mobile);
+	}
+}
+
+/* --- ≤ 639px (showcase header, badge, steps, form rows, inputs) --- */
+
+@media (max-width: 639px) {
+	.dg-login__brand-subtitle {
+		justify-content: center;
+		gap: 6px;
+	}
+
+	.dg-login__brand-subtitle .dg-account-auth__brand-rule {
+		flex-shrink: 0;
+	}
+
+	.dg-login__brand-subtitle p {
+		font-size: var(--auth-brand-tagline-size-mobile);
+		letter-spacing: var(--auth-brand-tagline-tracking-mobile);
+		white-space: nowrap;
+	}
+
+	.dg-login__showcase-top {
+		gap: 12px;
+	}
+
+	.dg-login__eyebrow {
+		font-size: var(--login-eyebrow-size-mobile);
+		letter-spacing: var(--login-eyebrow-tracking-mobile);
+		white-space: nowrap;
+	}
+
+	.dg-login__pulse-dot {
+		flex-shrink: 0;
+	}
+
+	/* Legacy tome-row mobile adjustments */
+	.dg-login__tome-row {
+		gap: 6px;
+	}
+
+	.dg-login__tome {
+		letter-spacing: 0.1em;
+	}
+
+	.dg-login__tome-sub {
+		font-size: 13px;
+	}
+
+	.dg-login__member-badge {
+		gap: var(--login-member-badge-gap-mobile);
+		padding: var(--login-member-badge-padding-mobile);
+		font-size: var(--login-member-badge-size-mobile);
+		letter-spacing: var(--login-member-badge-tracking-mobile);
+	}
+
+	.dg-login__steps {
+		gap: 6px;
+	}
+
+	.dg-login__step {
+		justify-content: center;
+		padding: 8px 4px;
+	}
+
+	.dg-login__step-label {
+		font-size: 11px;
+		letter-spacing: 0.04em;
+		white-space: nowrap;
+	}
+
+	.dg-login__panel-col .dg-account-field__row-label {
+		flex-wrap: nowrap;
+	}
+
+	.dg-login__panel-col .dg-account-field__row-label > label,
+	.dg-login__panel-col .dg-account-field__hint,
+	.dg-login__panel-col .dg-account-form__link {
+		white-space: nowrap;
+	}
+
+	.dg-login__panel-col .dg-account-field__row-label > label {
+		font-size: var(--auth-row-label-size-mobile);
+	}
+
+	.dg-login__panel-col .dg-account-field__hint,
+	.dg-login__panel-col .dg-account-form__link {
+		flex-shrink: 0;
+		font-size: var(--auth-row-link-size-mobile);
+	}
+
+	.dg-login__panel-col .dg-account-form__link {
+		position: relative;
+	}
+
+	.dg-login__panel-col .dg-account-form__link::after {
+		content: '';
+		position: absolute;
+		inset: var(--auth-touch-hit-inset);
+	}
+
+	.dg-login__panel-col .dg-account-field__input {
+		padding-right: var(--auth-input-padding-x-mobile);
+		padding-left: var(--auth-input-padding-x-mobile);
+		text-overflow: ellipsis;
+	}
+
+	.dg-login__panel-col .dg-account-field__input--icon {
+		padding-left: var(--auth-input-icon-padding-mobile);
+	}
+
+	.dg-login__panel-col .dg-account-field__input:has(+ .dg-account-field__toggle) {
+		padding-right: var(--auth-input-toggle-padding-mobile);
+	}
+
+	.dg-login__panel-col .dg-account-field__input::placeholder {
+		font-size: var(--auth-input-placeholder-size-mobile);
+	}
+
+	.dg-login__register-prompt {
+		display: flex;
+		flex-wrap: nowrap;
+		justify-content: center;
+		align-items: baseline;
+		gap: 0.35em;
+		white-space: nowrap;
+		font-size: var(--auth-register-prompt-size-mobile);
+	}
+
+	.dg-login__register-link {
+		position: relative;
+		flex-shrink: 0;
+		margin-top: 0;
+		font-size: var(--auth-register-link-size-mobile);
+	}
+
+	.dg-login__register-link::after {
+		content: '';
+		position: absolute;
+		inset: var(--auth-touch-hit-inset);
+	}
+}
+
+/* --- ≤ 638px (trust badges wrap) --- */
+
+@media (max-width: 638px) {
+	.dg-login__trust-badges {
+		flex-wrap: wrap;
+		gap: 0.75rem; /* 12px — tighter on mobile */
+		font-size: 10px;
+		letter-spacing: 0.15em;
+		margin-top: 40px; /* Reduce from desktop 48px → 40px on mobile */
+	}
+
+	.dg-login__trust-badge .material-symbols-outlined {
+		font-size: 13px;
+	}
+
+	.dg-login__trust-badge {
+		gap: 0.25rem; /* 4px on mobile */
+	}
+
+	/* Hide separators on mobile to allow natural wrap */
+	.dg-login__trust-separator {
+		display: none;
+	}
+}
+
+/* --- ≤ 446px (footnote stacks, separator hidden) --- */
+
+@media (max-width: 446px) {
+	.dg-login__footnote {
+		gap: 8px 16px;
+	}
+
+	.dg-login__footnote .dg-login__dot {
+		display: none;
+	}
+}
+
+/* --- 445.5–639px (footnote stays on one line) --- */
+
+@media (min-width: 445.5px) and (max-width: 639px) {
+	.dg-login__footnote {
+		flex-wrap: nowrap;
+		gap: 5px;
+		white-space: nowrap;
+	}
+
+	.dg-login__footnote-item {
+		flex-shrink: 0;
+		font-size: 11px;
+		letter-spacing: 0.04em;
+		gap: 4px;
+	}
+
+	.dg-login__footnote-item .material-symbols-outlined {
+		font-size: 15px;
+	}
+
+	.dg-login__footnote .dg-login__dot {
+		font-size: 11px;
+	}
+}
+
+/* --- ≥ 639px (trust badges single row) --- */
+
+@media (min-width: 639px) {
+	.dg-login__trust-badges {
+		flex-wrap: nowrap;
+		white-space: nowrap;
+	}
+
+	.dg-login__trust-badge {
+		flex-shrink: 0;
+		white-space: nowrap;
+	}
+
+	.dg-login__trust-separator {
+		flex-shrink: 0;
+	}
+}
+
+/* --- 639–767px (trust badges tablet trims) --- */
+
+@media (min-width: 639px) and (max-width: 767px) {
+	.dg-login__trust-badges {
+		gap: 1rem;
+		font-size: 10px;
+		letter-spacing: 0.012em;
+		margin-top: 32px; /* Reduce from desktop 48px → 32px on tablet */
+	}
+
+	.dg-login__trust-badge {
+		gap: 0.25rem; /* 4px */
+	}
+
+	.dg-login__trust-badge .material-symbols-outlined {
+		font-size: 12px;
+	}
+}
+
+/* --- 768–1023px (trust badges tablet-lg trims) --- */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+	.dg-login__trust-badges {
+		gap: 1rem;
+		font-size: 10px;
+		letter-spacing: 0.012em;
+		margin-top: 39px; /* Reduce from desktop 48px → 39px on tablet-lg */
+	}
+
+	.dg-login__trust-badge .material-symbols-outlined {
+		font-size: 13px;
+	}
+}
+
+/* --- prefers-reduced-motion: reduce --- */
+
+@media (prefers-reduced-motion: reduce) {
+	/* Static status dot with a faint fixed halo */
+	.dg-login__pulse-dot {
+		animation: none;
+		box-shadow: 0 0 0 3px var(--login-pulse-dot-halo);
+	}
+
+	.dg-login__panel-col .dg-account-checkbox input[type="checkbox"],
+	.dg-login__panel-col .dg-account-checkbox input[type="checkbox"]::after {
+		transition: none;
+	}
+
+	.dg-account-auth *,
+	.dg-account-auth *::before,
+	.dg-account-auth *::after {
+		transition-duration: 0.001ms !important;
+		animation-duration: 0.001ms !important;
+	}
+
+	.dg-login__submit.dg-loading:not(.dg-loading--label)::after {
+		animation: none;
+		border-top-color: rgba(255, 253, 246, 0.45);
+	}
+
+	.dg-recovery .dg-recovery__back-link--return,
+	.dg-recovery .dg-recovery__back-link--alternate {
+		transition: none;
+	}
 }

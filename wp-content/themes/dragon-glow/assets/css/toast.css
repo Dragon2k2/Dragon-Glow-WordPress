@@ -22,15 +22,7 @@
 	pointer-events: auto;
 }
 
-@media (max-width: 640px) {
-	.dg-toast-viewport {
-		right: 16px;
-		bottom: 16px;
-		left: 16px;
-		width: auto;
-		max-width: none;
-	}
-}
+/* Small screens: viewport stretches edge-to-edge → §RESPONSIVE (end of file). */
 
 .dg-toast {
 	position: relative;
@@ -166,4 +158,23 @@
 @keyframes dg-toast-fade-in {
 	from { opacity: 0; }
 	to { opacity: 1; }
+}
+
+/* =========================================
+   RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
+   =========================================
+   The single width block in this file, moved here from the viewport base rule
+   it refines. Reduced motion (§ above) stays where it is: it re-declares the
+   toast animation shorthand, and its position relative to the keyframes is
+   irrelevant — `@keyframes` resolution is order-independent. */
+
+/* ── max-width: 640px — edge-to-edge viewport ──────────────────── */
+@media (max-width: 640px) {
+	.dg-toast-viewport {
+		right: 16px;
+		bottom: 16px;
+		left: 16px;
+		width: auto;
+		max-width: none;
+	}
 }

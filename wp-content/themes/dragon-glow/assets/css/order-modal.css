@@ -106,11 +106,7 @@
 	overflow: hidden;
 }
 
-@media (min-width: 768px) {
-	.dg-order-modal__inner {
-		grid-template-columns: 300px 1fr;
-	}
-}
+/* ≥768px two-column modal shell → §RESPONSIVE (end of file). */
 
 /* =========================================
    5. TIMELINE SIDEBAR
@@ -304,11 +300,7 @@
 	gap: 1.5rem;
 }
 
-@media (min-width: 640px) {
-	.dg-order-info-grid {
-		grid-template-columns: 1fr 1fr;
-	}
-}
+/* ≥640px two-up info grid → §RESPONSIVE (end of file). */
 
 .dg-order-info-card {
 	background: var(--order-modal-summary-bg);
@@ -419,74 +411,14 @@
 
 /* =========================================
    13. MOBILE RESPONSIVE
+   → both width blocks (`max-width: 767.98px`, `max-width: 480px`) live in
+   §RESPONSIVE at the end of the file. They only touch layout/padding, so
+   moving them past the keyframes in §17 cannot change the cascade.
+   The reduced-motion (§15) and high-contrast (§16) blocks must stay here:
+   §15 re-declares `@keyframes dg-spin`, and today §17's base keyframes win
+   on source order. Lifting §15 below §17 would silently start freezing the
+   spinner for reduced-motion users — a behaviour change, so it stays put.
    ========================================= */
-
-@media (max-width: 767.98px) {
-	.dg-order-modal__timeline {
-		border-right: none;
-		border-bottom: 1px solid var(--order-modal-header-border);
-		max-height: 30vh;
-		padding: 1.5rem;
-	}
-
-	.dg-order-modal__details {
-		padding: 1.5rem;
-		max-height: 55vh;
-	}
-
-	.dg-order-modal__order-number {
-		font-size: 2rem;
-	}
-
-	.dg-order-timeline__item {
-		padding-left: 1.5rem;
-		margin-bottom: 1.5rem;
-	}
-
-	.dg-order-timeline__item::before {
-		width: 10px;
-		height: 10px;
-		left: 0;
-	}
-
-	.dg-order-timeline__item::after {
-		left: 4px;
-	}
-
-	.dg-order-section {
-		padding: 1.25rem;
-	}
-}
-
-@media (max-width: 480px) {
-	.dg-order-modal {
-		padding: 0.5rem;
-	}
-
-	.dg-order-modal__close {
-		width: 36px;
-		height: 36px;
-		top: 0.75rem;
-		right: 0.75rem;
-	}
-
-	.dg-order-modal__close .material-symbols-outlined {
-		font-size: 18px;
-	}
-
-	.dg-order-modal__order-number {
-		font-size: 1.75rem;
-	}
-
-	.dg-order-product {
-		flex-direction: column;
-		align-items: flex-start;
-	}
-
-	.dg-order-product__price {
-		align-self: flex-end;
-	}
-}
 
 /* =========================================
    14. SCROLLBAR STYLING
@@ -536,6 +468,30 @@
 
 	.dg-order-modal.is-visible .dg-order-modal__content {
 		transform: none;
+	}
+
+	/* Spinner: replace the infinite rotation with a gentle opacity pulse, and
+	   neutralise the spin keyframes so no animation travels. */
+	.dg-order-modal__spinner {
+		animation: dg-pulse 2s ease-in-out infinite;
+	}
+
+	@keyframes dg-spin {
+		from {
+			transform: rotate(0deg);
+		}
+		to {
+			transform: rotate(0deg);
+		}
+	}
+
+	@keyframes dg-pulse {
+		0%, 100% {
+			opacity: 0.6;
+		}
+		50% {
+			opacity: 1;
+		}
 	}
 }
 
@@ -607,26 +563,99 @@ body.dg-order-modal-open {
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.dg-order-modal__spinner {
-		animation: dg-pulse 2s ease-in-out infinite;
+/* =========================================
+   RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
+   =========================================
+   The two mobile width blocks (`max-width: 767.98px`, `max-width: 480px`)
+   moved here from §13, plus the two min-width shell rules that used to sit
+   next to their base declarations. Preludes are never merged:
+   480 ≠ 640 ≠ 767.98 ≠ 768.
+
+   Why the reduced-motion (§15) block is NOT here: it re-declares
+   `@keyframes dg-spin` (a no-op spin). It only wins today because §17's base
+   keyframes come AFTER §15 in source order. Moving §15 below this section
+   would let the real 360° spin win and break the reduced-motion contract —
+   cascading side effect, so §15 stays in place by design. */
+
+/* ── min-width: 640px — two-up info grid ───────────────────────── */
+@media (min-width: 640px) {
+	.dg-order-info-grid {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+/* ── min-width: 768px — two-column modal shell ─────────────────── */
+@media (min-width: 768px) {
+	.dg-order-modal__inner {
+		grid-template-columns: 300px 1fr;
+	}
+}
+
+/* ── max-width: 767.98px — stacked modal shell ─────────────────── */
+@media (max-width: 767.98px) {
+	.dg-order-modal__timeline {
+		border-right: none;
+		border-bottom: 1px solid var(--order-modal-header-border);
+		max-height: 30vh;
+		padding: 1.5rem;
 	}
 
-	@keyframes dg-spin {
-		from {
-			transform: rotate(0deg);
-		}
-		to {
-			transform: rotate(0deg);
-		}
+	.dg-order-modal__details {
+		padding: 1.5rem;
+		max-height: 55vh;
 	}
 
-	@keyframes dg-pulse {
-		0%, 100% {
-			opacity: 0.6;
-		}
-		50% {
-			opacity: 1;
-		}
+	.dg-order-modal__order-number {
+		font-size: 2rem;
+	}
+
+	.dg-order-timeline__item {
+		padding-left: 1.5rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.dg-order-timeline__item::before {
+		width: 10px;
+		height: 10px;
+		left: 0;
+	}
+
+	.dg-order-timeline__item::after {
+		left: 4px;
+	}
+
+	.dg-order-section {
+		padding: 1.25rem;
+	}
+}
+
+/* ── max-width: 480px — small phones ───────────────────────────── */
+@media (max-width: 480px) {
+	.dg-order-modal {
+		padding: 0.5rem;
+	}
+
+	.dg-order-modal__close {
+		width: 36px;
+		height: 36px;
+		top: 0.75rem;
+		right: 0.75rem;
+	}
+
+	.dg-order-modal__close .material-symbols-outlined {
+		font-size: 18px;
+	}
+
+	.dg-order-modal__order-number {
+		font-size: 1.75rem;
+	}
+
+	.dg-order-product {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.dg-order-product__price {
+		align-self: flex-end;
 	}
 }

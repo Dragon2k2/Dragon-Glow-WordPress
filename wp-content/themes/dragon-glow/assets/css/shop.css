@@ -7,35 +7,12 @@
 :root {
 }
 
-/* Mobile hero sizing — allow the editorial copy and CTAs to define the height.
-   Desktop and tablet retain the original 90vh composition. */
-@media (max-width: 640px) {
-	#dg-shop-hero {
-		height: auto;
-		min-height: 90vh;
-		align-items: flex-start;
-	}
-
-	#dg-shop-hero .dg-shop-hero__content {
-		padding-top: var(--shop-hero-mobile-padding-top);
-		padding-bottom: var(--shop-hero-mobile-padding-bottom);
-	}
-}
+/* Mobile hero sizing — see the consolidated `max-width: 640px` block at the end
+   of this file. Desktop and tablet retain the original 90vh composition. */
 
 /* German editorial title: keep long italic words inside the mobile copy gutter.
-   The ID also takes precedence over the Tailwind CDN typography utilities. */
-@media (max-width: 639px) {
-	html:lang(de) #dg-shop-hero h1 {
-		font-size: var(--shop-hero-de-title-mobile-size);
-	}
-
-	/* Preserve the full German label on one line without consuming the copy gutters. */
-	html:lang(de) #dg-shop-hero .btn-luxury--filled {
-		padding-left: var(--shop-hero-de-cta-mobile-padding-inline);
-		padding-right: var(--shop-hero-de-cta-mobile-padding-inline);
-		white-space: nowrap;
-	}
-}
+   The ID also takes precedence over the Tailwind CDN typography utilities.
+   → moved to the `max-width: 639px` group in §RESPONSIVE (end of file). */
 
 /* Material symbols base */
 .material-symbols-outlined {
@@ -58,11 +35,6 @@
 /* Magazine staggered grid: even items offset on desktop */
 .stagger-item:nth-child(even) {
 	margin-top: 4rem;
-}
-@media (max-width: 768px) {
-	.stagger-item:nth-child(even) {
-		margin-top: 0;
-	}
 }
 
 /* Luxury shadow */
@@ -389,24 +361,8 @@ input[type="range"]::-moz-range-thumb {
    Breakpoint 1024px = mốc theme chuyển sang layout 2 cột (lg:grid-cols-12 /
    lg:grid-cols-3). Dưới mốc này là 1–2 cột, card nhỏ hơn → nút cần luôn hiện.
 
-   Desktop (>= 1024px) giữ nguyên hành vi hover-reveal. */
-@media (max-width: 1023px) {
-	.dg-add-to-cart {
-		opacity: 1;
-		transform: translateY(0);
-	}
-
-	/* Nút luôn hiện → sheen phải chạy ngay, không đợi hover card.
-	   `::before` dịch sang ngoài khung ngay lập tức để không để lại vệt sáng
-	   đọng trên nút. */
-	.dg-add-to-cart::before {
-		left: 160%;
-		transition: none;
-	}
-
-	/* Trạng thái `:hover` bị vô hiệu hoá hoàn toàn ở mobile + tablet —
-	   xem § "QUICK-ADD — NO HOVER ON MOBILE + TABLET" cuối file. */
-}
+   Desktop (>= 1024px) giữ nguyên hành vi hover-reveal.
+   → moved to the `max-width: 1023px` group in §RESPONSIVE (end of file). */
 
 /* Checkmark icon turns golden when button is in "added" state */
 .dg-quick-add--added .material-symbols-outlined {
@@ -463,11 +419,6 @@ input[type="range"]::-moz-range-thumb {
 .stagger-item:nth-child(even) {
 	margin-top: 4rem;
 }
-@media (max-width: 768px) {
-	.stagger-item:nth-child(even) {
-		margin-top: 0;
-	}
-}
 
 /* =========================================
    FILTER DROPDOWN — GLASSMORPHISM LUXURY
@@ -517,16 +468,8 @@ input[type="range"]::-moz-range-thumb {
 	pointer-events: auto;
 }
 
-/* Mobile: same drop-down-below-trigger behaviour as tablet/desktop.
-   Position, width (capped by max-width above) and open/close transform are
-   inherited from the base rules; only cap the height so long filter lists
-   scroll inside the panel. */
-@media (max-width: 640px) {
-	.dg-filter-dropdown {
-		max-height: 85vh;
-		overflow-y: auto;
-	}
-}
+/* Mobile dropdown height — see the consolidated `max-width: 640px` block at
+   the end of this file. */
 
 /* Caret arrow (desktop only) */
 .dg-filter-dropdown::before {
@@ -544,11 +487,8 @@ input[type="range"]::-moz-range-thumb {
 	-webkit-backdrop-filter: blur(20px);
 }
 
-@media (max-width: 640px) {
-	.dg-filter-dropdown::before {
-		display: none;
-	}
-}
+/* Caret arrow hidden on mobile — see the consolidated `max-width: 640px`
+   block at the end of this file. */
 
 /* =========================================
    GLASS CARD SECTIONS
@@ -660,22 +600,8 @@ input[type="range"]::-moz-range-thumb {
 
 /* Mobile: more compact category rows (tighter list gap, row padding and
    label size). Tablet/desktop keep the base sizing above. */
-@media (max-width: 640px) {
-	.dg-filter-glass-list {
-		gap: var(--filter-item-gap-mobile);
-	}
-
-	.dg-filter-glass-item {
-		padding: var(--filter-item-padding-mobile);
-		border-radius: var(--filter-item-radius-mobile);
-		font-size: var(--filter-item-font-size-mobile);
-	}
-
-	.dg-filter-glass-item-count {
-		font-size: var(--filter-item-count-font-size-mobile);
-		margin-left: var(--filter-item-count-gap-mobile);
-	}
-}
+/* Filter list + item sizing on mobile — see the consolidated
+   `max-width: 640px` block at the end of this file. */
 
 /* =========================================
    CHECKBOX GRID (SKIN CONCERN)
@@ -872,40 +798,14 @@ input[type="range"]::-moz-range-thumb {
 	transform: translateY(0);
 }
 
-/* Mobile: Reset and Apply Filters share the same size and the label stays
-   on one line. min-width: 0 lets both flex items shrink equally instead of
-   the longer label widening its button. Tablet/desktop keep the base sizing. */
-@media (max-width: 640px) {
-	.dg-filter-glass-btn {
-		min-width: 0;
-		padding: var(--filter-btn-padding-mobile);
-		font-size: var(--filter-btn-font-size-mobile);
-		letter-spacing: var(--filter-btn-letter-spacing-mobile);
-		white-space: nowrap;
-	}
-}
+/* Filter buttons on mobile — see the consolidated `max-width: 640px` block at
+   the end of this file. */
 
 /* =========================================
    ACCESSIBILITY — REDUCED MOTION
+   Both filter and pagination opt-outs live in one block at the end of the
+   file; see `prefers-reduced-motion: reduce` below the pagination section.
    ========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-	.dg-filter-dropdown,
-	.dg-filter-glass-card,
-	.dg-filter-glass-item,
-	.dg-filter-glass-checkbox,
-	.dg-filter-glass-slider::-webkit-slider-thumb,
-	.dg-filter-glass-slider::-moz-range-thumb,
-	.dg-filter-glass-btn {
-		transition: none;
-		transform: none !important;
-	}
-	
-	.dg-filter-dropdown.is-open {
-		opacity: 1;
-		pointer-events: auto;
-	}
-}
 
 /* Filter trigger open state */
 .dg-filter-trigger.is-open .dg-filter-trigger-text,
@@ -1007,28 +907,11 @@ a.dg-product-stretched-link {
  * nằm SAU trong file → thắng. Không cần JS: `:hover` là pseudo-class của CSS
  * (không có class để gỡ bằng script), và theme không có handler hover nào cho
  * nút này — `quick-add-to-cart.js` chỉ lắng nghe `click`.
+ *
+ * → The rules now live in the `max-width: 1023px` group of §RESPONSIVE at the
+ *   end of the file. They must stay AFTER the base hover rules to keep winning
+ *   on equal specificity; the consolidated group is after every base rule.
  */
-@media (max-width: 1023px) {
-	/* Nền + màu chữ + transform giữ nguyên như trạng thái nghỉ. */
-	.dg-add-to-cart:hover {
-		background-color: var(--color-tertiary-container, #f1ca50);
-		color: var(--color-on-tertiary-container, #6b5500);
-		transform: translateY(0);
-	}
-
-	/* Trạng thái "Added" cũng vậy — không đổi sang hồng, không nhấc nút. */
-	.dg-add-to-cart.dg-quick-add--added:hover {
-		background-color: var(--color-tertiary-container, #f1ca50);
-		color: var(--color-on-tertiary-container, #6b5500);
-		transform: translateY(0);
-	}
-
-	/* Sheen sweep không chạy theo hover card — tránh vệt sáng đọng lại sau tap. */
-	.dg-product-card:hover .dg-add-to-cart::before {
-		left: 160%;
-		transition: none;
-	}
-}
 
 /* ═══════════════════════════════════════════════════════
    14. LUXURY PAGINATION — Frosted Glass Pills 2026
@@ -1225,18 +1108,25 @@ a.dg-product-stretched-link {
 	user-select: none;
 }
 
-/* German mobile labels need tighter internal spacing to preserve page gutters. */
-@media (max-width: 639px) {
-	html:lang(de) #dg-shop-pagination .dg-shop-pagination__row {
-		gap: var(--shop-pagination-de-mobile-gap);
-	}
+/* German mobile labels need tighter internal spacing to preserve page gutters.
+   → moved to the `max-width: 639px` group in §RESPONSIVE (end of file). */
 
-	html:lang(de) #dg-shop-pagination .dg-shop-pagination__numbers {
-		margin-inline: 0;
-	}
-}
+/* ── Reduced motion ─────────────────────────────
+   Every reduced-motion opt-out in this file → the final block at the end of
+   the file, after every base rule and every breakpoint group it competes with. */
 
-/* ── Responsive ──────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════════════
+   RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
+   ═══════════════════════════════════════════════════════════════════
+   Every width block in this file lives here, after all base rules, one block
+   per prelude. Width blocks keep their original source order
+   (480 → 640 → 768 → 1023 → 639), so no override flips. Preludes are never
+   merged: 480 ≠ 639 ≠ 640 ≠ 768 ≠ 1023. The reduced-motion block closes the
+   file, so a motion opt-out always has the final say. */
+
+/* ── max-width: 480px — compact pagination on the smallest phones ── */
+/* The pager stays on one line by shortening the arrows, shrinking the pills
+   and dropping the ellipsis. */
 @media (max-width: 480px) {
 	.dg-pager-btn {
 		padding: 8px 16px 8px 12px;
@@ -1253,8 +1143,163 @@ a.dg-product-stretched-link {
 	}
 }
 
-/* ── Reduced motion ───────────────────────────── */
+/* ── max-width: 640px — mobile hero + filter panel ───────────────── */
+/* Rules are in their original relative order: hero -> filter panel -> caret ->
+   filter list -> filter buttons. Tablet (>=641px) and desktop never enter this
+   block. */
+@media (max-width: 640px) {
+	/* Mobile hero sizing — allow the editorial copy and CTAs to define the
+	   height. Desktop and tablet retain the original 90vh composition. */
+	#dg-shop-hero {
+		height: auto;
+		min-height: 90vh;
+		align-items: flex-start;
+	}
+
+	#dg-shop-hero .dg-shop-hero__content {
+		padding-top: var(--shop-hero-mobile-padding-top);
+		padding-bottom: var(--shop-hero-mobile-padding-bottom);
+	}
+
+	/* Filter panel: same drop-down-below-trigger behaviour as tablet/desktop.
+	   Position, width (capped by max-width on the base rule) and the
+	   open/close transform are inherited; only the height is capped so a long
+	   filter list scrolls inside the panel. */
+	.dg-filter-dropdown {
+		max-height: 85vh;
+		overflow-y: auto;
+	}
+
+	/* Caret arrow points at nothing once the panel is full-width. */
+	.dg-filter-dropdown::before {
+		display: none;
+	}
+
+	/* Filter list + item sizing: the list gets tighter rows and the items
+	   drop to the mobile label size. */
+	.dg-filter-glass-list {
+		gap: var(--filter-item-gap-mobile);
+	}
+
+	.dg-filter-glass-item {
+		padding: var(--filter-item-padding-mobile);
+		border-radius: var(--filter-item-radius-mobile);
+		font-size: var(--filter-item-font-size-mobile);
+	}
+
+	.dg-filter-glass-item-count {
+		font-size: var(--filter-item-count-font-size-mobile);
+		margin-left: var(--filter-item-count-gap-mobile);
+	}
+
+	/* Reset and Apply Filters share the same size and the label stays on one
+	   line. min-width: 0 lets both flex items shrink equally instead of the
+	   longer label widening its button. Tablet/desktop keep the base sizing. */
+	.dg-filter-glass-btn {
+		min-width: 0;
+		padding: var(--filter-btn-padding-mobile);
+		font-size: var(--filter-btn-font-size-mobile);
+		letter-spacing: var(--filter-btn-letter-spacing-mobile);
+		white-space: nowrap;
+	}
+}
+
+/* ── max-width: 768px ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+	/* Magazine staggered grid loses its offset on narrow screens. */
+	.stagger-item:nth-child(even) {
+		margin-top: 0;
+	}
+}
+
+/* ── max-width: 1023px ───────────────────────────────────────────── */
+@media (max-width: 1023px) {
+	/* Quick-add is always visible below the 2-column layout. */
+	.dg-add-to-cart {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	/* Nút luôn hiện → sheen phải chạy ngay, không đợi hover card.
+	   `::before` dịch sang ngoài khung ngay lập tức để không để lại vệt sáng
+	   đọng trên nút. */
+	.dg-add-to-cart::before {
+		left: 160%;
+		transition: none;
+	}
+
+	/* Nền + màu chữ + transform giữ nguyên như trạng thái nghỉ. */
+	.dg-add-to-cart:hover {
+		background-color: var(--color-tertiary-container, #f1ca50);
+		color: var(--color-on-tertiary-container, #6b5500);
+		transform: translateY(0);
+	}
+
+	/* Trạng thái "Added" cũng vậy — không đổi sang hồng, không nhấc nút. */
+	.dg-add-to-cart.dg-quick-add--added:hover {
+		background-color: var(--color-tertiary-container, #f1ca50);
+		color: var(--color-on-tertiary-container, #6b5500);
+		transform: translateY(0);
+	}
+
+	/* Sheen sweep không chạy theo hover card — tránh vệt sáng đọng lại sau tap. */
+	.dg-product-card:hover .dg-add-to-cart::before {
+		left: 160%;
+		transition: none;
+	}
+}
+
+/* ── max-width: 639px ────────────────────────────────────────────── */
+@media (max-width: 639px) {
+	/* German editorial title: keep long italic words inside the mobile copy
+	   gutter. The ID also takes precedence over the Tailwind CDN utilities. */
+	html:lang(de) #dg-shop-hero h1 {
+		font-size: var(--shop-hero-de-title-mobile-size);
+	}
+
+	/* Preserve the full German label on one line without consuming the copy gutters. */
+	html:lang(de) #dg-shop-hero .btn-luxury--filled {
+		padding-left: var(--shop-hero-de-cta-mobile-padding-inline);
+		padding-right: var(--shop-hero-de-cta-mobile-padding-inline);
+		white-space: nowrap;
+	}
+
+	/* German mobile labels need tighter internal spacing to preserve page gutters. */
+	html:lang(de) #dg-shop-pagination .dg-shop-pagination__row {
+		gap: var(--shop-pagination-de-mobile-gap);
+	}
+
+	html:lang(de) #dg-shop-pagination .dg-shop-pagination__numbers {
+		margin-inline: 0;
+	}
+}
+
+/* ── prefers-reduced-motion: reduce — closes the file ────────────── */
+/* Declared last so every opt-out outranks the base rules and the breakpoint
+   groups above. Filter panel and pagination touch disjoint selectors, so the
+   order inside the block is irrelevant; what matters is that both keep their
+   meaning: motion stops, state stays legible. */
 @media (prefers-reduced-motion: reduce) {
+	/* Filter dropdown + glass controls. */
+	.dg-filter-dropdown,
+	.dg-filter-glass-card,
+	.dg-filter-glass-item,
+	.dg-filter-glass-checkbox,
+	.dg-filter-glass-slider::-webkit-slider-thumb,
+	.dg-filter-glass-slider::-moz-range-thumb,
+	.dg-filter-glass-btn {
+		transition: none;
+		transform: none !important;
+	}
+
+	/* The panel must still be visible when open — `transform: none` above must
+	   not be read as "hide the drop-in animation" for the open state. */
+	.dg-filter-dropdown.is-open {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	/* Pagination pills + arrows. */
 	.dg-pager-btn,
 	.dg-page-pill {
 		transition: none;

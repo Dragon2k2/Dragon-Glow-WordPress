@@ -99,11 +99,8 @@
     to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .dg-checkout-summary.is-saving-billing::before {
-        animation: none;
-    }
-}
+/* Reduced-motion opt-out for the saving spinner lives in the consolidated
+   `prefers-reduced-motion: reduce` block at the end of this file. */
 
 /* Keep specificity above Tailwind's runtime .py-12 utility. */
 main.dg-checkout {
@@ -165,13 +162,7 @@ main.dg-checkout {
     gap: 1rem;
 }
 
-@media (min-width: 640px) {
-    .woocommerce-checkout .woocommerce-billing-fields__field-wrapper,
-    .woocommerce-checkout .woocommerce-shipping-fields__field-wrapper,
-    .woocommerce-checkout .woocommerce-additional-fields__field-wrapper {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
+/* Two-up field wrapper at ≥640px → §RESPONSIVE (end of file). */
 
 .woocommerce-checkout .form-row.form-row-wide,
 .woocommerce-checkout .form-row.notes,
@@ -483,11 +474,8 @@ main.dg-checkout {
     to { transform: rotate(360deg); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .dg-place-order__spinner {
-        animation: none;
-    }
-}
+/* Reduced-motion opt-out for the place-order spinner lives in the consolidated
+   `prefers-reduced-motion: reduce` block at the end of this file. */
 
 .woocommerce-checkout .dg-place-order-wrap {
     padding: 1rem 0 0;
@@ -580,13 +568,10 @@ main.dg-checkout {
     outline: var(--billing-save-focus-width) solid var(--billing-save-focus);
     outline-offset: var(--billing-save-focus-offset);
 }
-@media (max-width: 639px) {
-    .woocommerce-checkout .dg-billing-save__button { width: 100%; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .woocommerce-checkout .dg-billing-save__button { transition: none; }
-    .dg-billing-save__button[aria-busy="true"]::before { animation: none; }
-}
+/* Billing-save full width at ≤639px → §RESPONSIVE (end of file). */
+
+/* Reduced-motion opt-outs for the billing-save button live in the consolidated
+   `prefers-reduced-motion: reduce` block at the end of this file. */
 
 .woocommerce-checkout #payment #place_order,
 .woocommerce-checkout .dg-place-order {
@@ -714,60 +699,12 @@ main.dg-checkout {
     font-size: 1.125rem;
 }
 
-/* Keep shipping labels separated while the laptop summary column is narrow. */
-@media (min-width: 1024px) and (max-width: 1279px) {
-    .woocommerce-checkout .dg-review-shipping {
-        column-gap: var(--checkout-shipping-laptop-gap);
-    }
+/* Laptop summary column: keep shipping labels separated
+   → §RESPONSIVE (`1024px–1279px` group at end of file). */
+/* Mobile-only: hàng Shipping/Tax gọn lại → §RESPONSIVE (`max-width: 640px` group). */
 
-    .woocommerce-checkout .dg-review-shipping > span:first-child {
-        flex-shrink: 0;
-    }
-
-    .woocommerce-checkout .dg-review-shipping > span:last-child {
-        min-width: 0;
-        text-align: right;
-    }
-}
-
-/* ── Mobile-only: hàng Shipping/Tax gọn lại (không rớt chữ xấu) ── */
-@media (max-width: 640px) {
-    .woocommerce-checkout .dg-review-shipping,
-    .woocommerce-checkout .dg-review-tax {
-        gap: 12px;
-        font-size: 0.8125rem;
-    }
-    .woocommerce-checkout .dg-review-shipping > span:last-child,
-    .woocommerce-checkout .dg-review-tax > span:last-child {
-        text-align: right;
-        flex-shrink: 0;
-        max-width: 55%;
-        font-size: 10px;
-        white-space: nowrap;
-    }
-}
-
-/* ── Reduce motion support ── */
-@media (prefers-reduced-motion: reduce) {
-    .woocommerce-checkout #payment #place_order,
-    .woocommerce-checkout .dg-place-order,
-    .woocommerce-checkout .form-row input,
-    .woocommerce-checkout .form-row select {
-        transition: none;
-    }
-    .woocommerce-checkout #payment #place_order::after,
-    .woocommerce-checkout .dg-place-order::after {
-        transition: none;
-    }
-    .woocommerce-checkout #payment #place_order:hover,
-    .woocommerce-checkout .dg-place-order:hover {
-        transform: none;
-    }
-    .woocommerce-checkout #payment #place_order:hover::after,
-    .woocommerce-checkout .dg-place-order:hover::after {
-        left: -75%;
-    }
-}
+/* ── Reduce motion support — see the consolidated
+   `prefers-reduced-motion: reduce` block at the end of this file. ── */
 
 /* =========================================
    CHECKOUT TITLE ICON
@@ -820,11 +757,8 @@ main.dg-checkout {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .dg-checkout-title__icon {
-        animation: none;
-    }
-}
+/* Reduced-motion opt-out for the title icon lives in the consolidated
+   `prefers-reduced-motion: reduce` block at the end of this file. */
 
 /* =========================================
    ORDER SUMMARY — LINE ITEM META
@@ -876,4 +810,118 @@ main.dg-checkout {
 .dg-review-summary__selection-notice--error {
     background: rgba(186, 26, 26, 0.10);
     color: var(--color-error);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   REDUCED MOTION — every opt-out in this file
+   ═══════════════════════════════════════════════════════════════════
+   Each rule stops a decorative animation while leaving the state itself
+   visible (spinners still show, just static; hover targets keep their
+   colour). The selectors are disjoint, so their order here is irrelevant —
+   what matters is that all of them apply after the base rules defining the
+   animations they cancel. */
+@media (prefers-reduced-motion: reduce) {
+    /* Order-summary saving spinner (billing autosave). */
+    .dg-checkout-summary.is-saving-billing::before {
+        animation: none;
+    }
+
+    /* Place-order spinner. */
+    .dg-place-order__spinner {
+        animation: none;
+    }
+
+    /* Billing "Save" button: no colour transition, no busy spinner. */
+    .woocommerce-checkout .dg-billing-save__button {
+        transition: none;
+    }
+    .dg-billing-save__button[aria-busy="true"]::before {
+        animation: none;
+    }
+
+    /* Place-order button + form fields: no transition, no lift, and keep the
+       sheen parked off-canvas so it cannot slide across on hover. */
+    .woocommerce-checkout #payment #place_order,
+    .woocommerce-checkout .dg-place-order,
+    .woocommerce-checkout .form-row input,
+    .woocommerce-checkout .form-row select {
+        transition: none;
+    }
+    .woocommerce-checkout #payment #place_order::after,
+    .woocommerce-checkout .dg-place-order::after {
+        transition: none;
+    }
+    .woocommerce-checkout #payment #place_order:hover,
+    .woocommerce-checkout .dg-place-order:hover {
+        transform: none;
+    }
+    .woocommerce-checkout #payment #place_order:hover::after,
+    .woocommerce-checkout .dg-place-order:hover::after {
+        left: -75%;
+    }
+
+    /* Checkout title icon. */
+    .dg-checkout-title__icon {
+        animation: none;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
+   ═══════════════════════════════════════════════════════════════════
+   Every breakpoint block in this file, gathered after all base rules.
+   Preludes are never merged. Order widest-reference first so the summary
+   row tests read top-down by viewport width:
+
+     min-640  →  min-1024 & max-1279  →  max-640  →  max-639
+
+   `max-width: 640px` and `max-width: 639px` are deliberately separate
+   preludes (640 is included in the first, excluded from the second) — they
+   keep the exact ranges the source used. */
+
+/* ── min-width: 640px — two field columns ──────────────────────── */
+@media (min-width: 640px) {
+    .woocommerce-checkout .woocommerce-billing-fields__field-wrapper,
+    .woocommerce-checkout .woocommerce-shipping-fields__field-wrapper,
+    .woocommerce-checkout .woocommerce-additional-fields__field-wrapper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ── 1024px–1279px — narrow laptop summary column ──────────────── */
+@media (min-width: 1024px) and (max-width: 1279px) {
+    .woocommerce-checkout .dg-review-shipping {
+        column-gap: var(--checkout-shipping-laptop-gap);
+    }
+
+    .woocommerce-checkout .dg-review-shipping > span:first-child {
+        flex-shrink: 0;
+    }
+
+    .woocommerce-checkout .dg-review-shipping > span:last-child {
+        min-width: 0;
+        text-align: right;
+    }
+}
+
+/* ── max-width: 640px — Shipping/Tax rows compact ──────────────── */
+@media (max-width: 640px) {
+    .woocommerce-checkout .dg-review-shipping,
+    .woocommerce-checkout .dg-review-tax {
+        gap: 12px;
+        font-size: 0.8125rem;
+    }
+    .woocommerce-checkout .dg-review-shipping > span:last-child,
+    .woocommerce-checkout .dg-review-tax > span:last-child {
+        text-align: right;
+        flex-shrink: 0;
+        max-width: 55%;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+}
+
+/* ── max-width: 639px — billing-save goes full width ───────────── */
+@media (max-width: 639px) {
+    .woocommerce-checkout .dg-billing-save__button { width: 100%; }
 }

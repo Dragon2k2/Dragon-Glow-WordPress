@@ -29,14 +29,10 @@ button, a, label,
     user-select: none;
 }
 
-/* Smooth anchor scrolling only when the user has no reduced-motion
-   preference (accessibility requirement). Unconditional smooth turns any
-   restoration/focus nudge into a visible drift right after page entry. */
-@media (prefers-reduced-motion: no-preference) {
-    html {
-        scroll-behavior: smooth;
-    }
-}
+/* Smooth anchor scrolling only when the user has no reduced-motion preference
+   → §RESPONSIVE (end of file, `prefers-reduced-motion: no-preference` group).
+   Unconditional smooth turns any restoration/focus nudge into a visible drift
+   right after page entry. */
 
 /* Hide site chrome (header nav + footer + mobile drawer/backdrop) when auth portal body class is present.
    #dg-mobile-menu and #dg-mobile-menu-backdrop live outside <nav class="header-nav">
@@ -97,23 +93,10 @@ body.dg-hide-site-chrome #dg-mobile-menu-backdrop {
     border-radius: var(--main-brand-mark-radius);
 }
 
-@media (max-width: 640px) {
-    .dg-nav-brand__mark {
-        width: var(--main-brand-mark-size-mobile);
-        height: var(--main-brand-mark-size-mobile);
-    }
-}
+/* Mobile brand-mark size (≤640px) → §RESPONSIVE (end of file). */
 
-@media (prefers-reduced-motion: reduce) {
-    .dg-nav-brand__mark {
-        transition: none;
-    }
-
-    .dg-nav-brand:hover .dg-nav-brand__mark,
-    .dg-nav-brand:focus-visible .dg-nav-brand__mark {
-        transform: none;
-    }
-}
+/* Brand-mark hover/reduced-motion overrides live in the consolidated
+   `prefers-reduced-motion: reduce` block at the end of this file. */
 
 /* =========================================
    3a. HEADER AUTH GROUP — Log in / Sign up (signed-out state)
@@ -194,11 +177,8 @@ body.dg-hide-site-chrome #dg-mobile-menu-backdrop {
     100% { left: 130%; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .dg-auth-group__signup::after {
-        animation: none;
-    }
-}
+/* Signup shimmer's reduced-motion override lives in the consolidated
+   `prefers-reduced-motion: reduce` block at the end of this file. */
 
 .glass-card {
     background: rgba(255, 255, 255, 0.40);
@@ -968,21 +948,6 @@ table th {
     line-height: 1;
 }
 
-/* Reduced motion support */
-@media (prefers-reduced-motion: reduce) {
-    .dg-carousel-nav-btn {
-        transition: none;
-    }
-    
-    .dg-carousel-nav-btn:hover {
-        transform: none;
-    }
-    
-    .dg-carousel-nav-btn:active {
-        transform: scale(0.96);
-    }
-}
-
 /* 3 product cards fill the carousel width (full container - 2 gaps of 32px).
    Override Tailwind's w-[320px] / max-w-[320px] for #dg-carousel children only. */
 #dg-carousel > article {
@@ -991,27 +956,7 @@ table th {
     min-width: 0;
 }
 
-@media (max-width: 1023px) {
-    /* Tablet: show 2 cards */
-    #dg-carousel > article {
-        width: calc((100% - 32px) / 2);
-    }
-}
-
-@media (max-width: 767px) {
-    /* Mobile: show 1 card + small peek of next (56px keeps card wide enough for title + price). */
-    #dg-carousel > article {
-        width: calc(100% - 56px);
-    }
-}
-
-/* Touch screens have no hover: keep quick-add visible and tappable. */
-@media (hover: none) {
-    #dg-carousel .dg-quick-add {
-        opacity: 1;
-        transform: none;
-    }
-}
+/* Carousel card counts per breakpoint + touch quick-add → §RESPONSIVE (end of file). */
 
 /* =========================================
    28. QUICK-ADD — OPTIMISTIC POP FEEDBACK
@@ -1075,13 +1020,8 @@ table th {
     }
 }
 
-/* Reduced motion: keep the instant state change, drop the animation. */
-@media (prefers-reduced-motion: reduce) {
-    .dg-quick-add--pop .material-symbols-outlined,
-    .dg-quick-add--pop .dg-quick-add__label {
-        animation: none;
-    }
-}
+/* Reduced motion opt-out for the quick-add pop lives in the consolidated
+   `prefers-reduced-motion: reduce` block at the end of this file. */
 
 /* Opt-in navigation feedback with a visible label and Material spinner. */
 .dg-loading-icon--pending {
@@ -1104,15 +1044,97 @@ table th {
     to { transform: rotate(360deg); }
 }
 
+/* ═══════════════════════════════════════════════════════════════════
+   REDUCED MOTION — every opt-out in this file, in one place
+   ═══════════════════════════════════════════════════════════════════
+   Moving decorative motion to `none` is order-independent: each rule below
+   targets a different element from the animation it cancels, and nothing
+   here competes with another rule in this file at the same specificity. */
 @media (prefers-reduced-motion: reduce) {
+    /* Brand mark: no transition, no hover lift. */
+    .dg-nav-brand__mark {
+        transition: none;
+    }
+
+    .dg-nav-brand:hover .dg-nav-brand__mark,
+    .dg-nav-brand:focus-visible .dg-nav-brand__mark {
+        transform: none;
+    }
+
+    /* Signup button shimmer. */
+    .dg-auth-group__signup::after {
+        animation: none;
+    }
+
+    /* Carousel prev/next buttons: keep the press feedback, drop the travel. */
+    .dg-carousel-nav-btn {
+        transition: none;
+    }
+
+    .dg-carousel-nav-btn:hover {
+        transform: none;
+    }
+
+    /* Quick-add optimistic pop: keep the instant state change, drop the bounce. */
+    .dg-quick-add--pop .material-symbols-outlined,
+    .dg-quick-add--pop .dg-quick-add__label {
+        animation: none;
+    }
+
+    /* Loading-label spinner. */
     [data-dg-loading-label].dg-loading--label [data-dg-loading-icon] {
         animation: none;
     }
-}
 
-/* Reduced motion: no smooth scrolling in carousel. */
-@media (prefers-reduced-motion: reduce) {
+    /* Carousel: no smooth scrolling. */
     #dg-carousel {
         scroll-behavior: auto;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
+   ═══════════════════════════════════════════════════════════════════
+   Every width/pointer breakpoint in this file, gathered after all base rules
+   so each override keeps the source-order win it relied on. Preludes are
+   never merged: 640 ≠ 767 ≠ 1023. Order is widest max-width first, which is
+   also the order the rules had in the file — the carousel step-down therefore
+   cascades exactly as before (3 cards → 2 at 1023px → 1 at 767px). */
+
+/* ── max-width: 1023px — carousel 2-up ─────────────────────────── */
+@media (max-width: 1023px) {
+    #dg-carousel > article {
+        width: calc((100% - 32px) / 2);
+    }
+}
+
+/* ── max-width: 767px — carousel 1-up + peek ───────────────────── */
+@media (max-width: 767px) {
+    /* 56px peek keeps the card wide enough for title + price. */
+    #dg-carousel > article {
+        width: calc(100% - 56px);
+    }
+}
+
+/* ── max-width: 640px — brand mark ─────────────────────────────── */
+@media (max-width: 640px) {
+    .dg-nav-brand__mark {
+        width: var(--main-brand-mark-size-mobile);
+        height: var(--main-brand-mark-size-mobile);
+    }
+}
+
+/* ── hover: none — touch screens keep quick-add visible ────────── */
+@media (hover: none) {
+    #dg-carousel .dg-quick-add {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ── prefers-reduced-motion: no-preference — smooth anchors ────── */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
     }
 }

@@ -93,12 +93,7 @@
 	transition: background-color var(--search-empty-transition) ease;
 }
 
-@media (hover: hover) {
-	.dg-search-empty__action:hover {
-		background: var(--search-empty-action-bg-hover);
-	}
-}
-
+/* Hover background lives in §RESPONSIVE at the end of the file. */
 .dg-search-empty__action:focus-visible {
 	outline: var(--search-empty-focus-width) solid var(--search-empty-icon-color);
 	outline-offset: var(--search-empty-focus-offset);
@@ -112,5 +107,16 @@
 @media (prefers-reduced-motion: reduce) {
 	.dg-search-empty__action {
 		transition: none;
+	}
+}
+
+/* =========================================
+   RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
+   ========================================= */
+
+/* ── hover: hover — pointer devices only ────────────────────────── */
+@media (hover: hover) {
+	.dg-search-empty__action:hover {
+		background: var(--search-empty-action-bg-hover);
 	}
 }

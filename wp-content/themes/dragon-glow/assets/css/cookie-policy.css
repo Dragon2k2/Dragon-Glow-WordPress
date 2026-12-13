@@ -36,26 +36,12 @@
 	padding: clamp(4rem, 8vw, 6.5rem) 20px 0;
 }
 
-@media (min-width: 768px) {
-	.dg-cookie-wrap {
-		padding-left: 40px;
-		padding-right: 40px;
-	}
-}
-
 /* ═══════════════════════════════════════════
    HEADER
    ═══════════════════════════════════════════ */
 .dg-cookie-header {
 	max-width: var(--cookie-content-w);
 	margin-bottom: clamp(3rem, 7vw, 5rem);
-}
-
-@media (min-width: 1024px) {
-	.dg-cookie-header {
-		grid-column: 2;
-		max-width: var(--cookie-content-w);
-	}
 }
 
 /* ── Search ──────────────────── */
@@ -87,22 +73,9 @@
 	margin-bottom: 1.5rem;
 }
 
-@media (min-width: 640px) {
-	.dg-cookie-meta {
-		flex-direction: row;
-		gap: 1rem;
-	}
-}
-
 .dg-cookie-meta-sep {
 	display: none;
 	color: var(--cookie-line);
-}
-
-@media (min-width: 640px) {
-	.dg-cookie-meta-sep {
-		display: inline;
-	}
 }
 
 .dg-cookie-intro {
@@ -175,12 +148,6 @@
 	margin: 0 0 2rem;
 }
 
-@media (min-width: 1024px) {
-	.dg-cookie-toc-mobile {
-		display: none;
-	}
-}
-
 .dg-cookie-toc-select {
 	width: 100%;
 	height: 48px;
@@ -203,192 +170,7 @@
 	border-color: var(--cookie-ink);
 }
 
-/* Tablet + mobile (<1024px): dropdown mục lục tinh tế kiểu pill glass. */
-@media (max-width: 1023px) {
-	.dg-cookie-toc-mobile {
-		background: transparent;
-		backdrop-filter: none;
-		-webkit-backdrop-filter: none;
-		border-bottom: 0;
-		padding: 0.75rem 0 0.25rem;
-		margin: 0 0 1.5rem;
-	}
-	.dg-cookie-toc-select {
-		height: 44px;
-		border-radius: 9999px;
-		border-color: var(--color-outline-variant);
-		background: var(--neutral-warm-100-alpha-95);
-		box-shadow: 0 6px 20px rgb(26 26 26 / 0.08);
-		font-size: 0.875rem;
-		font-weight: 500;
-		letter-spacing: 0.01em;
-		padding: 0 2.75rem 0 1.125rem;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		transition: border-color 0.2s ease, box-shadow 0.2s ease;
-	}
-	.dg-cookie-toc-select:hover {
-		border-color: var(--color-primary);
-	}
-	.dg-cookie-toc-select:focus-visible {
-		border-color: var(--color-primary);
-		box-shadow: 0 0 0 3px rgb(201 162 75 / 0.25);
-	}
-	.dg-cookie-toc-mobile .dg-cookie-toc-icon {
-		position: absolute;
-		right: 0.875rem;
-		top: 50%;
-		transform: translateY(-50%);
-		height: auto;
-		display: inline-flex;
-		align-items: center;
-		line-height: 1;
-		font-family: "Material Symbols Outlined", sans-serif;
-		font-size: 1.125rem;
-		font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
-		padding-right: 0;
-		color: var(--color-primary);
-		transition: transform 0.2s ease;
-	}
-
-	/* ── Custom listbox: nút + panel ── */
-	.dg-cookie-toc-btn {
-		position: relative;
-		display: flex;
-		align-items: center;
-		text-align: left;
-	}
-	.dg-cookie-toc-btn-label {
-		flex: 1 1 auto;
-		min-width: 0;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-	.dg-cookie-toc-btn[aria-expanded="true"] {
-		border-color: var(--color-primary);
-		box-shadow: 0 0 0 3px rgb(201 162 75 / 0.25);
-	}
-	.dg-cookie-toc-btn[aria-expanded="true"] .dg-cookie-toc-icon {
-		transform: translateY(-50%) rotate(180deg);
-	}
-	/* Vỏ panel: giữ border + bo góc + bóng, kẹp rãnh cuộn vào trong
-	   để thanh cuộn không bao giờ đè lên đường cong. */
-	.dg-cookie-toc-panel {
-		position: absolute;
-		top: calc(100% - 0.25rem);
-		left: 0;
-		right: 0;
-		z-index: 50;
-		padding: 0.375rem calc(0.375rem + 10px) 0.375rem 0.375rem;
-		background: var(--cookie-toc-panel-bg);
-		background-clip: padding-box;
-		backdrop-filter: blur(10px);
-		-webkit-backdrop-filter: blur(10px);
-		border: 1px solid var(--cookie-toc-panel-border);
-		border-radius: var(--cookie-toc-panel-radius);
-		box-shadow: var(--cookie-toc-panel-shadow);
-		overflow: hidden;
-	}
-	.dg-cookie-toc-list {
-		list-style: none;
-		margin: 0 -10px 0 0;
-		padding: 0 10px 0 0;
-		max-height: calc(60vh - 0.75rem);
-		overflow-y: auto;
-		overscroll-behavior: contain;
-		scrollbar-width: thin;
-		scrollbar-color: var(--color-outline-variant) transparent;
-		background: transparent;
-		border: 0;
-		border-radius: 0;
-		box-shadow: none;
-	}
-	.dg-cookie-toc-list[hidden] {
-		display: none;
-	}
-	.dg-cookie-toc-panel[hidden] {
-		display: none;
-	}
-	.dg-cookie-toc-list::-webkit-scrollbar {
-		width: 10px;
-		background: transparent;
-	}
-	.dg-cookie-toc-list::-webkit-scrollbar-track {
-		background: transparent;
-		border-radius: 2px;
-		/* Thụt rãnh khỏi 2 góc bo để thanh cuộn ôm theo border,
-		   không đè lên đường cong ở đầu/cuối panel. */
-		margin-top: var(--cookie-toc-panel-scrollbar-inset);
-		margin-bottom: var(--cookie-toc-panel-scrollbar-inset);
-	}
-	.dg-cookie-toc-list::-webkit-scrollbar-thumb {
-		background: var(--color-outline-variant);
-		/* Viền trong suốt + background-clip giữ lõi thumb 4px
-		   nhưng thụt khỏi mép phải, không đè lên border cong. */
-		border: 3px solid transparent;
-		background-clip: content-box;
-		border-radius: 8px;
-	}
-	.dg-cookie-toc-item {
-		border-radius: calc(var(--cookie-toc-panel-radius) - 0.375rem);
-	}
-	.dg-cookie-toc-link {
-		display: block;
-		font-size: 0.875rem;
-		font-weight: 400;
-		color: var(--color-on-surface-variant);
-		text-decoration: none;
-		padding: 0.625rem 0.875rem 0.625rem 1rem;
-		border-left: 2px solid transparent;
-		border-radius: inherit;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-	}
-	.dg-cookie-toc-link:hover {
-		color: var(--color-on-surface);
-		background: var(--cookie-toc-item-active-bg);
-	}
-	.dg-cookie-toc-link:focus-visible {
-		outline: 2px solid var(--color-primary);
-		outline-offset: -2px;
-	}
-	.dg-cookie-toc-item[aria-selected="true"] .dg-cookie-toc-link {
-		color: var(--cookie-toc-item-active-text);
-		font-weight: 500;
-		background: var(--cookie-toc-item-active-bg);
-		border-left-color: var(--color-primary);
-	}
-	.dg-cookie-toc-noscript {
-		list-style: none;
-		margin: 0.75rem 0 0;
-		padding: 0;
-	}
-	.dg-cookie-toc-noscript a {
-		display: block;
-		padding: 0.5rem 0;
-		color: var(--color-primary);
-	}
-}
-
-/* Mobile (≤640px): thu gọn thêm cho vừa màn hẹp. */
-@media (max-width: 640px) {
-	.dg-cookie-toc-select {
-		height: 40px;
-		font-size: 0.8125rem;
-		padding: 0 2.5rem 0 1rem;
-	}
-	.dg-cookie-toc-mobile .dg-cookie-toc-icon {
-		height: 40px;
-	}
-	.dg-cookie-toc-link {
-		font-size: 0.8125rem;
-		padding: 0.5625rem 0.75rem 0.5625rem 0.875rem;
-	}
-}
+/* Tablet + mobile (<1024px) dropdown styles → §RESPONSIVE (end of file). */
 
 /* Không JS: ẩn nút/listbox, chỉ hiện danh sách link thường. */
 html:not(.dg-js) .dg-cookie-toc-btn,
@@ -398,34 +180,7 @@ html:not(.dg-js) .dg-cookie-toc-list {
 }
 
 /* ── Layout: Grid for desktop ──────────────── */
-@media (min-width: 1024px) {
-	.dg-cookie-layout {
-		display: grid;
-		grid-template-columns: var(--cookie-sidebar-w) 1fr;
-		gap: var(--cookie-gutter);
-		align-items: start;
-	}
-
-	/* No matching section → the sidebar group is hidden, so the content column
-	   spans both tracks instead of leaving a blank gutter column.
-	   `data-dg-filter-empty` is set on the page scope root
-	   ([data-dg-doc-scope]) by assets/js/lib/doc-filter.js. */
-	[data-dg-doc-scope][data-dg-filter-empty="true"] .dg-cookie-layout > .dg-cookie-content {
-		grid-column: 1 / -1;
-	}
-}
-
-@media (min-width: 1024px) {
-	.dg-cookie-sidebar {
-		display: block;
-		position: sticky;
-		top: 6rem;
-		height: fit-content;
-		max-height: calc(100vh - 8rem);
-		overflow-y: auto;
-		padding-right: var(--cookie-gutter);
-	}
-}
+/* Sidebar+content grid and sticky sidebar → §RESPONSIVE (end of file). */
 
 /* Custom scrollbar for sidebar */
 .dg-cookie-sidebar::-webkit-scrollbar {
@@ -614,13 +369,6 @@ html:not(.dg-js) .dg-cookie-toc-list {
 	margin: 1.5rem 0 0;
 }
 
-@media (min-width: 768px) {
-	.dg-cookie-categories-grid {
-		grid-template-columns: repeat(2, 1fr);
-		gap: 1.25rem;
-	}
-}
-
 .dg-cookie-category {
 	border: 1px solid var(--color-outline);  /* was --cookie-line */
 	background: var(--color-surface-container-low);  /* was --cookie-surface-low */
@@ -665,12 +413,6 @@ html:not(.dg-js) .dg-cookie-toc-list {
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	color: var(--color-on-surface-variant);  /* was --cookie-muted */
-}
-
-@media (min-width: 768px) {
-	.dg-cookie-table-hint {
-		display: none;
-	}
 }
 
 .dg-cookie-table-hint .material-symbols-outlined {
@@ -782,6 +524,254 @@ html:not(.dg-js) .dg-cookie-toc-list {
 	color: var(--color-primary);  /* was --cookie-gold */
 }
 
+/* Table responsive overrides → §RESPONSIVE (end of file). */
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE — CONSOLIDATED BREAKPOINT SECTIONS
+   ═══════════════════════════════════════════ */
+/* Every @media block in this stylesheet lives here, grouped one group per
+   breakpoint prelude, in the same order the blocks appeared in the source so
+   that overriding declarations keep their original precedence. Preludes are
+   never merged with each other: 640 ≠ 767.98 ≠ 1023 ≠ 1024. */
+
+/* ── min-width: 640px ─────────────────────── */
+@media (min-width: 640px) {
+	.dg-cookie-meta {
+		flex-direction: row;
+		gap: 1rem;
+	}
+	.dg-cookie-meta-sep {
+		display: inline;
+	}
+}
+
+/* ── min-width: 768px ─────────────────────── */
+@media (min-width: 768px) {
+	.dg-cookie-wrap {
+		padding-left: 40px;
+		padding-right: 40px;
+	}
+
+	.dg-cookie-categories-grid {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.25rem;
+	}
+
+	.dg-cookie-table-hint {
+		display: none;
+	}
+}
+
+/* ── min-width: 1024px ────────────────────── */
+@media (min-width: 1024px) {
+	.dg-cookie-header {
+		grid-column: 2;
+		max-width: var(--cookie-content-w);
+	}
+
+	.dg-cookie-toc-mobile {
+		display: none;
+	}
+
+	.dg-cookie-layout {
+		display: grid;
+		grid-template-columns: var(--cookie-sidebar-w) 1fr;
+		gap: var(--cookie-gutter);
+		align-items: start;
+	}
+
+	/* No matching section → the sidebar group is hidden, so the content column
+	   spans both tracks instead of leaving a blank gutter column.
+	   `data-dg-filter-empty` is set on the page scope root
+	   ([data-dg-doc-scope]) by assets/js/lib/doc-filter.js. */
+	[data-dg-doc-scope][data-dg-filter-empty="true"] .dg-cookie-layout > .dg-cookie-content {
+		grid-column: 1 / -1;
+	}
+
+	.dg-cookie-sidebar {
+		display: block;
+		position: sticky;
+		top: 6rem;
+		height: fit-content;
+		max-height: calc(100vh - 8rem);
+		overflow-y: auto;
+		padding-right: var(--cookie-gutter);
+	}
+}
+
+/* ── max-width: 1023px ────────────────────── */
+/* Tablet + mobile: dropdown mục lục tinh tế kiểu pill glass. */
+@media (max-width: 1023px) {
+	.dg-cookie-toc-mobile {
+		background: transparent;
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+		border-bottom: 0;
+		padding: 0.75rem 0 0.25rem;
+		margin: 0 0 1.5rem;
+	}
+	.dg-cookie-toc-select {
+		height: 44px;
+		border-radius: 9999px;
+		border-color: var(--color-outline-variant);
+		background: var(--neutral-warm-100-alpha-95);
+		box-shadow: 0 6px 20px rgb(26 26 26 / 0.08);
+		font-size: 0.875rem;
+		font-weight: 500;
+		letter-spacing: 0.01em;
+		padding: 0 2.75rem 0 1.125rem;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		transition: border-color 0.2s ease, box-shadow 0.2s ease;
+	}
+	.dg-cookie-toc-select:hover {
+		border-color: var(--color-primary);
+	}
+	.dg-cookie-toc-select:focus-visible {
+		border-color: var(--color-primary);
+		box-shadow: 0 0 0 3px rgb(201 162 75 / 0.25);
+	}
+	.dg-cookie-toc-mobile .dg-cookie-toc-icon {
+		position: absolute;
+		right: 0.875rem;
+		top: 50%;
+		transform: translateY(-50%);
+		height: auto;
+		display: inline-flex;
+		align-items: center;
+		line-height: 1;
+		font-family: "Material Symbols Outlined", sans-serif;
+		font-size: 1.125rem;
+		font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+		padding-right: 0;
+		color: var(--color-primary);
+		transition: transform 0.2s ease;
+	}
+
+	/* ── Custom listbox: nút + panel ── */
+	.dg-cookie-toc-btn {
+		position: relative;
+		display: flex;
+		align-items: center;
+		text-align: left;
+	}
+	.dg-cookie-toc-btn-label {
+		flex: 1 1 auto;
+		min-width: 0;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.dg-cookie-toc-btn[aria-expanded="true"] {
+		border-color: var(--color-primary);
+		box-shadow: 0 0 0 3px rgb(201 162 75 / 0.25);
+	}
+	.dg-cookie-toc-btn[aria-expanded="true"] .dg-cookie-toc-icon {
+		transform: translateY(-50%) rotate(180deg);
+	}
+	/* Vỏ panel: giữ border + bo góc + bóng, kẹp rãnh cuộn vào trong
+	   để thanh cuộn không bao giờ đè lên đường cong. */
+	.dg-cookie-toc-panel {
+		position: absolute;
+		top: calc(100% - 0.25rem);
+		left: 0;
+		right: 0;
+		z-index: 50;
+		padding: 0.375rem calc(0.375rem + 10px) 0.375rem 0.375rem;
+		background: var(--cookie-toc-panel-bg);
+		background-clip: padding-box;
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+		border: 1px solid var(--cookie-toc-panel-border);
+		border-radius: var(--cookie-toc-panel-radius);
+		box-shadow: var(--cookie-toc-panel-shadow);
+		overflow: hidden;
+	}
+	.dg-cookie-toc-list {
+		list-style: none;
+		margin: 0 -10px 0 0;
+		padding: 0 10px 0 0;
+		max-height: calc(60vh - 0.75rem);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: thin;
+		scrollbar-color: var(--color-outline-variant) transparent;
+		background: transparent;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+	.dg-cookie-toc-list[hidden] {
+		display: none;
+	}
+	.dg-cookie-toc-panel[hidden] {
+		display: none;
+	}
+	.dg-cookie-toc-list::-webkit-scrollbar {
+		width: 10px;
+		background: transparent;
+	}
+	.dg-cookie-toc-list::-webkit-scrollbar-track {
+		background: transparent;
+		border-radius: 2px;
+		/* Thụt rãnh khỏi 2 góc bo để thanh cuộn ôm theo border,
+		   không đè lên đường cong ở đầu/cuối panel. */
+		margin-top: var(--cookie-toc-panel-scrollbar-inset);
+		margin-bottom: var(--cookie-toc-panel-scrollbar-inset);
+	}
+	.dg-cookie-toc-list::-webkit-scrollbar-thumb {
+		background: var(--color-outline-variant);
+		/* Viền trong suốt + background-clip giữ lõi thumb 4px
+		   nhưng thụt khỏi mép phải, không đè lên border cong. */
+		border: 3px solid transparent;
+		background-clip: content-box;
+		border-radius: 8px;
+	}
+	.dg-cookie-toc-item {
+		border-radius: calc(var(--cookie-toc-panel-radius) - 0.375rem);
+	}
+	.dg-cookie-toc-link {
+		display: block;
+		font-size: 0.875rem;
+		font-weight: 400;
+		color: var(--color-on-surface-variant);
+		text-decoration: none;
+		padding: 0.625rem 0.875rem 0.625rem 1rem;
+		border-left: 2px solid transparent;
+		border-radius: inherit;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+	}
+	.dg-cookie-toc-link:hover {
+		color: var(--color-on-surface);
+		background: var(--cookie-toc-item-active-bg);
+	}
+	.dg-cookie-toc-link:focus-visible {
+		outline: 2px solid var(--color-primary);
+		outline-offset: -2px;
+	}
+	.dg-cookie-toc-item[aria-selected="true"] .dg-cookie-toc-link {
+		color: var(--cookie-toc-item-active-text);
+		font-weight: 500;
+		background: var(--cookie-toc-item-active-bg);
+		border-left-color: var(--color-primary);
+	}
+	.dg-cookie-toc-noscript {
+		list-style: none;
+		margin: 0.75rem 0 0;
+		padding: 0;
+	}
+	.dg-cookie-toc-noscript a {
+		display: block;
+		padding: 0.5rem 0;
+		color: var(--color-primary);
+	}
+}
+
+/* ── max-width: 767.98px ──────────────────── */
 /* Mobile: sticky first column */
 @media (max-width: 767.98px) {
 	.dg-cookie-table-col-name,
@@ -798,136 +788,24 @@ html:not(.dg-js) .dg-cookie-toc-list {
 	}
 }
 
-/* Tablet: fit all five columns inside the content area. */
-@media (min-width: 641px) and (max-width: 1023px) {
-	.dg-cookie-table-hint {
-		display: none;
-	}
-
-	.dg-cookie-table {
-		min-width: 0;
-		table-layout: fixed;
-	}
-
-	.dg-cookie-table thead th,
-	.dg-cookie-table tbody th[scope="row"],
-	.dg-cookie-table tbody td {
-		padding: var(--cookie-table-tablet-cell-padding);
-		white-space: normal;
-		overflow-wrap: anywhere;
-	}
-
-	.dg-cookie-table thead th.dg-cookie-table-col-provider,
-	.dg-cookie-table thead th.dg-cookie-table-col-duration {
-		white-space: nowrap;
-		overflow-wrap: normal;
-		font-size: var(--cookie-table-tablet-header-size);
-		letter-spacing: var(--cookie-table-tablet-header-tracking);
-		padding-inline: var(--cookie-table-tablet-header-padding-inline);
-	}
-
-	.dg-cookie-table-col-name {
-		width: var(--cookie-table-tablet-name-width);
-	}
-
-	.dg-cookie-table-col-provider {
-		width: var(--cookie-table-tablet-provider-width);
-	}
-
-	.dg-cookie-table-col-purpose {
-		width: var(--cookie-table-tablet-purpose-width);
-	}
-
-	.dg-cookie-table-col-type {
-		width: var(--cookie-table-tablet-type-width);
-	}
-
-	.dg-cookie-table-col-duration {
-		width: var(--cookie-table-tablet-duration-width);
-	}
-
-	.dg-cookie-table .dg-cookie-table-col-name {
-		position: static;
-		box-shadow: none;
-	}
-
-	.dg-cookie-table-name {
-		white-space: nowrap;
-		overflow-wrap: normal;
-	}
-
-	.dg-cookie-table-type {
-		white-space: normal;
-		overflow-wrap: normal;
-		word-break: normal;
-		max-width: min(100%, var(--cookie-table-tablet-type-max-width));
-	}
-}
-
-/* Laptop: fit the table beside the sidebar without horizontal scrolling. */
-@media (min-width: 1024px) and (max-width: 1279px) {
-	.dg-cookie-table-hint {
-		display: none;
-	}
-
-	.dg-cookie-table {
-		min-width: 0;
-		table-layout: fixed;
-	}
-
-	.dg-cookie-table thead th,
-	.dg-cookie-table tbody th[scope="row"],
-	.dg-cookie-table tbody td {
-		padding: var(--cookie-table-laptop-cell-padding);
-		white-space: normal;
-		overflow-wrap: anywhere;
-	}
-
-	.dg-cookie-table-name {
-		white-space: nowrap;
-		overflow-wrap: normal;
-	}
-
-	.dg-cookie-table thead th.dg-cookie-table-col-provider,
-	.dg-cookie-table thead th.dg-cookie-table-col-duration {
-		white-space: nowrap;
-		overflow-wrap: normal;
-		font-size: var(--cookie-table-laptop-header-size);
-		letter-spacing: var(--cookie-table-laptop-header-tracking);
-		padding-inline: var(--cookie-table-laptop-header-padding-inline);
-	}
-
-	.dg-cookie-table-col-name {
-		width: var(--cookie-table-laptop-name-width);
-	}
-
-	.dg-cookie-table-col-provider {
-		width: var(--cookie-table-laptop-provider-width);
-	}
-
-	.dg-cookie-table-col-purpose {
-		width: var(--cookie-table-laptop-purpose-width);
-	}
-
-	.dg-cookie-table-col-type {
-		width: var(--cookie-table-laptop-type-width);
-	}
-
-	.dg-cookie-table-col-duration {
-		width: var(--cookie-table-laptop-duration-width);
-	}
-
-	.dg-cookie-table-type {
-		max-width: 100%;
-		white-space: normal;
-		overflow-wrap: normal;
-		letter-spacing: var(--cookie-table-laptop-type-tracking);
-	}
-}
-
-/* Mobile: expose every field without horizontal scrolling.
- * Keep the column headers available to assistive technology. */
+/* ── max-width: 640px ─────────────────────── */
+/* Mobile: thu gọn thêm cho vừa màn hẹp. */
 @media (max-width: 640px) {
+	.dg-cookie-toc-select {
+		height: 40px;
+		font-size: 0.8125rem;
+		padding: 0 2.5rem 0 1rem;
+	}
+	.dg-cookie-toc-mobile .dg-cookie-toc-icon {
+		height: 40px;
+	}
+	.dg-cookie-toc-link {
+		font-size: 0.8125rem;
+		padding: 0.5625rem 0.75rem 0.5625rem 0.875rem;
+	}
+
+	/* Mobile: expose every field without horizontal scrolling.
+	 * Keep the column headers available to assistive technology. */
 	.dg-cookie-table-hint {
 		display: none;
 	}
@@ -1017,9 +895,136 @@ html:not(.dg-js) .dg-cookie-toc-list {
 	}
 }
 
-/* ═══════════════════════════════════════════
-   REDUCED MOTION
-   ═══════════════════════════════════════════ */
+/* ── min-width: 641px and max-width: 1023px ─ */
+/* Tablet: fit all five columns inside the content area. */
+@media (min-width: 641px) and (max-width: 1023px) {
+	.dg-cookie-table-hint {
+		display: none;
+	}
+
+	.dg-cookie-table {
+		min-width: 0;
+		table-layout: fixed;
+	}
+
+	.dg-cookie-table thead th,
+	.dg-cookie-table tbody th[scope="row"],
+	.dg-cookie-table tbody td {
+		padding: var(--cookie-table-tablet-cell-padding);
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+
+	.dg-cookie-table thead th.dg-cookie-table-col-provider,
+	.dg-cookie-table thead th.dg-cookie-table-col-duration {
+		white-space: nowrap;
+		overflow-wrap: normal;
+		font-size: var(--cookie-table-tablet-header-size);
+		letter-spacing: var(--cookie-table-tablet-header-tracking);
+		padding-inline: var(--cookie-table-tablet-header-padding-inline);
+	}
+
+	.dg-cookie-table-col-name {
+		width: var(--cookie-table-tablet-name-width);
+	}
+
+	.dg-cookie-table-col-provider {
+		width: var(--cookie-table-tablet-provider-width);
+	}
+
+	.dg-cookie-table-col-purpose {
+		width: var(--cookie-table-tablet-purpose-width);
+	}
+
+	.dg-cookie-table-col-type {
+		width: var(--cookie-table-tablet-type-width);
+	}
+
+	.dg-cookie-table-col-duration {
+		width: var(--cookie-table-tablet-duration-width);
+	}
+
+	.dg-cookie-table .dg-cookie-table-col-name {
+		position: static;
+		box-shadow: none;
+	}
+
+	.dg-cookie-table-name {
+		white-space: nowrap;
+		overflow-wrap: normal;
+	}
+
+	.dg-cookie-table-type {
+		white-space: normal;
+		overflow-wrap: normal;
+		word-break: normal;
+		max-width: min(100%, var(--cookie-table-tablet-type-max-width));
+	}
+}
+
+/* ── min-width: 1024px and max-width: 1279px ─ */
+/* Laptop: fit the table beside the sidebar without horizontal scrolling. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+	.dg-cookie-table-hint {
+		display: none;
+	}
+
+	.dg-cookie-table {
+		min-width: 0;
+		table-layout: fixed;
+	}
+
+	.dg-cookie-table thead th,
+	.dg-cookie-table tbody th[scope="row"],
+	.dg-cookie-table tbody td {
+		padding: var(--cookie-table-laptop-cell-padding);
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+
+	.dg-cookie-table-name {
+		white-space: nowrap;
+		overflow-wrap: normal;
+	}
+
+	.dg-cookie-table thead th.dg-cookie-table-col-provider,
+	.dg-cookie-table thead th.dg-cookie-table-col-duration {
+		white-space: nowrap;
+		overflow-wrap: normal;
+		font-size: var(--cookie-table-laptop-header-size);
+		letter-spacing: var(--cookie-table-laptop-header-tracking);
+		padding-inline: var(--cookie-table-laptop-header-padding-inline);
+	}
+
+	.dg-cookie-table-col-name {
+		width: var(--cookie-table-laptop-name-width);
+	}
+
+	.dg-cookie-table-col-provider {
+		width: var(--cookie-table-laptop-provider-width);
+	}
+
+	.dg-cookie-table-col-purpose {
+		width: var(--cookie-table-laptop-purpose-width);
+	}
+
+	.dg-cookie-table-col-type {
+		width: var(--cookie-table-laptop-type-width);
+	}
+
+	.dg-cookie-table-col-duration {
+		width: var(--cookie-table-laptop-duration-width);
+	}
+
+	.dg-cookie-table-type {
+		max-width: 100%;
+		white-space: normal;
+		overflow-wrap: normal;
+		letter-spacing: var(--cookie-table-laptop-type-tracking);
+	}
+}
+
+/* ── prefers-reduced-motion: reduce ───────── */
 @media (prefers-reduced-motion: reduce) {
 	.dg-js .dg-cookie [data-sr] {
 		opacity: 1 !important;

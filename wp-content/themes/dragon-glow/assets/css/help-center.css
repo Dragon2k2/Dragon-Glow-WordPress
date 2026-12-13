@@ -35,13 +35,6 @@
 	text-align: center;
 }
 
-@media (min-width: 768px) {
-	[data-page="help-center"] .dg-hc-hero {
-		padding-left: var(--wp--custom--spacing--margin-desktop, 64px);
-		padding-right: var(--wp--custom--spacing--margin-desktop, 64px);
-	}
-}
-
 [data-page="help-center"] .dg-hc-hero-title {
 	font-family: inherit;
 	font-size: clamp(40px, 8vw, 64px);
@@ -76,12 +69,6 @@
 	--search-area-gutter: var(--search-gutter-mobile);
 }
 
-@media (min-width: 768px) {
-	[data-page="help-center"] .dg-search-field-area {
-		--search-area-gutter: var(--search-gutter-desktop);
-	}
-}
-
 /* ══════════════════════════════════════════════
    WRAP + SECTIONS
    ══════════════════════════════════════════════ */
@@ -92,14 +79,6 @@
 	display: flex;
 	flex-direction: column;
 	gap: 96px;
-}
-
-@media (min-width: 768px) {
-	[data-page="help-center"] .dg-hc-wrap {
-		padding-left: var(--wp--custom--spacing--margin-desktop, 64px);
-		padding-right: var(--wp--custom--spacing--margin-desktop, 64px);
-		gap: 120px;
-	}
 }
 
 /* Section header */
@@ -284,6 +263,27 @@
 /* ══════════════════════════════════════════════
    RESPONSIVE
    ══════════════════════════════════════════════ */
+
+/* Tablet and up (>=768px): wider gutters and looser vertical rhythm.
+   Kept together with the mobile block below so both halves of the
+   breakpoint pair read in one place. */
+@media (min-width: 768px) {
+	[data-page="help-center"] .dg-hc-hero {
+		padding-left: var(--wp--custom--spacing--margin-desktop, 64px);
+		padding-right: var(--wp--custom--spacing--margin-desktop, 64px);
+	}
+
+	[data-page="help-center"] .dg-search-field-area {
+		--search-area-gutter: var(--search-gutter-desktop);
+	}
+
+	[data-page="help-center"] .dg-hc-wrap {
+		padding-left: var(--wp--custom--spacing--margin-desktop, 64px);
+		padding-right: var(--wp--custom--spacing--margin-desktop, 64px);
+		gap: 120px;
+	}
+}
+
 @media (max-width: 767px) {
 	[data-page="help-center"] .dg-hc-hero {
 		padding-top: 80px;

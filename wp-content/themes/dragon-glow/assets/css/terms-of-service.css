@@ -36,13 +36,6 @@
 	padding: clamp(4rem, 8vw, 6.5rem) 20px 0;
 }
 
-@media (min-width: 768px) {
-	.dg-terms-wrap {
-		padding-left: 40px;
-		padding-right: 40px;
-	}
-}
-
 /* ═══════════════════════════════════════════
    HEADER
    ═══════════════════════════════════════════ */
@@ -50,13 +43,6 @@
 	max-width: var(--terms-content-width);
 	margin-bottom: clamp(3rem, 7vw, 5rem);
 	padding-left: 0;
-}
-
-@media (min-width: 1024px) {
-	.dg-terms-header {
-		grid-column: 2;
-		max-width: var(--terms-content-width);
-	}
 }
 
 /* ── Search ──────────────────── */
@@ -88,22 +74,8 @@
 	margin-bottom: 1.5rem;
 }
 
-@media (min-width: 640px) {
-	.dg-terms-meta {
-		flex-direction: row;
-		gap: 1rem;
-	}
-}
-
 .dg-terms-meta-sep {
 	display: none;
-}
-
-@media (min-width: 640px) {
-	.dg-terms-meta-sep {
-		display: inline;
-		color: var(--terms-line);
-	}
 }
 
 .dg-terms-intro {
@@ -138,12 +110,6 @@
 	margin: 0 0 2rem;
 }
 
-@media (min-width: 1024px) {
-	.dg-terms-toc-mobile {
-		display: none;
-	}
-}
-
 .dg-terms-toc-select {
 	width: 100%;
 	height: 48px;
@@ -166,170 +132,7 @@
 	border-color: var(--terms-ink);
 }
 
-/* Tablet + mobile (<1024px): dropdown mục lục tinh tế kiểu pill glass. */
-@media (max-width: 1023px) {
-	.dg-terms-toc-mobile {
-		background: transparent;
-		backdrop-filter: none;
-		-webkit-backdrop-filter: none;
-		border-bottom: 0;
-		padding: 0.75rem 0 0.25rem;
-		margin: 0 0 1.5rem;
-	}
-	.dg-terms-toc-select {
-		height: 44px;
-		border-radius: 9999px;
-		border-color: var(--color-outline-variant);
-		background: var(--neutral-warm-100-alpha-95);
-		box-shadow: 0 6px 20px rgb(26 26 26 / 0.08);
-		font-size: 0.875rem;
-		font-weight: 500;
-		letter-spacing: 0.01em;
-		padding: 0 2.75rem 0 1.125rem;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		transition: border-color 0.2s ease, box-shadow 0.2s ease;
-	}
-	.dg-terms-toc-select:hover {
-		border-color: var(--color-primary);
-	}
-	.dg-terms-toc-select:focus-visible {
-		border-color: var(--color-primary);
-		box-shadow: 0 0 0 3px rgb(201 162 75 / 0.25);
-	}
-	.dg-terms-toc-mobile .dg-terms-toc-icon {
-		position: absolute;
-		right: 0.875rem;
-		top: 50%;
-		transform: translateY(-50%);
-		height: auto;
-		display: inline-flex;
-		align-items: center;
-		line-height: 1;
-		font-family: "Material Symbols Outlined", sans-serif;
-		font-size: 1.125rem;
-		font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
-		padding-right: 0;
-		color: var(--color-primary);
-		transition: transform 0.2s ease;
-	}
-
-	/* ── Custom listbox: nút + panel ── */
-	.dg-terms-toc-btn {
-		position: relative;
-		display: flex;
-		align-items: center;
-		text-align: left;
-	}
-	.dg-terms-toc-btn-label {
-		flex: 1 1 auto;
-		min-width: 0;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-	.dg-terms-toc-btn[aria-expanded="true"] {
-		border-color: var(--color-primary);
-		box-shadow: 0 0 0 3px rgb(201 162 75 / 0.25);
-	}
-	.dg-terms-toc-btn[aria-expanded="true"] .dg-terms-toc-icon {
-		transform: translateY(-50%) rotate(180deg);
-	}
-	/* Vỏ panel: giữ border + bo góc + bóng, kẹp rãnh cuộn vào trong
-	   để thanh cuộn không bao giờ đè lên đường cong. */
-	.dg-terms-toc-panel {
-		position: absolute;
-		top: calc(100% - 0.25rem);
-		left: 0;
-		right: 0;
-		z-index: 50;
-		padding: 0.375rem calc(0.375rem + 10px) 0.375rem 0.375rem;
-		background: var(--terms-toc-panel-bg);
-		background-clip: padding-box;
-		backdrop-filter: blur(10px);
-		-webkit-backdrop-filter: blur(10px);
-		border: 1px solid var(--terms-toc-panel-border);
-		border-radius: var(--terms-toc-panel-radius);
-		box-shadow: var(--terms-toc-panel-shadow);
-		overflow: hidden;
-	}
-	.dg-terms-toc-list {
-		list-style: none;
-		margin: 0 -10px 0 0;
-		padding: 0 10px 0 0;
-		max-height: calc(60vh - 0.75rem);
-		overflow-y: auto;
-		overscroll-behavior: contain;
-		background: transparent;
-		border: 0;
-		border-radius: 0;
-		box-shadow: none;
-	}
-	.dg-terms-toc-list[hidden] {
-		display: none;
-	}
-	.dg-terms-toc-panel[hidden] {
-		display: none;
-	}
-	.dg-terms-toc-item {
-		border-radius: calc(var(--terms-toc-panel-radius) - 0.375rem);
-	}
-	.dg-terms-toc-link {
-		display: block;
-		font-size: 0.875rem;
-		font-weight: 400;
-		color: var(--color-on-surface-variant);
-		text-decoration: none;
-		padding: 0.625rem 0.875rem 0.625rem 1rem;
-		border-left: 2px solid transparent;
-		border-radius: inherit;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-	}
-	.dg-terms-toc-link:hover {
-		color: var(--color-on-surface);
-		background: var(--terms-toc-item-active-bg);
-	}
-	.dg-terms-toc-link:focus-visible {
-		outline: 2px solid var(--color-primary);
-		outline-offset: -2px;
-	}
-	.dg-terms-toc-item[aria-selected="true"] .dg-terms-toc-link {
-		color: var(--terms-toc-item-active-text);
-		font-weight: 500;
-		background: var(--terms-toc-item-active-bg);
-		border-left-color: var(--color-primary);
-	}
-	.dg-terms-toc-noscript {
-		list-style: none;
-		margin: 0.75rem 0 0;
-		padding: 0;
-	}
-	.dg-terms-toc-noscript a {
-		display: block;
-		padding: 0.5rem 0;
-		color: var(--color-primary);
-	}
-}
-
-/* Mobile (≤640px): thu gọn thêm cho vừa màn hẹp. */
-@media (max-width: 640px) {
-	.dg-terms-toc-select {
-		height: 40px;
-		font-size: 0.8125rem;
-		padding: 0 2.5rem 0 1rem;
-	}
-	.dg-terms-toc-mobile .dg-terms-toc-icon {
-		height: 40px;
-	}
-	.dg-terms-toc-link {
-		font-size: 0.8125rem;
-		padding: 0.5625rem 0.75rem 0.5625rem 0.875rem;
-	}
-}
+/* Tablet + mobile (<1024px) TOC dropdown styles → §RESPONSIVE (end of file). */
 
 /* Không JS: ẩn nút/listbox, chỉ hiện danh sách link thường. */
 html:not(.dg-js) .dg-terms-toc-btn,
@@ -339,34 +142,7 @@ html:not(.dg-js) .dg-terms-toc-list {
 }
 
 /* ── Layout: Grid for desktop ──────────────── */
-@media (min-width: 1024px) {
-	.dg-terms-layout {
-		display: grid;
-		grid-template-columns: var(--terms-sidebar-width) 1fr;
-		gap: var(--terms-gutter);
-		align-items: start;
-	}
-
-	/* No matching section → the sidebar group is hidden, so the 1fr column
-	   spans both tracks instead of leaving a blank gutter column.
-	   `data-dg-filter-empty` is set on the page scope root
-	   ([data-dg-doc-scope]) by assets/js/lib/doc-filter.js. */
-	[data-dg-doc-scope][data-dg-filter-empty="true"] .dg-terms-layout > .dg-terms-content {
-		grid-column: 1 / -1;
-	}
-}
-
-@media (min-width: 1024px) {
-	.dg-terms-sidebar {
-		display: block;
-		position: sticky;
-		top: 6rem;
-		height: fit-content;
-		max-height: calc(100vh - 8rem);
-		overflow-y: auto;
-		padding-right: var(--terms-gutter);
-	}
-}
+/* Sidebar+content grid and sticky sidebar → §RESPONSIVE (end of file). */
 
 /* Custom scrollbar for sidebar */
 .dg-terms-sidebar::-webkit-scrollbar {
@@ -527,7 +303,242 @@ html:not(.dg-js) .dg-terms-toc-list {
 
 /* ═══════════════════════════════════════════
    REDUCED MOTION
+   → consolidated prefers-reduced-motion block at §RESPONSIVE (end of file).
    ═══════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE — CONSOLIDATED BREAKPOINT SECTIONS
+   ═══════════════════════════════════════════ */
+/* Every @media block in this stylesheet lives here, grouped one group per
+   breakpoint prelude, kept in source order so overrides keep their precedence.
+   Preludes are never merged: 640 ≠ 1023 ≠ 1024. */
+
+/* ── min-width: 640px ─────────────────────── */
+@media (min-width: 640px) {
+	.dg-terms-meta {
+		flex-direction: row;
+		gap: 1rem;
+	}
+
+	.dg-terms-meta-sep {
+		display: inline;
+		color: var(--terms-line);
+	}
+}
+
+/* ── min-width: 768px ─────────────────────── */
+@media (min-width: 768px) {
+	.dg-terms-wrap {
+		padding-left: 40px;
+		padding-right: 40px;
+	}
+}
+
+/* ── min-width: 1024px ────────────────────── */
+@media (min-width: 1024px) {
+	.dg-terms-header {
+		grid-column: 2;
+		max-width: var(--terms-content-width);
+	}
+
+	.dg-terms-toc-mobile {
+		display: none;
+	}
+
+	.dg-terms-layout {
+		display: grid;
+		grid-template-columns: var(--terms-sidebar-width) 1fr;
+		gap: var(--terms-gutter);
+		align-items: start;
+	}
+
+	/* No matching section → the sidebar group is hidden, so the 1fr column
+	   spans both tracks instead of leaving a blank gutter column.
+	   `data-dg-filter-empty` is set on the page scope root
+	   ([data-dg-doc-scope]) by assets/js/lib/doc-filter.js. */
+	[data-dg-doc-scope][data-dg-filter-empty="true"] .dg-terms-layout > .dg-terms-content {
+		grid-column: 1 / -1;
+	}
+
+	.dg-terms-sidebar {
+		display: block;
+		position: sticky;
+		top: 6rem;
+		height: fit-content;
+		max-height: calc(100vh - 8rem);
+		overflow-y: auto;
+		padding-right: var(--terms-gutter);
+	}
+}
+
+/* ── max-width: 1023px ────────────────────── */
+/* Tablet + mobile: dropdown mục lục tinh tế kiểu pill glass. */
+@media (max-width: 1023px) {
+	.dg-terms-toc-mobile {
+		background: transparent;
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+		border-bottom: 0;
+		padding: 0.75rem 0 0.25rem;
+		margin: 0 0 1.5rem;
+	}
+	.dg-terms-toc-select {
+		height: 44px;
+		border-radius: 9999px;
+		border-color: var(--color-outline-variant);
+		background: var(--neutral-warm-100-alpha-95);
+		box-shadow: 0 6px 20px rgb(26 26 26 / 0.08);
+		font-size: 0.875rem;
+		font-weight: 500;
+		letter-spacing: 0.01em;
+		padding: 0 2.75rem 0 1.125rem;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		transition: border-color 0.2s ease, box-shadow 0.2s ease;
+	}
+	.dg-terms-toc-select:hover {
+		border-color: var(--color-primary);
+	}
+	.dg-terms-toc-select:focus-visible {
+		border-color: var(--color-primary);
+		box-shadow: 0 0 0 3px rgb(201 162 75 / 0.25);
+	}
+	.dg-terms-toc-mobile .dg-terms-toc-icon {
+		position: absolute;
+		right: 0.875rem;
+		top: 50%;
+		transform: translateY(-50%);
+		height: auto;
+		display: inline-flex;
+		align-items: center;
+		line-height: 1;
+		font-family: "Material Symbols Outlined", sans-serif;
+		font-size: 1.125rem;
+		font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+		padding-right: 0;
+		color: var(--color-primary);
+		transition: transform 0.2s ease;
+	}
+
+	/* ── Custom listbox: nút + panel ── */
+	.dg-terms-toc-btn {
+		position: relative;
+		display: flex;
+		align-items: center;
+		text-align: left;
+	}
+	.dg-terms-toc-btn-label {
+		flex: 1 1 auto;
+		min-width: 0;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.dg-terms-toc-btn[aria-expanded="true"] {
+		border-color: var(--color-primary);
+		box-shadow: 0 0 0 3px rgb(201 162 75 / 0.25);
+	}
+	.dg-terms-toc-btn[aria-expanded="true"] .dg-terms-toc-icon {
+		transform: translateY(-50%) rotate(180deg);
+	}
+	/* Vỏ panel: giữ border + bo góc + bóng, kẹp rãnh cuộn vào trong
+	   để thanh cuộn không bao giờ đè lên đường cong. */
+	.dg-terms-toc-panel {
+		position: absolute;
+		top: calc(100% - 0.25rem);
+		left: 0;
+		right: 0;
+		z-index: 50;
+		padding: 0.375rem calc(0.375rem + 10px) 0.375rem 0.375rem;
+		background: var(--terms-toc-panel-bg);
+		background-clip: padding-box;
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+		border: 1px solid var(--terms-toc-panel-border);
+		border-radius: var(--terms-toc-panel-radius);
+		box-shadow: var(--terms-toc-panel-shadow);
+		overflow: hidden;
+	}
+	.dg-terms-toc-list {
+		list-style: none;
+		margin: 0 -10px 0 0;
+		padding: 0 10px 0 0;
+		max-height: calc(60vh - 0.75rem);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		background: transparent;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+	.dg-terms-toc-list[hidden] {
+		display: none;
+	}
+	.dg-terms-toc-panel[hidden] {
+		display: none;
+	}
+	.dg-terms-toc-item {
+		border-radius: calc(var(--terms-toc-panel-radius) - 0.375rem);
+	}
+	.dg-terms-toc-link {
+		display: block;
+		font-size: 0.875rem;
+		font-weight: 400;
+		color: var(--color-on-surface-variant);
+		text-decoration: none;
+		padding: 0.625rem 0.875rem 0.625rem 1rem;
+		border-left: 2px solid transparent;
+		border-radius: inherit;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+	}
+	.dg-terms-toc-link:hover {
+		color: var(--color-on-surface);
+		background: var(--terms-toc-item-active-bg);
+	}
+	.dg-terms-toc-link:focus-visible {
+		outline: 2px solid var(--color-primary);
+		outline-offset: -2px;
+	}
+	.dg-terms-toc-item[aria-selected="true"] .dg-terms-toc-link {
+		color: var(--terms-toc-item-active-text);
+		font-weight: 500;
+		background: var(--terms-toc-item-active-bg);
+		border-left-color: var(--color-primary);
+	}
+	.dg-terms-toc-noscript {
+		list-style: none;
+		margin: 0.75rem 0 0;
+		padding: 0;
+	}
+	.dg-terms-toc-noscript a {
+		display: block;
+		padding: 0.5rem 0;
+		color: var(--color-primary);
+	}
+}
+
+/* ── max-width: 640px ─────────────────────── */
+/* Mobile: thu gọn thêm cho vừa màn hẹp. */
+@media (max-width: 640px) {
+	.dg-terms-toc-select {
+		height: 40px;
+		font-size: 0.8125rem;
+		padding: 0 2.5rem 0 1rem;
+	}
+	.dg-terms-toc-mobile .dg-terms-toc-icon {
+		height: 40px;
+	}
+	.dg-terms-toc-link {
+		font-size: 0.8125rem;
+		padding: 0.5625rem 0.75rem 0.5625rem 0.875rem;
+	}
+}
+
+/* ── prefers-reduced-motion: reduce ───────── */
 @media (prefers-reduced-motion: reduce) {
 	.dg-js .dg-terms [data-sr] {
 		opacity: 1 !important;

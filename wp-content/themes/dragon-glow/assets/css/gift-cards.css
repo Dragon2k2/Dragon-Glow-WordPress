@@ -46,12 +46,7 @@
 		var(--wp--custom--spacing--margin-mobile, 20px) 0;
 }
 
-@media (min-width: 768px) {
-	.dg-gift-wrap {
-		padding-left: var(--wp--custom--spacing--margin-desktop, 80px);
-		padding-right: var(--wp--custom--spacing--margin-desktop, 80px);
-	}
-}
+/* Wrap gutter → §RESPONSIVE (end of file). */
 
 /* ═══════════════════════════════════════════════════════════════════════════
    HERO
@@ -100,17 +95,7 @@
 	align-items: start;
 }
 
-@media (min-width: 1024px) {
-	.dg-gift-layout {
-		grid-template-columns: 7fr 5fr;
-		gap: 2rem;
-	}
-
-	.dg-gift-layout-visual {
-		position: sticky;
-		top: 8rem; /* dưới header sticky */
-	}
-}
+/* Desktop 2-column bento layout → §RESPONSIVE (end of file). */
 
 /* ── Visual column (Bento) ───────────────────────────────────────────────── */
 .dg-gift-bento {
@@ -673,7 +658,78 @@
 
 /* ═══════════════════════════════════════════════════════════════════════════
    MOBILE TWEAKS
+   → consolidated max-width blocks at §RESPONSIVE (end of file).
    ═══════════════════════════════════════════════════════════════════════════ */
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ZOOM LIGHTBOX — trigger trên card preview
+   Toàn bộ style của modal lightbox + rule của nút `.dg-zoom-btn` dùng chung
+   nằm ở assets/css/zoom-lightbox.css — trang Gift Cards và trang single
+   product dùng chung một controller + một bộ style.
+   Ở đây chỉ giữ rule riêng cho ảnh preview của trang Gift Cards.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Ảnh preview cũng là trigger mở lightbox → dùng con trỏ pointer + phủ focus
+   để người dùng keyboard biết có thể kích hoạt. */
+.dg-gift-card-image {
+	cursor: zoom-in;
+}
+
+.dg-gift-card-image:focus-visible {
+	outline: 2px solid var(--gift-gold);
+	outline-offset: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SINGLE-COLUMN LAYOUT — mobile + tablet (≤ 1023px)
+   → consolidated at §RESPONSIVE (end of file).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACCESSIBILITY — Reduced motion
+   → consolidated at §RESPONSIVE (end of file).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE — CONSOLIDATED BREAKPOINT SECTIONS
+   ═══════════════════════════════════════════════════════════════════════════ */
+/* Every @media block in this stylesheet lives here, grouped one group per
+   breakpoint prelude, kept in source order so overrides keep their precedence.
+   Preludes are never merged: 639 ≠ 640 ≠ 1023 ≠ 1024. */
+
+/* ── min-width: 768px ─────────────────────────────────────────────────────── */
+@media (min-width: 768px) {
+	.dg-gift-wrap {
+		padding-left: var(--wp--custom--spacing--margin-desktop, 80px);
+		padding-right: var(--wp--custom--spacing--margin-desktop, 80px);
+	}
+}
+
+/* ── min-width: 1024px ────────────────────────────────────────────────────── */
+@media (min-width: 1024px) {
+	.dg-gift-layout {
+		grid-template-columns: 7fr 5fr;
+		gap: 2rem;
+	}
+
+	.dg-gift-layout-visual {
+		position: sticky;
+		top: 8rem; /* dưới header sticky */
+	}
+}
+
+/* ── max-width: 1023px ────────────────────────────────────────────────────── */
+/* Card preview nằm trong form (sau fieldset Value); `margin: 0` vì
+   `.dg-gift-config` là flex column với gap 1.75rem — gap đã đảm bảo khoảng
+   cách, thêm margin sẽ thừa. */
+@media (max-width: 1023px) {
+	.dg-gift-config > .dg-gift-card-preview {
+		margin: 0;
+	}
+}
+
+/* ── max-width: 640px ─────────────────────────────────────────────────────── */
 @media (max-width: 640px) {
 	/* Mobile reading order: secondary visuals first, main card second.
 	   Pure visual reorder via `order` — the DOM stays preview → row so the
@@ -758,6 +814,7 @@
 	}
 }
 
+/* ── max-width: 639px ─────────────────────────────────────────────────────── */
 /* Full currency labels need two columns on phones, including decimal places. */
 @media (max-width: 639px) {
 	.dg-gift-value-row {
@@ -796,43 +853,8 @@
 	}
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   ZOOM LIGHTBOX — trigger trên card preview
-   Toàn bộ style của modal lightbox + rule của nút `.dg-zoom-btn` dùng chung
-   nằm ở assets/css/zoom-lightbox.css — trang Gift Cards và trang single
-   product dùng chung một controller + một bộ style.
-   Ở đây chỉ giữ rule riêng cho ảnh preview của trang Gift Cards.
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-/* Ảnh preview cũng là trigger mở lightbox → dùng con trỏ pointer + phủ focus
-   để người dùng keyboard biết có thể kích hoạt. */
-.dg-gift-card-image {
-	cursor: zoom-in;
-}
-
-.dg-gift-card-image:focus-visible {
-	outline: 2px solid var(--gift-gold);
-	outline-offset: 2px;
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   SINGLE-COLUMN LAYOUT — mobile + tablet (≤ 1023px)
-   Ở vùng này `.dg-gift-layout` chỉ có 1 cột, và card preview được JS chuyển
-   vào form (ngay dưới fieldset "Value") — xem gift-cards-card-preview.js.
-   ═══════════════════════════════════════════════════════════════════════════ */
-@media (max-width: 1023px) {
-	/* Card preview nằm trong form (sau fieldset Value).
-	   `margin: 0` vì `.dg-gift-config` là flex column với gap 1.75rem —
-	   gap đã đảm bảo khoảng cách, thêm margin sẽ thừa. */
-	.dg-gift-config > .dg-gift-card-preview {
-		margin: 0;
-	}
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   ACCESSIBILITY — Reduced motion
-   Tắt transition + transform cho mọi thành phần; vẫn hiển thị đầy đủ.
-   ═══════════════════════════════════════════════════════════════════════════ */
+/* ── prefers-reduced-motion: reduce ──────────────────────────────────────── */
+/* Tắt transition + transform cho mọi thành phần; vẫn hiển thị đầy đủ. */
 @media (prefers-reduced-motion: reduce) {
 	.dg-gift,
 	.dg-gift *,

@@ -14,50 +14,7 @@
    để tránh trùng ID — xem product.js và product.css).
    Scope theo #product-info để tránh rò rỉ style ra toàn trang (form.cart, p.price
    có thể xuất hiện ở nơi khác nếu không scope). */
-/* Fit the badges on one row without clipping longer translations at narrow widths. */
-@media (min-width: 640px) {
-    #product-info .dg-product-trust {
-        display: flex;
-        flex-wrap: wrap;
-        column-gap: var(--product-trust-column-gap);
-    }
-
-    #product-info .dg-product-trust__item {
-        gap: var(--product-trust-icon-gap);
-        font-size: var(--product-trust-label-size);
-        line-height: 1.5;
-    }
-
-    #product-info .dg-product-trust__item .material-symbols-outlined {
-        font-size: var(--product-trust-icon-size);
-    }
-}
-
-/* The stacked tablet layout leaves more room for the badges. */
-@media (640px <= width < 1024px) {
-    #product-info .dg-product-trust {
-        --product-trust-label-size: var(--product-trust-label-size-tablet);
-        --product-trust-column-gap: var(--product-trust-column-gap-tablet);
-        justify-content: center;
-    }
-}
-
-/* The summary becomes narrower when the gallery moves beside it at 1024px. */
-@media (1024px <= width < 1100px) {
-    #product-info .dg-product-trust__item {
-        font-size: var(--product-trust-label-size-narrow);
-    }
-}
-
-/* Use the extra summary width on large desktop screens. */
-@media (min-width: 1280px) {
-    #product-info .dg-product-trust {
-        --product-trust-label-size: var(--product-trust-label-size-wide);
-        --product-trust-icon-size: var(--product-trust-icon-size-wide);
-        --product-trust-column-gap: var(--product-trust-column-gap-wide);
-    }
-}
-
+/* Trust-badge sizing per breakpoint → §RESPONSIVE (end of file). */
 #product-info .product_title {
     font-family: 'Playfair Display', serif;
     font-size: 2.5rem;
@@ -126,14 +83,7 @@
 	white-space: nowrap; /* Prevent text wrapping */
 }
 
-/* Mobile: stack buttons vertically */
-@media (max-width: 640px) {
-	#product-info form.cart .single_add_to_cart_button,
-	#product-info form.cart .dg-buy-now-btn {
-		flex: 1 1 100%;
-		min-height: 52px;
-	}
-}
+/* Mobile: stack buttons vertically → §RESPONSIVE (end of file). */
 
 /* =========================================
    Add to Cart — Luxury Glassmorphism CTA
@@ -310,26 +260,7 @@
 	text-align: center;
 }
 
-@media (max-width: 640px) {
-	#product-info form.cart .single_add_to_cart_button::after {
-		font-size: var(--product-cart-icon-size-mobile);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	/* Static icon either way — declared for parity with the rest of the
-	   button's motion rules. */
-	#product-info form.cart .single_add_to_cart_button::after {
-		transform: none;
-	}
-}
-
-@media (max-width: 640px) {
-	#product-info form.cart .single_add_to_cart_button {
-		padding: 1rem 1.25rem;
-		font-size: 0.875rem;
-	}
-}
+/* Mobile icon size, reduced motion, mobile padding → §RESPONSIVE (end of file). */
 
 /* =========================================
    Buy Now — Glassmorphism Outline Luxury CTA
@@ -406,11 +337,7 @@
 	flex-shrink: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.dg-product-cart__loading-icon {
-		animation: none;
-	}
-}
+/* Loading spinner motion + mobile sizes → §RESPONSIVE (end of file). */
 
 /* Sheen sweep on hover */
 .dg-buy-now-btn::before {
@@ -458,43 +385,7 @@
 	transform: none;
 }
 
-@media (max-width: 640px) {
-	.dg-buy-now-btn {
-		padding: 1rem 1.25rem;
-		font-size: 0.875rem;
-	}
-}
-
-@media (max-width: 640px) {
-	#product-info form.cart .single_add_to_cart_button {
-		padding: 1rem 2rem;
-		font-size: 0.875rem;
-	}
-	
-	.dg-buy-now-btn {
-		padding: 1rem 2rem;
-		font-size: 0.875rem;
-	}
-	
-	.dg-buy-now-btn .material-symbols-outlined {
-		font-size: 18px;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	#product-info form.cart .single_add_to_cart_button,
-	#product-info form.cart .single_add_to_cart_button::before,
-	.dg-buy-now-btn,
-	.dg-buy-now-btn::before {
-		transition: none;
-	}
-	#product-info form.cart .single_add_to_cart_button:hover:not(.disabled),
-	#product-info form.cart .single_add_to_cart_button:active:not(.disabled),
-	.dg-buy-now-btn:hover:not(:disabled),
-	.dg-buy-now-btn:active:not(:disabled) {
-		transform: none;
-	}
-}
+/* Mobile button padding + reduced-motion opt-out → §RESPONSIVE (end of file). */
 
 /* =========================================
    Image Zoom Modal — Lightbox Overlay
@@ -526,42 +417,7 @@
 	z-index: 2; /* Ensure thumbnails stay above main image */
 }
 
-/* Mobile horizontal scrollbar mirrors the terms TOC's vertical scrollbar. */
-@media (max-width: 639px) {
-	.dg-product-thumbnails {
-		scrollbar-width: thin;
-		scrollbar-color: var(--product-thumbnails-scrollbar-thumb) var(--product-thumbnails-scrollbar-track);
-	}
-
-	@supports selector(::-webkit-scrollbar) {
-		.dg-product-thumbnails {
-			scrollbar-width: auto;
-			scrollbar-color: auto;
-		}
-	}
-
-	.dg-product-thumbnails::-webkit-scrollbar {
-		height: var(--product-thumbnails-scrollbar-size);
-		background: transparent;
-	}
-
-	.dg-product-thumbnails::-webkit-scrollbar-track {
-		background: var(--product-thumbnails-scrollbar-track);
-		border-radius: var(--product-thumbnails-scrollbar-size);
-		margin-inline: var(--product-thumbnails-scrollbar-track-inset);
-	}
-
-	.dg-product-thumbnails::-webkit-scrollbar-thumb {
-		background-color: var(--product-thumbnails-scrollbar-thumb);
-		background-clip: padding-box;
-		border: var(--product-thumbnails-scrollbar-thumb-inset) solid transparent;
-		border-radius: var(--product-thumbnails-scrollbar-size);
-	}
-
-	.dg-product-thumbnails::-webkit-scrollbar-thumb:hover {
-		background-color: var(--product-thumbnails-scrollbar-thumb-hover);
-	}
-}
+/* Mobile horizontal scrollbar — block moved to §RESPONSIVE (end of file). */
 
 /* Main image container — prevent overflow into thumbnails */
 .lg\:sticky .flex.flex-col-reverse.md\:flex-row > div:last-child {
@@ -756,17 +612,113 @@
 	appearance: textfield;
 }
 
-/* ── Responsive adjustments ── */
+/* Quantity stepper mobile sizing + reduced motion → §RESPONSIVE (end of file). */
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE — CONSOLIDATED BREAKPOINT SECTIONS
+   ═══════════════════════════════════════════════════════════ */
+/* Every @media block in this stylesheet lives here, grouped one group per
+   breakpoint prelude, kept in source order so overrides keep their precedence.
+   Preludes are never merged: 639 ≠ 640, 1280 ≠ 1024, and the two range
+   syntaxes (640px <= width < 1024px) stay apart from min/max-width ones. */
+
+/* ── min-width: 640px ────────────────────────────────────── */
+/* Fit the badges on one row without clipping longer translations. */
+@media (min-width: 640px) {
+    #product-info .dg-product-trust {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: var(--product-trust-column-gap);
+    }
+
+    #product-info .dg-product-trust__item {
+        gap: var(--product-trust-icon-gap);
+        font-size: var(--product-trust-label-size);
+        line-height: 1.5;
+    }
+
+    #product-info .dg-product-trust__item .material-symbols-outlined {
+        font-size: var(--product-trust-icon-size);
+    }
+}
+
+/* ── 640px <= width < 1024px ─────────────────────────────── */
+/* The stacked tablet layout leaves more room for the badges. */
+@media (640px <= width < 1024px) {
+    #product-info .dg-product-trust {
+        --product-trust-label-size: var(--product-trust-label-size-tablet);
+        --product-trust-column-gap: var(--product-trust-column-gap-tablet);
+        justify-content: center;
+    }
+}
+
+/* ── 1024px <= width < 1100px ────────────────────────────── */
+/* The summary becomes narrower when the gallery moves beside it at 1024px. */
+@media (1024px <= width < 1100px) {
+    #product-info .dg-product-trust__item {
+        font-size: var(--product-trust-label-size-narrow);
+    }
+}
+
+/* ── min-width: 1280px ───────────────────────────────────── */
+/* Use the extra summary width on large desktop screens. */
+@media (min-width: 1280px) {
+    #product-info .dg-product-trust {
+        --product-trust-label-size: var(--product-trust-label-size-wide);
+        --product-trust-icon-size: var(--product-trust-icon-size-wide);
+        --product-trust-column-gap: var(--product-trust-column-gap-wide);
+    }
+}
+
+/* ── max-width: 640px ────────────────────────────────────── */
 @media (max-width: 640px) {
+	/* Mobile: stack cart buttons vertically. */
+	#product-info form.cart .single_add_to_cart_button,
+	#product-info form.cart .dg-buy-now-btn {
+		flex: 1 1 100%;
+		min-height: 52px;
+	}
+
+	/* Leading bag icon shrinks with the label. */
+	#product-info form.cart .single_add_to_cart_button::after {
+		font-size: var(--product-cart-icon-size-mobile);
+	}
+
+	/* Mobile paddings — the later block wins, as it did in the source. */
+	#product-info form.cart .single_add_to_cart_button {
+		padding: 1rem 1.25rem;
+		font-size: 0.875rem;
+	}
+
+	.dg-buy-now-btn {
+		padding: 1rem 1.25rem;
+		font-size: 0.875rem;
+	}
+
+	#product-info form.cart .single_add_to_cart_button {
+		padding: 1rem 2rem;
+		font-size: 0.875rem;
+	}
+
+	.dg-buy-now-btn {
+		padding: 1rem 2rem;
+		font-size: 0.875rem;
+	}
+
+	.dg-buy-now-btn .material-symbols-outlined {
+		font-size: 18px;
+	}
+
+	/* Quantity stepper */
 	.dg-qty-btn {
 		width: 2.25rem;
 		height: 2.25rem;
 	}
-	
+
 	.dg-qty-btn .material-symbols-outlined {
 		font-size: 16px;
 	}
-	
+
 	.woocommerce .quantity .qty {
 		width: 4rem;
 		height: 2.25rem;
@@ -775,8 +727,68 @@
 	}
 }
 
-/* ── Reduced motion ── */
+/* ── max-width: 639px ────────────────────────────────────── */
+/* Mobile horizontal scrollbar mirrors the terms TOC's vertical scrollbar. */
+@media (max-width: 639px) {
+	.dg-product-thumbnails {
+		scrollbar-width: thin;
+		scrollbar-color: var(--product-thumbnails-scrollbar-thumb) var(--product-thumbnails-scrollbar-track);
+	}
+
+	@supports selector(::-webkit-scrollbar) {
+		.dg-product-thumbnails {
+			scrollbar-width: auto;
+			scrollbar-color: auto;
+		}
+	}
+
+	.dg-product-thumbnails::-webkit-scrollbar {
+		height: var(--product-thumbnails-scrollbar-size);
+		background: transparent;
+	}
+
+	.dg-product-thumbnails::-webkit-scrollbar-track {
+		background: var(--product-thumbnails-scrollbar-track);
+		border-radius: var(--product-thumbnails-scrollbar-size);
+		margin-inline: var(--product-thumbnails-scrollbar-track-inset);
+	}
+
+	.dg-product-thumbnails::-webkit-scrollbar-thumb {
+		background-color: var(--product-thumbnails-scrollbar-thumb);
+		background-clip: padding-box;
+		border: var(--product-thumbnails-scrollbar-thumb-inset) solid transparent;
+		border-radius: var(--product-thumbnails-scrollbar-size);
+	}
+
+	.dg-product-thumbnails::-webkit-scrollbar-thumb:hover {
+		background-color: var(--product-thumbnails-scrollbar-thumb-hover);
+	}
+}
+
+/* ── prefers-reduced-motion: reduce ──────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+	/* Static icon either way — declared for parity with the button's motion rules. */
+	#product-info form.cart .single_add_to_cart_button::after {
+		transform: none;
+	}
+
+	.dg-product-cart__loading-icon {
+		animation: none;
+	}
+
+	#product-info form.cart .single_add_to_cart_button,
+	#product-info form.cart .single_add_to_cart_button::before,
+	.dg-buy-now-btn,
+	.dg-buy-now-btn::before {
+		transition: none;
+	}
+	#product-info form.cart .single_add_to_cart_button:hover:not(.disabled),
+	#product-info form.cart .single_add_to_cart_button:active:not(.disabled),
+	.dg-buy-now-btn:hover:not(:disabled),
+	.dg-buy-now-btn:active:not(:disabled) {
+		transform: none;
+	}
+
 	.dg-qty-btn,
 	.woocommerce .quantity .qty {
 		transition: none;

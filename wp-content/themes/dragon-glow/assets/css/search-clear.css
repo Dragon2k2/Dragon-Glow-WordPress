@@ -76,7 +76,11 @@
 }
 
 /* Hover guarded: touch devices keep the resting state so a tap never leaves
-   the control stuck in a hover look. */
+   the control stuck in a hover look.
+   KEPT IN PLACE, deliberately: `.dg-search-clear:active::before` comes AFTER
+   this block, so a press wins over hover when both apply. Hoisting the hover
+   rules to a responsive section at the end of the file would invert that
+   order and kill the press feedback. */
 @media (hover: hover) {
 	.dg-search-clear:hover {
 		color: var(--search-clear-ink-hover);

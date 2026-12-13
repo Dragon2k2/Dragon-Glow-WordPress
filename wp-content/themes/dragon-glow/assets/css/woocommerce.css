@@ -1,4 +1,4 @@
-﻿/* =========================================
+/* =========================================
    DRAGON GLOW — WOOCOMMERCE: SHARED STYLES
    Loaded site-wide when WooCommerce is active. Covers elements reused across
    shop, product, cart, checkout, and account pages. Page-specific styles live
@@ -87,23 +87,7 @@
     gap: 1.5rem;
 }
 
-@media (max-width: 1024px) {
-    .woocommerce ul.products {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-@media (max-width: 768px) {
-    .woocommerce ul.products {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 480px) {
-    .woocommerce ul.products {
-        grid-template-columns: 1fr;
-    }
-}
+/* Product-loop column counts (1024 > 768 > 480) → §RESPONSIVE (end of file). */
 
 .woocommerce ul.products li.product {
     background: transparent;
@@ -455,16 +439,9 @@
 }
 
 /* Reduced motion — drop the lift/scale animations but keep the color
-   change so state is still legible (CLAUDE.md §8). */
-@media (prefers-reduced-motion: reduce) {
-	.dg-wishlist-toggle,
-	.dg-wishlist-toggle .material-symbols-outlined {
-		transition: background-color 0.2s ease, color 0.2s ease;
-	}
-	.dg-wishlist-toggle:hover {
-		transform: none;
-	}
-}
+   change so state is still legible (CLAUDE.md §8).
+   Badge animations are opted out in the same block further down; both are
+   `prefers-reduced-motion: reduce` and touch different selectors. */
 
 /* =========================================
    WISHLIST COUNT BADGE (header nav)
@@ -513,11 +490,53 @@
 	100% { transform: scale(1); opacity: 1; }
 }
 
-/* Reduced motion — disable all badge animations (CLAUDE.md §8). */
+/* Reduced motion — drop every animation on the wishlist controls but keep the
+   colour feedback so state stays legible (CLAUDE.md §8). Both overrides live in
+   one block: they are the only `prefers-reduced-motion` rules in this file and
+   they touch different selectors, so their order relative to each other is
+   irrelevant. */
 @media (prefers-reduced-motion: reduce) {
+	.dg-wishlist-toggle,
+	.dg-wishlist-toggle .material-symbols-outlined {
+		transition: background-color 0.2s ease, color 0.2s ease;
+	}
+
+	.dg-wishlist-toggle:hover {
+		transform: none;
+	}
+
 	.dg-wishlist-count.is-pulse,
 	.dg-wishlist-count.is-first-show {
 		animation: none;
+	}
+}
+
+/* =========================================
+   RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
+   =========================================
+   The product-loop column counts used to sit mid-file, between the grid base
+   rule and the card rules. They are gathered here, after every base rule,
+   keeping their original order (1024 → 768 → 480) so the narrowest breakpoint
+   still wins at 480px. Preludes are never merged: 1024 ≠ 768 ≠ 480. */
+
+/* ── max-width: 1024px ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+	.woocommerce ul.products {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+/* ── max-width: 768px ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+	.woocommerce ul.products {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+/* ── max-width: 480px ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+	.woocommerce ul.products {
+		grid-template-columns: 1fr;
 	}
 }
 

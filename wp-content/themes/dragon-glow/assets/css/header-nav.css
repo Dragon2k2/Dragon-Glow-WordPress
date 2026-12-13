@@ -19,20 +19,6 @@
 	padding-bottom: var(--nav-container-padding-y);
 }
 
-@media (min-width: 640px) and (max-width: 767.98px) {
-	.header-nav .dg-nav-container {
-		padding-left: var(--nav-container-padding-x-tablet);
-		padding-right: var(--nav-container-padding-x-tablet);
-	}
-}
-
-@media (min-width: 768px) {
-	.header-nav .dg-nav-container {
-		padding-left: var(--nav-container-padding-x-desktop);
-		padding-right: var(--nav-container-padding-x-desktop);
-	}
-}
-
 /* =========================================
    1a. MOBILE DRAWER BACKDROP
    Fixed scrim behind the drawer. Visibility is
@@ -504,47 +490,10 @@
 
 .dg-mobile-menu__language .dg-language__panel::before { display: none; }
 
-@media (max-width: 1023.98px) {
-	.header-nav--logged-in .dg-nav-actions > .dg-language { display: none; }
-
-	.header-nav--logged-in .dg-nav-actions {
-		gap: var(--nav-language-mobile-gap);
-	}
-
-}
-
-@media (max-width: 639.98px) {
-	.dg-nav-auth-group {
-		flex-wrap: wrap;
-		justify-content: flex-end;
-	}
-}
-
 .dg-nav-actions__link:focus-visible,
 .dg-language-switch:focus-visible {
 	outline: var(--nav-action-focus-width) solid var(--nav-action-focus);
 	outline-offset: var(--nav-action-focus-offset);
-}
-
-@media (min-width: 1024px) {
-	.dg-nav-actions__link {
-		display: inline-flex;
-	}
-}
-
-@media (hover: hover) and (pointer: fine) {
-	.dg-nav-actions__link:hover,
-	.dg-language-switch:hover {
-		border-color: var(--nav-action-border-hover);
-		background-color: var(--nav-action-bg-hover);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.dg-nav-actions__link,
-	.dg-language-switch {
-		transition: none;
-	}
 }
 
 /* Account disclosure: native details keeps click/keyboard usable without JS. */
@@ -663,237 +612,16 @@
 	outline-offset: var(--nav-action-focus-offset);
 }
 
-@media (min-width: 1024px) {
-	.dg-nav-account { display: block; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.dg-nav-account__trigger,
-	.dg-nav-account__chevron,
-	.dg-nav-account__item { transition: none; }
-}
-
-/* German labels need extra room at the requested 1024px laptop viewport.
-   Keep tablet, wider layouts and English navigation unchanged. */
-@media (width: 1024px) {
-	html[lang^="de"] .header-nav--logged-in .dg-nav-container {
-		min-height: var(--nav-de-laptop-min-height);
-		gap: var(--nav-de-laptop-group-gap);
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-brand-group,
-	html[lang^="de"] .header-nav--logged-in .dg-nav-primary {
-		flex-shrink: 0;
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-brand-group {
-		gap: var(--nav-de-laptop-brand-gap);
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-brand__mark {
-		width: var(--nav-de-laptop-logo-size);
-		height: var(--nav-de-laptop-logo-size);
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-brand-name {
-		font-size: var(--nav-de-laptop-brand-size);
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-primary > ul {
-		gap: var(--nav-de-laptop-menu-gap);
-		white-space: nowrap;
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-primary a span {
-		font-size: var(--nav-de-laptop-menu-size);
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-actions {
-		gap: var(--nav-de-laptop-actions-gap);
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-actions__link .material-symbols-outlined,
-	html[lang^="de"] .header-nav--logged-in .dg-language-switch .material-symbols-outlined,
-	html[lang^="de"] .header-nav--logged-in .dg-nav-account__chevron {
-		font-size: var(--nav-de-laptop-icon-size);
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-account__name {
-		max-width: var(--nav-de-laptop-account-name-width);
-	}
-}
-/* =========================================
-   4b. MOBILE ONLY — Logo & Brand Name Sizing
-   Responsive only on mobile (< 768px).
-   Tablet/desktop keep original lg:gap-3 layout.
-   ========================================= */
-
-@media (max-width: 767.98px) {
-	/* Shrink brand name on mobile to save space */
-	.header-nav .dg-nav-brand-name {
-		display: block;
-		flex: 0 1 auto;
-		min-width: 0;
-		font-size: var(--nav-brand-name-font-size-mobile);
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		margin: 0;
-	}
-
-	/* Shrink logo on mobile */
-	.header-nav .dg-nav-brand__mark {
-		width: var(--nav-logo-size-mobile);
-		height: var(--nav-logo-size-mobile);
-	}
-
-	/* Reduce gap between logo and brand name on mobile */
-	.header-nav > div > div:first-child {
-		gap: var(--nav-logo-brand-gap-mobile);
-	}
-}
+/* German 1024px laptop overrides — moved to §10 (exact-width block). */
 
 /* =========================================
-   4b-1. LOGGED-OUT HEADER — MOBILE ONLY (< 640px): compact row
-   Measured on the live site at 320px: brand name + language trigger + Log in
-   + Sign up need 11px more than the container has, so the row overflowed and
-   the groups sat flush against each other (brand→auth gap = 0px) while the
-   brand name clipped to "Dragon…". At 360px the same row had exactly 0px of
-   slack. The fix is type and control sizing, not spacing alone: every element
-   gets smaller so the 8px gutter survives even on the narrowest phone, and
-   the language trigger — whose width is a fixed token — shrinks with it.
-   Tablet (≥ 640px) and desktop keep the sizes declared above untouched.
-   Only the logged-out header is affected; `.dg-nav-auth-group` exists there
-   alone, so the logged-in grid layout never sees these rules.
+   4b–4d. RESPONSIVE HEADER GEOMETRY — moved to §10
+   The mobile brand sizing (§4b), compact logged-out row (§4b-1),
+   logged-in grid (§4c), tablet tweaks (§4c-2, §4d) and narrow-phone
+   step-down all live in the consolidated breakpoint sections at the
+   end of this file. Keeping them there guarantees the media rules
+   still win over the base declarations above.
    ========================================= */
-
-@media (max-width: 639.98px) {
-	/* Keep a guaranteed gutter between brand and auth group instead of
-	   relying on space-between, which collapses to 0 when the row is full. */
-	.header-nav:not(.header-nav--logged-in) .dg-nav-container {
-		column-gap: var(--nav-compact-column-gap);
-	}
-
-	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-name {
-		font-size: var(--nav-compact-brand-name-size);
-		letter-spacing: -0.005em;
-	}
-
-	.header-nav:not(.header-nav--logged-in) .dg-nav-auth-group {
-		gap: var(--nav-compact-auth-gap);
-		flex-wrap: nowrap;
-	}
-
-	.header-nav:not(.header-nav--logged-in) .dg-nav-auth-btn {
-		padding: var(--nav-compact-btn-padding);
-		font-size: var(--nav-compact-btn-size);
-	}
-
-	.header-nav:not(.header-nav--logged-in) .dg-language-switch {
-		width: var(--nav-compact-language-width);
-		gap: var(--nav-compact-language-gap);
-		font-size: var(--nav-compact-language-size);
-	}
-
-	.header-nav:not(.header-nav--logged-in) .dg-language-switch__flag {
-		width: var(--nav-compact-language-flag-width);
-		height: var(--nav-compact-language-flag-height);
-	}
-}
-
-/* Narrowest phones (≤ 359.98px): one more step down. The German labels
-   ("Anmelden" / "Registrieren") are markedly wider than "Log in" / "Sign up",
-   so the English-tuned sizes above still overflow there. */
-@media (max-width: 359.98px) {
-	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-name {
-		font-size: var(--nav-compact-brand-name-size-narrow);
-	}
-
-	.header-nav:not(.header-nav--logged-in) .dg-nav-auth-btn {
-		padding: var(--nav-compact-btn-padding-narrow);
-		font-size: var(--nav-compact-btn-size-narrow);
-		letter-spacing: -0.01em;
-	}
-
-	.header-nav:not(.header-nav--logged-in) .dg-language-switch {
-		width: var(--nav-compact-language-width-narrow);
-	}
-
-	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-group {
-		gap: var(--nav-logo-brand-gap-narrow);
-	}
-}
-
-/* =========================================
-   4c. LOGGED-IN HEADER (mobile + tablet) — centered brand name
-   Below 1024px, logged-in users see: logo | brand name | menu toggle.
-   An auto / minmax(0, 1fr) / auto grid lets the brand shrink safely
-   between the logo and the language/menu controls on narrow screens.
-   `display: contents` lifts the logo + name out of their wrapper so
-   they become direct grid items.
-   Scoped to `.header-nav--logged-in` (added in header-nav.php) so the
-   desktop layout and the logged-out header stay untouched.
-   ========================================= */
-
-@media (max-width: 1023.98px) {
-	.header-nav--logged-in .dg-nav-container {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr) auto;
-		column-gap: var(--nav-logged-in-column-gap);
-	}
-
-	.header-nav--logged-in .dg-nav-brand-group {
-		display: contents;
-	}
-
-	.header-nav--logged-in .dg-nav-logo {
-		justify-self: start;
-	}
-
-	.header-nav--logged-in .dg-nav-brand-name {
-		justify-self: center;
-		text-align: center;
-	}
-
-	.header-nav--logged-in .dg-nav-actions {
-		justify-self: end;
-	}
-}
-
-/* 4c-1. Mobile only (< 768px) — larger brand name + logo mark.
-   Declared after 4b so it overrides the shared mobile sizes for
-   logged-in users only; tablet keeps its current sizes. The menu
-   toggle icon keeps its default 24px size. */
-@media (max-width: 767.98px) {
-	.header-nav--logged-in .dg-nav-brand-name {
-		font-size: var(--nav-logged-in-brand-name-font-size-mobile);
-	}
-
-	.header-nav--logged-in .dg-nav-brand__mark {
-		width: var(--nav-logged-in-logo-size-mobile);
-		height: var(--nav-logged-in-logo-size-mobile);
-	}
-}
-
-/* 4c-2. Tablet only (768px–1023px) — larger menu toggle icon.
-   Mobile keeps the default 24px glyph; at 1024px+ the toggle is hidden
-   (`lg:hidden`), so desktop is unaffected. */
-@media (min-width: 768px) and (max-width: 1023.98px) {
-	.header-nav--logged-in .dg-nav-toggle .material-symbols-outlined {
-		font-size: var(--nav-logged-in-toggle-icon-size-tablet);
-	}
-}
-
-/* 4d. Tablet only (768px–1023px), logged-out — logo/brand gap.
-   Markup only sets `lg:gap-3` (1024px+), so tablet had no gap. This
-   applies the same value for logged-out users; logged-in users are
-   excluded (their brand group uses `display: contents`), and mobile
-   keeps its own gap from 4b. */
-@media (min-width: 768px) and (max-width: 1023.98px) {
-	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-group {
-		gap: var(--nav-brand-gap-tablet);
-	}
-}
 
 /* =========================================
    4d-1. COMBINED COUNT BADGE ON THE MENU TOGGLE (mobile + tablet)
@@ -968,16 +696,6 @@
 	100% { transform: scale(1); opacity: 1; }
 }
 
-/* Reduced motion — disable all badge animations (CLAUDE.md §8). */
-@media (prefers-reduced-motion: reduce) {
-	.dg-nav-actions .dg-cart-count.is-pulse,
-	.dg-nav-actions .dg-cart-count.is-first-show,
-	.dg-nav-toggle .dg-nav-badge.is-pulse,
-	.dg-nav-toggle .dg-nav-badge.is-first-show {
-		animation: none;
-	}
-}
-
 /* =========================================
    4d-2. COUNT BADGES ON THE DRAWER ITEMS (mobile + tablet)
    The drawer list is the only place below 1024px where "Cart" and "Wishlist"
@@ -1041,28 +759,10 @@
 	animation: dgCartBadgeFirstShow 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Reduced motion — disable all badge animations (CLAUDE.md §8). */
-@media (prefers-reduced-motion: reduce) {
-	.dg-mobile-menu__list .dg-mobile-menu-item--cart .dg-cart-count.is-pulse,
-	.dg-mobile-menu__list .dg-mobile-menu-item--cart .dg-cart-count.is-first-show,
-	.dg-mobile-menu__list .dg-mobile-menu-item--wishlist .dg-wishlist-count.is-pulse,
-	.dg-mobile-menu__list .dg-mobile-menu-item--wishlist .dg-wishlist-count.is-first-show {
-		animation: none;
-	}
-}
-
 /* =========================================
-   5. DESKTOP SAFETY — drawer never shows
-   at lg+ even if Tailwind CDN fails.
-   Breakpoint 1024px matches theme standard.
+   5. DESKTOP SAFETY — drawer never shows at lg+
+   Moved to §10 (min-width: 1024px block) at the end of this file.
    ========================================= */
-
-@media (min-width: 1024px) {
-	#dg-mobile-menu,
-	#dg-mobile-menu-backdrop {
-		display: none !important;
-	}
-}
 
 /* =========================================
    5. AUTH BUTTONS (mobile only) — Log In / Sign Up
@@ -1178,18 +878,10 @@
 }
 
 /* =========================================
-   6. REDUCED MOTION — auth buttons included
+   6. REDUCED MOTION — drawer, auth buttons, shimmer,
+   announcement marquee. Merged into the single reduced-motion block
+   at the end of this file (§9) so every override lives in one place.
    ========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-	#dg-mobile-menu-backdrop,
-	.dg-mobile-menu__close,
-	.dg-mobile-menu__list a,
-	.dg-mobile-menu__list a::before,
-	.dg-mobile-menu__auth-btn {
-		transition: none;
-	}
-}
 
 /* =========================================
    7. DESKTOP AUTH BUTTONS (when not logged in)
@@ -1205,18 +897,9 @@
 	flex-shrink: 0;
 }
 
-/* Responsive gap — mobile/tablet use consistent spacing */
-	@media (max-width: 767.98px) {
-		.dg-nav-auth-group {
-			gap: var(--nav-auth-gap-mobile);
-		}
-	}
-
-@media (min-width: 768px) and (max-width: 1023.98px) {
-	.dg-nav-auth-group {
-		gap: var(--nav-auth-gap-tablet);
-	}
-}
+/* Responsive gap — mobile/tablet use consistent spacing.
+   Moved to §10 (max-width: 767.98px + tablet-range blocks) at the
+   end of this file. */
 
 /* =========================================
    7a. AUTH ROW — one control height (logged-out header only)
@@ -1255,22 +938,7 @@
 	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-/* Mobile sizing — optimized padding and font size for cramped spaces */
-@media (max-width: 639.98px) {
-	.dg-nav-auth-btn {
-		padding: var(--nav-auth-btn-padding-mobile);
-		font-size: var(--nav-auth-btn-font-size-mobile);
-		font-weight: 600;
-	}
-}
-
-/* Tablet sizing — balanced padding between mobile and desktop */
-@media (min-width: 640px) and (max-width: 767.98px) {
-	.dg-nav-auth-btn {
-		padding: var(--nav-auth-btn-padding-mobile);
-		font-size: var(--nav-auth-btn-font-size-mobile);
-	}
-}
+/* Mobile + tablet sizing — moved to §10 (compact + tablet blocks). */
 
 .dg-nav-auth-btn:focus-visible {
 	outline: 2px solid var(--nav-auth-focus-ring);
@@ -1325,13 +993,6 @@
 @keyframes dg-nav-auth-shimmer {
 	0% { left: -60%; }
 	100% { left: 130%; }
-}
-
-/* Reduced motion — disable shimmer */
-@media (prefers-reduced-motion: reduce) {
-	.dg-nav-auth-btn--signup::after {
-		animation: none;
-	}
 }
 
 /* =========================================
@@ -1418,8 +1079,372 @@
 	to   { transform: translateX(-50%); }
 }
 
-/* Reduced motion — stop the marquee, show the first message only, centered */
+/* Auth portal (login / register) is a distraction-free screen — hide the strip
+   together with the rest of the site chrome (see main.css §0 + login.css §0a). */
+body.dg-hide-site-chrome .dg-announcement-bar {
+	display: none;
+}
+
+/* =========================================
+   9. REDUCED MOTION — consolidated at §10k
+   ========================================= */
+
+/* ════════════════════════════════════════════════════════════════
+   10. RESPONSIVE — CONSOLIDATED BREAKPOINT SECTIONS
+   One block per breakpoint prelude, ordered widest-descending, so every
+   media override is declared after the base rules it competes with.
+   Preludes are never mixed: 359.98px, 639.98px, 767.98px, the
+   768–1023.98px tablet range, 1024px min-width, the exact-1024px German
+   tier and reduced-motion each keep their own block.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── 10a. Pointer devices only (hover + fine pointer) ──────────── */
+@media (hover: hover) and (pointer: fine) {
+	.dg-nav-actions__link:hover,
+	.dg-language-switch:hover {
+		border-color: var(--nav-action-border-hover);
+		background-color: var(--nav-action-bg-hover);
+	}
+}
+
+/* ── 10b. Desktop (≥ 1024px) ───────────────────────────────────── */
+@media (min-width: 1024px) {
+	.dg-nav-actions__link {
+		display: inline-flex;
+	}
+
+	.dg-nav-account {
+		display: block;
+	}
+
+	/* Desktop safety — the drawer never shows at lg+, even if the
+	   Tailwind CDN fails to load. */
+	#dg-mobile-menu,
+	#dg-mobile-menu-backdrop {
+		display: none !important;
+	}
+}
+
+/* ── 10c. German labels at the exact 1024px laptop viewport ────── */
+/* German labels need extra room at the requested 1024px laptop viewport.
+   Keep tablet, wider layouts and English navigation unchanged. */
+@media (width: 1024px) {
+	html[lang^="de"] .header-nav--logged-in .dg-nav-container {
+		min-height: var(--nav-de-laptop-min-height);
+		gap: var(--nav-de-laptop-group-gap);
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-brand-group,
+	html[lang^="de"] .header-nav--logged-in .dg-nav-primary {
+		flex-shrink: 0;
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-brand-group {
+		gap: var(--nav-de-laptop-brand-gap);
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-brand__mark {
+		width: var(--nav-de-laptop-logo-size);
+		height: var(--nav-de-laptop-logo-size);
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-brand-name {
+		font-size: var(--nav-de-laptop-brand-size);
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-primary > ul {
+		gap: var(--nav-de-laptop-menu-gap);
+		white-space: nowrap;
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-primary a span {
+		font-size: var(--nav-de-laptop-menu-size);
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-actions {
+		gap: var(--nav-de-laptop-actions-gap);
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-actions__link .material-symbols-outlined,
+	html[lang^="de"] .header-nav--logged-in .dg-language-switch .material-symbols-outlined,
+	html[lang^="de"] .header-nav--logged-in .dg-nav-account__chevron {
+		font-size: var(--nav-de-laptop-icon-size);
+	}
+
+	html[lang^="de"] .header-nav--logged-in .dg-nav-account__name {
+		max-width: var(--nav-de-laptop-account-name-width);
+	}
+}
+
+/* ── 10d. Desktop container padding (≥ 768px) ──────────────────── */
+@media (min-width: 768px) {
+	.header-nav .dg-nav-container {
+		padding-left: var(--nav-container-padding-x-desktop);
+		padding-right: var(--nav-container-padding-x-desktop);
+	}
+}
+
+/* ── 10e. Tablet range (768px – 1023.98px) ─────────────────────── */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+	/* Larger menu toggle icon — mobile keeps the default 24px glyph; at
+	   1024px+ the toggle is hidden (`lg:hidden`), so desktop is unaffected. */
+	.header-nav--logged-in .dg-nav-toggle .material-symbols-outlined {
+		font-size: var(--nav-logged-in-toggle-icon-size-tablet);
+	}
+
+	/* Logged-out logo/brand gap. Markup only sets `lg:gap-3` (1024px+), so
+	   tablet had no gap. Logged-in users are excluded (their brand group
+	   uses `display: contents`), and mobile keeps its own gap from 10f. */
+	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-group {
+		gap: var(--nav-brand-gap-tablet);
+	}
+
+	/* Balanced auth-pill padding between mobile and desktop */
+	.dg-nav-auth-group {
+		gap: var(--nav-auth-gap-tablet);
+	}
+
+	.dg-nav-auth-btn {
+		padding: var(--nav-auth-btn-padding-mobile);
+		font-size: var(--nav-auth-btn-font-size-mobile);
+	}
+}
+
+/* ── 10f. Below desktop (< 1024px) ─────────────────────────────── */
+@media (max-width: 1023.98px) {
+	.header-nav--logged-in .dg-nav-actions > .dg-language { display: none; }
+
+	.header-nav--logged-in .dg-nav-actions {
+		gap: var(--nav-language-mobile-gap);
+	}
+
+	/* LOGGED-IN HEADER (mobile + tablet) — centered brand name.
+	   Below 1024px, logged-in users see: logo | brand name | menu toggle.
+	   An auto / minmax(0, 1fr) / auto grid lets the brand shrink safely
+	   between the logo and the language/menu controls on narrow screens.
+	   `display: contents` lifts the logo + name out of their wrapper so
+	   they become direct grid items.
+	   Scoped to `.header-nav--logged-in` (added in header-nav.php) so the
+	   desktop layout and the logged-out header stay untouched. */
+	.header-nav--logged-in .dg-nav-container {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		column-gap: var(--nav-logged-in-column-gap);
+	}
+
+	.header-nav--logged-in .dg-nav-brand-group {
+		display: contents;
+	}
+
+	.header-nav--logged-in .dg-nav-logo {
+		justify-self: start;
+	}
+
+	.header-nav--logged-in .dg-nav-brand-name {
+		justify-self: center;
+		text-align: center;
+	}
+
+	.header-nav--logged-in .dg-nav-actions {
+		justify-self: end;
+	}
+}
+
+/* ── 10g. Mobile (< 768px) ─────────────────────────────────────── */
+@media (max-width: 767.98px) {
+	/* 4b. MOBILE ONLY — Logo & Brand Name Sizing.
+	   Responsive only on mobile (< 768px); tablet/desktop keep the
+	   original lg:gap-3 layout. */
+
+	/* Shrink brand name on mobile to save space */
+	.header-nav .dg-nav-brand-name {
+		display: block;
+		flex: 0 1 auto;
+		min-width: 0;
+		font-size: var(--nav-brand-name-font-size-mobile);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		margin: 0;
+	}
+
+	/* Shrink logo on mobile */
+	.header-nav .dg-nav-brand__mark {
+		width: var(--nav-logo-size-mobile);
+		height: var(--nav-logo-size-mobile);
+	}
+
+	/* Reduce gap between logo and brand name on mobile */
+	.header-nav > div > div:first-child {
+		gap: var(--nav-logo-brand-gap-mobile);
+	}
+
+	/* 4c-1. Larger brand name + logo mark for logged-in users only.
+	   Declared after 4b so it overrides the shared mobile sizes; tablet
+	   keeps its current sizes. The menu toggle keeps its 24px glyph. */
+	.header-nav--logged-in .dg-nav-brand-name {
+		font-size: var(--nav-logged-in-brand-name-font-size-mobile);
+	}
+
+	.header-nav--logged-in .dg-nav-brand__mark {
+		width: var(--nav-logged-in-logo-size-mobile);
+		height: var(--nav-logged-in-logo-size-mobile);
+	}
+
+	/* Responsive gap — mobile uses the tighter spacing */
+	.dg-nav-auth-group {
+		gap: var(--nav-auth-gap-mobile);
+	}
+}
+
+/* ── 10h. Small phones (< 640px) ───────────────────────────────── */
+@media (max-width: 639.98px) {
+	/* Let the auth pills wrap instead of overflowing the row. */
+	.dg-nav-auth-group {
+		flex-wrap: wrap;
+		justify-content: flex-end;
+	}
+
+	/* 4b-1. LOGGED-OUT HEADER — compact row.
+	   Measured on the live site at 320px: brand name + language trigger +
+	   Log in + Sign up need 11px more than the container has, so the row
+	   overflowed and the groups sat flush against each other (brand→auth
+	   gap = 0px) while the brand name clipped to "Dragon…". At 360px the
+	   same row had exactly 0px of slack. The fix is type and control
+	   sizing, not spacing alone: every element gets smaller so the 8px
+	   gutter survives even on the narrowest phone, and the language
+	   trigger — whose width is a fixed token — shrinks with it.
+	   Tablet (≥ 640px) and desktop keep the sizes declared above untouched.
+	   Only the logged-out header is affected; `.dg-nav-auth-group` exists
+	   there alone, so the logged-in grid layout never sees these rules. */
+
+	/* Keep a guaranteed gutter between brand and auth group instead of
+	   relying on space-between, which collapses to 0 when the row is full. */
+	.header-nav:not(.header-nav--logged-in) .dg-nav-container {
+		column-gap: var(--nav-compact-column-gap);
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-name {
+		font-size: var(--nav-compact-brand-name-size);
+		letter-spacing: -0.005em;
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-nav-auth-group {
+		gap: var(--nav-compact-auth-gap);
+		flex-wrap: nowrap;
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-nav-auth-btn {
+		padding: var(--nav-compact-btn-padding);
+		font-size: var(--nav-compact-btn-size);
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-language-switch {
+		width: var(--nav-compact-language-width);
+		gap: var(--nav-compact-language-gap);
+		font-size: var(--nav-compact-language-size);
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-language-switch__flag {
+		width: var(--nav-compact-language-flag-width);
+		height: var(--nav-compact-language-flag-height);
+	}
+
+	/* Mobile sized auth pills — optimized padding and font size for
+	   cramped spaces. */
+	.dg-nav-auth-btn {
+		padding: var(--nav-auth-btn-padding-mobile);
+		font-size: var(--nav-auth-btn-font-size-mobile);
+		font-weight: 600;
+	}
+}
+
+/* ── 10i. Tablets in portrait (≥ 640px, ≤ 767.98px) ────────────── */
+@media (min-width: 640px) and (max-width: 767.98px) {
+	.header-nav .dg-nav-container {
+		padding-left: var(--nav-container-padding-x-tablet);
+		padding-right: var(--nav-container-padding-x-tablet);
+	}
+
+	.dg-nav-auth-btn {
+		padding: var(--nav-auth-btn-padding-mobile);
+		font-size: var(--nav-auth-btn-font-size-mobile);
+	}
+}
+
+/* ── 10j. Narrowest phones (< 360px) ───────────────────────────── */
+/* One more step down. The German labels ("Anmelden" / "Registrieren") are
+   markedly wider than "Log in" / "Sign up", so the English-tuned sizes in
+   10h still overflow there. */
+@media (max-width: 359.98px) {
+	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-name {
+		font-size: var(--nav-compact-brand-name-size-narrow);
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-nav-auth-btn {
+		padding: var(--nav-compact-btn-padding-narrow);
+		font-size: var(--nav-compact-btn-size-narrow);
+		letter-spacing: -0.01em;
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-language-switch {
+		width: var(--nav-compact-language-width-narrow);
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-group {
+		gap: var(--nav-logo-brand-gap-narrow);
+	}
+}
+
+/* ── 10k. Reduced motion ───────────────────────────────────────── */
+/* Every `prefers-reduced-motion: reduce` override in this file lives here:
+   (a) nav action links + language switch, (b) account disclosure,
+   (c) count badges (desktop, toggle, drawer), (d) drawer + auth buttons,
+   (e) sign-up shimmer, (f) announcement marquee.
+   Declared last so it always wins over the transitions/animations above —
+   a reduced-motion visitor never sees motion, regardless of where the
+   animated rule was declared. */
 @media (prefers-reduced-motion: reduce) {
+	/* (a) Desktop action buttons */
+	.dg-nav-actions__link,
+	.dg-language-switch {
+		transition: none;
+	}
+
+	/* (b) Account disclosure trigger + chevron + items */
+	.dg-nav-account__trigger,
+	.dg-nav-account__chevron,
+	.dg-nav-account__item {
+		transition: none;
+	}
+
+	/* (c) Count badges — desktop cart, mobile toggle, drawer items */
+	.dg-nav-actions .dg-cart-count.is-pulse,
+	.dg-nav-actions .dg-cart-count.is-first-show,
+	.dg-nav-toggle .dg-nav-badge.is-pulse,
+	.dg-nav-toggle .dg-nav-badge.is-first-show,
+	.dg-mobile-menu__list .dg-mobile-menu-item--cart .dg-cart-count.is-pulse,
+	.dg-mobile-menu__list .dg-mobile-menu-item--cart .dg-cart-count.is-first-show,
+	.dg-mobile-menu__list .dg-mobile-menu-item--wishlist .dg-wishlist-count.is-pulse,
+	.dg-mobile-menu__list .dg-mobile-menu-item--wishlist .dg-wishlist-count.is-first-show {
+		animation: none;
+	}
+
+	/* (d) Drawer + auth buttons */
+	#dg-mobile-menu-backdrop,
+	.dg-mobile-menu__close,
+	.dg-mobile-menu__list a,
+	.dg-mobile-menu__list a::before,
+	.dg-mobile-menu__auth-btn {
+		transition: none;
+	}
+
+	/* (e) Sign-up shimmer */
+	.dg-nav-auth-btn--signup::after {
+		animation: none;
+	}
+
+	/* (f) Announcement marquee — stop, show the first message centered */
 	.dg-announcement-bar__track {
 		width: 100%;
 		justify-content: center;
@@ -1437,10 +1462,4 @@
 		white-space: normal;
 		text-align: center;
 	}
-}
-
-/* Auth portal (login / register) is a distraction-free screen — hide the strip
-   together with the rest of the site chrome (see main.css §0 + login.css §0a). */
-body.dg-hide-site-chrome .dg-announcement-bar {
-	display: none;
 }

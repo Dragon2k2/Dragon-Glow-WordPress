@@ -70,11 +70,7 @@
 	gap: 2rem;
 }
 
-@media (min-width: 768px) {
-	.dg-contact-form__row {
-		grid-template-columns: 1fr 1fr;
-	}
-}
+/* Two-up form row at ≥768px → §RESPONSIVE (end of file). */
 
 /* ═══════════════════════════════════════════
    FIELD — floating label inside the control
@@ -384,5 +380,22 @@
 
 	.dg-contact-form__submit:active {
 		transform: none;
+	}
+}
+
+/* =========================================
+   RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
+   =========================================
+   The two-up form row used to sit right after its single-column base rule.
+   It is gathered here, after every base rule, so the override still wins on
+   source order exactly as before. The German option-wrap rule stays nested
+   inside its `@supports` block above: it targets `::picker(select)`, which
+   only exists when that feature query matches, so lifting it out would drop
+   the guard. */
+
+/* ── min-width: 768px ───────────────────────────────────────────── */
+@media (min-width: 768px) {
+	.dg-contact-form__row {
+		grid-template-columns: 1fr 1fr;
 	}
 }

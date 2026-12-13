@@ -438,6 +438,7 @@ Xem bảng mapping đầy đủ trong phiên bản cũ của `CLAUDE.md` (dòng 
 - Dùng **design token**, tránh hard-code: màu `--color-*`, spacing `--wp--custom--spacing--*`. Token định nghĩa ở `style.css` (`:root`) và Tailwind config (trong `enqueue.php`).
 - Breakpoints chuẩn của theme: **640 / 768 / 1024px**. Kích thước fluid dùng `clamp()`.
 - **Bắt buộc accessibility:** có khối `@media (prefers-reduced-motion: reduce)` để tắt animation, và `:focus-visible` cho phần tử tương tác.
+- **Gộp `@media` theo breakpoint:** mỗi prelude = **một** block duy nhất, đặt ở `§RESPONSIVE` cuối file; không bao giờ merge `639`/`640`, `767`/`768`, `1023`/`1024`. Chi tiết + 4 ngoại lệ cascade ở **§8d**.
 - Comment phân khu theo style sẵn có (dải `═══` cho SECTION lớn).
 
 #### 8a. Design Token System — LUÔN dùng CSS variables, KHÔNG hard-code
@@ -561,6 +562,66 @@ Không YES câu nào → đã đúng.
 - [ ] Có dùng Tailwind class tham chiếu token global không? → thay bằng class BEM + rule dùng component token
 - [ ] Đổi style này có ảnh hưởng trang khác không? → nếu có, tách token riêng
 - [ ] Còn giá trị hard-code nào không? → extract thành token
+#### 8d. Media Query — gộp mỗi breakpoint thành MỘT block trong §RESPONSIVE
+> *"1 breakpoint = 1 block. Rải 27 block `min-width: 768px` khắp file thì không ai audit được."*
+
+**Quy tắc:** trong mỗi file CSS, **mọi `@media` có prelude giống hệt nhau** phải nằm trong **một block duy nhất**, đặt ở section `RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS`/`SECTIONS` ở cuối file, sau toàn bộ base rules.
+
+**"Cùng prelude" = so khớp nguyên văn** (sau khi trim), **không** phải "cùng ý nghĩa":
+
+| Gộp thành 1 | KHÔNG BAO GIỜ gộp |
+|---|---|
+| 27 block `(min-width: 768px)` → 1 | `767` ≠ `767.98` ≠ `768` ≠ `769` |
+| 5 block `(max-width: 767px)` → 1 | `639` ≠ `639.98` ≠ `640` ≠ `641` ≠ `638` |
+| `(min-width: 1024px)` rải rác → 1 | `1023` ≠ `1023.98` ≠ `1024` ≠ `width: 1024px` |
+| `(prefers-reduced-motion: reduce)` → 1 | `445.5` (nửa pixel) giữ riêng |
+| | `min-768 and max-1023` ≠ `min-768` ≠ `max-1023` |
+
+**Thứ tự block trong §RESPONSIVE** — phải giữ đúng chuỗi cascade gốc:
+
+1. `min-width` **tăng dần** (640 → 641 → 768 → 1024 → 1280)
+2. `max-width` **giảm dần** (1279 → 1023 → 768 → 640 → 480) — rộng trước, hẹp sau
+3. bounded range (`min` + `max`) sau nhóm width
+4. `hover` / `hover: none` / `pointer` sau width
+5. `prefers-reduced-motion: reduce` **chốt cuối file** — opt-out luôn thắng
+
+**Ngoại lệ của chuỗi:** khi nhiều prelude cùng hit ở một viewport (vd `min-1024` + `width: 1024px` + `min-1280` đều đúng ở 1024px) → giữ **nguyên thứ tự xuất hiện trong file gốc**, không sắp lại theo độ rộng. Ví dụ trong `cart.css`: `min-1024` → `width: 1024px` → `min-1280`.
+
+**4 trường hợp KHÔNG được dời** — media query **không** tăng specificity, nên vị trí là thứ tự cascade thật:
+
+| Trường hợp | Dời đi thì vỡ gì |
+|---|---|
+| `@media` **lồng trong** `@supports` | dời ra root = mất feature guard (`contact.css` → `::picker(select)`) |
+| `@media (hover: hover)` đứng **trước** `:focus-within` cùng specificity | hover đè focus ring khi đang gõ (`search-field.css`) |
+| `:hover` đứng **trước** `:active` | hover nuốt phản hồi nhấn trên touch/mouse (`search-clear.css`) |
+| `@keyframes` tĩnh khai báo **trước** keyframes gốc cùng tên | spinner quay trở lại thay vì đứng yên (`order-modal.css` `dg-spin`) |
+
+→ Gặp case này: **giữ tại chỗ** + comment ngay trên block:
+`/* KEPT IN PLACE (not moved to §RESPONSIVE): <lý do cascade>. */`
+
+**Quy trình làm — thủ công từng file, KHÔNG viết script biến đổi:**
+
+1. `Grep '^\s*@media'` trên file → lập danh sách prelude + số dòng.
+2. Đọc rule bên trong mỗi block, xác định nó đang override rule nào (base hay block khác).
+3. Prelude xuất hiện ≥ 2 lần → gom vào 1 block, **giữ nguyên thứ tự rule bên trong** như bản gốc.
+4. Chỗ cũ để lại một dòng trỏ: `/* <điều kiện> → §RESPONSIVE (end of file). */`
+5. Block gộp đặt trong §RESPONSIVE theo thứ tự ở trên; `prefers-reduced-motion` chốt cuối.
+6. Kiểm chứng từng file bằng checklist dưới.
+
+**Checklist sau mỗi file:**
+
+- [ ] `{` / `}` cân bằng 100%?
+- [ ] `Grep '^\s*@media'` → không còn 2 block cùng prelude?
+- [ ] Line ending giữ nguyên (CRLF), 0 bare LF?
+- [ ] Số newline cuối file **y hệt** bản gốc (không sinh dòng trống thừa)?
+- [ ] Comment kiến trúc/BEM banner cũ vẫn còn (không xoá comment chỉ vì nó nằm cạnh block bị dời)?
+- [ ] Mỗi chỗ dời có comment trỏ tới §RESPONSIVE?
+- [ ] Thứ tự trong §RESPONSIVE đúng chuỗi: min tăng → max giảm → bounded → hover → reduced-motion?
+- [ ] Các prelude gần nhau **không bị merge** (`639`/`640`, `767`/`768`, `1023`/`1024`, `x.98`/`x`)?
+- [ ] Kiểm render thật theo §F ở 640 / 768 / 1024px + `prefers-reduced-motion`?
+
+**Sau khi gộp xong cả batch:** bump `DG_VERSION` **một lần** cho toàn bộ batch (không bump từng file), rồi `Grep '^\s*@media'` toàn bộ `assets/css/*.css` xác nhận **0 prelude trùng** ở mọi file.
+
 ### 9. Interactivity & Dynamic Behavior
 > *"Vanilla JS, không framework. Lựa chọn tool dựa trên use case."*
 
@@ -677,6 +738,8 @@ node .cursor/skills/wp-project-triage/scripts/detect_wp_project.mjs
 ## H. Changelog
 
 > Đầy đủ ở `docs/CHANGELOG.md`. Dưới đây chỉ là mốc gần nhất — lịch sử không cần nạp mỗi phiên.
+
+- `2026-12-13a`: **Gộp toàn bộ `@media` theo từng breakpoint trên 34 file CSS + thêm quy ước §8d vào `CLAUDE.md`.** Yêu cầu: "bạn gộp media query theo từng breakpoint ví dụ những code nào thuộc `@media (max-width: 639px)` thì gộp, những code nào thuộc `@media (min-width: 1024px)` thì gộp… **chứ không phải gộp `max-width: 639px` và `min-width: 1024px` vào chung**… không tự động commit git", chọn chiến lược `full` ("gộp toàn bộ về cuối file theo từng breakpoint"), và **5 lần nhấn mạnh "bạn làm tay đi đừng chạy js nữa"** → toàn bộ refactor làm bằng `Read`/`Grep`/`StrReplace`, không viết script biến đổi. Sửa: mỗi file dồn mọi block cùng prelude vào **một** block trong section `RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS`; thứ tự `min-width` tăng dần → `max-width` giảm dần → bounded range → `hover` → `prefers-reduced-motion: reduce` chốt cuối file; chỗ cũ để lại comment trỏ `→ §RESPONSIVE (end of file)`. Ví dụ quy mô: `header-nav.css` 27→11 block, `login.css` 32→14, `account.css` 68 block gom về 17, `home.css` 47→18, `wishlist.css` 18→11. **3 chỗ cố ý KHÔNG dời** (media query không tăng specificity, vị trí chính là thứ tự cascade): `search-field.css` `(hover: hover)` phải đứng **trước** `.dg-search-field:focus-within` (cùng 0,2,0) nếu không hover đè focus ring; `search-clear.css` `:hover::before` phải **trước** `:active::before`; `contact.css` `max-width: 639px` **lồng trong** `@supports (appearance: base-select)` để scope `::picker(select)`; `order-modal.css` `@keyframes dg-spin` tĩnh trong reduced-motion giữ **trước** keyframes gốc. Chuỗi cùng-hit giữ nguyên thứ tự gốc (`cart.css`: `min-1024` → `width: 1024px` → `min-1280`). Kiểm chứng: `Grep '^\s*@media'` toàn bộ `assets/css/*.css` → **0 prelude trùng** ở mọi file (kiểm cả cặp dễ lẫn `639`/`640`/`638`, `767`/`767.98`/`768`/`769`, `1023`/`1023.98`/`1024`/`width: 1024px`, `445.5`); `{`/`}` cân bằng 100% trên 34 file (vd `account.css` 604/604, `header-nav.css` 203/203, `wishlist.css` 316/316, `cart.css` 226/226); `bareLF = 0` (CRLF giữ nguyên); số newline cuối file **khớp lại đúng `HEAD`** từng file (kể cả `shop.css` 4×CRLF, `single-product.css` 3×, `register.css`/`woocommerce.css` 2×); dọn 5 dòng trống thừa phát sinh ở đuôi `shop.css`. `DG_VERSION` → `1.19.78` (một lần cho cả batch), `php -l` sạch. Thêm **§8d "Media Query — gộp mỗi breakpoint thành MỘT block trong §RESPONSIVE"** vào `CLAUDE.md` (bảng prelude gộp được / không bao giờ gộp, thứ tự block, 4 ngoại lệ cascade, quy trình thủ công 6 bước, checklist 9 mục) + 1 dòng trỏ trong §8. Không commit git.
 
 - `2026-12-10c`: **Gom 3 bản empty-state thành 1 component dùng chung `dg-search-empty` cho 6 trang** — FAQ, Help Center, Terms, Cookie, Privacy, Accessibility. Yêu cầu: *"tạo component dùng chung CSS + JS cho card empty đó… chuẩn coder chuyên nghiệp dự án doanh nghiệp lớn, không tự động commit git"*. Chốt qua `AskQuestion`: visual baseline lấy bản legal (36rem/`clamp(1.5rem,4vw,3rem)`/`--gold-800`), JS ở mức **thin** (chỉ toggle card), HC **thêm CTA**. Đo hiện trạng: FAQ 576px vs **HC 640px**, icon `rgb(113,85,9)` vs `rgb(115,92,0)`, HC không có action, và **toggle đã lệch** (FAQ `hidden = visible > 0` → query rỗng + trang 0 item hiện card sai; HC `!(hasQuery && visible===0)`; legal `!query || visible > 0`). Sửa: lib mới `assets/js/lib/search-empty.js` (classic, **không** import Motion) → `DGSearchEmpty.toggle(card, {hasQuery, visible})`, một rule duy nhất; caller thiếu lib thì card giữ `hidden` (degrade "không card", không phải "luôn hiện"); `dg_render_search_empty()` gắn `data-dg-search-empty`; FAQ + HC bỏ markup inline → gọi helper; `faq.js`/`help-center.js`/`doc-filter.js` gọi lib; xoá khối card ở `faq.css` (~78 dòng) + `help-center.css` (~47 dòng, giữ rule `.dg-hc-section[hidden]`); **xoá 2 bộ token** `--faq-empty-*` (30) + `--hc-empty-*` (18) ở `style.css` (§8c); enqueue `dg-search-empty`, `dg-doc-filter` phụ thuộc nó. Kiểm chứng **RED→GREEN**: harness render FAQ/HC **qua template thật** + chạy **nguyên văn ES module** với Motion stub → baseline `shared: 0 ✗`; sau: `check-shared.cjs` **231/231** (2 trang × 7 viewport 320→1440: 1 card, 0 legacy, 576px cap, nghỉ ẩn/0 kết quả hiện/xoá ẩn, tap 47px, `docOverflow 0`, parity từng viewport), `check-edge.cjs` **12/12** (query rỗng, **thiếu lib → ẩn + không pageerror**, khớp → ẩn, reduced-motion), `check-hc-sections.cjs` **7/7** (section ẩn, card không bị ancestor `hidden` nuốt). Hồi quy legal: `verify.cjs` **846/846**, `check-toc-group.cjs` **192/192**, copy/gmail suites PASS, a11y-edge **6/6**. **Lỗi chỉ lộ trên live** (harness không dựng `.dg-hc-wrap`): HC card **341px** ở 1442px vì là **flex item** trong `.dg-hc-wrap` (`display: flex; column`) + `margin-inline: auto` → co về fit-content; sửa `width: 100%` trên `.dg-search-empty` → live **576px** desktop, 454px trong 494px wrap mobile. Đo live (`ver=1.19.69`): FAQ & HC `shared: true / legacy: 0`, toggle đúng, HC `Contact our team`, 5 section → 0 khi 0 kết quả. `php -l` 6 file + `node --check` 4 file sạch. Spec: `docs/superpowers/specs/2026-12-10-shared-search-empty-component-design.md`. `DG_VERSION` → `1.19.69`. Không commit git.
 

@@ -74,40 +74,62 @@
 	border-bottom-color: #f1ca50;
 }
 
-/* ── Product tabs section — mobile top spacing ──
-   .mt-section-gap (Tailwind CDN, inject runtime vào <head>) đặt margin-top: 120px
-   ở mọi breakpoint. Trên mobile khoảng trống này quá lớn → ghi đè bằng giá trị nhỏ hơn.
-   Dùng ID selector (specificity 1,0,0) để thắng utility class (0,1,0) của Tailwind,
-   vì Tailwind CDN nạp sau cùng các file CSS của theme.
-   Breakpoint 768px khớp với product.js (window.innerWidth < 768 = mobile),
-   nên tablet (≥768px) và desktop giữ nguyên 120px như thiết kế. */
+/* ── Product tabs section + tab strip — mobile overrides live in the
+   consolidated `max-width: 767px` block at the end of this file. ── */
+
+/* ── Review count: full digits vs. abbreviated ──
+   The count is rendered twice (see dg_render_count_variants()); this is the only
+   place that decides which one is visible. Tablet (>=768px) and desktop always
+   show the full figure, matching the WooCommerce reviews tab, the summary card
+   and screen-reader output. Mobile shows the abbreviated figure because the
+   seven-digit German label does not fit the tab strip. `display: none` also
+   removes the hidden variant from the accessibility tree, so there is no risk
+   of assistive tech announcing the count twice. */
+.dg-count__short {
+	display: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   MOBILE — max-width: 767px
+   ═══════════════════════════════════════════════════════════════════
+   Every mobile override in this file lives in this single block so the
+   breakpoint can be read in one place instead of being scattered between
+   base rules. Placing it after all base rules is deliberate: each rule
+   below must keep winning over its base counterpart, which is what the
+   previously scattered blocks relied on via source order. Tablet (>=768px)
+   and desktop never enter this block. */
 @media (max-width: 767px) {
+	/* ── Product tabs section — top spacing ──
+	   .mt-section-gap (Tailwind CDN, inject runtime vào <head>) đặt margin-top: 120px
+	   ở mọi breakpoint. Trên mobile khoảng trống này quá lớn → ghi đè bằng giá trị nhỏ hơn.
+	   Dùng ID selector (specificity 1,0,0) để thắng utility class (0,1,0) của Tailwind,
+	   vì Tailwind CDN nạp sau cùng các file CSS của theme.
+	   Breakpoint 768px khớp với product.js (window.innerWidth < 768 = mobile),
+	   nên tablet (≥768px) và desktop giữ nguyên 120px như thiết kế. */
 	#product-tabs {
 		margin-top: var(--product-tabs-gap-mobile);
 	}
-}
 
-/* ── Tab strip — mobile: no painted scrollbar, no phantom travel ──
-   1. BAR. The strip keeps `overflow-x: auto` (it is the escape hatch: a
-      product with Ingredients / How to Use tabs, or a long locale, must stay
-      swipeable), but the painted bar is removed below 768px — at that size a
-      4px bar reads as a broken line under the tabs, and the strip is swiped
-      with a thumb. Three properties for three engines, same trio main.css
-      already uses for #dg-carousel.
-   2. SPACING. Two spacing sources were stacking on every tab: this file's
-      `.dg-tab-btn { margin-right: 2rem }` AND the template's Tailwind `gap-8`.
-      Measured at 320px (content box 280px): 90.8 + 32 + 32 + 95.4 + 32
-      (dangling trailing margin) = 282px of scrollWidth — i.e. 2px of
-      *phantom* overflow in English and 61px in German, where the second tab
-      was also clipped. Swipe therefore moved the strip even though the labels
-      almost fit. Dropping the margin keeps the intended 32px rhythm (from the
-      gap), removes the trailing dangling margin, and gives the labels the
-      space they were losing: English 218.2px, German 276.6px inside 280px.
-      No specificity fight with Tailwind: `gap-8` is untouched, and this
-      `margin-right` comes from theme CSS, so a later rule in the same file
-      wins on source order alone.
-   Tablet (>=768px) and desktop are intentionally untouched. */
-@media (max-width: 767px) {
+	/* ── Tab strip — no painted scrollbar, no phantom travel ──
+	   1. BAR. The strip keeps `overflow-x: auto` (it is the escape hatch: a
+	      product with Ingredients / How to Use tabs, or a long locale, must stay
+	      swipeable), but the painted bar is removed below 768px — at that size a
+	      4px bar reads as a broken line under the tabs, and the strip is swiped
+	      with a thumb. Three properties for three engines, same trio main.css
+	      already uses for #dg-carousel.
+	   2. SPACING. Two spacing sources were stacking on every tab: this file's
+	      `.dg-tab-btn { margin-right: 2rem }` AND the template's Tailwind `gap-8`.
+	      Measured at 320px (content box 280px): 90.8 + 32 + 32 + 95.4 + 32
+	      (dangling trailing margin) = 282px of scrollWidth — i.e. 2px of
+	      *phantom* overflow in English and 61px in German, where the second tab
+	      was also clipped. Swipe therefore moved the strip even though the labels
+	      almost fit. Dropping the margin keeps the intended 32px rhythm (from the
+	      gap), removes the trailing dangling margin, and gives the labels the
+	      space they were losing: English 218.2px, German 276.6px inside 280px.
+	      No specificity fight with Tailwind: `gap-8` is untouched, and this
+	      `margin-right` comes from theme CSS, so a later rule in the same file
+	      wins on source order alone.
+	   Tablet (>=768px) and desktop are intentionally untouched. */
 	.dg-tab-nav::-webkit-scrollbar {
 		display: none;
 	}
@@ -138,62 +160,47 @@
 	.dg-tab-nav {
 		column-gap: var(--product-tabs-gap-mobile-tight);
 	}
-}
 
-/* ── Review count: full digits vs. abbreviated ──
-   The count is rendered twice (see dg_render_count_variants()); this is the only
-   place that decides which one is visible. Tablet (>=768px) and desktop always
-   show the full figure, matching the WooCommerce reviews tab, the summary card
-   and screen-reader output. Mobile shows the abbreviated figure because the
-   seven-digit German label does not fit the tab strip. `display: none` also
-   removes the hidden variant from the accessibility tree, so there is no risk
-   of assistive tech announcing the count twice. */
-.dg-count__short {
-	display: none;
-}
-@media (max-width: 767px) {
+	/* ── Review count: swap to the abbreviated figure ──
+	   See the base `.dg-count__short` rule above for why the count exists twice. */
 	.dg-count__full {
 		display: none;
 	}
 	.dg-count__short {
 		display: inline;
 	}
-}
 
-/* ── "Read Reviews" CTA in the review summary card ──
-   The label is translated, so its width is not ours to fix: German
-   ("Bewertungen lesen"), French ("Lire les avis") and others are wider than
-   the English source string. At 320px the card content box is 216px wide and
-   .btn-primary's 40px horizontal padding pushes the pill to ~230px, so the
-   label breaks into two lines. Below 768px we narrow the horizontal padding
-   (fluid, still a comfortable touch target) and stop the label from wrapping.
-   Tablet (>=768px) and desktop keep .btn-primary exactly as shipped. */
-@media (max-width: 767px) {
+	/* ── "Read Reviews" CTA in the review summary card ──
+	   The label is translated, so its width is not ours to fix: German
+	   ("Bewertungen lesen"), French ("Lire les avis") and others are wider than
+	   the English source string. At 320px the card content box is 216px wide and
+	   .btn-primary's 40px horizontal padding pushes the pill to ~230px, so the
+	   label breaks into two lines. Below 768px we narrow the horizontal padding
+	   (fluid, still a comfortable touch target) and stop the label from wrapping.
+	   Tablet (>=768px) and desktop keep .btn-primary exactly as shipped. */
 	.dg-product-review-card__cta {
 		padding-inline: var(--product-review-cta-padding-inline-mobile);
 		white-space: nowrap;
 	}
-}
 
-/* ── Review summary card: rating row stacks on mobile ──
-   The row is [5 stars][12px gap][review count], centred. At 320px the card
-   content box is 216px and the stars take 88px, leaving ~116px for the count.
-   Measured demand: 146px (English "9.4M verified reviews") and 204px (German
-   "9,4M verifizierte Bewertungen"), so the count broke mid-phrase onto a second
-   line — one line became "verified" / "reviews", which reads as broken copy.
+	/* ── Review summary card: rating row stacks ──
+	   The row is [5 stars][12px gap][review count], centred. At 320px the card
+	   content box is 216px and the stars take 88px, leaving ~116px for the count.
+	   Measured demand: 146px (English "9.4M verified reviews") and 204px (German
+	   "9,4M verifizierte Bewertungen"), so the count broke mid-phrase onto a second
+	   line — one line became "verified" / "reviews", which reads as broken copy.
 
-   Fixing this by shrinking type is not viable: the German label would need
-   ~9.6px to fit 116px, well below any legible size. Instead the row is allowed
-   to wrap, so the count drops onto its own line and inherits the full 216px
-   content box, which fits both locales on ONE line at the stock 14px.
+	   Fixing this by shrinking type is not viable: the German label would need
+	   ~9.6px to fit 116px, well below any legible size. Instead the row is allowed
+	   to wrap, so the count drops onto its own line and inherits the full 216px
+	   content box, which fits both locales on ONE line at the stock 14px.
 
-   Deliberately NOT `white-space: nowrap` on the label: a longer locale gets a
-   graceful two-line wrap instead of clipping, and `display: none` on the hidden
-   count variant (see .dg-count above) means only the visible number is measured.
+	   Deliberately NOT `white-space: nowrap` on the label: a longer locale gets a
+	   graceful two-line wrap instead of clipping, and `display: none` on the hidden
+	   count variant (see .dg-count above) means only the visible number is measured.
 
-   Tablet (>=768px) and desktop are untouched: there the content box is >=360px
-   and the row stays on one line with no wrap. */
-@media (max-width: 767px) {
+	   Tablet (>=768px) and desktop are untouched: there the content box is >=360px
+	   and the row stays on one line with no wrap. */
 	.dg-product-review-card .dg-stars {
 		flex-wrap: wrap;
 		row-gap: 0.25rem;

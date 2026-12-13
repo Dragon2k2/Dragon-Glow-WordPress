@@ -144,12 +144,6 @@
 	max-width: 800px;
 }
 
-@media (min-width: 768px) {
-	.dg-sr-hero {
-		height: 70vh;
-	}
-}
-
 /* ══════════════════════════════════════════════
    WRAP + 12-COL SPLIT
    ══════════════════════════════════════════════ */
@@ -157,13 +151,6 @@
 	padding: 120px var(--wp--custom--spacing--margin-mobile, 20px);
 	max-width: 1280px;
 	margin: 0 auto;
-}
-
-@media (min-width: 768px) {
-	.dg-sr-wrap {
-		padding-left: var(--wp--custom--spacing--margin-desktop, 64px);
-		padding-right: var(--wp--custom--spacing--margin-desktop, 64px);
-	}
 }
 
 .dg-sr-split {
@@ -177,21 +164,12 @@
 	min-width: 0;
 }
 
-@media (min-width: 1024px) {
-	.dg-sr-split {
-		grid-template-columns: 1.6fr 1fr;
-		gap: 48px;
-	}
-
-	.dg-sr-main {
-		grid-column: auto;
-	}
-
-	.dg-sr-side {
-		grid-column: auto;
-		margin-top: 0;
-	}
-}
+/* ══════════════════════════════════════════════
+   TABLET / DESKTOP OVERRIDES — see §RESPONSIVE at the end of the file.
+   The `min-width: 768px` and `min-width: 1024px` blocks used to sit here,
+   right after the base rules they refine. They now live at the end, in that
+   same order, so each keeps its source-order win.
+   ══════════════════════════════════════════════ */
 
 /* ══════════════════════════════════════════════
    GLASS CARD (shared)
@@ -224,12 +202,6 @@
 	grid-template-columns: 1fr;
 	gap: 32px;
 	margin-top: 48px;
-}
-
-@media (min-width: 768px) {
-	.dg-sr-methods {
-		grid-template-columns: repeat(2, 1fr);
-	}
 }
 
 .dg-sr-method {
@@ -358,12 +330,6 @@
 	margin-top: 64px;
 }
 
-@media (min-width: 1024px) {
-	.dg-sr-side {
-		margin-top: 0;
-	}
-}
-
 .dg-sr-returns-card {
 	position: sticky;
 	top: 8rem;
@@ -483,70 +449,15 @@
 }
 
 /* ══════════════════════════════════════════════
-   RESPONSIVE
+   RESPONSIVE — every breakpoint block in this file lives in §RESPONSIVE
+   at the end of the file (1023px / 767px / 540px groups, plus the tablet and
+   desktop min-width groups the base rules point to).
    ══════════════════════════════════════════════ */
-@media (max-width: 1023px) {
-	.dg-sr-hero {
-		height: 60vh;
-	}
-
-	.dg-sr-returns-card {
-		position: static;
-	}
-}
-
-@media (max-width: 767px) {
-	.dg-sr-wrap {
-		padding-top: 72px;
-		padding-bottom: 72px;
-	}
-
-	.dg-sr-hero {
-		height: 50vh;
-		min-height: 360px;
-	}
-
-	.dg-sr-methods {
-		gap: 24px;
-	}
-
-	.dg-glass-card {
-		padding: 1.5rem;
-	}
-}
 
 /* ══════════════════════════════════════════════
-   REDUCED MOTION
+   REDUCED MOTION — see the consolidated
+   `prefers-reduced-motion: reduce` block at the end of this file.
    ══════════════════════════════════════════════ */
-@media (prefers-reduced-motion: reduce) {
-	[data-page="shipping-returns"] [data-sr],
-	[data-page="shipping-returns"] .dg-sr-faq-item {
-		opacity: 1 !important;
-		transform: none !important;
-	}
-
-	.dg-glass-card,
-	.dg-sr-btn,
-	.dg-sr-faq-trigger,
-	.dg-sr-faq-icon,
-	.dg-sr-faq-panel {
-		transition: none !important;
-	}
-
-	.dg-glass-card:hover,
-	.dg-sr-btn:hover {
-		transform: none !important;
-	}
-
-	.dg-sr-faq-panel {
-		max-height: none !important;
-		overflow: visible !important;
-	}
-
-	.dg-sr-faq-item.is-open .dg-sr-faq-panel {
-		max-height: none !important;
-	}
-}
 
 /* ══════════════════════════════════════════════
    FOCUS STATES (accessibility)
@@ -1062,20 +973,46 @@ textarea.dg-rm-input {
 	transform: none !important;
 }
 
-/* ── Responsive ─────────────────────────────────────── */
-@media (max-width: 540px) {
-	.dg-rm-dialog {
-		padding: 2rem 1.25rem;
-		max-height: 85vh;
-	}
+/* ── Responsive: returns modal ≤540px → §RESPONSIVE (end of file). ── */
 
-	.dg-rm-actions {
-		flex-direction: column-reverse;
-	}
-}
-
-/* ── Reduced motion ─────────────────────────────────── */
+/* ══════════════════════════════════════════════
+   REDUCED MOTION — both the page reveal/accordion opt-outs and the
+   returns-modal opt-outs live in one block at the end of this file.
+   ══════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
+	/* Page content and FAQ items: fully visible, no travel. */
+	[data-page="shipping-returns"] [data-sr],
+	[data-page="shipping-returns"] .dg-sr-faq-item {
+		opacity: 1 !important;
+		transform: none !important;
+	}
+
+	/* Cards, buttons and the accordion: no transitions at all. */
+	.dg-glass-card,
+	.dg-sr-btn,
+	.dg-sr-faq-trigger,
+	.dg-sr-faq-icon,
+	.dg-sr-faq-panel {
+		transition: none !important;
+	}
+
+	.dg-glass-card:hover,
+	.dg-sr-btn:hover {
+		transform: none !important;
+	}
+
+	/* Accordion panels open instantly instead of animating max-height. */
+	.dg-sr-faq-panel {
+		max-height: none !important;
+		overflow: visible !important;
+	}
+
+	.dg-sr-faq-item.is-open .dg-sr-faq-panel {
+		max-height: none !important;
+	}
+
+	/* Returns modal: no transitions, and the dialog is fully shown with no
+	   transform offset the moment it opens. */
 	.dg-rm-overlay,
 	.dg-rm-dialog,
 	.dg-rm-close,
@@ -1087,5 +1024,91 @@ textarea.dg-rm-input {
 	.dg-rm-dialog {
 		opacity: 1 !important;
 		transform: none !important;
+	}
+}
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
+   ══════════════════════════════════════════════
+   Every breakpoint block in this file, after all base rules so each override
+   keeps the source-order win it relied on. Preludes are never merged:
+   540 ≠ 767 ≠ 1023 ≠ 768 ≠ 1024. Order: min-width ascending (768 → 1024),
+   then max-width descending (1023 → 767 → 540) — the desktop blocks layer on
+   top of mobile-first base rules, and the narrowest override lands last. */
+
+/* ── min-width: 768px — tablet and up ──────────────────────────── */
+@media (min-width: 768px) {
+	.dg-sr-hero {
+		height: 70vh;
+	}
+
+	.dg-sr-wrap {
+		padding-left: var(--wp--custom--spacing--margin-desktop, 64px);
+		padding-right: var(--wp--custom--spacing--margin-desktop, 64px);
+	}
+
+	.dg-sr-methods {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+/* ── min-width: 1024px — laptop and desktop split ──────────────── */
+@media (min-width: 1024px) {
+	.dg-sr-split {
+		grid-template-columns: 1.6fr 1fr;
+		gap: 48px;
+	}
+
+	.dg-sr-main {
+		grid-column: auto;
+	}
+
+	.dg-sr-side {
+		grid-column: auto;
+		margin-top: 0;
+	}
+}
+
+/* ── max-width: 1023px — hero shortens, card leaves sticky ─────── */
+@media (max-width: 1023px) {
+	.dg-sr-hero {
+		height: 60vh;
+	}
+
+	.dg-sr-returns-card {
+		position: static;
+	}
+}
+
+/* ── max-width: 767px — phones ─────────────────────────────────── */
+@media (max-width: 767px) {
+	.dg-sr-wrap {
+		padding-top: 72px;
+		padding-bottom: 72px;
+	}
+
+	.dg-sr-hero {
+		height: 50vh;
+		min-height: 360px;
+	}
+
+	.dg-sr-methods {
+		gap: 24px;
+	}
+
+	.dg-glass-card {
+		padding: 1.5rem;
+	}
+}
+
+/* ── max-width: 540px — returns modal ──────────────────────────── */
+@media (max-width: 540px) {
+	.dg-rm-dialog {
+		padding: 2rem 1.25rem;
+		max-height: 85vh;
+	}
+
+	.dg-rm-actions {
+		flex-direction: column-reverse;
 	}
 }

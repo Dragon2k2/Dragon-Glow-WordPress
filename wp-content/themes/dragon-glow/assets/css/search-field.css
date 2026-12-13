@@ -43,7 +43,10 @@
 }
 
 /* Hover guarded: touch devices keep the resting state so a tap never leaves
-   the bar stuck in a hover look. */
+   the bar stuck in a hover look.
+   KEPT IN PLACE (not moved to §RESPONSIVE): `.dg-search-field:focus-within`
+   below shares the same specificity, so this hover rule must stay BEFORE it.
+   Moving it to the end of the file would make hover win over the focus ring. */
 @media (hover: hover) {
 	.dg-search-field:hover {
 		border-color: var(--search-border-hover);

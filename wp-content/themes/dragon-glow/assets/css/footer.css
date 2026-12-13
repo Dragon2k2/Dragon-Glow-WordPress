@@ -57,9 +57,44 @@
    Centre every block inside the footer. Tablet (768–1023px) and
    desktop (1024px+) keep the original left-aligned multi-column layout.
    Breakpoint matches header-nav.css (max-width: 767.98px).
+   The block itself lives in §RESPONSIVE at the end of the file.
    Markup: template-parts/global/footer-main.php
    ========================================= */
 
+/* =========================================
+   ACCESSIBILITY — REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+	.dg-footer-link,
+	.dg-footer-social-link {
+		transition: none;
+	}
+	
+	.dg-footer-social-link:hover {
+		transform: none;
+	}
+}
+
+/* =========================================
+   FOCUS STATES
+   ========================================= */
+
+.dg-footer-link:focus-visible,
+.dg-footer-social-link:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 4px;
+}
+
+/* =========================================
+   RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
+   =========================================
+   The single width block in this file, moved here so every breakpoint lives
+   in one place. It only centres footer blocks inside their containers; no
+   focus/hover rule inside it competes with anything after this point, so the
+   cascade is unchanged. */
+
+/* ── max-width: 767.98px — centre every footer block ───────────── */
 @media (max-width: 767.98px) {
 	/* Brand + link columns: centre headings, lists and text. */
 	.footer-main .dg-footer-brand,
@@ -87,29 +122,4 @@
 		justify-content: center;
 		flex-wrap: wrap;
 	}
-}
-
-/* =========================================
-   ACCESSIBILITY — REDUCED MOTION
-   ========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-	.dg-footer-link,
-	.dg-footer-social-link {
-		transition: none;
-	}
-	
-	.dg-footer-social-link:hover {
-		transform: none;
-	}
-}
-
-/* =========================================
-   FOCUS STATES
-   ========================================= */
-
-.dg-footer-link:focus-visible,
-.dg-footer-social-link:focus-visible {
-	outline: 2px solid var(--color-primary);
-	outline-offset: 4px;
 }

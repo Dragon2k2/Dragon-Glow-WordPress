@@ -22,11 +22,8 @@
     to { transform: rotate(360deg); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .dg-cart-checkout__spinner {
-        animation: none;
-    }
-}
+/* Reduced-motion opt-outs for this file live in the consolidated
+   `prefers-reduced-motion: reduce` block at the end of cart.css. */
 
 /* ── Cart page heading icon ─────────────────────────────── */
 .dg-cart-title {
@@ -158,21 +155,6 @@
     filter: brightness(var(--cart-empty-shop-text-hover-brightness));
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .dg-shimmer-btn {
-        transition: opacity 0.2s ease;
-    }
-    .dg-shimmer-btn::after {
-        transition: none;
-    }
-    .dg-shimmer-btn:hover {
-        transform: none;
-    }
-    .dg-shimmer-btn:hover::after {
-        left: -75%;
-    }
-}
-
 /* ── Cart product image wrapper ──────────────────────────── */
 .dg-cart-img-wrap {
     width: 88px;
@@ -287,16 +269,9 @@
     pointer-events: none;
 }
 
-/* Small screens: stretch edge-to-edge with a 16px gutter, matching the
-   shared toast viewport in toast.css. */
-@media (max-width: 640px) {
-    .dg-cart-toasts {
-        left: 16px;
-        right: 16px;
-        bottom: 16px;
-        width: auto;
-    }
-}
+/* Toast viewport on small screens, the checkout hint and the mobile table
+   transformation all live in the consolidated `max-width: 640px` block in the
+   Responsive section of this file. */
 
 .dg-cart-toast {
     position: relative;
@@ -372,22 +347,6 @@
 /* Stacking: keep toasts above the sticky nav. */
 .dg-cart-toasts { z-index: 1000; }
 
-@media (max-width: 480px) {
-    .dg-cart-toast { padding: 12px 14px; }
-}
-
-/* Reduced motion — kill the animations but keep the visual outcome. */
-@media (prefers-reduced-motion: reduce) {
-    .dg-cart-row,
-    .dg-cart-row.is-removing,
-    .dg-cart-toast,
-    .dg-cart-toast.is-leaving,
-    .dg-cart-toast__icon {
-        transition: none !important;
-        animation: none !important;
-    }
-}
-
 /* ── Coupon / promo code input ────────────────────────────── */
 /* Native reset is written here (no Tailwind Forms plugin — see CLAUDE.md §8b). */
 .dg-promo-input {
@@ -441,12 +400,6 @@
     color: var(--promo-input-placeholder);
     font-weight: 500;
     opacity: 0.7;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .dg-promo-input {
-        transition: none;
-    }
 }
 
 .dg-promo-apply-btn {
@@ -609,16 +562,7 @@
     width: 36px;
 }
 
-@media (max-width: 767px) {
-    .dg-cart-row__select-cell {
-        width: 28px;
-    }
-    .dg-cart-row__select-mark,
-    .dg-cart-select-all-mark {
-        width: 16px;
-        height: 16px;
-    }
-}
+/* Narrower select column on phones (≤767px) → §RESPONSIVE (end of file). */
 
 /* ── Selection-checkout dual CTA ─────────────────────────────────────────
    Two CTAs in the same sidebar slot, JS toggles visibility based on the
@@ -748,13 +692,6 @@ body.dg-has-selection .dg-cart-checkout-cta__hint {
    recovery after a stale render. */
 body.dg-has-selection .dg-cart-checkout-cta--all {
     display: none;
-}
-
-/* Reduced motion — kill the dual-CTA + hint transitions. */
-@media (prefers-reduced-motion: reduce) {
-    .dg-cart-checkout-cta__clear {
-        transition: none;
-    }
 }
 
 /* ── Checkout-only: Order Summary helper bar ────────────────────────────
@@ -1144,110 +1081,29 @@ body.dg-has-selection .dg-cart-checkout-cta--all {
     outline-color: var(--color-error);
 }
 
-@media (max-width: 480px) {
-    .dg-cart-confirm__actions {
-        flex-direction: column-reverse;
-    }
-    .dg-cart-confirm__actions .dg-cart-btn {
-        width: 100%;
-        justify-content: center;
-    }
-    .dg-cart-bulkbar__inner {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-    }
-    .dg-cart-bulkbar__actions {
-        justify-content: stretch;
-    }
-    .dg-cart-bulkbar__actions .dg-cart-bulkbar__btn {
-        flex: 1;
-        justify-content: center;
-    }
-}
-
-/* Laptop and desktop: reserve an inner gutter for both checkout icons. */
-@media (min-width: 1024px) {
-    .dg-cart-checkout-cta--selected .dg-shimmer-btn {
-        padding-inline: var(--cart-checkout-laptop-padding-inline);
-    }
-
-    .dg-cart-checkout-cta--selected .dg-shimmer-btn > .material-symbols-outlined {
-        flex-shrink: 0;
-    }
-}
-
-/* Keep the compact label size limited to the 1024px laptop preset. */
-@media (width: 1024px) {
-    .dg-cart-checkout-cta--selected .dg-shimmer-btn {
-        font-size: var(--cart-checkout-laptop-font-size);
-    }
-}
-
-/* The desktop summary has room for a single-line label with both icon gutters. */
-@media (min-width: 1280px) {
-    .dg-cart-checkout-cta--selected .dg-shimmer-btn {
-        font-size: var(--cart-checkout-desktop-font-size);
-        white-space: nowrap;
-    }
-}
-
-/* ── Responsive ──────────────────────────────────────────── */
-@media (min-width: 1024px) {
-    /* Center wrapped hint text inside the desktop summary panel. */
-    .dg-cart-checkout-group .dg-cart-checkout-cta__hint {
-        text-align: center;
-    }
-}
-
-@media (min-width: 641px) and (max-width: 1023px) {
-    /* Release the narrow text measure only in the single-column tablet layout.
-       Scope specificity above the runtime Tailwind max-width utility. */
-    .dg-cart-summary .dg-cart-secure-notice {
-        max-width: none;
-    }
-
-    .dg-cart-checkout-group .dg-cart-checkout-cta__hint {
-        justify-content: center;
-        text-align: center;
-    }
-}
-
-@media (max-width: 1023px) {
-    /* Keep the inner container's bottom spacing; reduce only the outer padding.
-       Match both classes to outrank the runtime Tailwind utility. */
-    .dg-cart-page.pb-section-gap {
-        padding-bottom: var(--cart-page-padding-bottom-compact);
-    }
-
-    /* Expose the product panel and badges as grid items without duplicating
-       content. Desktop keeps its original two-column wrapper and spacing. */
-    .dg-cart-products {
-        display: contents;
-    }
-
-    .dg-cart-summary {
-        grid-row: 2;
-    }
-
-    .dg-cart-products > .dg-cart-trust-badges {
-        grid-row: 3;
-        margin-block: 0;
-    }
-}
-
-@media (max-width: 1024px) {
-    .dg-cart-blob-1,
-    .dg-cart-blob-2 {
-        width: 260px;
-        height: 260px;
-    }
-}
+/* Everything below the base rules is responsive: the ≤480px confirm/bulk-bar
+   stack, the checkout CTA gutters (1024 → width:1024 → 1280), the 641px table
+   card treatment, the 768px panel padding, the ≤1024px grid collapse and the
+   ≥641px/≤1024px trust-badge centring. All of them are folded into
+   §RESPONSIVE at the end of the file, in their original cascade order. */
 
 .dg-cart-select-all-text {
     display: none;
 }
 
+/* ═══════════════════════════════════════════════════════════════════
+   RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
+   ═══════════════════════════════════════════════════════════════════
+   Every media block in cart.css now lives here, one block per breakpoint,
+   in ascending min-width order then descending max-width order — the order
+   the cascade needs so the narrower preset always wins over the wider one
+   (`min-width: 1024px` → `width: 1024px` → `min-width: 1280px` is the one
+   chain where that matters, since all three hit at exactly 1024px).
+
+   Nested-in-base rules kept their base position above; only the @media
+   wrappers moved, and none of them changes a selector or a declaration. */
+
+/* ── min-width: 641px — table rows become cards ─────────────────── */
 /* Separate table rows into cards while retaining native column alignment. */
 @media (min-width: 641px) {
     .dg-cart-products > .dg-glass-panel {
@@ -1314,13 +1170,127 @@ body.dg-has-selection .dg-cart-checkout-cta--all {
     }
 }
 
+/* ── min-width: 641px and max-width: 1023px — single-column tablet ─ */
+@media (min-width: 641px) and (max-width: 1023px) {
+    /* Release the narrow text measure only in the single-column tablet layout.
+       Scope specificity above the runtime Tailwind max-width utility. */
+    .dg-cart-summary .dg-cart-secure-notice {
+        max-width: none;
+    }
+
+    .dg-cart-checkout-group .dg-cart-checkout-cta__hint {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* ── min-width: 641px and max-width: 1024px — tablet trust badges ── */
+/* Tablet-only: centre the trust-badge row. Mobile and desktop keep theirs. */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .dg-cart-trust-badges {
+        justify-content: center;
+    }
+}
+
+/* ── min-width: 768px — desktop panel padding ────────────────────── */
 @media (min-width: 768px) {
     .dg-cart-products > .dg-glass-panel {
         --cart-panel-padding: var(--cart-panel-desktop-padding);
     }
 }
 
+/* ── min-width: 1024px — laptop CTA gutters + centred hint ────────── */
+@media (min-width: 1024px) {
+    /* Reserve an inner gutter for both checkout icons. */
+    .dg-cart-checkout-cta--selected .dg-shimmer-btn {
+        padding-inline: var(--cart-checkout-laptop-padding-inline);
+    }
+
+    .dg-cart-checkout-cta--selected .dg-shimmer-btn > .material-symbols-outlined {
+        flex-shrink: 0;
+    }
+
+    /* Center wrapped hint text inside the desktop summary panel. */
+    .dg-cart-checkout-group .dg-cart-checkout-cta__hint {
+        text-align: center;
+    }
+}
+
+/* ── width: 1024px — compact label, exact laptop preset only ──────── */
+/* Must stay AFTER `min-width: 1024px`: both apply at exactly 1024px, and the
+   compact size is the one that has to win there. */
+@media (width: 1024px) {
+    .dg-cart-checkout-cta--selected .dg-shimmer-btn {
+        font-size: var(--cart-checkout-laptop-font-size);
+    }
+}
+
+/* ── min-width: 1280px — single-line label, both icon gutters ─────── */
+@media (min-width: 1280px) {
+    .dg-cart-checkout-cta--selected .dg-shimmer-btn {
+        font-size: var(--cart-checkout-desktop-font-size);
+        white-space: nowrap;
+    }
+}
+
+/* ── max-width: 1024px — cap the decorative blobs ────────────────── */
+@media (max-width: 1024px) {
+    .dg-cart-blob-1,
+    .dg-cart-blob-2 {
+        width: 260px;
+        height: 260px;
+    }
+}
+
+/* ── max-width: 1023px — collapse to a single column ─────────────── */
+@media (max-width: 1023px) {
+    /* Keep the inner container's bottom spacing; reduce only the outer padding.
+       Match both classes to outrank the runtime Tailwind utility. */
+    .dg-cart-page.pb-section-gap {
+        padding-bottom: var(--cart-page-padding-bottom-compact);
+    }
+
+    /* Expose the product panel and badges as grid items without duplicating
+       content. Desktop keeps its original two-column wrapper and spacing. */
+    .dg-cart-products {
+        display: contents;
+    }
+
+    .dg-cart-summary {
+        grid-row: 2;
+    }
+
+    .dg-cart-products > .dg-cart-trust-badges {
+        grid-row: 3;
+        margin-block: 0;
+    }
+}
+
+/* ── max-width: 767px — narrower select column on phones ─────────── */
+/* The first column is narrower on mobile so the checkbox doesn't eat too much
+   real estate from the product image. */
+@media (max-width: 767px) {
+    .dg-cart-row__select-cell {
+        width: 28px;
+    }
+    .dg-cart-row__select-mark,
+    .dg-cart-select-all-mark {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+/* ── max-width: 640px — mobile table transformation ──────────────── */
 @media (max-width: 640px) {
+    /* Small screens: stretch the cart toast viewport edge-to-edge with a 16px
+       gutter, matching the shared toast viewport in toast.css. */
+    .dg-cart-toasts {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        width: auto;
+    }
+
     /* Keep the idle prompt readable on two lines, including narrow phones. */
     body:not(.dg-has-selection) .dg-cart-checkout-group .dg-cart-checkout-cta__hint {
         justify-content: center;
@@ -1520,15 +1490,87 @@ body.dg-has-selection .dg-cart-checkout-cta--all {
     }
 }
 
-/* Tablet-only (641-1024px): căn giữa hàng trust badge. Mobile và desktop giữ nguyên. */
-@media (min-width: 641px) and (max-width: 1024px) {
-    .dg-cart-trust-badges {
+/* ── max-width: 480px — confirm modal + bulk bar stack, tighter toast ── */
+/* Two 480px blocks used to sit in different corners of this file. They are
+   merged here because no property overlaps between them and the 640px block
+   above (that one owns padding and gaps, this one owns flex direction and
+   width), so the cascade is identical whether they are read here or there. */
+@media (max-width: 480px) {
+    .dg-cart-toast {
+        padding: 12px 14px;
+    }
+
+    .dg-cart-confirm__actions {
+        flex-direction: column-reverse;
+    }
+    .dg-cart-confirm__actions .dg-cart-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .dg-cart-bulkbar__inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .dg-cart-bulkbar__actions {
+        justify-content: stretch;
+    }
+    .dg-cart-bulkbar__actions .dg-cart-bulkbar__btn {
+        flex: 1;
         justify-content: center;
     }
 }
 
-/* Reduced motion — also kill bulkbar + confirm modal animations. */
+/* ═══════════════════════════════════════════════════════════════════
+   REDUCED MOTION — every opt-out in this file
+   ═══════════════════════════════════════════════════════════════════
+   Each override stops motion while keeping the visual outcome (spinners
+   still render, the shimmer stays parked, selected rows keep their accent).
+   The selectors are disjoint, so order inside the block is irrelevant; the
+   block must simply come after the base rules that define the animations it
+   cancels — which is why it closes the file. */
 @media (prefers-reduced-motion: reduce) {
+    /* Empty-state checkout button spinner. */
+    .dg-cart-checkout__spinner {
+        animation: none;
+    }
+
+    /* Shimmer button: keep the opacity feedback, drop the sweep and the lift,
+       and park the sheen off-canvas so nothing slides across on hover. */
+    .dg-shimmer-btn {
+        transition: opacity 0.2s ease;
+    }
+    .dg-shimmer-btn::after {
+        transition: none;
+    }
+    .dg-shimmer-btn:hover {
+        transform: none;
+    }
+    .dg-shimmer-btn:hover::after {
+        left: -75%;
+    }
+
+    /* Row removal + cart toasts. */
+    .dg-cart-row,
+    .dg-cart-row.is-removing,
+    .dg-cart-toast,
+    .dg-cart-toast.is-leaving,
+    .dg-cart-toast__icon {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    /* Promo input. */
+    .dg-promo-input {
+        transition: none;
+    }
+
+    /* Dual-CTA hint. */
+    .dg-cart-checkout-cta__clear {
+        transition: none;
+    }
+
+    /* Bulk bar, confirm modal and selection marks. */
     .dg-cart-bulkbar,
     .dg-cart-confirm__overlay,
     .dg-cart-confirm__panel,

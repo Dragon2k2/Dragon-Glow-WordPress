@@ -28,12 +28,7 @@
 	padding: clamp(4rem, 8vw, 6.5rem) var(--wp--custom--spacing--margin-mobile, 22px) 0;
 }
 
-@media (min-width: 768px) {
-	.dg-faq-wrap {
-		padding-left: var(--wp--custom--spacing--margin-desktop, 48px);
-		padding-right: var(--wp--custom--spacing--margin-desktop, 48px);
-	}
-}
+/* ≥768px wrap gutters → §RESPONSIVE (end of file). */
 
 /* ═══════════════════════════════════════════
    HERO
@@ -80,26 +75,16 @@
 	gap: clamp(2rem, 5vw, 3.5rem);
 }
 
-@media (min-width: 1024px) {
-	.dg-faq-layout {
-		grid-template-columns: 1fr 3fr;
-		gap: clamp(2rem, 4vw, 3.5rem);
-	}
-}
-
 /* ── Sidebar categories ─────────────────── */
 .dg-faq-categories {
 	display: none;
 }
 
-@media (min-width: 1024px) {
-	.dg-faq-categories {
-		display: block;
-		position: sticky;
-		top: 7rem;
-		align-self: start;
-	}
-}
+/* ≥1024px 2-col layout + sticky sidebar → §RESPONSIVE (end of file).
+   The sticky override must stay after the `display: none` base rule above —
+   same specificity, so source order is what makes it win. That is why it now
+   lives in the responsive section at the end of the file, not here. */
+
 
 .dg-faq-categories-nav {
 	display: flex;
@@ -140,45 +125,7 @@
 	border-radius: 2px;
 }
 
-/* Mobile horizontal scroll cho categories */
-@media (max-width: 1023px) {
-	.dg-faq-layout {
-		grid-template-columns: 1fr;
-	}
-	.dg-faq-categories {
-		display: block;
-		margin: 0 calc(-1 * var(--wp--custom--spacing--margin-mobile, 22px));
-		padding: 0 var(--wp--custom--spacing--margin-mobile, 22px);
-		overflow-x: auto;
-		-webkit-overflow-scrolling: touch;
-		scrollbar-width: none;
-	}
-	.dg-faq-categories::-webkit-scrollbar {
-		display: none;
-	}
-	.dg-faq-categories-nav {
-		flex-direction: row;
-		gap: 1.25rem;
-		border-left: 0;
-		border-bottom: 1px solid var(--faq-line-soft);
-		padding-bottom: 0.85rem;
-		white-space: nowrap;
-	}
-	.dg-faq-category {
-		border-left: 0;
-		border-bottom: 2px solid transparent;
-		margin-left: 0;
-		padding: 0.5rem 0.25rem 0.85rem;
-		font-size: 0.85rem;
-		font-weight: 500;
-		letter-spacing: 0.02em;
-	}
-	.dg-faq-category.is-active {
-		border-left-color: transparent;
-		border-bottom-color: var(--faq-gold);
-	}
-}
-
+/* Mobile horizontal scroll cho categories → §RESPONSIVE (end of file). */
 /* ── Main column ────────────────────────── */
 .dg-faq-main {
 	min-width: 0;
@@ -224,12 +171,7 @@
 	overflow: hidden;
 }
 
-/* Hover (chỉ thiết bị có con trỏ) */
-@media (hover: hover) {
-	.dg-faq-card--ghost:hover {
-		border-left-color: var(--faq-card-border-left-hover);
-	}
-}
+/* Hover (chỉ thiết bị có con trỏ) → §RESPONSIVE (end of file on `hover: hover`). */
 
 /* Active: gold left-border + tinted gradient wash */
 .dg-faq-card.is-open {
@@ -424,17 +366,7 @@
 	outline-offset: 4px;
 }
 
-/* Mobile only (≤639px): keep "Contact Concierge →" on one row.
-   Desktop and tablet are untouched — the query caps at 639px so the
-   768/1024 layouts keep their original padding and tracking. */
-@media (max-width: 639px) {
-	.dg-faq-cta-button {
-		white-space: nowrap;
-		padding-left: var(--faq-cta-btn-pad-x-mobile);
-		padding-right: var(--faq-cta-btn-pad-x-mobile);
-		letter-spacing: var(--faq-cta-btn-tracking-mobile);
-	}
-}
+/* Mobile only (≤639px): CTA label stays on one row → §RESPONSIVE (end of file). */
 
 /* ═══════════════════════════════════════════
    REDUCED MOTION
@@ -456,5 +388,101 @@
 	   reduced-motion block in search-clear.css freezes the chip and glyph. */
 	.dg-faq-card.is-open .dg-faq-icon {
 		transform: rotate(180deg);
+	}
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
+   ═══════════════════════════════════════════
+   Every breakpoint block in this file, one group per prelude, after all base
+   rules. Preludes are never merged: 639 ≠ 768 ≠ 1023 ≠ 1024. Order below
+   follows widest-first, which keeps the original override chain intact:
+   `min-width: 1024px` and `max-width: 1023px` are disjoint ranges, so the
+   2-column layout and the horizontal-scroll fallback can never both apply.
+   `hover: hover` is pointer-based, not width-based — it sits last, exactly
+   where its "only devices with a cursor" intent reads clearest. */
+
+/* ── min-width: 768px ───────────────────────────────────────────── */
+@media (min-width: 768px) {
+	.dg-faq-wrap {
+		padding-left: var(--wp--custom--spacing--margin-desktop, 48px);
+		padding-right: var(--wp--custom--spacing--margin-desktop, 48px);
+	}
+}
+
+/* ── min-width: 1024px ──────────────────────────────────────────── */
+@media (min-width: 1024px) {
+	.dg-faq-layout {
+		grid-template-columns: 1fr 3fr;
+		gap: clamp(2rem, 4vw, 3.5rem);
+	}
+
+	/* Sidebar categories: shown as a sticky column once the wide layout fits.
+	   Both selectors have the same specificity as the `display: none` base
+	   rule, so source order is what makes this override win at >=1024px. */
+	.dg-faq-categories {
+		display: block;
+		position: sticky;
+		top: 7rem;
+		align-self: start;
+	}
+}
+
+/* ── max-width: 1023px — categories become a horizontal scroller ── */
+@media (max-width: 1023px) {
+	.dg-faq-layout {
+		grid-template-columns: 1fr;
+	}
+	.dg-faq-categories {
+		display: block;
+		margin: 0 calc(-1 * var(--wp--custom--spacing--margin-mobile, 22px));
+		padding: 0 var(--wp--custom--spacing--margin-mobile, 22px);
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+	}
+	.dg-faq-categories::-webkit-scrollbar {
+		display: none;
+	}
+	.dg-faq-categories-nav {
+		flex-direction: row;
+		gap: 1.25rem;
+		border-left: 0;
+		border-bottom: 1px solid var(--faq-line-soft);
+		padding-bottom: 0.85rem;
+		white-space: nowrap;
+	}
+	.dg-faq-category {
+		border-left: 0;
+		border-bottom: 2px solid transparent;
+		margin-left: 0;
+		padding: 0.5rem 0.25rem 0.85rem;
+		font-size: 0.85rem;
+		font-weight: 500;
+		letter-spacing: 0.02em;
+	}
+	.dg-faq-category.is-active {
+		border-left-color: transparent;
+		border-bottom-color: var(--faq-gold);
+	}
+}
+
+/* ── max-width: 639px ───────────────────────────────────────────── */
+@media (max-width: 639px) {
+	/* Keep "Contact Concierge →" on one row. Desktop and tablet are untouched —
+	   the query caps at 639px so the 768/1024 layouts keep their padding and
+	   tracking. */
+	.dg-faq-cta-button {
+		white-space: nowrap;
+		padding-left: var(--faq-cta-btn-pad-x-mobile);
+		padding-right: var(--faq-cta-btn-pad-x-mobile);
+		letter-spacing: var(--faq-cta-btn-tracking-mobile);
+	}
+}
+
+/* ── hover: hover — pointer devices only ────────────────────────── */
+@media (hover: hover) {
+	.dg-faq-card--ghost:hover {
+		border-left-color: var(--faq-card-border-left-hover);
 	}
 }

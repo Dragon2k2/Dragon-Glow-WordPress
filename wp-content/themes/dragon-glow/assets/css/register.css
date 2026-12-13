@@ -27,11 +27,7 @@
 	-moz-osx-font-smoothing: grayscale;
 }
 
-@media (min-width: 640px) {
-	.dg-account--register {
-		padding: var(--auth-portal-padding-top) 20px 20px;
-	}
-}
+/* ≥ 640px page padding → consolidated 640px block at §RESPONSIVE. */
 
 /* Selection highlight */
 .dg-account--register ::selection {
@@ -54,15 +50,7 @@
 	border: 1px solid var(--register-frame-inner);
 }
 
-@media (min-width: 640px) {
-	.dg-account-auth--register .dg-account-auth__viewport-frame--outer {
-		inset: 12px;
-	}
-
-	.dg-account-auth--register .dg-account-auth__viewport-frame--inner {
-		inset: 20px;
-	}
-}
+/* ≥ 640px frame insets → consolidated 640px block at §RESPONSIVE. */
 
 .dg-account-auth--register .dg-account-auth__corner-flourish {
 	color: var(--register-flourish);
@@ -83,11 +71,7 @@
 	z-index: 20;
 }
 
-@media (min-width: 640px) {
-	.dg-account-auth__crest-header {
-		padding: 4px 0 24px;
-	}
-}
+/* ≥ 640px crest padding → consolidated 640px block at §RESPONSIVE. */
 
 /* Logo mark — centered above the crest badge (decorative, not a link).
    Markup: register.php (.dg-account-auth__brand-logo > .dg-account-auth__brand-logo-img).
@@ -144,12 +128,7 @@
 	background-position: 0% 0;
 }
 
-@media (max-width: 640px) {
-	.dg-account-auth__brand-logo-img {
-		width: var(--auth-brand-logo-size-mobile);
-		height: var(--auth-brand-logo-size-mobile);
-	}
-}
+/* ≤ 640px logo size → §RESPONSIVE 640px max-width block. */
 
 /* Ornamental lines + badge */
 .dg-account-auth__crest-ornaments {
@@ -171,11 +150,7 @@
 	background: linear-gradient(to left, transparent, var(--register-border-secondary), var(--register-gold-primary));
 }
 
-@media (min-width: 640px) {
-	.dg-account-auth__crest-line {
-		width: 80px;
-	}
-}
+/* ≥ 640px crest line width → consolidated 640px block at §RESPONSIVE. */
 
 .dg-account-auth__crest-badge {
 	display: flex;
@@ -278,11 +253,7 @@
 	padding-right: 0;
 }
 
-@media (min-width: 640px) {
-	.dg-account-auth__panel--register {
-		padding: 16px 0;
-	}
-}
+/* ≥ 640px panel padding → consolidated 640px block at §RESPONSIVE. */
 
 .dg-account-auth__panel-inner {
 	width: 100%;
@@ -364,37 +335,11 @@
 	z-index: 1;
 }
 
-@media (min-width: 640px) {
-	.dg-account-auth__panel-grid {
-		margin: 16px;
-		padding: 24px;
-	}
-}
+/* ≥ 640px panel-grid metrics → consolidated 640px block at §RESPONSIVE. */
 
-@media (min-width: 768px) {
-	.dg-account-auth__panel-grid {
-		margin: 20px;
-		padding: 32px;
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 32px;
-	}
+/* ≥ 768px panel-grid + privileges → consolidated 768px block at §RESPONSIVE. */
 
-	.dg-account-auth__privileges {
-		flex-direction: row;
-		justify-content: center;
-		align-self: center;
-		gap: 12px;
-		flex-wrap: wrap;
-	}
-}
-
-@media (min-width: 1024px) {
-	.dg-account-auth__panel-grid {
-		grid-template-columns: 5fr 7fr;
-		gap: 40px;
-	}
-}
+/* ≥ 1024px two-column grid → consolidated 1024px block at §RESPONSIVE. */
 
 /* =========================================
    4. LEFT COLUMN — HERITAGE RITUAL SHOWCASE
@@ -407,34 +352,16 @@
 	position: relative;
 }
 
-@media (max-width: 1023px) {
-	.dg-account-auth__showcase-col {
-		margin-bottom: 32px;
-	}
-}
+/* ≤ 1023px showcase gutter → consolidated 1023px block at §RESPONSIVE. */
 
-@media (min-width: 1024px) {
-	.dg-account-auth__showcase-col {
-		padding-right: 32px;
-	}
-}
+/* ≥ 1024px showcase padding-right → consolidated 1024px block at §RESPONSIVE. */
 
 /* Central separator line (desktop only) */
 .dg-account-auth__col-separator {
 	display: none;
 }
 
-@media (min-width: 1024px) {
-	.dg-account-auth__col-separator {
-		display: block;
-		position: absolute;
-		right: -20px;
-		top: 16px;
-		bottom: 16px;
-		width: 1px;
-		background: linear-gradient(to bottom, transparent, var(--register-border-secondary), transparent);
-	}
-}
+/* ≥ 1024px separator → consolidated 1024px block at §RESPONSIVE. */
 
 /* Showcase header */
 .dg-account-auth__showcase-header {
@@ -504,13 +431,7 @@
 	}
 }
 
-/* Respect prefers-reduced-motion: static dot with a faint fixed halo */
-@media (prefers-reduced-motion: reduce) {
-	.dg-account-auth__pulse-dot {
-		animation: none;
-		box-shadow: 0 0 0 3px var(--register-pulse-dot-halo);
-	}
-}
+/* Reduced-motion: pulse dot → consolidated reduced-motion block at §RESPONSIVE. */
 
 .dg-account-auth__showcase-title {
 	font-family: 'Playfair Display', Georgia, serif;
@@ -792,11 +713,7 @@
 	line-height: 1.2;
 }
 
-@media (min-width: 640px) {
-	.dg-account-auth__form-title {
-		font-size: 34px;
-	}
-}
+/* ≥ 640px form title size → consolidated 640px block at §RESPONSIVE. */
 
 .dg-account-auth__form-subtitle {
 	font-family: 'Plus Jakarta Sans', sans-serif;
@@ -825,11 +742,7 @@
 	gap: 16px;
 }
 
-@media (min-width: 640px) {
-	.dg-register-form__row {
-		grid-template-columns: 1fr 1fr;
-	}
-}
+/* ≥ 640px 2-up form row → consolidated 640px block at §RESPONSIVE. */
 
 /* Field */
 .dg-register-form__field {
@@ -1199,12 +1112,7 @@
 	box-shadow: var(--auth-checkbox-shadow-focus);
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.dg-register-form__checkbox input[type="checkbox"],
-	.dg-register-form__checkbox input[type="checkbox"]::after {
-		transition: none;
-	}
-}
+/* Checkbox transition opt-out → consolidated reduced-motion block at §RESPONSIVE. */
 
 .dg-register-form__checkbox-text {
 	font-family: 'Plus Jakarta Sans', sans-serif;
@@ -1431,7 +1339,166 @@
    Remaining rules reclaim horizontal room (stacked paddings) and keep the
    single-line rows (crest, tagline, eyebrow, divider, CTA) on one line
    via fluid tokens defined in style.css :root.
+   → consolidated 639px block at §RESPONSIVE (end of file).
    ========================================= */
+
+/* =========================================
+   7c. TRUST BADGES — Register Page Only
+   Responsive badges (eco, shield, cruelty-free) below form panel.
+   Tokens consumed from style.css :root (`--register-trust-*`).
+   ========================================= */
+
+.dg-account-auth--register .dg-account-auth__trust-badges {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--register-trust-gap);
+	margin-top: 21px;
+	padding: 0 20px;
+	font-family: var(--register-trust-font-family);
+	font-size: var(--register-trust-font-size);
+	text-transform: uppercase;
+	letter-spacing: var(--register-trust-tracking);
+	color: var(--register-trust-text);
+	opacity: var(--register-trust-text-opacity);
+	font-weight: 900;
+}
+
+.dg-account-auth--register .dg-account-auth__trust-badge {
+	display: flex;
+	align-items: center;
+	gap: var(--register-trust-badge-gap);
+}
+
+.dg-account-auth--register .dg-account-auth__trust-badge .material-symbols-outlined {
+	font-size: var(--register-trust-icon-size);
+	font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+}
+
+.dg-account-auth--register .dg-account-auth__trust-separator {
+	color: var(--register-trust-text);
+}
+
+/* Responsive — wrap badges on narrow screens (below 639px),
+   639px-up single row, and the two tablet trims:
+   → all consolidated at §RESPONSIVE (end of file). */
+
+/* =========================================
+   8. ACCESSIBILITY & REDUCED MOTION
+   → consolidated at §RESPONSIVE (end of file).
+   ========================================= */
+
+/* =========================================
+   RESPONSIVE — CONSOLIDATED BREAKPOINT SECTIONS
+   Every media block in this file is grouped here by its exact prelude.
+   Order: min-width (ascending) → max-width (widest first) → bounded
+   ranges → prefers-reduced-motion. Rules inside each block keep their
+   original relative order so the cascade resolves exactly as before.
+   Distinct preludes (640 vs 639, 638 vs 639) are never merged.
+   ========================================= */
+
+/* --- ≥ 640px (page, frame, crest, panel metrics, form) --- */
+
+@media (min-width: 640px) {
+	.dg-account--register {
+		padding: var(--auth-portal-padding-top) 20px 20px;
+	}
+
+	.dg-account-auth--register .dg-account-auth__viewport-frame--outer {
+		inset: 12px;
+	}
+
+	.dg-account-auth--register .dg-account-auth__viewport-frame--inner {
+		inset: 20px;
+	}
+
+	.dg-account-auth__crest-header {
+		padding: 4px 0 24px;
+	}
+
+	.dg-account-auth__crest-line {
+		width: 80px;
+	}
+
+	.dg-account-auth__panel--register {
+		padding: 16px 0;
+	}
+
+	.dg-account-auth__panel-grid {
+		margin: 16px;
+		padding: 24px;
+	}
+
+	.dg-account-auth__form-title {
+		font-size: 34px;
+	}
+
+	.dg-register-form__row {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+/* --- ≥ 768px (panel grid becomes a 1-column grid + privileges row) --- */
+
+@media (min-width: 768px) {
+	.dg-account-auth__panel-grid {
+		margin: 20px;
+		padding: 32px;
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 32px;
+	}
+
+	.dg-account-auth__privileges {
+		flex-direction: row;
+		justify-content: center;
+		align-self: center;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+}
+
+/* --- ≥ 1024px (two-column split + separator) --- */
+
+@media (min-width: 1024px) {
+	.dg-account-auth__panel-grid {
+		grid-template-columns: 5fr 7fr;
+		gap: 40px;
+	}
+
+	.dg-account-auth__showcase-col {
+		padding-right: 32px;
+	}
+
+	.dg-account-auth__col-separator {
+		display: block;
+		position: absolute;
+		right: -20px;
+		top: 16px;
+		bottom: 16px;
+		width: 1px;
+		background: linear-gradient(to bottom, transparent, var(--register-border-secondary), transparent);
+	}
+}
+
+/* --- ≤ 1023px (showcase gutter) --- */
+
+@media (max-width: 1023px) {
+	.dg-account-auth__showcase-col {
+		margin-bottom: 32px;
+	}
+}
+
+/* --- ≤ 640px (brand logo) --- */
+
+@media (max-width: 640px) {
+	.dg-account-auth__brand-logo-img {
+		width: var(--auth-brand-logo-size-mobile);
+		height: var(--auth-brand-logo-size-mobile);
+	}
+}
+
+/* --- ≤ 639px (narrow screens: crest, showcase, form, footer) --- */
 
 @media (max-width: 639px) {
 	/* Wrapper: fill the column instead of sizing to content; drop the
@@ -1674,52 +1741,15 @@
 	}
 }
 
+/* --- ≤ 638px (trust badges wrap) --- */
 
-/* =========================================
-   7c. TRUST BADGES — Register Page Only
-   Responsive badges (eco, shield, cruelty-free) below form panel.
-   Tokens consumed from style.css :root (`--register-trust-*`).
-   ========================================= */
-
-.dg-account-auth--register .dg-account-auth__trust-badges {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: var(--register-trust-gap);
-	margin-top: 21px;
-	padding: 0 20px;
-	font-family: var(--register-trust-font-family);
-	font-size: var(--register-trust-font-size);
-	text-transform: uppercase;
-	letter-spacing: var(--register-trust-tracking);
-	color: var(--register-trust-text);
-	opacity: var(--register-trust-text-opacity);
-	font-weight: 900;
-}
-
-.dg-account-auth--register .dg-account-auth__trust-badge {
-	display: flex;
-	align-items: center;
-	gap: var(--register-trust-badge-gap);
-}
-
-.dg-account-auth--register .dg-account-auth__trust-badge .material-symbols-outlined {
-	font-size: var(--register-trust-icon-size);
-	font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
-}
-
-.dg-account-auth--register .dg-account-auth__trust-separator {
-	color: var(--register-trust-text);
-}
-
-/* Responsive — wrap badges on narrow screens (below 639px) */
 @media (max-width: 638px) {
 	.dg-account-auth--register .dg-account-auth__trust-badges {
 		flex-wrap: wrap;
-		gap: 0.75rem; 
+		gap: 0.75rem;
 		font-size: 10px;
 		letter-spacing: 0.15em;
-		margin-top: 5px; 
+		margin-top: 5px;
 	}
 
 	.dg-account-auth--register .dg-account-auth__trust-badge .material-symbols-outlined {
@@ -1736,11 +1766,8 @@
 	}
 }
 
-/* 639px and up: single row like desktop. The three labels (~67 uppercase
-   chars at 13px/0.2em) + icons + gaps exceed the ~559px content box at
-   639px, so tighten type/spacing in two steps until the full desktop
-   values fit at 1024px. `nowrap` + `flex-shrink: 0` is the guarantee;
-   the size trims remove the overflow (no wrap, no ellipsis). */
+/* --- ≥ 639px (trust badges single row) --- */
+
 @media (min-width: 639px) {
 	.dg-account-auth--register .dg-account-auth__trust-badges {
 		flex-wrap: nowrap;
@@ -1757,12 +1784,14 @@
 	}
 }
 
+/* --- 639–767px (trust badges tablet trims) --- */
+
 @media (min-width: 639px) and (max-width: 767px) {
 	.dg-account-auth--register .dg-account-auth__trust-badges {
-		gap: 1rem; 
+		gap: 1rem;
 		font-size: 10px;
 		letter-spacing: 0.012em;
-		margin-top: 18px; 
+		margin-top: 18px;
 	}
 
 	.dg-account-auth--register .dg-account-auth__trust-badge {
@@ -1774,12 +1803,14 @@
 	}
 }
 
+/* --- 768–1023px (trust badges tablet-lg trims) --- */
+
 @media (min-width: 768px) and (max-width: 1023px) {
 	.dg-account-auth--register .dg-account-auth__trust-badges {
-		gap: 1rem; 
+		gap: 1rem;
 		font-size: 10px;
 		letter-spacing: 0.012em;
-		margin-top: 16px; 
+		margin-top: 16px;
 	}
 
 	.dg-account-auth--register .dg-account-auth__trust-badge .material-symbols-outlined {
@@ -1787,11 +1818,20 @@
 	}
 }
 
-/* =========================================
-   8. ACCESSIBILITY & REDUCED MOTION
-   ========================================= */
+/* --- prefers-reduced-motion: reduce --- */
 
 @media (prefers-reduced-motion: reduce) {
+	/* Static status dot with a faint fixed halo */
+	.dg-account-auth__pulse-dot {
+		animation: none;
+		box-shadow: 0 0 0 3px var(--register-pulse-dot-halo);
+	}
+
+	.dg-register-form__checkbox input[type="checkbox"],
+	.dg-register-form__checkbox input[type="checkbox"]::after {
+		transition: none;
+	}
+
 	*,
 	*::before,
 	*::after {

@@ -53,12 +53,9 @@
 	font-size: 64px;
 }
 
-/* ── Reduce motion — no float animation when user prefers reduced motion ── */
-@media (prefers-reduced-motion: reduce) {
-	.dg-thankyou-icon--animate {
-		animation: none;
-	}
-}
+/* ── Reduce motion — no float animation when user prefers reduced motion.
+   See the consolidated `prefers-reduced-motion: reduce` block at the end of
+   this file. ── */
 
 /* ═══════════════════════════════════════════════════════════════════════
    WRAPPER — matches mockup .dg-thankyou-main
@@ -72,11 +69,8 @@
 	padding-inline: var(--spacing-margin-mobile);
 }
 
-@media (min-width: 768px) {
-	.dg-thankyou-main {
-		padding-inline: var(--spacing-margin-desktop);
-	}
-}
+/* Tablet-and-up overrides for this page live in the consolidated
+   `min-width: 768px` block in the Responsive section of this file. */
 
 /* ═══════════════════════════════════════════════════════════════════════
    SUCCESS HEADER — matches mockup .dg-thankyou-header
@@ -96,12 +90,6 @@
 	margin: 0 0 16px;
 }
 
-@media (max-width: 767px) {
-	.dg-thankyou-title {
-		font-size: 32px;
-	}
-}
-
 .dg-thankyou-subtitle {
 	color: var(--color-on-surface-variant);
 	font-size: 18px;
@@ -113,16 +101,6 @@
 .dg-thankyou-email {
 	color: var(--color-on-surface-variant);
 	margin: 0 0 32px;
-}
-
-/* Mobile-only: dòng email xác nhận gọn, tinh tế hơn. */
-@media (max-width: 767px) {
-	.dg-thankyou-email {
-		font-size: 13px;
-		line-height: 1.65;
-		max-width: 300px;
-		margin: 0 auto 24px;
-	}
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -215,12 +193,6 @@
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 24px;
 	margin-bottom: 32px;
-}
-
-@media (min-width: 768px) {
-	.dg-thankyou-meta-grid {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-	}
 }
 
 .dg-thankyou-meta-label {
@@ -321,12 +293,6 @@
 	grid-template-columns: 1fr;
 	gap: 24px;
 	margin-bottom: 32px;
-}
-
-@media (min-width: 768px) {
-	.dg-thankyou-addresses {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
 }
 
 .dg-thankyou-address-card {
@@ -436,12 +402,6 @@ a.dg-thankyou-contact-value:focus-visible {
 	border-radius: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-	a.dg-thankyou-contact-value {
-		transition: none;
-	}
-}
-
 /* ═══════════════════════════════════════════════════════════════════════
    ACTION BUTTONS — matches mockup .dg-thankyou-actions
    ═══════════════════════════════════════════════════════════════════════ */
@@ -454,31 +414,8 @@ a.dg-thankyou-contact-value:focus-visible {
 	align-items: stretch;
 }
 
-@media (min-width: 640px) {
-	.dg-thankyou-actions {
-		flex-direction: row;
-		align-items: center;
-	}
-}
-
-/* Mobile-only: 2 nút actions gọn 1 hàng ngang. */
-@media (max-width: 639px) {
-	.dg-thankyou-actions {
-		flex-direction: row;
-		align-items: stretch;
-		justify-content: center;
-		gap: 8px;
-	}
-	.dg-thankyou-actions .dg-btn {
-		flex: 0 1 auto;
-		min-width: 0;
-		padding: 8px 14px;
-		font-size: 10px;
-		letter-spacing: 0.04em;
-		white-space: nowrap;
-		border-width: 1px;
-	}
-}
+/* Mobile-only (≤639px): actions compact on one row
+   → §RESPONSIVE (`max-width: 639px` group at end of file). */
 
 .dg-btn {
 	display: inline-flex;
@@ -579,25 +516,14 @@ a.dg-thankyou-contact-value:focus-visible {
 	filter: blur(18px);
 }
 
-/* ── Layout — mobile-first: stacked, then horizontal at sm ── */
+/* ── Layout — mobile-first: stacked, then horizontal at sm
+   → the ≥640px overrides live in §RESPONSIVE (`min-width: 640px` group). ── */
 .dg-bacs-qr__layout {
 	display: flex;
 	flex-direction: column;
 	gap: 1.25rem;
 	position: relative;
 	z-index: 1;
-}
-
-@media (min-width: 640px) {
-	.dg-bacs-qr__layout {
-		flex-direction: row;
-		align-items: stretch;
-		gap: 1.5rem;
-	}
-
-	.dg-bacs-qr {
-		padding: 1.5rem;
-	}
 }
 
 /* ── QR canvas — square, framed, with subtle gold accent frame ── */
@@ -618,12 +544,6 @@ a.dg-thankyou-contact-value:focus-visible {
 	box-shadow:
 		0 2px 8px rgba(0, 0, 0, 0.04),
 		inset 0 0 0 4px rgba(var(--color-payment-primary-rgb), 0.08);
-}
-
-@media (min-width: 640px) {
-	.dg-bacs-qr__canvas {
-		max-width: 11rem;
-	}
 }
 
 .dg-bacs-qr__code {
@@ -725,12 +645,6 @@ a.dg-thankyou-contact-value:focus-visible {
 	font-weight: 700;
 	color: var(--color-primary);
 	letter-spacing: -0.02em;
-}
-
-@media (min-width: 640px) {
-	.dg-bacs-qr__amount-value {
-		font-size: 1.75rem;
-	}
 }
 
 /* ── Manual bank details (collapsible) ── */
@@ -905,8 +819,48 @@ a.dg-thankyou-contact-value:focus-visible {
 	display: none;
 }
 
-/* ── Reduce motion support ── */
+/* ═══════════════════════════════════════════════════════════════════════
+   TABLET AND UP — min-width: 768px
+   ═══════════════════════════════════════════════════════════════════════
+   The four 768px overrides used to sit next to the base rule each one
+   refines. They are gathered here, after every base rule, so each keeps its
+   source-order win. Mobile (<768px) never enters this block. */
+@media (min-width: 768px) {
+	/* Wider page gutters. */
+	.dg-thankyou-main {
+		padding-inline: var(--spacing-margin-desktop);
+	}
+
+	/* Metadata goes from a 2-up to a 4-up grid. */
+	.dg-thankyou-meta-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	/* Billing address and contact sit side by side. */
+	.dg-thankyou-addresses {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   REDUCED MOTION — every opt-out in this file
+   ═══════════════════════════════════════════════════════════════════════
+   Selectors are disjoint, so order inside the block is irrelevant; what
+   matters is that the block comes after the rules defining the animations
+   and transitions it cancels. */
 @media (prefers-reduced-motion: reduce) {
+	/* Confirmation icon: keep it, drop the float. */
+	.dg-thankyou-icon--animate {
+		animation: none;
+	}
+
+	/* Contact links: instant colour change. */
+	a.dg-thankyou-contact-value {
+		transition: none;
+	}
+
+	/* Buttons: no lift. The primary keeps its resting shadow; the ghost has
+	   none to keep. */
 	.dg-btn--primary:hover,
 	.dg-btn--ghost:hover {
 		transform: none;
@@ -917,6 +871,7 @@ a.dg-thankyou-contact-value:focus-visible {
 		box-shadow: none;
 	}
 
+	/* BACS panel + details chevron. */
 	.dg-bacs-qr,
 	.dg-bacs-qr__details > summary .dg-bacs-qr__chevron {
 		transition: none;
@@ -931,5 +886,66 @@ a.dg-thankyou-contact-value:focus-visible {
 
 	.dg-bacs-qr__canvas {
 		border-width: 2px;
+	}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
+   ═══════════════════════════════════════════════════════════════════════
+   Every breakpoint block in this file, gathered after all base rules so each
+   override keeps the source-order win it relied on. Preludes are never
+   merged: 639 ≠ 640 ≠ 768. Order is thematic (mobile → tablet → BACS panel →
+   accessibility), matching how the page is read top-down. */
+
+/* ── max-width: 639px — compact actions on one row ─────────────── */
+@media (max-width: 639px) {
+	/* Confirm page: title and email line shrink to fit narrow phones. */
+	.dg-thankyou-title {
+		font-size: 32px;
+	}
+
+	/* Dòng email xác nhận gọn, tinh tế hơn. */
+	.dg-thankyou-email {
+		font-size: 13px;
+		line-height: 1.65;
+		max-width: 300px;
+		margin: 0 auto 24px;
+	}
+
+	.dg-thankyou-actions {
+		flex-direction: row;
+		align-items: stretch;
+		justify-content: center;
+		gap: 8px;
+	}
+	.dg-thankyou-actions .dg-btn {
+		flex: 0 1 auto;
+		min-width: 0;
+		padding: 8px 14px;
+		font-size: 10px;
+		letter-spacing: 0.04em;
+		white-space: nowrap;
+		border-width: 1px;
+	}
+}
+
+/* ── min-width: 640px — BACS panel goes horizontal ─────────────── */
+@media (min-width: 640px) {
+	.dg-bacs-qr__layout {
+		flex-direction: row;
+		align-items: stretch;
+		gap: 1.5rem;
+	}
+
+	.dg-bacs-qr {
+		padding: 1.5rem;
+	}
+
+	.dg-bacs-qr__canvas {
+		max-width: 11rem;
+	}
+
+	.dg-bacs-qr__amount-value {
+		font-size: 1.75rem;
 	}
 }

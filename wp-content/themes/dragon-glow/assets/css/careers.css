@@ -57,11 +57,7 @@
 	margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
 }
 
-@media (min-width: 768px) {
-	.dg-careers-section-title {
-		margin-bottom: 6rem;
-	}
-}
+/* ≥ 768px → consolidated 768px block at §RESPONSIVE (end of file). */
 
 /* ── Hairline utility (0.5px gold) ────────── */
 .dg-careers-hairline-b {
@@ -235,11 +231,7 @@
 	padding-top: clamp(64px, 10vw, 80px);
 }
 
-@media (min-width: 768px) {
-	.dg-careers-hero {
-		grid-template-columns: repeat(12, 1fr);
-	}
-}
+/* ≥ 768px → consolidated 768px block at §RESPONSIVE. */
 
 .dg-careers-hero-media {
 	height: 50vh;
@@ -248,12 +240,8 @@
 	background: var(--color-surface-container);  /* was --c-surface-high */
 }
 
-@media (min-width: 768px) {
-	.dg-careers-hero-media {
-		grid-column: 1 / span 6;
-		height: 100%;
-	}
-}
+/* ≥ 768px hero media spans 6 columns → consolidated 768px block at
+   §RESPONSIVE. */
 
 .dg-careers-hero-img {
 	position: absolute;
@@ -291,19 +279,10 @@
 	gap: 1.5rem;
 }
 
-@media (min-width: 768px) {
-	.dg-careers-hero-text {
-		grid-column: 8 / span 5;
-		padding: 0;
-	}
-}
+/* ≥ 768px hero text column → consolidated 768px block at §RESPONSIVE. */
 
-/* Keep the full-width CTA inset on tablet and small laptops. */
-@media (min-width: 768px) and (max-width: 1279px) {
-	.dg-careers-hero-text {
-		padding-inline-end: var(--c-hero-gutter-tablet);
-	}
-}
+/* Keep the full-width CTA inset on tablet and small laptops.
+   → consolidated 768–1279px block at §RESPONSIVE. */
 
 .dg-careers-hero-eyebrow {
 	font-family: inherit;
@@ -331,19 +310,10 @@
 	line-height: 1.02;
 }
 
-@media (min-width: 768px) {
-	.dg-careers-hero-title {
-		font-size: 5rem;
-		letter-spacing: -0.04em;
-	}
-}
+/* ≥ 768px hero title size → consolidated 768px block at §RESPONSIVE. */
 
-/* Fit the longer German heading within the tablet text column. */
-@media (min-width: 768px) and (max-width: 1023px) {
-	.dg-careers-hero-title:lang(de) {
-		font-size: var(--c-hero-title-size-de-tablet);
-	}
-}
+/* Fit the longer German heading within the tablet text column.
+   → consolidated 768–1023px block at §RESPONSIVE. */
 
 .dg-careers-hero-intro {
 	font-size: 1.125rem;
@@ -377,12 +347,7 @@
 	z-index: -1;
 }
 
-@media (min-width: 768px) {
-	.dg-careers-mission {
-		padding-left: var(--c-margin-desk);
-		padding-right: var(--c-margin-desk);
-	}
-}
+/* ≥ 768px desk margins → consolidated 768px block at §RESPONSIVE. */
 
 .dg-careers-mission-quote {
 	font-family: inherit;
@@ -404,12 +369,7 @@
 	padding: var(--c-section-gap) var(--c-margin-mob);
 }
 
-@media (min-width: 768px) {
-	.dg-careers-why {
-		padding-left: var(--c-margin-desk);
-		padding-right: var(--c-margin-desk);
-	}
-}
+/* ≥ 768px desk margins → consolidated 768px block at §RESPONSIVE. */
 
 .dg-careers-why-grid {
 	display: grid;
@@ -417,12 +377,7 @@
 	gap: 4rem;
 }
 
-@media (min-width: 768px) {
-	.dg-careers-why-grid {
-		grid-template-columns: repeat(3, 1fr);
-		gap: var(--c-gutter);
-	}
-}
+/* ≥ 768px why-grid 3-up → consolidated 768px block at §RESPONSIVE. */
 
 .dg-careers-why-tile {
 	display: flex;
@@ -487,11 +442,7 @@
 	z-index: -1;
 }
 
-@media (min-width: 768px) {
-	.dg-careers-life {
-		grid-template-columns: repeat(12, 1fr);
-	}
-}
+/* ≥ 768px life grid 12 columns → consolidated 768px block at §RESPONSIVE. */
 
 .dg-careers-life-text {
 	order: 2;
@@ -501,13 +452,7 @@
 	justify-content: center;
 }
 
-@media (min-width: 768px) {
-	.dg-careers-life-text {
-		order: 1;
-		grid-column: 1 / span 6;
-		padding: 8rem var(--c-margin-desk);
-	}
-}
+/* ≥ 768px life text column → consolidated 768px block at §RESPONSIVE. */
 
 .dg-careers-life-text .dg-careers-section-title {
 	color: var(--color-on-surface);
@@ -551,29 +496,13 @@
 	background: var(--color-surface-container);  /* was --c-surface-high */
 }
 
-@media (min-width: 768px) {
-	.dg-careers-life-media {
-		order: 2;
-		grid-column: 7 / span 6;
-		height: 80vh;
-	}
-}
+/* ≥ 768px life media column → consolidated 768px block at §RESPONSIVE. */
 
-/* Let the image fill the text-driven grid row on tablet. */
-@media (min-width: 768px) and (max-width: 1023px) {
-	.dg-careers-life-media {
-		height: auto;
-		min-height: 80vh;
-	}
-}
+/* Let the image fill the text-driven grid row on tablet.
+   → consolidated 768–1023px block at §RESPONSIVE. */
 
-/* Fill the taller German text column on landscape tablets. */
-@media (min-width: 1024px) and (max-width: 1279px) {
-	.dg-careers-life-media:lang(de) {
-		height: auto;
-		min-height: 80vh;
-	}
-}
+/* Fill the taller German text column on landscape tablets.
+   → consolidated 1024–1279px block at §RESPONSIVE. */
 
 .dg-careers-life-img {
 	position: absolute;
@@ -599,12 +528,7 @@
 	padding: var(--c-section-gap) var(--c-margin-mob);
 }
 
-@media (min-width: 768px) {
-	.dg-careers-offer {
-		padding-left: var(--c-margin-desk);
-		padding-right: var(--c-margin-desk);
-	}
-}
+/* ≥ 768px desk margins → consolidated 768px block at §RESPONSIVE. */
 
 .dg-careers-offer-grid {
 	display: grid;
@@ -615,17 +539,9 @@
 	text-align: center;
 }
 
-@media (min-width: 640px) {
-	.dg-careers-offer-grid {
-		grid-template-columns: repeat(2, 1fr);
-	}
-}
+/* ≥ 640px → consolidated 640px block at §RESPONSIVE. */
 
-@media (min-width: 768px) {
-	.dg-careers-offer-grid {
-		grid-template-columns: repeat(3, 1fr);
-	}
-}
+/* ≥ 768px → consolidated 768px block at §RESPONSIVE. */
 
 .dg-careers-offer-tile {
 	--offer-surface: #f7efe6;
@@ -755,12 +671,7 @@
 	z-index: -1;
 }
 
-@media (min-width: 768px) {
-	.dg-careers-roles {
-		padding-left: var(--c-margin-desk);
-		padding-right: var(--c-margin-desk);
-	}
-}
+/* ≥ 768px desk margins → consolidated 768px block at §RESPONSIVE. */
 
 .dg-careers-roles-list {
 	list-style: none;
@@ -784,25 +695,13 @@
 	background: var(--color-background-warm);  /* was --c-bg */
 }
 
-@media (min-width: 768px) {
-	.dg-careers-role-row {
-		flex-direction: row;
-		align-items: center;
-		justify-content: space-between;
-		padding: 1.5rem 1rem;
-	}
-}
+/* ≥ 768px role row horizontal → consolidated 768px block at §RESPONSIVE. */
 
 .dg-careers-role-title {
 	margin-bottom: 1rem;
 }
 
-@media (min-width: 768px) {
-	.dg-careers-role-title {
-		flex: 0 0 33.333%;
-		margin-bottom: 0;
-	}
-}
+/* ≥ 768px role title column → consolidated 768px block at §RESPONSIVE. */
 
 .dg-careers-role-name {
 	font-size: 1.125rem;
@@ -819,15 +718,7 @@
 	margin-bottom: 1rem;
 }
 
-@media (min-width: 768px) {
-	.dg-careers-role-meta {
-		flex: 0 0 50%;
-		flex-direction: row;
-		justify-content: space-between;
-		gap: 0;
-		margin-bottom: 0;
-	}
-}
+/* ≥ 768px role meta inline → consolidated 768px block at §RESPONSIVE. */
 
 .dg-careers-role-team,
 .dg-careers-role-location,
@@ -835,22 +726,14 @@
 	flex: 1;
 }
 
-@media (min-width: 768px) {
-	.dg-careers-role-type {
-		text-align: right;
-	}
-}
+/* ≥ 768px role type right-aligned → consolidated 768px block at
+   §RESPONSIVE. */
 
 .dg-careers-role-apply {
 	text-align: left;
 }
 
-@media (min-width: 768px) {
-	.dg-careers-role-apply {
-		flex: 0 0 16.666%;
-		text-align: right;
-	}
-}
+/* ≥ 768px role apply column → consolidated 768px block at §RESPONSIVE. */
 
 .dg-careers-role-apply-link {
 	font-family: inherit;
@@ -887,12 +770,7 @@
 	padding: var(--c-section-gap) var(--c-margin-mob);
 }
 
-@media (min-width: 768px) {
-	.dg-careers-hire {
-		padding-left: var(--c-margin-desk);
-		padding-right: var(--c-margin-desk);
-	}
-}
+/* ≥ 768px desk margins → consolidated 768px block at §RESPONSIVE. */
 
 .dg-careers-hire-grid {
 	display: grid;
@@ -901,13 +779,7 @@
 	text-align: center;
 }
 
-@media (min-width: 768px) {
-	.dg-careers-hire-grid {
-		grid-template-columns: repeat(4, 1fr);
-		gap: var(--c-gutter);
-		text-align: left;
-	}
-}
+/* ≥ 768px hire grid 4-up → consolidated 768px block at §RESPONSIVE. */
 
 .dg-careers-hire-step-label {
 	display: block;
@@ -960,12 +832,7 @@
 	z-index: -1;
 }
 
-@media (min-width: 768px) {
-	.dg-careers-eo {
-		padding-left: var(--c-margin-desk);
-		padding-right: var(--c-margin-desk);
-	}
-}
+/* ≥ 768px desk margins → consolidated 768px block at §RESPONSIVE. */
 
 .dg-careers-eo-inner {
 	max-width: 48rem;
@@ -988,12 +855,7 @@
 	text-align: center;
 }
 
-@media (min-width: 768px) {
-	.dg-careers-closing {
-		padding-left: var(--c-margin-desk);
-		padding-right: var(--c-margin-desk);
-	}
-}
+/* ≥ 768px desk margins → consolidated 768px block at §RESPONSIVE. */
 
 .dg-careers-closing-body {
 	font-size: 1.125rem;
@@ -1023,59 +885,8 @@
 
 /* ═══════════════════════════════════════════
    REDUCED MOTION
+   → consolidated prefers-reduced-motion block at §RESPONSIVE (end of file).
    ═══════════════════════════════════════════ */
-@media (prefers-reduced-motion: reduce) {
-	.dg-js .dg-careers [data-sr] {
-		opacity: 1 !important;
-	}
-
-	.dg-careers-btn,
-	.dg-careers-offer-tile,
-	.dg-careers-role-row,
-	.dg-careers-role-apply-link {
-		transition: none !important;
-	}
-
-	/* Nút hero dùng transform + mũi tên trượt — tắt cả hai khi user yêu cầu
-	   giảm chuyển động (mirror với .dg-oi-btn trong our-ingredients.css).
-	   transition:none vẫn để transform áp dụng ngay → phải ép transform về 0. */
-	.dg-careers-hero .dg-careers-btn--secondary {
-		transform: none !important;
-	}
-
-	.dg-careers-hero .dg-careers-btn--secondary:hover {
-		transform: none !important;
-	}
-
-	.dg-careers-hero .dg-careers-btn__label::after {
-		transform: none !important;
-		opacity: 0 !important;
-	}
-
-	/* Nút closing (gold-pill) cũng dùng transform + mũi tên trượt. */
-	.dg-careers-closing .dg-careers-btn--primary {
-		transform: none !important;
-	}
-
-	.dg-careers-closing .dg-careers-btn--primary:hover {
-		transform: none !important;
-	}
-
-	.dg-careers-closing .dg-careers-btn__label::after {
-		transform: none !important;
-		opacity: 0 !important;
-	}
-
-	.dg-apply,
-	.dg-apply-overlay,
-	.dg-apply-dialog,
-	.dg-apply-close,
-	.dg-apply-actions .dg-careers-btn {
-		transition: none !important;
-		animation: none !important;
-		transform: none !important;
-	}
-}
 
 /* ═══════════════════════════════════════════
    10. APPLY MODAL
@@ -1440,11 +1251,8 @@
 	border-top: 1px solid var(--a-outline);
 }
 
-@media (min-width: 640px) {
-	.dg-apply-actions {
-		justify-content: flex-end;
-	}
-}
+/* ≥ 640px apply actions right-aligned → consolidated 640px block at
+   §RESPONSIVE. */
 
 .dg-apply-actions .dg-careers-btn {
 	margin: 0;
@@ -1517,7 +1325,148 @@
 
 /* Mobile: hai nút nằm cùng một hàng ngang.
    Tablet (≥640px) và desktop giữ nguyên hành vi cũ: nút căn phải, primary có
-   min-width 200px — chỉ mobile mới bỏ min-width và co nút phụ lại theo nội dung. */
+   min-width 200px — chỉ mobile mới bỏ min-width và co nút phụ lại theo nội dung.
+   → consolidated 639px max-width block at §RESPONSIVE. */
+
+/* Tránh body scroll khi modal mở. */
+body.dg-apply-open {
+	overflow: hidden;
+}
+
+/* ===========================================================================
+   RESPONSIVE — CONSOLIDATED BREAKPOINT SECTIONS
+   ---------------------------------------------------------------------------
+   Every @media block in this stylesheet lives here, grouped one group per
+   breakpoint prelude, so a responsive change is made in exactly one place.
+
+   Order inside this section is deliberate and must not be reshuffled:
+
+     1. Ascending min-width groups (640 → 768 → 1024).
+     2. Descending max-width groups (639).
+     3. Bounded bands (768-1279, 768-1023, 1024-1279) — they refine the
+        min-width groups above, so they must come after them.
+     4. Motion preferences last, so they always have the final say.
+
+   Preludes that look similar are NOT interchangeable: 639px ≠ 640px, and
+   768-1023px ≠ 768-1279px.
+   =========================================================================== */
+
+/* ── ≥ 640px ─────────────────────────────────────────────────────────────── */
+
+@media (min-width: 640px) {
+	.dg-careers-offer-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.dg-apply-actions {
+		justify-content: flex-end;
+	}
+}
+
+/* ── ≥ 768px ─────────────────────────────────────────────────────────────── */
+
+@media (min-width: 768px) {
+	.dg-careers-section-title {
+		margin-bottom: 6rem;
+	}
+
+	.dg-careers-hero {
+		grid-template-columns: repeat(12, 1fr);
+	}
+
+	.dg-careers-hero-media {
+		grid-column: 1 / span 6;
+		height: 100%;
+	}
+
+	.dg-careers-hero-text {
+		grid-column: 8 / span 5;
+		padding: 0;
+	}
+
+	.dg-careers-hero-title {
+		font-size: 5rem;
+		letter-spacing: -0.04em;
+	}
+
+	.dg-careers-mission,
+	.dg-careers-why,
+	.dg-careers-offer,
+	.dg-careers-roles,
+	.dg-careers-hire,
+	.dg-careers-eo,
+	.dg-careers-closing {
+		padding-left: var(--c-margin-desk);
+		padding-right: var(--c-margin-desk);
+	}
+
+	.dg-careers-why-grid {
+		grid-template-columns: repeat(3, 1fr);
+		gap: var(--c-gutter);
+	}
+
+	.dg-careers-life {
+		grid-template-columns: repeat(12, 1fr);
+	}
+
+	.dg-careers-life-text {
+		order: 1;
+		grid-column: 1 / span 6;
+		padding: 8rem var(--c-margin-desk);
+	}
+
+	.dg-careers-life-media {
+		order: 2;
+		grid-column: 7 / span 6;
+		height: 80vh;
+	}
+
+	.dg-careers-offer-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	.dg-careers-role-row {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		padding: 1.5rem 1rem;
+	}
+
+	.dg-careers-role-title {
+		flex: 0 0 33.333%;
+		margin-bottom: 0;
+	}
+
+	.dg-careers-role-meta {
+		flex: 0 0 50%;
+		flex-direction: row;
+		justify-content: space-between;
+		gap: 0;
+		margin-bottom: 0;
+	}
+
+	.dg-careers-role-type {
+		text-align: right;
+	}
+
+	.dg-careers-role-apply {
+		flex: 0 0 16.666%;
+		text-align: right;
+	}
+
+	.dg-careers-hire-grid {
+		grid-template-columns: repeat(4, 1fr);
+		gap: var(--c-gutter);
+		text-align: left;
+	}
+}
+
+/* ── ≤ 639px ─────────────────────────────────────────────────────────────── */
+
+/* Mobile: both modal buttons share one row. Tablet (>= 640px) and desktop keep
+   their previous behaviour: right-aligned actions and a 200px primary button —
+   only mobile drops the min-width and lets the secondary button size to its
+   label. */
 @media (max-width: 639px) {
 	.dg-apply-actions {
 		gap: 0.625rem;
@@ -1550,7 +1499,91 @@
 	}
 }
 
-/* Tránh body scroll khi modal mở. */
-body.dg-apply-open {
-	overflow: hidden;
+/* ── 768–1279px (bounded) ────────────────────────────────────────────────── */
+
+/* Keep the full-width CTA inset on tablet and small laptops. */
+@media (min-width: 768px) and (max-width: 1279px) {
+	.dg-careers-hero-text {
+		padding-inline-end: var(--c-hero-gutter-tablet);
+	}
+}
+
+/* ── 768–1023px (bounded) ────────────────────────────────────────────────── */
+
+/* Fit the longer German heading within the tablet text column, and let the
+   life image fill the text-driven grid row on tablet. */
+@media (min-width: 768px) and (max-width: 1023px) {
+	.dg-careers-hero-title:lang(de) {
+		font-size: var(--c-hero-title-size-de-tablet);
+	}
+
+	.dg-careers-life-media {
+		height: auto;
+		min-height: 80vh;
+	}
+}
+
+/* ── 1024–1279px (bounded) ───────────────────────────────────────────────── */
+
+/* Fill the taller German text column on landscape tablets. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+	.dg-careers-life-media:lang(de) {
+		height: auto;
+		min-height: 80vh;
+	}
+}
+
+/* ── Motion preferences ──────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+	.dg-js .dg-careers [data-sr] {
+		opacity: 1 !important;
+	}
+
+	.dg-careers-btn,
+	.dg-careers-offer-tile,
+	.dg-careers-role-row,
+	.dg-careers-role-apply-link {
+		transition: none !important;
+	}
+
+	/* Nút hero dùng transform + mũi tên trượt — tắt cả hai khi user yêu cầu
+	   giảm chuyển động (mirror với .dg-oi-btn trong our-ingredients.css).
+	   transition:none vẫn để transform áp dụng ngay → phải ép transform về 0. */
+	.dg-careers-hero .dg-careers-btn--secondary {
+		transform: none !important;
+	}
+
+	.dg-careers-hero .dg-careers-btn--secondary:hover {
+		transform: none !important;
+	}
+
+	.dg-careers-hero .dg-careers-btn__label::after {
+		transform: none !important;
+		opacity: 0 !important;
+	}
+
+	/* Nút closing (gold-pill) cũng dùng transform + mũi tên trượt. */
+	.dg-careers-closing .dg-careers-btn--primary {
+		transform: none !important;
+	}
+
+	.dg-careers-closing .dg-careers-btn--primary:hover {
+		transform: none !important;
+	}
+
+	.dg-careers-closing .dg-careers-btn__label::after {
+		transform: none !important;
+		opacity: 0 !important;
+	}
+
+	.dg-apply,
+	.dg-apply-overlay,
+	.dg-apply-dialog,
+	.dg-apply-close,
+	.dg-apply-actions .dg-careers-btn {
+		transition: none !important;
+		animation: none !important;
+		transform: none !important;
+	}
 }

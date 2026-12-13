@@ -32,12 +32,8 @@
     color: var(--color-tertiary-container);
 }
 
-/* Preserve room for long German headings in the narrow tablet bento tile. */
-@media (min-width: 768px) and (max-width: 1023px) {
-    html:lang(de) .dg-story-commitment__tile--compact {
-        padding-inline: var(--story-commitment-padding-inline-de-tablet);
-    }
-}
+/* Preserve room for long German headings in the narrow tablet bento tile.
+   → The block lives in §RESPONSIVE at the end of the file. */
 
 /* Alchemy section white background */
 .dg-story-section-white {
@@ -98,4 +94,15 @@
 }
 .dg-story-img-ingredients:hover {
     filter: grayscale(0%);
+}
+
+/* =========================================
+   RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
+   ========================================= */
+
+/* ── min-width: 768px and max-width: 1023px — tablet bento ────── */
+@media (min-width: 768px) and (max-width: 1023px) {
+    html:lang(de) .dg-story-commitment__tile--compact {
+        padding-inline: var(--story-commitment-padding-inline-de-tablet);
+    }
 }

@@ -44,11 +44,7 @@
 	padding: 0 20px;
 }
 
-@media (min-width: 768px) {
-	.dg-wishlist-wrap {
-		padding: 0 64px;
-	}
-}
+/* ≥768px desktop gutters → §RESPONSIVE (end of file). */
 
 /* FOUC guard — ẩn phần tử sẽ animate cho tới khi JS reveal */
 .dg-js .dg-wishlist [data-sr] {
@@ -108,13 +104,6 @@
 	align-items: end;
 }
 
-@media (min-width: 1024px) {
-	.dg-wishlist-hero__inner {
-		grid-template-columns: 1.4fr 1fr;
-		gap: 48px;
-	}
-}
-
 .dg-wishlist-hero__eyebrow {
 	margin: 0 0 12px;
 	font-family: 'Montserrat', sans-serif;
@@ -165,18 +154,8 @@
      dọc, không phụ thuộc độ dài chữ (chữ "Share wishlist" ngắn hơn
      "Continue shopping" nên wrap ngang sẽ lệch bề rộng).
    - `justify-content: center` giữ icon + chữ luôn căn giữa trong nút.
-   Desktop/tablet (≥ 640px) giữ nguyên: 2 nút nằm cạnh nhau, ôm chữ. */
-@media (max-width: 639px) {
-	.dg-wishlist-hero__actions {
-		flex-direction: column;
-		flex-wrap: nowrap;
-	}
-
-	.dg-wishlist-hero__actions .dg-wishlist-btn {
-		width: 100%;
-		justify-content: center;
-	}
-}
+   Desktop/tablet (≥ 640px) giữ nguyên: 2 nút nằm cạnh nhau, ôm chữ.
+   → Rule nằm trong block gộp `max-width: 639px` ở §12 cuối file. */
 
 .dg-wishlist-hero__actions .dg-wishlist-btn--ghost {
 	--btn-bg: transparent;
@@ -201,13 +180,6 @@
 	gap: 12px;
 	margin: 0;
 	padding: 0;
-}
-
-@media (min-width: 640px) {
-	.dg-wishlist-hero__stats {
-		grid-template-columns: repeat(4, 1fr);
-		gap: 16px;
-	}
 }
 
 .dg-wishlist-hero__stat {
@@ -267,27 +239,8 @@
 
    Nhãn "On sale" (2 span) ở mobile cũng về 1 dòng: 2 span thành inline +
    `margin-left` tạo khoảng trắng giữa 2 từ (vì markup không có whitespace
-   giữa các span → nếu chỉ đổi display thành inline sẽ ra "Onsale"). */
-@media (max-width: 639px) {
-	.dg-wishlist-hero__stat {
-		padding: 18px 12px;
-	}
-
-	.dg-wishlist-hero__stat-label {
-		letter-spacing: 0.06em;
-		white-space: nowrap;
-	}
-
-	/* 2 từ "On sale" nằm cùng 1 dòng. */
-	.dg-wishlist-hero__stat-label--stacked > span {
-		display: inline;
-	}
-
-	.dg-wishlist-hero__stat-label--stacked > span + span {
-		margin-top: 0;
-		margin-left: 0.35em;
-	}
-}
+   giữa các span → nếu chỉ đổi display thành inline sẽ ra "Onsale").
+   → Rule nằm trong block gộp `max-width: 639px` ở §12 cuối file. */
 
 .dg-wishlist-hero__stat-value {
 	font-family: 'Montserrat', sans-serif;
@@ -806,32 +759,11 @@
 	opacity: 1;
 }
 
-/* Reduced-motion: keep panel usable without animation. */
-@media (prefers-reduced-motion: reduce) {
-	.dg-wishlist-toolbar__sort-panel:not([hidden]) {
-		animation: none;
-	}
-	.dg-wishlist-toolbar__sort-chevron,
-	.dg-wishlist-toolbar__sort-trigger,
-	.dg-wishlist-toolbar__sort-option,
-	.dg-wishlist-toolbar__sort-option-icon {
-		transition: none;
-	}
-}
+/* Reduced-motion opt-outs live in the consolidated
+   `prefers-reduced-motion: reduce` block in section 11. */
 
-/* Responsive — keep trigger on the right, panel can stretch to viewport. */
-@media (max-width: 768px) {
-	.dg-wishlist-toolbar__sort {
-		flex: 1;
-		min-width: 0;
-		justify-content: flex-end;
-	}
-	.dg-wishlist-toolbar__sort-panel {
-		right: 0;
-		min-width: 240px;
-		max-width: calc(100vw - 32px);
-	}
-}
+/* Responsive — keep trigger on the right, panel can stretch to viewport
+   → §RESPONSIVE (`max-width: 768px` group at end of file). */
 
 /* =========================================
    5. GRID — glass product cards
@@ -846,24 +778,9 @@
 	gap: 24px;
 }
 
-@media (min-width: 640px) {
-	.dg-wishlist-grid {
-		grid-template-columns: repeat(2, 1fr);
-	}
-}
-
-@media (min-width: 1024px) {
-	.dg-wishlist-grid {
-		grid-template-columns: repeat(3, 1fr);
-		gap: 28px;
-	}
-}
-
-@media (min-width: 1280px) {
-	.dg-wishlist-grid {
-		grid-template-columns: repeat(4, 1fr);
-	}
-}
+/* Hero stats 4-up + product grid 2-up at ≥640px → §RESPONSIVE (end of file).
+   The ≥1024px and ≥1280px overrides (3-up / 4-up, hero split) live there too,
+   in ascending order, so the widest breakpoint still wins. */
 
 /* ---- Product card ---- */
 .dg-wishlist-card {
@@ -938,13 +855,8 @@
 
    Ghi chú về thứ tự rule: rule này (0,1,0) nằm SAU rule `:hover` (0,3,0)
    nên khi chuột đi qua card ở mobile/tablet, trạng thái hover vẫn cho
-   opacity: 1 / translateY(0) — trùng với trạng thái nghỉ, không nhấp nháy. */
-@media (max-width: 1023px) {
-	.dg-wishlist-card__select {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
+   opacity: 1 / translateY(0) — trùng với trạng thái nghỉ, không nhấp nháy.
+   → Block nằm trong §RESPONSIVE (end of file), vẫn sau rule `:hover` ở trên. */
 
 .dg-wishlist-toolbar__checkbox-mark,
 .dg-wishlist-card__checkbox-mark {
@@ -1570,45 +1482,8 @@
 
    Giải pháp: bỏ indent hoàn toàn, icon dẫn hàng, thu nhỏ nhẹ tile icon +
    font chữ để mỗi bullet vừa 1–2 dòng thoải mái.
-   Tablet (640px+) và desktop giữ nguyên layout gốc. */
-@media (max-width: 639px) {
-	.dg-wishlist-empty {
-		padding: 2rem 1.25rem;
-	}
-
-	.dg-wishlist-empty__bullets {
-		/* Bỏ indent 105px → icon dẫn hàng, text chiếm hết bề rộng còn lại */
-		padding-left: var(--wl-empty-bullets-indent-mobile);
-		gap: var(--wl-empty-bullets-row-gap-mobile);
-	}
-
-	.dg-wishlist-empty__bullets li {
-		/* Cột icon nhỏ lại: 32px → 28px (icon + gap tiết kiệm 6px cho text) */
-		grid-template-columns: var(--wl-empty-bullets-icon-size-mobile) 1fr;
-		gap: var(--wl-empty-bullets-gap-mobile);
-		font-size: var(--wl-empty-bullets-font-size-mobile);
-		line-height: 1.45;
-	}
-
-	.dg-wishlist-empty__bullets .material-symbols-outlined {
-		width: var(--wl-empty-bullets-icon-size-mobile);
-		height: var(--wl-empty-bullets-icon-size-mobile);
-		border-radius: 7px;
-		font-size: 16px;
-	}
-
-	/* Nút hành động full-width: trên mobile 2 nút cạnh nhau quá hẹp,
-	   chữ "Explore the collection" bị bó. */
-	.dg-wishlist-empty__actions {
-		flex-direction: column;
-		align-items: stretch;
-	}
-
-	.dg-wishlist-empty__actions .dg-wishlist-btn {
-		width: 100%;
-		justify-content: center;
-	}
-}
+   Tablet (640px+) và desktop giữ nguyên layout gốc.
+   → Rule nằm trong block gộp `max-width: 639px` ở §12 cuối file. */
 
 /* =========================================
    7. BULK ACTION BAR
@@ -1673,12 +1548,6 @@
 .dg-wishlist-bulkbar__actions .dg-wishlist-btn {
 	padding: 9px 16px;
 	font-size: 12px;
-}
-
-@media (min-width: 1024px) {
-	.dg-wishlist-bulkbar {
-		bottom: 32px;
-	}
 }
 
 /* =========================================
@@ -2018,16 +1887,7 @@
 	padding: 12px 20px;
 }
 
-@media (max-width: 480px) {
-	.dg-wishlist-confirm__actions {
-		flex-direction: column-reverse;
-	}
-
-	.dg-wishlist-confirm__actions .dg-wishlist-btn {
-		width: 100%;
-		justify-content: center;
-	}
-}
+/* Confirm-modal actions stack at ≤480px → §RESPONSIVE (max-width: 480px). */
 
 /* =========================================
    10. TOASTS
@@ -2045,16 +1905,7 @@
 }
 
 /* Small screens: stretch edge-to-edge with a 16px gutter, matching the
-   shared toast viewport in toast.css. */
-@media (max-width: 640px) {
-	.dg-wishlist-toasts {
-		left: 16px;
-		right: 16px;
-		bottom: 16px;
-		width: auto;
-	}
-}
-
+   shared toast viewport in toast.css → §RESPONSIVE (`max-width: 640px`). */
 .dg-wishlist-toast {
 	pointer-events: auto;
 	background: rgba(255, 255, 255, 0.96);
@@ -2121,37 +1972,108 @@
 /* =========================================
    11. ACCESSIBILITY + REDUCED MOTION
    ========================================= */
-@media (prefers-reduced-motion: reduce) {
-	.dg-wishlist .dg-wishlist-empty__ring,
-	.dg-wishlist .dg-wishlist-empty__heart-wrap,
-	.dg-wishlist-noresult:not([hidden]) {
-		animation: none;
+/* Every reduced-motion opt-out in this file → the final
+   `prefers-reduced-motion: reduce` group at the end of the file. */
+
+/* =========================================
+   12. RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
+   =========================================
+   Every breakpoint block in this file lives at the end, one group per
+   prelude, all of them after the base rules they refine so each override
+   keeps the source-order win it relied on. Preludes are never merged:
+   480 ≠ 639 ≠ 640 ≠ 767 ≠ 768 ≠ 1023 ≠ 1024 ≠ 1280.
+
+   Order: min-width ascending (640 → 768 → 1024 → 1280), then max-width
+   descending (1023 → 768 → 767 → 640 → 639 → 480), then reduced motion.
+   Ascending min-widths let the widest grid win (2-up → 3-up → 4-up);
+   descending max-widths reproduce the original chain, where the 639px
+   toolbar rules came after the 767/768px ones and therefore win on phones.
+
+   12b. TOOLBAR — MOBILE ONLY (< 640px) — kept for the rationale:
+   Lý do tách riêng khỏi block 767px: tablet (640–767px) vẫn giữ nguyên
+   layout desktop (3 chip inline + nhãn "Sort by"). Chỉ mobile mới cần
+   "pack" lại.
+
+   Vấn đề gốc (đo bằng Playwright):
+   - 3 chip filter cần tổng ~531px (144 + 192 + 179 + gap) nhưng content
+     chỉ ~252–362px ở mobile → flex-wrap làm "On sale" rớt hàng → vỡ.
+   - Sort trigger rộng ~292px > content 252px ở 320px → tràn ngang.
+   Giải pháp:
+   - Segment → grid 3 cột, 1 hàng, mỗi chip co theo nội dung (icon +
+     text + badge), icon filter GIỮ LẠI như desktop nhưng co nhỏ fluid.
+   - Right cluster → Select + sort cùng 1 hàng ngang, bỏ nhãn "Sort by"
+     dài (nút đã hiện giá trị hiện tại) và ẩn icon "schedule". */
+
+/* ── min-width: 640px — hero stats 4-up, grid 2-up ──────────────── */
+@media (min-width: 640px) {
+	.dg-wishlist-hero__stats {
+		grid-template-columns: repeat(4, 1fr);
+		gap: 16px;
 	}
 
-	.dg-wishlist-card,
-	.dg-wishlist-card__heart,
-	.dg-wishlist-card__heart .material-symbols-outlined,
-	.dg-wishlist-btn.is-busy .material-symbols-outlined,
-	.dg-wishlist-card__img,
-	.dg-wishlist-card__cta,
-	.dg-wishlist-bulkbar,
-	.dg-wishlist-modal__overlay,
-	.dg-wishlist-modal__panel,
-	.dg-wishlist-confirm__overlay,
-	.dg-wishlist-confirm__panel,
-	.dg-wishlist-toast,
-	.dg-wishlist-toolbar__checkbox,
-	.dg-wishlist-card__checkbox,
-	.dg-wishlist-toolbar__checkbox-mark,
-	.dg-wishlist-card__checkbox-mark {
-		transition: none !important;
-		animation: none !important;
+	.dg-wishlist-grid {
+		grid-template-columns: repeat(2, 1fr);
 	}
 }
 
-/* =========================================
-   12. RESPONSIVE TUNING
-   ========================================= */
+/* ── min-width: 768px — desktop gutters ─────────────────────────── */
+@media (min-width: 768px) {
+	.dg-wishlist-wrap {
+		padding: 0 64px;
+	}
+}
+
+/* ── min-width: 1024px — hero split, grid 3-up, bulk bar lift ───── */
+@media (min-width: 1024px) {
+	.dg-wishlist-hero__inner {
+		grid-template-columns: 1.4fr 1fr;
+		gap: 48px;
+	}
+
+	.dg-wishlist-grid {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 28px;
+	}
+
+	/* Bulk bar lifts clear of the desktop fold. */
+	.dg-wishlist-bulkbar {
+		bottom: 32px;
+	}
+}
+
+/* ── min-width: 1280px — grid 4-up ──────────────────────────────── */
+@media (min-width: 1280px) {
+	.dg-wishlist-grid {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+/* ── max-width: 1023px — card select stays visible ──────────────── */
+@media (max-width: 1023px) {
+	/* Rule order note: this selector (0,1,0) comes after the `:hover` rule
+	   (0,3,0) in §4, so hovering a card on mobile/tablet still resolves to
+	   opacity 1 / translateY(0) — identical to the resting state, no flicker. */
+	.dg-wishlist-card__select {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* ── max-width: 768px — sort panel can stretch to viewport ──────── */
+@media (max-width: 768px) {
+	.dg-wishlist-toolbar__sort {
+		flex: 1;
+		min-width: 0;
+		justify-content: flex-end;
+	}
+	.dg-wishlist-toolbar__sort-panel {
+		right: 0;
+		min-width: 240px;
+		max-width: calc(100vw - 32px);
+	}
+}
+
+/* ── max-width: 767px — tablet toolbar + bulk bar ───────────────── */
 @media (max-width: 767px) {
 	.dg-wishlist-toolbar {
 		padding: 12px 14px;
@@ -2183,23 +2105,130 @@
 	}
 }
 
-/* =========================================
-   12b. TOOLBAR — MOBILE ONLY (< 640px)
-   =========================================
-   Lý do tách riêng khỏi block 767px ở trên: tablet (640–767px) vẫn
-   giữ nguyên layout desktop (3 chip inline + nhãn "Sort by"). Chỉ
-   mobile mới cần "pack" lại.
+/* ── max-width: 640px — toasts stretch edge-to-edge ─────────────── */
+@media (max-width: 640px) {
+	/* 16px gutter matches the shared toast viewport in toast.css. */
+	.dg-wishlist-toasts {
+		left: 16px;
+		right: 16px;
+		bottom: 16px;
+		width: auto;
+	}
+}
 
-   Vấn đề gốc (đo bằng Playwright):
-   - 3 chip filter cần tổng ~531px (144 + 192 + 179 + gap) nhưng content
-     chỉ ~252–362px ở mobile → flex-wrap làm "On sale" rớt hàng → vỡ.
-   - Sort trigger rộng ~292px > content 252px ở 320px → tràn ngang.
-   Giải pháp:
-   - Segment → grid 3 cột, 1 hàng, mỗi chip co theo nội dung (icon +
-     text + badge), icon filter GIỮ LẠI như desktop nhưng co nhỏ fluid.
-   - Right cluster → Select + sort cùng 1 hàng ngang, bỏ nhãn "Sort by"
-     dài (nút đã hiện giá trị hiện tại) và ẩn icon "schedule". */
+/* ── max-width: 480px — confirm actions stack ───────────────────── */
+@media (max-width: 480px) {
+	.dg-wishlist-confirm__actions {
+		flex-direction: column-reverse;
+	}
+
+	.dg-wishlist-confirm__actions .dg-wishlist-btn {
+		width: 100%;
+		justify-content: center;
+	}
+}
+
+/* =========================================
+   12c. RESPONSIVE TUNING — MOBILE (< 640px)
+   =========================================
+   Every mobile override in this file. Grouped per component, in the order the
+   components appear in the page (hero → empty state → toolbar), so the block
+   can be audited top to bottom. Placing it last is deliberate: each rule must
+   still win over its base counterpart on source order, which is exactly what
+   the scattered blocks relied on before. Tablet (>=640px) and desktop never
+   enter this block. */
 @media (max-width: 639px) {
+	/* ── Hero CTAs: two buttons stacked, each as wide as the stats block above.
+	   Hero inner is a single column on mobile, so __copy and __stats are the
+	   same width — `width: 100%` on both buttons matches the stats block
+	   exactly. `flex-direction: column` (not `flex-wrap: wrap`) keeps them
+	   stacked regardless of label length: "Share wishlist" is shorter than
+	   "Continue shopping", so horizontal wrapping would leave them uneven.
+	   `justify-content: center` keeps icon + label centred inside each
+	   button. ─────────────────────────────────────────────────────────── */
+	.dg-wishlist-hero__actions {
+		flex-direction: column;
+		flex-wrap: nowrap;
+	}
+
+	.dg-wishlist-hero__actions .dg-wishlist-btn {
+		width: 100%;
+		justify-content: center;
+	}
+
+	/* ── Hero stat tiles: tighter padding, and "On sale" collapses to one line.
+	   The label is rendered as two spans with no whitespace between them, so
+	   making them inline without the `margin-left` would read "Onsale". ── */
+	.dg-wishlist-hero__stat {
+		padding: 18px 12px;
+	}
+
+	.dg-wishlist-hero__stat-label {
+		letter-spacing: 0.06em;
+		white-space: nowrap;
+	}
+
+	.dg-wishlist-hero__stat-label--stacked > span {
+		display: inline;
+	}
+
+	.dg-wishlist-hero__stat-label--stacked > span + span {
+		margin-top: 0;
+		margin-left: 0.35em;
+	}
+
+	/* ── Empty state (§6b).
+	   Root cause (measured with Playwright, `tmp-resp/wl-empty-check.js`):
+	   `.dg-wishlist-empty__bullets` carried a hard-coded `padding-left: 105px`
+	   sized for the 540px desktop column. On mobile the outer block is only
+	   ~250–340px wide, so 105px ate 39% of it and pushed the list right:
+	     390px → text 191px wide (2 lines)
+	     320px → text 121px wide (3 lines!)
+	   plus the 32px icon column + 12px gap cost another 44px.
+	   Fix: drop the indent entirely, let the icon lead the line, and shrink the
+	   icon tile + type so each bullet fits 1–2 lines comfortably. ── */
+	.dg-wishlist-empty {
+		padding: 2rem 1.25rem;
+	}
+
+	.dg-wishlist-empty__bullets {
+		/* No 105px indent → icon leads, text takes the full remaining width. */
+		padding-left: var(--wl-empty-bullets-indent-mobile);
+		gap: var(--wl-empty-bullets-row-gap-mobile);
+	}
+
+	.dg-wishlist-empty__bullets li {
+		/* Icon column 32px → 28px (icon + gap reclaim 6px for the text). */
+		grid-template-columns: var(--wl-empty-bullets-icon-size-mobile) 1fr;
+		gap: var(--wl-empty-bullets-gap-mobile);
+		font-size: var(--wl-empty-bullets-font-size-mobile);
+		line-height: 1.45;
+	}
+
+	.dg-wishlist-empty__bullets .material-symbols-outlined {
+		width: var(--wl-empty-bullets-icon-size-mobile);
+		height: var(--wl-empty-bullets-icon-size-mobile);
+		border-radius: 7px;
+		font-size: 16px;
+	}
+
+	/* Full-width actions: two buttons side by side are too narrow on mobile and
+	   "Explore the collection" gets squeezed. */
+	.dg-wishlist-empty__actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.dg-wishlist-empty__actions .dg-wishlist-btn {
+		width: 100%;
+		justify-content: center;
+	}
+
+	/* ── Toolbar (§12).
+	   Problems measured at 320px (content box ~244–256px):
+	   - The 3 filter chips need ~531px total (144 + 192 + 179 + gaps), so
+	     `flex-wrap` dropped "On sale" onto a second row.
+	   - The sort trigger was ~292px wide, overflowing the 252px content box. ── */
 	.dg-wishlist-toolbar {
 		padding: 12px;
 	}
@@ -2208,13 +2237,12 @@
 		gap: 10px;
 	}
 
-	/* Filter segment — 1 hàng, 3 chip co theo nội dung.
-	   Dùng `repeat(3, auto)` + `justify-content: space-between` thay vì
-	   `repeat(3, minmax(0, 1fr))`: mỗi chip có bề rộng ĐÚNG BẰNG nội dung
-	   (icon + text + badge) → padding thoải mái, không bị dồn chữ sát viền
-	   như khi ép mỗi chip vào 1/3 chiều ngang.
-	   Số đo ở 320px: chip "All items" 77px + "In stock" 74px + "On sale" 72px
-	   + 2 gap 4px = 231px < content 244px → vừa khít, không tràn. */
+	/* Filter segment: one row, three content-sized chips.
+	   `repeat(3, auto)` + `space-between` (instead of `repeat(3, minmax(0,1fr))`)
+	   gives each chip exactly its content width (icon + text + badge), so
+	   padding stays comfortable instead of the text being crammed to the edge.
+	   At 320px: "All items" 77px + "In stock" 74px + "On sale" 72px + 2×4px gap
+	   = 231px inside 244px → fits, no overflow. */
 	.dg-wishlist-toolbar__segment {
 		display: grid;
 		grid-template-columns: repeat(3, auto);
@@ -2223,17 +2251,16 @@
 		flex-wrap: nowrap;
 	}
 
-	/* Chip: fluid clamp() để TỰ co giãn theo viewport (320px → 640px).
-	   Yêu cầu: text + icon không được sát viền chip.
-	   Cách làm: GIẢM kích thước chữ + icon (nhỏ hơn → nội dung co lại →
-	   lấy lại phần không gian đó làm padding lớn hơn).
+	/* Chip: fluid clamp() so it shrinks with the viewport (320px → 640px).
+	   Type and icons get smaller so the content itself shrinks, and the space
+	   that frees up becomes padding — that is what keeps text off the chip edge.
 
-	   Số đo thật (Playwright, 320px, content khả dụng 244px):
+	   Measured (Playwright, 320px, 244px usable):
 	     font 10px  → "All items" 41px, "In stock" 38px, "On sale" 36px
-	     icon 11px, badge 12px, gap 3px, padding 5.5px mỗi bên
-	     → chip: 81 + 79 + 77px + 2 grid gap 4px = 245px ≤ 244px ✓
-	   Khoảng cách text → viền chip = 5.5px (desktop 14px) → vừa đủ thoáng
-	   mà vẫn giữ cả 3 chip trong 1 hàng, không tràn, không cần cuộn ngang.
+	     icon 11px, badge 12px, gap 3px, padding 5.5px per side
+	     → chips 81 + 79 + 77px + 2 grid gaps of 4px = 245px ≤ 244px ✓
+	   Text-to-edge distance 5.5px (desktop 14px) — tight but comfortable, all
+	   three chips stay on one row with no horizontal scroll.
 
 	   → font-size: clamp(10px, 2.5vw, 12px)
 	   → padding:   clamp(5.5px, 1.6vw, 9px)
@@ -2250,8 +2277,8 @@
 		white-space: nowrap;
 	}
 
-	/* Icon filter: hiện lại ở mobile (giống desktop) — co nhỏ theo
-	   viewport để chừa chỗ cho text + badge. */
+	/* Filter icon: shown again on mobile (as on desktop), scaled down with the
+	   viewport to leave room for the label + badge. */
 	.dg-wishlist-toolbar__seg .material-symbols-outlined {
 		display: inline-block;
 		flex-shrink: 0;
@@ -2266,16 +2293,16 @@
 		font-size: clamp(9px, 2.2vw, 11px);
 	}
 
-	/* Select + Sort — CÙNG 1 HÀNG NGANG.
-	   Số đo thật (Playwright, có ép width 1em cho icon vì woff2 self-hosted
-	   không có trong repo):
-	     - select-all: ~85px (checkbox 20px + gap + chữ "Select (0)" 60px)
-	     - sort trigger tối thiểu: padding 24 + chữ "Recently saved" 96px
-	       + chevron 20px + gap 6 = 146px
-	     - gap giữa 2 cột: 10px
-	   → tổng cần 241px. Ở 320px content = 256px → VỪA ĐỦ, không cắt chữ.
-	   Vì vậy icon "schedule" bị ẩn (decoration) — nếu giữ, tổng thành 267px
-	   > 256px → "Recently saved" bị cắt thành "Recently save…". */
+	/* Select + Sort share one row.
+	   Measured (Playwright, forcing 1em width on icons because the self-hosted
+	   woff2 is not in the repo):
+	     - select-all: ~85px (20px checkbox + gap + "Select (0)" 60px)
+	     - sort trigger minimum: 24px padding + "Recently saved" 96px
+	       + 20px chevron + 6px gap = 146px
+	     - gap between the two columns: 10px
+	   → 241px needed. At 320px the content box is 256px → fits with no clipping.
+	   That is why the "schedule" icon is hidden: keeping it would make the total
+	   267px > 256px and clip "Recently saved" to "Recently save…". */
 	.dg-wishlist-toolbar__right {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
@@ -2285,7 +2312,7 @@
 		flex-wrap: nowrap;
 	}
 
-	/* Select-all giữ nguyên kích thước, không bị co lại. */
+	/* Select-all keeps its size, never shrinks. */
 	.dg-wishlist-toolbar__select-all {
 		flex-shrink: 0;
 	}
@@ -2310,13 +2337,13 @@
 		gap: 6px;
 	}
 
-	/* Icon "schedule" chỉ là decoration — ẩn ở mobile để nhường chỗ
-	   cho nhãn giá trị. Chevron vẫn giữ → affordance dropdown rõ ràng. */
+	/* The "schedule" icon is decoration — hide it on mobile to give the current
+	   value its room. The chevron stays, so the dropdown affordance is intact. */
 	.dg-wishlist-toolbar__sort-icon {
 		display: none;
 	}
 
-	/* Nút sort chiếm hết cột còn lại → chevron đẩy sang mép phải. */
+	/* The sort button fills the remaining column → chevron is pushed right. */
 	.dg-wishlist-toolbar__sort-chevron {
 		margin-left: auto;
 	}
@@ -2325,5 +2352,45 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+}
+
+/* ── prefers-reduced-motion: reduce — every opt-out in this file ── */
+@media (prefers-reduced-motion: reduce) {
+	/* Sort dropdown: usable instantly, no reveal animation. */
+	.dg-wishlist-toolbar__sort-panel:not([hidden]) {
+		animation: none;
+	}
+	.dg-wishlist-toolbar__sort-chevron,
+	.dg-wishlist-toolbar__sort-trigger,
+	.dg-wishlist-toolbar__sort-option,
+	.dg-wishlist-toolbar__sort-option-icon {
+		transition: none;
+	}
+
+	.dg-wishlist .dg-wishlist-empty__ring,
+	.dg-wishlist .dg-wishlist-empty__heart-wrap,
+	.dg-wishlist-noresult:not([hidden]) {
+		animation: none;
+	}
+
+	.dg-wishlist-card,
+	.dg-wishlist-card__heart,
+	.dg-wishlist-card__heart .material-symbols-outlined,
+	.dg-wishlist-btn.is-busy .material-symbols-outlined,
+	.dg-wishlist-card__img,
+	.dg-wishlist-card__cta,
+	.dg-wishlist-bulkbar,
+	.dg-wishlist-modal__overlay,
+	.dg-wishlist-modal__panel,
+	.dg-wishlist-confirm__overlay,
+	.dg-wishlist-confirm__panel,
+	.dg-wishlist-toast,
+	.dg-wishlist-toolbar__checkbox,
+	.dg-wishlist-card__checkbox,
+	.dg-wishlist-toolbar__checkbox-mark,
+	.dg-wishlist-card__checkbox-mark {
+		transition: none !important;
+		animation: none !important;
 	}
 }
