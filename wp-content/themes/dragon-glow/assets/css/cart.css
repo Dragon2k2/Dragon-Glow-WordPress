@@ -1199,8 +1199,13 @@ body.dg-has-selection .dg-cart-checkout-cta--all {
     }
 }
 
-/* ── min-width: 1024px — laptop CTA gutters + centred hint ────────── */
-@media (min-width: 1024px) {
+/* ── min-width: 1024px and max-width: 1279px — laptop CTA tier ────── */
+/* Merged: the former single-pixel `@media (width: 1024px)` block (compact
+   label size) is folded in here, so the compact label now holds across the
+   whole laptop tier instead of snapping back to the base size at 1025px.
+   The compact size is declared LAST so it still wins over the gutter rules
+   in this same block, matching the original 1024px source order. */
+@media (min-width: 1024px) and (max-width: 1279px) {
     /* Reserve an inner gutter for both checkout icons. */
     .dg-cart-checkout-cta--selected .dg-shimmer-btn {
         padding-inline: var(--cart-checkout-laptop-padding-inline);
@@ -1214,19 +1219,30 @@ body.dg-has-selection .dg-cart-checkout-cta--all {
     .dg-cart-checkout-group .dg-cart-checkout-cta__hint {
         text-align: center;
     }
-}
 
-/* ── width: 1024px — compact label, exact laptop preset only ──────── */
-/* Must stay AFTER `min-width: 1024px`: both apply at exactly 1024px, and the
-   compact size is the one that has to win there. */
-@media (width: 1024px) {
+    /* Compact label, laptop preset only. */
     .dg-cart-checkout-cta--selected .dg-shimmer-btn {
         font-size: var(--cart-checkout-laptop-font-size);
     }
 }
 
 /* ── min-width: 1280px — single-line label, both icon gutters ─────── */
+/* Re-states the laptop CTA gutter + centred hint so the desktop tier keeps
+   them, then applies the wide single-line label. */
 @media (min-width: 1280px) {
+    /* Reserve an inner gutter for both checkout icons. */
+    .dg-cart-checkout-cta--selected .dg-shimmer-btn {
+        padding-inline: var(--cart-checkout-laptop-padding-inline);
+    }
+
+    .dg-cart-checkout-cta--selected .dg-shimmer-btn > .material-symbols-outlined {
+        flex-shrink: 0;
+    }
+
+    .dg-cart-checkout-group .dg-cart-checkout-cta__hint {
+        text-align: center;
+    }
+
     .dg-cart-checkout-cta--selected .dg-shimmer-btn {
         font-size: var(--cart-checkout-desktop-font-size);
         white-space: nowrap;

@@ -706,8 +706,23 @@
 	}
 }
 
-/* ── min-width: 1024px ────────────────────────────────────────────────────── */
-@media (min-width: 1024px) {
+/* ── min-width: 1024px and max-width: 1279px — laptop tier ───────────────── */
+/* Desktop (≥1280px) repeats these declarations below; CSS has no mixins,
+   so keep both blocks in sync. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+	.dg-gift-layout {
+		grid-template-columns: 7fr 5fr;
+		gap: 2rem;
+	}
+
+	.dg-gift-layout-visual {
+		position: sticky;
+		top: 8rem; /* dưới header sticky */
+	}
+}
+
+/* ── min-width: 1280px — desktop tier ─────────────────────────────────────── */
+@media (min-width: 1280px) {
 	.dg-gift-layout {
 		grid-template-columns: 7fr 5fr;
 		gap: 2rem;

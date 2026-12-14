@@ -780,9 +780,20 @@
 	}
 }
 
-/* ── ≥ 1024px ────────────────────────────────────────────────────────────── */
+/* ── Laptop tier 1024–1279px ─────────────────────────────────────────────── */
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (max-width: 1279px) {
+	.dg-sus-hero-inner {
+		column-gap: calc(var(--sus-gutter) * 3);
+	}
+}
+
+/* ── ≥ 1280px (desktop tier) ─────────────────────────────────────────────── */
+/* CSS has no mixins, so the laptop-tier declaration is repeated here to keep
+   the desktop tier pixel-identical to the pre-split behaviour. Keep in sync
+   with the 1024–1279px block above. */
+
+@media (min-width: 1280px) {
 	.dg-sus-hero-inner {
 		column-gap: calc(var(--sus-gutter) * 3);
 	}

@@ -1014,8 +1014,17 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
     }
 }
 
-/* ── Desktop (≥ 1024px) ────────────────────────────────────────── */
-@media (min-width: 1024px) {
+/* Laptop-tier layout declarations (1024px – 1279px) live in the merged
+   laptop block inside §RESPONSIVE at the end of this file. */
+
+/* ── Desktop tier (≥ 1280px) ───────────────────────────────────── */
+/* Same layout declarations as the laptop tier above, re-stated so the wider
+   tier keeps the desktop layout. Keep in sync with the 1024–1279px block. */
+@media (min-width: 1280px) {
+    .dg-home-container {
+        padding-inline: var(--home-gutter-desktop);
+    }
+
     .dg-trust-badges__inner {
         display: flex;
         align-items: center;
@@ -1023,7 +1032,6 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         gap: var(--trust-badges-gap);
     }
 
-    /* Tailwind grid-cols-12 and lg:col-span-6 handle the hero column setup. */
     .dg-home-hero {
         gap: 3rem;
         align-items: center;
@@ -1033,7 +1041,6 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    /* Flush 3-up carousel — no gutter bleed at desktop. */
     .dg-home-carousel {
         margin-inline: 0;
         padding-inline: 0;
@@ -1057,7 +1064,6 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         max-width: none;
     }
 
-    /* Reserve room for the longer German proof labels in the desktop copy column. */
     html:lang(de) .dg-home-hero .dg-home-hero__stats {
         display: grid;
         grid-template-columns: var(--hero-stats-de-columns);
@@ -1073,12 +1079,7 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
     }
 }
 
-/* ── Wide desktop (≥ 1280px) ───────────────────────────────────── */
-@media (min-width: 1280px) {
-    .dg-home-container {
-        padding-inline: var(--home-gutter-desktop);
-    }
-}
+/* ── Back to base rules ────────────────────────────────────────── */
 
 /* ── Below desktop (≤ 1023px) ──────────────────────────────────── */
 @media (max-width: 1023px) {
@@ -1543,6 +1544,46 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
     .dg-trust-badges__inner .dg-trust-badges__desc {
         font-size: var(--trust-badges-desc-size-tablet);
     }
+
+    /* German tablet variant — the translated titles/descriptions are 40–70%
+       longer than English ("Kostenloser Versand" / "Ab einem Bestellwert von
+       69,32 €") and overflow their 164–223px column even after the tablet
+       type step-down, painting into the neighbouring badge. Instead of
+       squeezing the type below a readable size, let the text wrap (same
+       contract as the German mobile block) and shrink the icon, icon→text and
+       column gaps one step so the wrapped lines stay inside their column.
+       Scoped to html:lang(de) + this tablet range: English (section above)
+       and desktop (flex row, ≥ 1024px) keep their current rendering. */
+    html:lang(de) .dg-trust-badges__inner {
+        column-gap: var(--trust-badges-col-gap-tablet-de);
+    }
+
+    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__item {
+        gap: var(--trust-badges-item-gap-tablet-de);
+    }
+
+    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__icon {
+        font-size: var(--trust-badges-icon-size-tablet-de);
+    }
+
+    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__text {
+        line-height: var(--trust-badges-text-leading-tablet-de);
+    }
+
+    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__title,
+    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__desc {
+        white-space: normal;
+        overflow-wrap: break-word;
+        line-height: inherit;
+    }
+
+    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__title {
+        font-size: var(--trust-badges-title-size-tablet-de);
+    }
+
+    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__desc {
+        font-size: var(--trust-badges-desc-size-tablet-de);
+    }
 }
 
 /* ── Tablet range (640px – 1023px) ─────────────────────────────── */
@@ -1605,7 +1646,71 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
 }
 
 /* ── Narrow laptop (1024px – 1279px) ───────────────────────────── */
+/* Single laptop-tier block for the whole file (§8d). It holds, in source
+   order: (1) the desktop layout rules, (2) the German narrow-laptop tuning,
+   (3) the narrow-frame hero preset that used to live in a separate
+   `@media (width: 1024px)` block — a single-pixel query that only fired at
+   exactly 1024px. Order is preserved so later rules keep outranking earlier
+   ones exactly as they did before the merge. */
 @media (min-width: 1024px) and (max-width: 1279px) {
+    /* ── Desktop layout under the laptop tier ── */
+    .dg-trust-badges__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--trust-badges-gap);
+    }
+
+    /* Tailwind grid-cols-12 and lg:col-span-6 handle the hero column setup. */
+    .dg-home-hero {
+        gap: 3rem;
+        align-items: center;
+    }
+
+    .dg-home-categories__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Flush 3-up carousel — no gutter bleed at desktop. */
+    .dg-home-carousel {
+        margin-inline: 0;
+        padding-inline: 0;
+        scroll-padding-inline: 0;
+    }
+
+    .dg-home-carousel > .dg-home-product {
+        flex-basis: calc((100% - 2 * var(--home-carousel-gap)) / 3);
+    }
+
+    .dg-home-trust__grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .dg-home-story__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dg-home-testimonials__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: none;
+    }
+
+    /* Reserve room for the longer German proof labels in the desktop copy column. */
+    html:lang(de) .dg-home-hero .dg-home-hero__stats {
+        display: grid;
+        grid-template-columns: var(--hero-stats-de-columns);
+        column-gap: var(--hero-stats-de-gap);
+    }
+
+    html:lang(de) .dg-home-hero .dg-home-hero__stat {
+        min-width: 0;
+    }
+
+    html:lang(de) .dg-home-hero .dg-home-hero__stat-label {
+        font-size: var(--hero-stat-label-size-de);
+    }
+
+    /* ── German narrow-laptop tuning ── */
     /* German sticker label: tighter step at the narrow laptop width. */
     html:lang(de) .dg-home-hero .dg-home-hero__sticker .font-label-sm {
         font-size: var(--hero-sticker-de-font-size-narrow);
@@ -1623,42 +1728,11 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
     html:lang(de) .dg-home-hero .dg-home-hero__stat--rating .dg-stars__count {
         display: none;
     }
-}
 
-/* ── Narrow laptop, Instagram buttons (1024px – 1279.98px) ─────── */
-/* 4 columns but narrowest cards (~206px) — tighten the button so labels like
-   "Radiance Serum" stay on one line next to the price. */
-@media (min-width: 1024px) and (max-width: 1279.98px) {
-    .dg-home-instagram-reel__product-button {
-        padding-left: var(--instagram-button-padding-x-compact);
-        padding-right: var(--instagram-button-padding-x-compact);
-        gap: var(--instagram-button-gap-compact);
-        letter-spacing: var(--instagram-button-letter-spacing-compact);
-    }
-}
+    /* ── Narrow-frame hero tuning (formerly `width: 1024px`) ─────────
+       The taller copy must not vertically centre the image below the hero
+       badge; the narrow copy column also needs compact CTAs and stats. */
 
-/* ── Tablet range, Instagram header (768px – 1023.98px) ────────── */
-/* Tighten spacing between text and arrow icon. */
-@media (min-width: 768px) and (max-width: 1023.98px) {
-    .dg-home-instagram-header__cta-link {
-        gap: 0;
-    }
-
-    /* Preserve spacing after the play icon */
-    .dg-home-instagram-header__cta-link .cta-icon-primary {
-        margin-right: 0.5rem; /* 8px gap after play icon */
-    }
-
-    /* Preserve spacing after the text, before the arrow icon */
-    .dg-home-instagram-header__cta-link > span:nth-child(2) {
-        margin-right: -4.75rem; /* 4px gap — tighter spacing */
-    }
-}
-
-/* ── Exact laptop width (1024px) ───────────────────────────────── */
-/* The taller copy must not vertically centre the image below the hero badge.
-   Other viewport widths retain their existing alignment. */
-@media (width: 1024px) {
     /* German orb seal label */
     html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         font-size: var(--orb-de-font-size-laptop);
@@ -1695,7 +1769,7 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         font-size: var(--hero-orb-font-size-laptop);
     }
 
-    /* Keep both hero actions on one row in the narrow 1024px copy column. */
+    /* Keep both hero actions on one row in the narrow copy column. */
     .dg-home-hero .flex.flex-wrap.items-center.gap-4.pt-2.w-full {
         flex-wrap: nowrap;
         width: auto;
@@ -1712,7 +1786,7 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         white-space: nowrap;
     }
 
-    /* Compact proof stats to fit the 1024px copy column without over-wrapping. */
+    /* Compact proof stats to fit the narrow copy column without over-wrapping. */
     .dg-home-hero .dg-home-hero__stats {
         gap: 1rem;
         justify-content: space-between;
@@ -1786,6 +1860,40 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         white-space: nowrap;
     }
 }
+
+/* ── Narrow laptop, Instagram buttons (1024px – 1279.98px) ─────── */
+/* 4 columns but narrowest cards (~206px) — tighten the button so labels like
+   "Radiance Serum" stay on one line next to the price. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+    .dg-home-instagram-reel__product-button {
+        padding-left: var(--instagram-button-padding-x-compact);
+        padding-right: var(--instagram-button-padding-x-compact);
+        gap: var(--instagram-button-gap-compact);
+        letter-spacing: var(--instagram-button-letter-spacing-compact);
+    }
+}
+
+/* ── Tablet range, Instagram header (768px – 1023.98px) ────────── */
+/* Tighten spacing between text and arrow icon. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+    .dg-home-instagram-header__cta-link {
+        gap: 0;
+    }
+
+    /* Preserve spacing after the play icon */
+    .dg-home-instagram-header__cta-link .cta-icon-primary {
+        margin-right: 0.5rem; /* 8px gap after play icon */
+    }
+
+    /* Preserve spacing after the text, before the arrow icon */
+    .dg-home-instagram-header__cta-link > span:nth-child(2) {
+        margin-right: -4.75rem; /* 4px gap — tighter spacing */
+    }
+}
+
+/* The former `@media (width: 1024px)` block — a single-pixel query that only
+   fired at exactly 1024px — is folded into the laptop-tier block
+   (1024px – 1279px) inside §RESPONSIVE at the end of this file. */
 
 /* ── Reduced motion ────────────────────────────────────────────── */
 /* Every `prefers-reduced-motion: reduce` override in this file lives here.

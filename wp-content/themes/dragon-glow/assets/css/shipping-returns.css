@@ -1052,8 +1052,27 @@ textarea.dg-rm-input {
 	}
 }
 
-/* ── min-width: 1024px — laptop and desktop split ──────────────── */
-@media (min-width: 1024px) {
+/* ── min-width: 1024px and max-width: 1279px — laptop tier ─────── */
+/* Desktop (≥1280px) repeats these declarations below; CSS has no mixins,
+   so keep both blocks in sync. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+	.dg-sr-split {
+		grid-template-columns: 1.6fr 1fr;
+		gap: 48px;
+	}
+
+	.dg-sr-main {
+		grid-column: auto;
+	}
+
+	.dg-sr-side {
+		grid-column: auto;
+		margin-top: 0;
+	}
+}
+
+/* ── min-width: 1280px — desktop tier ──────────────────────────── */
+@media (min-width: 1280px) {
 	.dg-sr-split {
 		grid-template-columns: 1.6fr 1fr;
 		gap: 48px;

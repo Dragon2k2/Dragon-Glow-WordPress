@@ -562,8 +562,13 @@ html:not(.dg-js) .dg-cookie-toc-list {
 	}
 }
 
-/* ── min-width: 1024px ────────────────────── */
-@media (min-width: 1024px) {
+/* ── min-width: 1024px and max-width: 1279px — laptop tier ─ */
+/* Laptop: two-column doc layout + the cookie table fitted beside the sidebar
+   without horizontal scrolling. Desktop (≥1280px) repeats the layout
+   declarations below; CSS has no mixins, so keep both blocks in sync.
+   The table rules formerly sat in their own block further down the file and
+   were folded in here so the prelude appears only once (§8d). */
+@media (min-width: 1024px) and (max-width: 1279px) {
 	.dg-cookie-header {
 		grid-column: 2;
 		max-width: var(--cookie-content-w);
@@ -584,6 +589,98 @@ html:not(.dg-js) .dg-cookie-toc-list {
 	   spans both tracks instead of leaving a blank gutter column.
 	   `data-dg-filter-empty` is set on the page scope root
 	   ([data-dg-doc-scope]) by assets/js/lib/doc-filter.js. */
+	[data-dg-doc-scope][data-dg-filter-empty="true"] .dg-cookie-layout > .dg-cookie-content {
+		grid-column: 1 / -1;
+	}
+
+	.dg-cookie-sidebar {
+		display: block;
+		position: sticky;
+		top: 6rem;
+		height: fit-content;
+		max-height: calc(100vh - 8rem);
+		overflow-y: auto;
+		padding-right: var(--cookie-gutter);
+	}
+
+	/* ── Cookie table: fixed layout beside the sidebar ── */
+	.dg-cookie-table-hint {
+		display: none;
+	}
+
+	.dg-cookie-table {
+		min-width: 0;
+		table-layout: fixed;
+	}
+
+	.dg-cookie-table thead th,
+	.dg-cookie-table tbody th[scope="row"],
+	.dg-cookie-table tbody td {
+		padding: var(--cookie-table-laptop-cell-padding);
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+
+	.dg-cookie-table-name {
+		white-space: nowrap;
+		overflow-wrap: normal;
+	}
+
+	.dg-cookie-table thead th.dg-cookie-table-col-provider,
+	.dg-cookie-table thead th.dg-cookie-table-col-duration {
+		white-space: nowrap;
+		overflow-wrap: normal;
+		font-size: var(--cookie-table-laptop-header-size);
+		letter-spacing: var(--cookie-table-laptop-header-tracking);
+		padding-inline: var(--cookie-table-laptop-header-padding-inline);
+	}
+
+	.dg-cookie-table-col-name {
+		width: var(--cookie-table-laptop-name-width);
+	}
+
+	.dg-cookie-table-col-provider {
+		width: var(--cookie-table-laptop-provider-width);
+	}
+
+	.dg-cookie-table-col-purpose {
+		width: var(--cookie-table-laptop-purpose-width);
+	}
+
+	.dg-cookie-table-col-type {
+		width: var(--cookie-table-laptop-type-width);
+	}
+
+	.dg-cookie-table-col-duration {
+		width: var(--cookie-table-laptop-duration-width);
+	}
+
+	.dg-cookie-table-type {
+		max-width: 100%;
+		white-space: normal;
+		overflow-wrap: normal;
+		letter-spacing: var(--cookie-table-laptop-type-tracking);
+	}
+}
+
+/* ── min-width: 1280px — desktop tier ─────── */
+@media (min-width: 1280px) {
+	.dg-cookie-header {
+		grid-column: 2;
+		max-width: var(--cookie-content-w);
+	}
+
+	.dg-cookie-toc-mobile {
+		display: none;
+	}
+
+	.dg-cookie-layout {
+		display: grid;
+		grid-template-columns: var(--cookie-sidebar-w) 1fr;
+		gap: var(--cookie-gutter);
+		align-items: start;
+	}
+
 	[data-dg-doc-scope][data-dg-filter-empty="true"] .dg-cookie-layout > .dg-cookie-content {
 		grid-column: 1 / -1;
 	}
@@ -962,67 +1059,8 @@ html:not(.dg-js) .dg-cookie-toc-list {
 	}
 }
 
-/* ── min-width: 1024px and max-width: 1279px ─ */
-/* Laptop: fit the table beside the sidebar without horizontal scrolling. */
-@media (min-width: 1024px) and (max-width: 1279px) {
-	.dg-cookie-table-hint {
-		display: none;
-	}
-
-	.dg-cookie-table {
-		min-width: 0;
-		table-layout: fixed;
-	}
-
-	.dg-cookie-table thead th,
-	.dg-cookie-table tbody th[scope="row"],
-	.dg-cookie-table tbody td {
-		padding: var(--cookie-table-laptop-cell-padding);
-		white-space: normal;
-		overflow-wrap: anywhere;
-	}
-
-	.dg-cookie-table-name {
-		white-space: nowrap;
-		overflow-wrap: normal;
-	}
-
-	.dg-cookie-table thead th.dg-cookie-table-col-provider,
-	.dg-cookie-table thead th.dg-cookie-table-col-duration {
-		white-space: nowrap;
-		overflow-wrap: normal;
-		font-size: var(--cookie-table-laptop-header-size);
-		letter-spacing: var(--cookie-table-laptop-header-tracking);
-		padding-inline: var(--cookie-table-laptop-header-padding-inline);
-	}
-
-	.dg-cookie-table-col-name {
-		width: var(--cookie-table-laptop-name-width);
-	}
-
-	.dg-cookie-table-col-provider {
-		width: var(--cookie-table-laptop-provider-width);
-	}
-
-	.dg-cookie-table-col-purpose {
-		width: var(--cookie-table-laptop-purpose-width);
-	}
-
-	.dg-cookie-table-col-type {
-		width: var(--cookie-table-laptop-type-width);
-	}
-
-	.dg-cookie-table-col-duration {
-		width: var(--cookie-table-laptop-duration-width);
-	}
-
-	.dg-cookie-table-type {
-		max-width: 100%;
-		white-space: normal;
-		overflow-wrap: normal;
-		letter-spacing: var(--cookie-table-laptop-type-tracking);
-	}
-}
+/* The laptop cookie-table rules were folded into the single
+   `min-width: 1024px and max-width: 1279px` block in §RESPONSIVE above. */
 
 /* ── prefers-reduced-motion: reduce ───────── */
 @media (prefers-reduced-motion: reduce) {

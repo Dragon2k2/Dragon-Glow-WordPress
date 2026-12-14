@@ -334,8 +334,10 @@ html:not(.dg-js) .dg-terms-toc-list {
 	}
 }
 
-/* ── min-width: 1024px ────────────────────── */
-@media (min-width: 1024px) {
+/* ── min-width: 1024px and max-width: 1279px — laptop tier ─ */
+/* Desktop (≥1280px) repeats these declarations below; CSS has no mixins,
+   so keep both blocks in sync. */
+@media (min-width: 1024px) and (max-width: 1279px) {
 	.dg-terms-header {
 		grid-column: 2;
 		max-width: var(--terms-content-width);
@@ -356,6 +358,39 @@ html:not(.dg-js) .dg-terms-toc-list {
 	   spans both tracks instead of leaving a blank gutter column.
 	   `data-dg-filter-empty` is set on the page scope root
 	   ([data-dg-doc-scope]) by assets/js/lib/doc-filter.js. */
+	[data-dg-doc-scope][data-dg-filter-empty="true"] .dg-terms-layout > .dg-terms-content {
+		grid-column: 1 / -1;
+	}
+
+	.dg-terms-sidebar {
+		display: block;
+		position: sticky;
+		top: 6rem;
+		height: fit-content;
+		max-height: calc(100vh - 8rem);
+		overflow-y: auto;
+		padding-right: var(--terms-gutter);
+	}
+}
+
+/* ── min-width: 1280px — desktop tier ─────── */
+@media (min-width: 1280px) {
+	.dg-terms-header {
+		grid-column: 2;
+		max-width: var(--terms-content-width);
+	}
+
+	.dg-terms-toc-mobile {
+		display: none;
+	}
+
+	.dg-terms-layout {
+		display: grid;
+		grid-template-columns: var(--terms-sidebar-width) 1fr;
+		gap: var(--terms-gutter);
+		align-items: start;
+	}
+
 	[data-dg-doc-scope][data-dg-filter-empty="true"] .dg-terms-layout > .dg-terms-content {
 		grid-column: 1 / -1;
 	}

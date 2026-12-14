@@ -3876,9 +3876,15 @@ html.dg-signout-open {
 	}
 }
 
-/* ── ≥ 1024px ────────────────────────────────────────────────────────────── */
+/* ── 1024px – 1279px (laptop tier) ───────────────────────────────────────── */
+/* The laptop-tier layout rules are merged into the single
+   `min-width: 1024px and max-width: 1279px` block in §RESPONSIVE below.
+   Desktop (≥1280px) re-declares them in its own block there. */
 
-@media (min-width: 1024px) {
+/* ── ≥ 1280px ────────────────────────────────────────────────────────────── */
+
+@media (min-width: 1280px) {
+	/* Sidebar layout carried over from the laptop tier. */
 	.dg-account__layout {
 		grid-template-columns: var(--account-sidebar-width) 1fr;
 		gap: 32px;
@@ -3894,9 +3900,6 @@ html.dg-signout-open {
 		display: none;
 	}
 
-	/* The collapsed-nav limits live in the 1023.98px group below. From 1024px
-	   the sidebar is permanent, so they are lifted with `!important` — they
-	   have to beat the collapse declarations. */
 	.dg-account-nav__list {
 		max-height: none !important;
 		opacity: 1 !important;
@@ -3908,11 +3911,7 @@ html.dg-signout-open {
 	.dg-account-detail-grid {
 		grid-template-columns: repeat(3, 1fr);
 	}
-}
 
-/* ── ≥ 1280px ────────────────────────────────────────────────────────────── */
-
-@media (min-width: 1280px) {
 	/* One row with fixed trailing tracks, so Total / Status / View line up
 	   vertically across every order regardless of content width. */
 	.dg-account-order {
@@ -4676,11 +4675,38 @@ html.dg-signout-open {
 	}
 }
 
-/* ── 1024–1279px (bounded) ───────────────────────────────────────────────── */
+/* ── 1024–1279px (laptop tier) ───────────────────────────────────────────── */
 
-/* The laptop sidebar (1024-1279px) leaves too little room for two
-   label/value pairs and for three detail tiles. */
+/* Sidebar layout for the laptop tier, plus the narrower detail grid: the
+   laptop sidebar leaves too little room for two label/value pairs and three
+   detail tiles, so those collapse to one column here only. */
 @media (min-width: 1024px) and (max-width: 1279px) {
+	.dg-account__layout {
+		grid-template-columns: var(--account-sidebar-width) 1fr;
+		gap: 32px;
+		align-items: flex-start;
+	}
+
+	.dg-account__sidebar {
+		position: sticky;
+		top: 96px;
+	}
+
+	.dg-account-nav__toggle {
+		display: none;
+	}
+
+	/* The collapsed-nav limits live in the 1023.98px group above. From 1024px
+	   the sidebar is permanent, so they are lifted with `!important` — they
+	   have to beat the collapse declarations. */
+	.dg-account-nav__list {
+		max-height: none !important;
+		opacity: 1 !important;
+		padding-top: 8px !important;
+		padding-bottom: 8px !important;
+		overflow: visible !important;
+	}
+
 	.dg-account-detail-grid {
 		grid-template-columns: minmax(0, 1fr);
 	}

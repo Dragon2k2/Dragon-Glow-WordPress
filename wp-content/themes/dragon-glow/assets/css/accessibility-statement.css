@@ -390,8 +390,10 @@
 	}
 }
 
-/* ── min-width: 1024px ────────────────────── */
-@media (min-width: 1024px) {
+/* ── min-width: 1024px and max-width: 1279px — laptop tier ──────── */
+/* Laptop tier. Desktop (≥1280px) repeats these declarations in the block
+   below because CSS has no mixins; keep both in sync. */
+@media (min-width: 1024px) and (max-width: 1279px) {
 	.dg-accessibility-toc-mobile {
 		display: none;
 	}
@@ -407,6 +409,34 @@
 	   spans both tracks instead of leaving a blank gutter column.
 	   `data-dg-filter-empty` is set on the page scope root
 	   ([data-dg-doc-scope]) by assets/js/lib/doc-filter.js. */
+	[data-dg-doc-scope][data-dg-filter-empty="true"] .dg-accessibility-layout > .dg-accessibility-content {
+		grid-column: 1 / -1;
+	}
+
+	.dg-accessibility-sidebar {
+		display: block;
+		position: sticky;
+		top: 6rem;
+		height: fit-content;
+		max-height: calc(100vh - 8rem);
+		overflow-y: auto;
+		padding-right: var(--a11y-gutter);
+	}
+}
+
+/* ── min-width: 1280px — desktop tier ─────── */
+@media (min-width: 1280px) {
+	.dg-accessibility-toc-mobile {
+		display: none;
+	}
+
+	.dg-accessibility-layout {
+		display: grid;
+		grid-template-columns: var(--a11y-sidebar-w) 1fr;
+		gap: var(--a11y-gutter);
+		align-items: start;
+	}
+
 	[data-dg-doc-scope][data-dg-filter-empty="true"] .dg-accessibility-layout > .dg-accessibility-content {
 		grid-column: 1 / -1;
 	}

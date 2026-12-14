@@ -1458,9 +1458,34 @@
 	}
 }
 
-/* --- ≥ 1024px (two-column split + separator) --- */
+/* --- 1024px – 1279px (two-column split + separator, laptop tier) --- */
+/* Desktop (≥1280px) repeats these declarations below; CSS has no mixins,
+   so keep both blocks in sync. */
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (max-width: 1279px) {
+	.dg-account-auth__panel-grid {
+		grid-template-columns: 5fr 7fr;
+		gap: 40px;
+	}
+
+	.dg-account-auth__showcase-col {
+		padding-right: 32px;
+	}
+
+	.dg-account-auth__col-separator {
+		display: block;
+		position: absolute;
+		right: -20px;
+		top: 16px;
+		bottom: 16px;
+		width: 1px;
+		background: linear-gradient(to bottom, transparent, var(--register-border-secondary), transparent);
+	}
+}
+
+/* --- ≥ 1280px (desktop tier) --- */
+
+@media (min-width: 1280px) {
 	.dg-account-auth__panel-grid {
 		grid-template-columns: 5fr 7fr;
 		gap: 40px;

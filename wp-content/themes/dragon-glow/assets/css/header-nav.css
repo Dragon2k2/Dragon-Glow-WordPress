@@ -1107,8 +1107,12 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 	}
 }
 
-/* ── 10b. Desktop (≥ 1024px) ───────────────────────────────────── */
-@media (min-width: 1024px) {
+/* ── 10b. Laptop + desktop nav reveal (≥ 1024px) ────────────────── */
+/* Merged 10b + 10c: the former single-pixel `@media (width: 1024px)` German
+   block now spans the whole laptop tier. Desktop (≥1280px) re-declares the
+   reveal rules — but NOT the German laptop sizing, which was always
+   laptop-only — so wider viewports behave exactly as before. */
+@media (min-width: 1024px) and (max-width: 1279px) {
 	.dg-nav-actions__link {
 		display: inline-flex;
 	}
@@ -1123,12 +1127,9 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 	#dg-mobile-menu-backdrop {
 		display: none !important;
 	}
-}
 
-/* ── 10c. German labels at the exact 1024px laptop viewport ────── */
-/* German labels need extra room at the requested 1024px laptop viewport.
-   Keep tablet, wider layouts and English navigation unchanged. */
-@media (width: 1024px) {
+	/* German labels need extra room across the laptop tier.
+	   English navigation is unchanged. */
 	html[lang^="de"] .header-nav--logged-in .dg-nav-container {
 		min-height: var(--nav-de-laptop-min-height);
 		gap: var(--nav-de-laptop-group-gap);
@@ -1173,6 +1174,24 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 
 	html[lang^="de"] .header-nav--logged-in .dg-nav-account__name {
 		max-width: var(--nav-de-laptop-account-name-width);
+	}
+}
+
+/* ── 10c. Desktop nav reveal (≥ 1280px) ────────────────────────── */
+/* Mirrors 10b's reveal rules so the desktop tier keeps them.
+   Keep in sync with the laptop block above. */
+@media (min-width: 1280px) {
+	.dg-nav-actions__link {
+		display: inline-flex;
+	}
+
+	.dg-nav-account {
+		display: block;
+	}
+
+	#dg-mobile-menu,
+	#dg-mobile-menu-backdrop {
+		display: none !important;
 	}
 }
 

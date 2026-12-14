@@ -438,7 +438,7 @@ Xem bảng mapping đầy đủ trong phiên bản cũ của `CLAUDE.md` (dòng 
 - Dùng **design token**, tránh hard-code: màu `--color-*`, spacing `--wp--custom--spacing--*`. Token định nghĩa ở `style.css` (`:root`) và Tailwind config (trong `enqueue.php`).
 - Breakpoints chuẩn của theme: **640 / 768 / 1024px**. Kích thước fluid dùng `clamp()`.
 - **Bắt buộc accessibility:** có khối `@media (prefers-reduced-motion: reduce)` để tắt animation, và `:focus-visible` cho phần tử tương tác.
-- **Gộp `@media` theo breakpoint:** mỗi prelude = **một** block duy nhất, đặt ở `§RESPONSIVE` cuối file; không bao giờ merge `639`/`640`, `767`/`768`, `1023`/`1024`. Chi tiết + 4 ngoại lệ cascade ở **§8d**.
+- **Gộp `@media` theo breakpoint:** mỗi prelude = **một** block duy nhất, đặt ở `§RESPONSIVE` cuối file; không bao giờ merge `639`/`640`, `767`/`768`, `1023`/`1024`. Chi tiết + 4 ngoại lệ cascade ở **§8d**. Hai tầng laptop/desktop + cấm `width: 1024px` ở **§8e**.
 - Comment phân khu theo style sẵn có (dải `═══` cho SECTION lớn).
 
 #### 8a. Design Token System — LUÔN dùng CSS variables, KHÔNG hard-code
@@ -573,7 +573,7 @@ Không YES câu nào → đã đúng.
 |---|---|
 | 27 block `(min-width: 768px)` → 1 | `767` ≠ `767.98` ≠ `768` ≠ `769` |
 | 5 block `(max-width: 767px)` → 1 | `639` ≠ `639.98` ≠ `640` ≠ `641` ≠ `638` |
-| `(min-width: 1024px)` rải rác → 1 | `1023` ≠ `1023.98` ≠ `1024` ≠ `width: 1024px` |
+| `(min-width: 1024px) and (max-width: 1279px)` → 1 | `1023` ≠ `1023.98` ≠ `1024` ≠ `1024–1279` = `1024–1279.98` |
 | `(prefers-reduced-motion: reduce)` → 1 | `445.5` (nửa pixel) giữ riêng |
 | | `min-768 and max-1023` ≠ `min-768` ≠ `max-1023` |
 
@@ -585,7 +585,7 @@ Không YES câu nào → đã đúng.
 4. `hover` / `hover: none` / `pointer` sau width
 5. `prefers-reduced-motion: reduce` **chốt cuối file** — opt-out luôn thắng
 
-**Ngoại lệ của chuỗi:** khi nhiều prelude cùng hit ở một viewport (vd `min-1024` + `width: 1024px` + `min-1280` đều đúng ở 1024px) → giữ **nguyên thứ tự xuất hiện trong file gốc**, không sắp lại theo độ rộng. Ví dụ trong `cart.css`: `min-1024` → `width: 1024px` → `min-1280`.
+**Ngoại lệ của chuỗi:** khi nhiều prelude cùng hit ở một viewport (vd `min-1024` + `min-1280` đều đúng ở 1024px không còn — xem §8e) → giữ **nguyên thứ tự xuất hiện trong file gốc**, không sắp lại theo độ rộng.
 
 **4 trường hợp KHÔNG được dời** — media query **không** tăng specificity, nên vị trí là thứ tự cascade thật:
 
@@ -621,6 +621,37 @@ Không YES câu nào → đã đúng.
 - [ ] Kiểm render thật theo §F ở 640 / 768 / 1024px + `prefers-reduced-motion`?
 
 **Sau khi gộp xong cả batch:** bump `DG_VERSION` **một lần** cho toàn bộ batch (không bump từng file), rồi `Grep '^\s*@media'` toàn bộ `assets/css/*.css` xác nhận **0 prelude trùng** ở mọi file.
+
+#### 8e. Hai tầng "laptop 1024–1279px" và "desktop ≥1280px" — KHÔNG dùng `width: 1024px`
+> *"`width: 1024px` là hack 1 điểm ảnh. Luôn mô tả một dải, và luôn re-declare cho tầng trên."*
+
+**Ba quy tắc cứng:**
+
+1. 🚫 **CẤM `@media (width: 1024px)`** (và mọi `width: <số>px` đơn lẻ khác) trong code mới. Đây là query chỉ đúng ở **một** điểm ảnh: laptop 1152px, 1200px, 1279px rơi về base layout, trông như bug. Luôn dùng dải: `(min-width: 1024px) and (max-width: 1279px)`.
+2. ✅ **Block layout desktop phải phủ cả hai tầng.** CSS không có mixin → nếu một rule layout trước đây nằm trong `min-width: 1024px` (tức áp cho *mọi* viewport ≥1024px), nó phải được khai báo **hai lần**: một lần trong dải laptop, một lần trong `min-width: 1280px`. Thiếu bản thứ hai → **≥1280px mất layout**, rơi về base mobile (sidebar biến mất, grid về 1 cột, icon header ẩn).
+3. ✅ **Comment "keep in sync" bắt buộc.** Cặp khai báo trùng phải có comment ngay trên, ghi rõ lý do và nhắc sửa cả hai:
+
+```css
+/* Desktop (≥1280px) repeats these declarations below; CSS has no mixins,
+   so keep both blocks in sync. */
+@media (min-width: 1024px) and (max-width: 1279px) { /* … */ }
+@media (min-width: 1280px) { /* … y hệt … */ }
+```
+
+**Điều gì KHÔNG cần re-declare:** rule **tinh chỉnh riêng cho laptop** (chữ Đức co lại, sticker nhỏ hơn, CTA compact, stats compact) — trước đây chúng nằm trong `width: 1024px`, tức **chưa bao giờ** áp cho desktop. Khi dải hoá, chúng vào block laptop và **không** chép sang desktop.
+
+| Loại rule | Laptop 1024–1279 | Desktop ≥1280 |
+|---|---|---|
+| Layout (grid/split/sticky/sidebar) | ✅ | ✅ **bắt buộc chép** |
+| Tinh chỉnh hẹp (font/`padding`/`gap` nhỏ) | ✅ | ❌ không chép |
+| `display: none` cho UI mobile | ✅ | ✅ **bắt buộc chép** |
+
+**Cạm bẫy đã gặp thật:** block `min-width: 1280px` đứng **sau** block `min-width: 1024px` trong cùng file, và **dựa vào** `padding-inline`/gutter khai báo ở block trước. Khi block trước co lại thành dải, tầng desktop mất luôn gutter → phải chép cả rule đó sang.
+
+**Kiểm chứng bắt buộc** (không có test suite → kiểm bằng phân tích CSS, chính xác hơn chụp ảnh):
+
+- Parse `HEAD` và bản đã sửa bằng `postcss`, đánh giá `matchMedia` từng prelude ở các mốc `800 / 1023` (phải **giống hệt**), `1024 / 1100 / 1279` (được phép khác — đây là thay đổi được yêu cầu), `1280 / 1440` (phải **giống hệt** về cả declaration **và thứ tự cascade**).
+- Chiều ngược: mọi rule **active ở 1024px bản `HEAD`** phải vẫn active ở **cả** 1024, 1100 và 1279 của bản mới.
 
 ### 9. Interactivity & Dynamic Behavior
 > *"Vanilla JS, không framework. Lựa chọn tool dựa trên use case."*
@@ -738,6 +769,8 @@ node .cursor/skills/wp-project-triage/scripts/detect_wp_project.mjs
 ## H. Changelog
 
 > Đầy đủ ở `docs/CHANGELOG.md`. Dưới đây chỉ là mốc gần nhất — lịch sử không cần nạp mỗi phiên.
+
+- `2026-12-13b`: **Dải hoá toàn bộ breakpoint `1024px` thành dải laptop `1024–1279px` trên 15 file CSS + thêm quy ước §8e vào `CLAUDE.md`.** Yêu cầu: *"bạn hãy làm ở từng file css là ở những breakpoint 1024px thì chuyển thành Dải 1024–1279px … chuẩn như coder chuyên nghiệp đang làm cho dự án doanh nghiệp lớn WordPress thực tế … không tự động commit git"*, chốt qua `AskQuestion` hướng **A** (dải hoá **và** re-declare tầng `≥1280px` để desktop không sập). Phạm vi: **21 block `@media (min-width: 1024px)`** (accessibility-statement, account ×2, cart, cookie-policy ×2, faq, gift-cards, header-nav, home ×3, login, privacy-policy, register, shipping-returns, sustainability, terms-of-service, wishlist) + **3 block `@media (width: 1024px)`** (hack 1 điểm ảnh: `home.css`, `cart.css`, `header-nav.css`). Sửa **thủ công từng file** bằng `Read`/`StrReplace` — không script biến đổi. Nguyên tắc: mỗi block `min-width: 1024px` → dải `(min-width: 1024px) and (max-width: 1279px)` **giữ nguyên vị trí cascade cũ** (ở `account.css`/`cart.css` các block `max-width: 1279/1024/1023` đang thắng trong vùng chồng lấn 1024–1279 — dời xuống nhóm bounded sẽ lật ngược precedence) + block `(min-width: 1280px)` re-declare **y nguyên** ngay sau. Rule **tinh chỉnh hẹp** (chữ Đức co lại, sticker/CTA/stats compact, hero frame laptop) vào block laptop và **không** chép sang desktop — trước đây chúng nằm trong `width: 1024px`, chưa bao giờ áp cho desktop. 3 block `width: 1024px` **gộp vào** block dải sẵn có của cùng file (§8d), rule cũ xếp cuối để giữ thứ tự thắng. 2 file phát sinh prelude trùng đã gộp: `account.css` (block bounded `1024–1279px` của detail-grid + sidebar → 1 block), `cookie-policy.css` (block bảng cookie laptop → gộp vào block dải). **Cạm bẫy đã sửa**: (i) `cart.css` block `min-width: 1280px` **dựa vào** `padding-inline` gutter khai báo ở block 1024px → phải chép gutter sang tầng desktop, không thì desktop mất gutter; (ii) lần đầu ở `home.css` tôi xoá block layout 1024px mà chỉ để lại bản 1280px → 1024–1279px rơi về layout mobile, phát hiện khi đọc lại và đã chèn đủ layout vào block dải. Kiểm chứng **bằng phân tích CSS** (live site timeout nên không dùng được Playwright render): `tmp-resp/bp-1024/semantic-check.cjs` parse `HEAD` vs working tree bằng `postcss` + đánh giá `matchMedia` từng prelude → **60/60 invariant PASS**: tablet `800`/`1023` **giống hệt** (kể cả thứ tự cascade), desktop `1280`/`1440` **giống hệt**, laptop `1024/1100/1279` được phép khác; `tmp-resp/bp-1024/carryover-check.cjs` → **45/45 PASS**, **1812 rule** active ở 1024px bản `HEAD` vẫn active ở **cả** 1024, 1100, 1279. `{`/`}` cân bằng 100% trên toàn bộ `assets/css/*.css`, **0 prelude trùng** ở mọi file. `php -l functions.php` sạch. Thêm **§8e "Hai tầng laptop 1024–1279px và desktop ≥1280px — KHÔNG dùng `width: 1024px`"** vào `CLAUDE.md` (3 quy tắc cứng, bảng rule nào phải chép sang desktop, cạm bẫy gutter, quy trình kiểm chứng 2 chiều) + cập nhật bảng §8d và dòng trỏ trong §8. `DG_VERSION` → `1.19.80`. Không commit git.
 
 - `2026-12-13a`: **Gộp toàn bộ `@media` theo từng breakpoint trên 34 file CSS + thêm quy ước §8d vào `CLAUDE.md`.** Yêu cầu: "bạn gộp media query theo từng breakpoint ví dụ những code nào thuộc `@media (max-width: 639px)` thì gộp, những code nào thuộc `@media (min-width: 1024px)` thì gộp… **chứ không phải gộp `max-width: 639px` và `min-width: 1024px` vào chung**… không tự động commit git", chọn chiến lược `full` ("gộp toàn bộ về cuối file theo từng breakpoint"), và **5 lần nhấn mạnh "bạn làm tay đi đừng chạy js nữa"** → toàn bộ refactor làm bằng `Read`/`Grep`/`StrReplace`, không viết script biến đổi. Sửa: mỗi file dồn mọi block cùng prelude vào **một** block trong section `RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS`; thứ tự `min-width` tăng dần → `max-width` giảm dần → bounded range → `hover` → `prefers-reduced-motion: reduce` chốt cuối file; chỗ cũ để lại comment trỏ `→ §RESPONSIVE (end of file)`. Ví dụ quy mô: `header-nav.css` 27→11 block, `login.css` 32→14, `account.css` 68 block gom về 17, `home.css` 47→18, `wishlist.css` 18→11. **3 chỗ cố ý KHÔNG dời** (media query không tăng specificity, vị trí chính là thứ tự cascade): `search-field.css` `(hover: hover)` phải đứng **trước** `.dg-search-field:focus-within` (cùng 0,2,0) nếu không hover đè focus ring; `search-clear.css` `:hover::before` phải **trước** `:active::before`; `contact.css` `max-width: 639px` **lồng trong** `@supports (appearance: base-select)` để scope `::picker(select)`; `order-modal.css` `@keyframes dg-spin` tĩnh trong reduced-motion giữ **trước** keyframes gốc. Chuỗi cùng-hit giữ nguyên thứ tự gốc (`cart.css`: `min-1024` → `width: 1024px` → `min-1280`). Kiểm chứng: `Grep '^\s*@media'` toàn bộ `assets/css/*.css` → **0 prelude trùng** ở mọi file (kiểm cả cặp dễ lẫn `639`/`640`/`638`, `767`/`767.98`/`768`/`769`, `1023`/`1023.98`/`1024`/`width: 1024px`, `445.5`); `{`/`}` cân bằng 100% trên 34 file (vd `account.css` 604/604, `header-nav.css` 203/203, `wishlist.css` 316/316, `cart.css` 226/226); `bareLF = 0` (CRLF giữ nguyên); số newline cuối file **khớp lại đúng `HEAD`** từng file (kể cả `shop.css` 4×CRLF, `single-product.css` 3×, `register.css`/`woocommerce.css` 2×); dọn 5 dòng trống thừa phát sinh ở đuôi `shop.css`. `DG_VERSION` → `1.19.78` (một lần cho cả batch), `php -l` sạch. Thêm **§8d "Media Query — gộp mỗi breakpoint thành MỘT block trong §RESPONSIVE"** vào `CLAUDE.md` (bảng prelude gộp được / không bao giờ gộp, thứ tự block, 4 ngoại lệ cascade, quy trình thủ công 6 bước, checklist 9 mục) + 1 dòng trỏ trong §8. Không commit git.
 

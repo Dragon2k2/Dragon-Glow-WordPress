@@ -1683,9 +1683,28 @@ body.dg-hide-site-chrome {
 	}
 }
 
-/* --- ≥ 1024px (two-column frame) --- */
+/* --- 1024px – 1279px (two-column frame, laptop tier) --- */
+/* Desktop (≥1280px) repeats these declarations below; CSS has no mixins,
+   so keep both blocks in sync. */
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (max-width: 1279px) {
+	.dg-login__frame {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.dg-login__showcase {
+		border-bottom: 0;
+		border-right: 1px solid var(--auth-gold-300);
+	}
+
+	.dg-login__panel-col {
+		padding: 4rem;
+	}
+}
+
+/* --- ≥ 1280px (two-column frame, desktop tier) --- */
+
+@media (min-width: 1280px) {
 	.dg-login__frame {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}

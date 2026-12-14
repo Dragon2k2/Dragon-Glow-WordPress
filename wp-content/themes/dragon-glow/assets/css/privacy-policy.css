@@ -329,8 +329,10 @@ html:not(.dg-js) .dg-privacy-toc-list {
 	}
 }
 
-/* ── min-width: 1024px ────────────────────── */
-@media (min-width: 1024px) {
+/* ── min-width: 1024px and max-width: 1279px — laptop tier ─ */
+/* Desktop (≥1280px) repeats these declarations below; CSS has no mixins,
+   so keep both blocks in sync. */
+@media (min-width: 1024px) and (max-width: 1279px) {
 	.dg-privacy-header {
 		grid-column: 2;
 		max-width: var(--priv-content-width);
@@ -351,6 +353,39 @@ html:not(.dg-js) .dg-privacy-toc-list {
 	   spans both tracks instead of leaving a blank gutter column.
 	   `data-dg-filter-empty` is set on the page scope root
 	   ([data-dg-doc-scope]) by assets/js/lib/doc-filter.js. */
+	[data-dg-doc-scope][data-dg-filter-empty="true"] .dg-privacy-layout > .dg-privacy-content {
+		grid-column: 1 / -1;
+	}
+
+	.dg-privacy-sidebar {
+		display: block;
+		position: sticky;
+		top: 6rem;
+		height: fit-content;
+		max-height: calc(100vh - 8rem);
+		overflow-y: auto;
+		padding-right: var(--priv-gutter);
+	}
+}
+
+/* ── min-width: 1280px — desktop tier ─────── */
+@media (min-width: 1280px) {
+	.dg-privacy-header {
+		grid-column: 2;
+		max-width: var(--priv-content-width);
+	}
+
+	.dg-privacy-toc-mobile {
+		display: none;
+	}
+
+	.dg-privacy-layout {
+		display: grid;
+		grid-template-columns: var(--priv-sidebar-width) 1fr;
+		gap: var(--priv-gutter);
+		align-items: start;
+	}
+
 	[data-dg-doc-scope][data-dg-filter-empty="true"] .dg-privacy-layout > .dg-privacy-content {
 		grid-column: 1 / -1;
 	}
