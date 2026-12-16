@@ -272,14 +272,79 @@ html:lang(de) .dg-home-hero .dg-home-hero__sticker .font-label-sm {
 /* Desktop: 2-column grid → part of the consolidated `min-width: 1024px` block
    at §RESPONSIVE (Tailwind grid-cols-12 and lg:col-span-6 handle the layout). */
 
-/* German proof figures use the same size across viewport widths. */
-html:lang(de) .dg-home-hero .dg-home-hero__stat-value {
-    font-size: var(--hero-stat-value-size-de);
+/* Proof stats row — 2-row grid with subgrid columns.
+   Every stat column is a stack of "figure + label", except the rating column,
+   which is "stars + caption". As flex items the three columns were laid out
+   independently, so the second line of each column started wherever its own
+   first line ended: the figures use a 22px/1.2 line box but the stars only
+   19.2px, which pushed the rating caption ~10px below the two labels, and the
+   rating caption also used a smaller font (12px/1) than the labels (16px/1.6).
+   Laying the row out as a grid and letting each column `subgrid` the two rows
+   (instead of `display: contents`, which would drop the `.dg-home-hero__stat`
+   box and its width/`min-width` rules) puts all three second-line items into
+   ONE shared row, so their baselines are identical by construction.
+   `row-gap: 0` is required: Tailwind's `gap-*` on this element is a shorthand
+   and would otherwise become a 40px ROW gap — it was column-only while the
+   row was flex. */
+.dg-home-hero .dg-home-hero__stats {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: auto auto;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    align-items: baseline;
+    row-gap: 0;
 }
 
-/* Reserve room for the longer German proof labels in the desktop copy column
-   → consolidated `min-width: 1024px` block at §RESPONSIVE; the narrow-laptop
-   (1024–1279px) variant → its own block at §RESPONSIVE. */
+.dg-home-hero .dg-home-hero__stat {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    align-items: baseline;
+}
+
+/* Proof figures: 21px for every language. `text-headline-sm` (22px, applied in
+   the template) is one step too wide for "72 Std." in the German copy column,
+   and German used to override it — English now uses the same size, so this one
+   rule covers both instead of a `html:lang(de)` exception. */
+.dg-home-hero .dg-home-hero__stat-value {
+    font-size: var(--hero-stat-value-size);
+}
+
+/* Rating column sizing (desktop ≥ 1024px) — mirrors the other two proof columns.
+   Those are `.dg-home-hero__stat-value` (22px / headline-sm) over
+   `.dg-home-hero__stat-label` (16px / body-sm / 1.6). The rating column sat on
+   the shared component defaults instead (16px stars, 12px count, 12px caption
+   at label-sm's 0.1em), which made it read as a footnote. Now: stars match the
+   figure size, the caption matches the label size, and the raw count sits one
+   step under the stars because it is metadata on their line.
+   The caption got ~234px of single-line text at 16px, wider than the space this
+   column already had, so its box is capped and it wraps to two lines instead of
+   widening the row — the subgrid row keeps that second line on the labels'
+   baseline. */
+.dg-home-hero .dg-home-hero__stat--rating .dg-stars {
+    --star-size: var(--hero-rating-star-size);
+}
+
+/* The half-star wrapper sizes its own box from `font-size` (inline
+   `--dg-star-size: 16px`); the glyphs inside pick up `--star-size` from the
+   rule above. Both must move together or the clipped half stops covering the
+   base glyph. */
+.dg-home-hero .dg-home-hero__stat--rating .dg-star-half {
+    font-size: var(--hero-rating-star-size);
+}
+
+.dg-home-hero .dg-home-hero__stat-caption {
+    max-width: var(--hero-rating-caption-max);
+    font-size: var(--hero-rating-caption-size);
+    line-height: var(--hero-rating-caption-leading);
+    letter-spacing: var(--hero-rating-caption-tracking);
+}
+
+/* German proof figures and labels reserve room for the longer translations in
+   the desktop copy column → consolidated `min-width: 1024px` block at
+   §RESPONSIVE; the narrow-laptop (1024–1279px) variant → its own block at
+   §RESPONSIVE. */
 
 /* Laptop preset only (exact 1024px) → consolidated `width: 1024px` block at
    §RESPONSIVE. Other viewport widths retain their existing alignment. */
@@ -1037,6 +1102,36 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         align-items: center;
     }
 
+    /* Both hero columns span the full grid row.
+       The hero row is sized by the copy column (it is the taller one), so
+       stretching the visual column to the row height and letting the frame
+       fill it makes the frame grow with the copy — no dead space under the
+       image (measured before: the frame stopped at 809 while the stats ran to
+       837.8px in English / 889.4px in German).
+       The frame's Tailwind `aspect-[4/5]` only derives a height while height
+       is `auto`, so `height` below overrides it, and the `<img>` is already
+       `object-fit: cover`, so it re-crops into the taller box instead of
+       distorting.
+       German is taller than English because its proof labels wrap to two
+       lines; that is a content difference, not a bug — both languages end
+       flush with their own stats row. */
+    .dg-home-hero .dg-home-hero__visual {
+        align-self: stretch;
+    }
+
+    /* Frame bottom sits on the glyph foot of the stats label.
+       Stretching to the row aligned the frame with the stats BLOCK's border
+       box, which is not the same line as the text: a line box carries
+       half-leading below the glyphs. Measured: the frame ended 5.2px below the
+       foot of "Hydration" in English and 4.8px in German. `align-self:
+       flex-start` keeps the top edge pinned (so it still lines up with the
+       badge pill) and pushes the whole trim to the bottom; the token removes
+       exactly that leading. Residual is under 0.25px in both languages. */
+    .dg-home-hero .dg-home-hero__product-frame {
+        align-self: flex-start;
+        height: calc(100% - var(--hero-frame-bottom-trim));
+    }
+
     .dg-home-categories__grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -1075,6 +1170,15 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
     }
 
     html:lang(de) .dg-home-hero .dg-home-hero__stat-label {
+        font-size: var(--hero-stat-label-size-de);
+    }
+
+    /* German only: the DE label above is stepped down to 14px so the longer
+       translations fit the copy column, but the caption kept the EN token
+       (16px) — which made the rating caption LARGER than the label it must
+       match. Tie the caption to the same DE token. English is untouched: its
+       label and caption are both 16px. */
+    html:lang(de) .dg-home-hero .dg-home-hero__stat-caption {
         font-size: var(--hero-stat-label-size-de);
     }
 }
@@ -1216,6 +1320,20 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         font-size: var(--orb-de-font-size-mobile);
     }
 
+    /* German hero CTA "Unsere Geschichte entdecken" is ~80px longer than
+       "Discover Our Story" and broke onto two lines inside the full-width pill
+       at 320px. Keep it on one line: trim the side padding (the label is
+       centred, so the pill looks unchanged) and tighten the 0.1em uppercaps
+       tracking just enough to fit. English is untouched — it already fits. */
+    html:lang(de) .dg-home-hero .dg-home-hero__cta-secondary {
+        padding-inline: var(--hero-cta-padding-inline-de-mobile);
+    }
+
+    html:lang(de) .dg-home-hero .dg-home-hero__cta-secondary [data-dg-loading-text] {
+        white-space: nowrap;
+        letter-spacing: var(--hero-cta-tracking-de-mobile);
+    }
+
     /* Mobile carousel nav buttons: full 44px tap target. */
     .dg-home-favorites__nav .dg-carousel-nav-btn {
         width: var(--home-tap-size);
@@ -1311,17 +1429,20 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         font-size: var(--hero-desc-size-mobile);
     }
 
-    /* Stats: one compact row — 3 shrinkable columns.
-       `min-width: 0` lets captions wrap inside their column instead of
-       pushing the row wider than the viewport. */
+    /* Stats: one compact row — 3 equal shrinkable columns.
+       Grid (not flex) so row 2 is shared and the rating caption keeps the same
+       baseline as the two labels; `minmax(0, 1fr)` + `min-width: 0` let the
+       captions wrap inside their column instead of pushing the row wider than
+       the viewport. `column-gap` only — the mobile token must not become a row
+       gap, which is what the `gap` shorthand would do here. */
     .dg-home-hero .dg-home-hero__stats {
-        flex-wrap: nowrap;
-        align-items: center;
-        gap: var(--hero-stats-gap-mobile);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: var(--hero-stats-gap-mobile);
+        row-gap: 0;
+        justify-content: stretch;
     }
 
     .dg-home-hero .dg-home-hero__stat {
-        flex: 1 1 0;
         min-width: 0;
     }
 
@@ -1336,10 +1457,9 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         line-height: var(--hero-stat-label-line-height-mobile);
     }
 
-    /* Rating column: smaller stars; the raw review count is dropped because
-       the caption below already states it ("18.2K+").
-       Ghi đè có chủ đích trên scope component — --star-size mặc định ở
-       style.css :root là 16px, hero dùng biến thể nhỏ hơn cho mobile. */
+    /* Rating column: stars use the mobile token so they read as the stand-in
+       for the 18px figure beside them. The review count is not rendered at all
+       any more (see the template), so no rule is needed to hide it. */
     .dg-home-hero .dg-home-hero__stat--rating .dg-stars {
         --star-size: var(--hero-stat-star-size-mobile);
     }
@@ -1348,11 +1468,12 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         font-size: var(--hero-stat-star-size-mobile);
     }
 
-    .dg-home-hero .dg-home-hero__stat--rating .dg-stars__count {
-        display: none;
-    }
-
+    /* Caption = the labels of the other two columns, size and leading and all
+       (both now consume the same tokens). Its own `max-width` was a desktop
+       concern; on mobile the grid column already bounds it, and keeping a hard
+       cap here would wrap the caption one line earlier than the labels. */
     .dg-home-hero .dg-home-hero__stat-caption {
+        max-width: none;
         font-size: var(--hero-stat-caption-size-mobile);
         line-height: var(--hero-stat-label-line-height-mobile);
         letter-spacing: var(--hero-stat-caption-letter-spacing-mobile);
@@ -1710,23 +1831,30 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         font-size: var(--hero-stat-label-size-de);
     }
 
-    /* ── German narrow-laptop tuning ── */
-    /* German sticker label: tighter step at the narrow laptop width. */
-    html:lang(de) .dg-home-hero .dg-home-hero__sticker .font-label-sm {
+    /* German caption follows the DE label size, exactly as it does at the
+       desktop tier. Typography is otherwise NOT tuned at this tier: every
+       other `font-size` / `line-height` on the proof stats now comes from the
+       `>=1280px` block + the component base rules, so both tiers read alike. */
+    html:lang(de) .dg-home-hero .dg-home-hero__stat-caption {
+        font-size: var(--hero-stat-label-size-de);
+    }
+
+    /* German narrow-laptop tuning.
+       German sticker label: one size step down. The `span` in the selector is
+       load-bearing — the generic label rule later in this block is
+       `.dg-home-hero .dg-home-hero__sticker span:not(…):not(…)` (0,4,1), and
+       the DE selector below used to tie with it at (0,4,1); the generic rule
+       comes second, so it won and German rendered at the English 10px. The two
+       translations are ~70% longer ("Über 280 Mio. Reels-Aufrufe" vs
+       "280M+ Reels Views"), which made the two pills overlap by 73px at
+       1024px. Adding the type selector lifts this rule to (0,4,2) so it wins
+       by specificity instead of by source order. English is untouched. */
+    html:lang(de) .dg-home-hero .dg-home-hero__sticker span.font-label-sm {
         font-size: var(--hero-sticker-de-font-size-narrow);
     }
 
     html:lang(de) .dg-home-hero .dg-home-hero__stats {
         column-gap: var(--hero-stats-de-gap-narrow);
-    }
-
-    html:lang(de) .dg-home-hero .dg-home-hero__stat-label {
-        font-size: var(--hero-stat-label-size-de-narrow);
-    }
-
-    /* The caption already includes the review count; avoid overflowing its track. */
-    html:lang(de) .dg-home-hero .dg-home-hero__stat--rating .dg-stars__count {
-        display: none;
     }
 
     /* ── Narrow-frame hero tuning (formerly `width: 1024px`) ─────────
@@ -1747,16 +1875,56 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         font-size: 0.85em;
     }
 
-    .dg-home-hero .dg-home-hero__visual {
+    /* The copy column is pinned to the row's top edge, so the badge pill's top
+       border and the product frame's top border share one line (the frame is
+       anchored to the top of its column, below). The copy column was still
+       centre-aligned, and once the compact CTA row shortened it below the
+       fixed 650px frame height, centring dragged the whole copy block DOWN —
+       measured 7.8px at 1024px and 22.5px at 1100px, i.e. the badge fell BELOW
+       the frame top. The visual column stretches instead (see below), which
+       starts it on the same line. */
+    .dg-home-hero .dg-home-hero__copy {
         align-self: start;
+    }
+
+    .dg-home-hero .dg-home-hero__visual {
         /* Reserve space for the orb overhang and keep it clear of the viewport edge. */
         width: calc(100% - var(--hero-visual-inset-laptop));
         justify-self: start;
+
+        /* The visual column is now the positioning context for the frame
+           (see below) and must carry the copy column's height. */
+        position: relative;
+        align-self: stretch;
     }
 
-    /* Preserve the full-size desktop frame height while retaining the narrower column. */
+    /* Frame bottom sits on the glyph foot of "Continuous Lipid Hydration",
+       matching the desktop tier. Two things make the in-flow version
+       impossible here:
+
+       1. `aspect-[4/5]` (Tailwind) derives a height from the column width, so
+          an in-flow frame OUT-VOTES the copy column when the row is sized and
+          pins it ~100px taller than the text at 1100–1279px (measured: the
+          frame ended 76px below the label foot in English at 1279px).
+       2. The old fixed 650px height made the frame ignore the copy column
+          entirely — measured −83px in German at 1024px, +102px in English at
+          1279px.
+
+       Taking the frame out of flow (`position: absolute`) keeps the row sized
+       purely by the copy column, and `100%` resolves against that column, so
+       the frame ends exactly where the copy block ends. `height` overrides the
+       aspect ratio for the same reason documented at the desktop tier, and the
+       `<img>` (`object-fit: cover`) re-crops instead of distorting.
+       `left: 50% / translateX(-50%)` preserves the column's centring now that
+       the frame no longer participates in its flex layout. */
     .dg-home-hero .dg-home-hero__product-frame {
-        height: var(--hero-frame-height-laptop);
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        /* Laptop-specific trim: this tier's stats row is 2 lines tall, so its
+           trailing half-leading differs from desktop (see the token). */
+        height: calc(100% - var(--hero-frame-bottom-trim-laptop));
     }
 
     /* Scale the decorative seal to suit the narrower laptop frame. */
@@ -1769,54 +1937,91 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         font-size: var(--hero-orb-font-size-laptop);
     }
 
-    /* Keep both hero actions on one row in the narrow copy column. */
+    /* Hero actions at this tier are compacted by the CTA-row block below, so
+       both pills stay on one row inside the narrow copy column. */
+
+    /* ── Hero CTA row: both pills on ONE row at the laptop tier ──────
+       The copy column at this tier is only 424–551px wide, while the
+       desktop pill metrics (12px label, px-6/px-5, 18px icon, 16px gap)
+       need ~480px — so the row wrapped onto two stacked rows at 1024–1100px
+       (measured) and the German pair also had to be stacked by hand. Compact
+       the shared metrics instead: `nowrap` + a 10px gap + an 11px label with
+       trimmed padding brings the English row to ~406px and the German row to
+       ~470px, which fits the narrowest column (424px / 462px respectively)
+       without touching the desktop tier. */
     .dg-home-hero .flex.flex-wrap.items-center.gap-4.pt-2.w-full {
         flex-wrap: nowrap;
-        width: auto;
-        gap: 0.75rem;
+        flex-direction: row;
+        gap: var(--hero-cta-row-gap-laptop);
     }
 
     .dg-home-hero .dg-home-hero__cta-primary,
     .dg-home-hero .dg-home-hero__cta-secondary {
-        width: auto;
-        flex: 0 0 auto;
-        padding-right: 0.875rem;
-        padding-left: 0.875rem;
-        font-size: 0.6875rem;
+        gap: var(--hero-cta-label-icon-gap-laptop);
+        min-width: 0;
+        font-size: var(--hero-cta-font-size-laptop);
         white-space: nowrap;
     }
 
-    /* Compact proof stats to fit the narrow copy column without over-wrapping. */
+    .dg-home-hero .dg-home-hero__cta-primary {
+        padding-inline: var(--hero-cta-padding-inline-primary-laptop);
+    }
+
+    .dg-home-hero .dg-home-hero__cta-secondary {
+        padding-inline: var(--hero-cta-padding-inline-secondary-laptop);
+    }
+
+    .dg-home-hero .dg-home-hero__cta-primary .material-symbols-outlined,
+    .dg-home-hero .dg-home-hero__cta-secondary .material-symbols-outlined {
+        font-size: var(--hero-cta-icon-size-laptop);
+    }
+
+    /* German fallback: "Glaze Ritual entdecken" + "Unsere Geschichte
+       entdecken" still need ~490px even after the compaction above, and the
+       narrowest copy column in this tier is 424px (1024px viewport). One row
+       is physically impossible at a readable label size, so German keeps the
+       stacked layout it had before. Higher specificity than the row rule
+       above (three classes + `:lang()`), so order is not load-bearing. */
+    html:lang(de) .dg-home-hero .flex.flex-wrap.items-center.gap-4.pt-2.w-full {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        row-gap: var(--hero-cta-row-gap-laptop);
+    }
+
+    /* Compact proof stats inside the narrow copy column.
+       This tier used `repeat(3, auto)` + `justify-content: space-between`: the
+       auto tracks are max-content sized, so once the rating column grew (stars
+       + the raw review count) the three tracks were wider than the copy column
+       and the grid overflowed to the RIGHT — past the copy column, across the
+       48px column gap, until the count sat flush against the product frame.
+       `minmax(0, 1fr)` keeps the tracks inside the column (text wraps instead)
+       and a real `column-gap` replaces `space-between`, which by definition
+       pins the last track to the edge with zero gutter. */
     .dg-home-hero .dg-home-hero__stats {
-        gap: 1rem;
-        justify-content: space-between;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: var(--hero-stats-gap-narrow);
+        row-gap: 0;
+        justify-content: stretch;
     }
 
     .dg-home-hero .dg-home-hero__stat {
         min-width: 0;
     }
 
-    .dg-home-hero .dg-home-hero__stat-label {
-        font-size: 0.75rem;
-        line-height: 1.35;
-    }
-
-    .dg-home-hero .dg-home-hero__stat--rating {
-        flex-shrink: 0;
-    }
-
+    /* Proof typography at this tier is deliberately NOT overridden: label,
+       caption, letter-spacing and max-width all come from the desktop rules,
+       so the laptop and desktop tiers render the same sizes.
+       Rating column: the stars keep the desktop 22px (text-headline-sm) so
+       they read as the peer of the other two proof figures; only the raw
+       review count is dropped, which is what frees the width
+       (5 × 22px + 4 × 2px gap = 118px inside a ~133px column). */
     .dg-home-hero .dg-home-hero__stat--rating .dg-stars {
-        --star-size: 16px;
+        --star-size: var(--hero-rating-star-size-narrow);
     }
 
-    .dg-home-hero .dg-home-hero__stat--rating .dg-stars__count {
-        font-size: 12px;
-    }
-
-    .dg-home-hero .dg-home-hero__stat-caption {
-        max-width: 12rem;
-        font-size: 0.75rem;
-        line-height: 1;
+    .dg-home-hero .dg-home-hero__stat--rating .dg-star-half {
+        font-size: var(--hero-rating-star-size-narrow);
     }
 
     .dg-home-hero .dg-home-hero__sticker {

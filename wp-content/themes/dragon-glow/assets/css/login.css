@@ -597,8 +597,7 @@ body.dg-hide-site-chrome {
 	font-size: 15px;
 }
 
-/* --- Ritual guide footer --- */
-
+/* --- Ritual guide footer (left column footer) --- */
 .dg-login__ritual {
 	padding-top: 16px;
 	border-top: 1px solid rgba(216, 194, 148, 0.5);
@@ -671,14 +670,36 @@ body.dg-hide-site-chrome {
 	margin: 0 auto 24px;
 }
 
+/* `inline-flex` is load-bearing: as an inline-level box the row sits on the
+   line box of `.dg-login__head`, whose strut contributes to the head's height.
+   Promoting it to block-level flex shrinks the head by ~9px and pulls the
+   title/subtitle/form up — a layout change nobody asked for. Keep the inline
+   formatting context; the only vertical adjustments are the two transforms
+   documented below, and transforms never participate in layout. */
 .dg-login__eyebrow-row {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
 	gap: 8px;
-	margin-bottom: 4px;
+	/* 4px + the 3px of block height reclaimed below, so `.dg-login__head`
+	   keeps the exact height it had while the label below carried its own
+	   6px bottom margin. Nothing under the header moves. */
+	margin-bottom: 7px;
+}
+
+/* The shared `.dg-account-auth__eyebrow` carries `margin: 0 0 6px` from
+   account.css (dashboard context). Inside this flex row it is a flex item, so
+   that 6px bottom margin inflated the row from 19.19px to 25.19px and
+   `align-items: center` turned the surplus into both 1px hairlines sitting
+   3px BELOW the label's optical centre — the "-_" look instead of "- -".
+   Reset it for this row only; register.php's eyebrow uses its own rule and
+   the dashboard keeps its spacing. */
+.dg-login__eyebrow-row .dg-account-auth__eyebrow {
+	margin: 0;
 }
 
 .dg-login__eyebrow-line {
+	flex-shrink: 0; /* the 24px hairlines must never be squeezed by the label */
 	width: 24px;
 	height: 1px;
 	background: rgba(197, 155, 39, 0.4);
@@ -1258,14 +1279,27 @@ body.dg-hide-site-chrome {
 	font-weight: 700;
 	letter-spacing: 0.04em;
 	color: var(--register-gold-primary);
-	text-decoration: none;
-	border-bottom: 1px solid #8c6d23;
-	transition: color 0.2s ease, border-color 0.2s ease;
+	/* A real underline, not a `border-bottom`. `border-bottom` paints on the
+	   BOX edge: the box is 20px tall for 17px Cormorant, so the rule sat 4.75px
+	   under the glyphs and read as a stray line. `text-decoration` tracks the
+	   text baseline instead, so the gap is set by `text-underline-offset` and is
+	   independent of line-height and box height. Box geometry is untouched, so
+	   nothing below this link moves. */
+	text-decoration-line: underline;
+	text-decoration-thickness: 1px;
+	text-decoration-color: var(--login-register-link-rule);
+	text-underline-offset: var(--login-register-link-underline-offset);
+	text-decoration-skip-ink: none;
+	transition: color 0.2s ease, text-decoration-color 0.2s ease;
+	/* The 1px border that used to draw the rule also made the box 1px taller.
+	   This keeps that 1px so removing the border does not shift everything
+	   below by a pixel; it sits under the glyphs, so it adds no visible gap. */
+	padding-bottom: 1px;
 }
 
 .dg-login__register-link:hover {
 	color: var(--auth-gold-900);
-	border-bottom-color: var(--auth-gold-900);
+	text-decoration-color: var(--auth-gold-900);
 }
 
 .dg-login__register-link:focus-visible {
@@ -1347,6 +1381,16 @@ body.dg-hide-site-chrome {
 	padding-top: 29px;
 	border-top: 1px solid rgba(216, 194, 148, 0.5);
 }
+
+/* Desktop two-column only: `.dg-login__ritual` (left) and this footnote (right)
+   are the two column footers, each opened by a 1px border-top. The showcase
+   column pins its footer with `justify-content: space-between`, and this one is
+   pushed down by `margin-top: auto`, so both rules sit on one axis as soon as
+   the two bands share a height and the two columns share a bottom inset.
+   Height comes from one token on purpose — see
+   `--login-footer-band-height` in style.css. `box-sizing: border-box` makes the
+   1px rule part of that height so it lands identically on both sides.
+   Consolidated 1024px blocks at §RESPONSIVE. */
 
 .dg-login__footnote-item {
 	display: inline-flex;
@@ -1700,6 +1744,47 @@ body.dg-hide-site-chrome {
 	.dg-login__panel-col {
 		padding: 4rem;
 	}
+
+	/* Two column footers, one axis: pin the panel footer to the bottom and give
+	   both bands the same height + the same bottom inset, so their border-tops
+	   land on the same y. Kept in sync with the ≥1280px block below. */
+	.dg-login__panel-col {
+		padding-bottom: var(--login-column-padding-bottom-desktop);
+	}
+
+	.dg-login__ritual,
+	.dg-login__footnote {
+		box-sizing: border-box;
+		min-height: var(--login-footer-band-height);
+	}
+
+	/* `flex-start` + the ritual's own 16px padding-top: the two bands then read
+	   as peers — same rule y AND same text offset under that rule (17px both).
+	   Centring instead left the footnote text 42px lower than the ritual's.
+	   The extra token puts the footnote BASELINE on the quote's baseline: both
+	   lines start at the same y, but their half-leading differs (24px vs
+	   17.6px line-height), which left the text 4px high without it. */
+	.dg-login__footnote {
+		margin-top: auto;
+		align-items: flex-start;
+		padding-top: calc(16px + var(--login-footnote-baseline-offset));
+	}
+
+	/* The bullet sits on the text line by sharing the line box's baseline and
+	   line-height. With `align-self: center` it centred on the whole 106px band
+	   instead and dropped ~33px below the words. */
+	.dg-login__footnote .dg-login__dot {
+		align-self: baseline;
+		line-height: var(--login-footnote-line-height);
+	}
+
+	/* Both columns' rules must share one horizontal axis. The offset is the
+	   residual between the two columns' vertical rhythm (panel padding-top
+	   64px vs showcase 40px + 38.19px header) once the eyebrow row is centred;
+	   transform keeps it out of layout so nothing below shifts. */
+	.dg-login__eyebrow-row {
+		transform: translateY(calc(-1 * var(--login-eyebrow-row-offset-desktop)));
+	}
 }
 
 /* --- ≥ 1280px (two-column frame, desktop tier) --- */
@@ -1716,6 +1801,34 @@ body.dg-hide-site-chrome {
 
 	.dg-login__panel-col {
 		padding: 4rem;
+	}
+
+	/* Kept in sync with the 1024–1279px block above (CSS has no mixins). */
+	.dg-login__panel-col {
+		padding-bottom: var(--login-column-padding-bottom-desktop);
+	}
+
+	.dg-login__ritual,
+	.dg-login__footnote {
+		box-sizing: border-box;
+		min-height: var(--login-footer-band-height);
+	}
+
+	/* Same as the 1024–1279px block: 16px reading inset + 4px baseline
+	   correction puts this text on the quote's baseline. */
+	.dg-login__footnote {
+		margin-top: auto;
+		align-items: flex-start;
+		padding-top: calc(16px + var(--login-footnote-baseline-offset));
+	}
+
+	.dg-login__footnote .dg-login__dot {
+		align-self: baseline;
+		line-height: var(--login-footnote-line-height);
+	}
+
+	.dg-login__eyebrow-row {
+		transform: translateY(calc(-1 * var(--login-eyebrow-row-offset-desktop)));
 	}
 }
 

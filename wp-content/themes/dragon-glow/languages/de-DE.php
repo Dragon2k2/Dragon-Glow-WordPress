@@ -116,7 +116,7 @@ return array(
 	'Restocked 4h ago' => 'Seit 4 Std. wieder verfügbar',
 	'100% Juicy Bounce' => '100 % pralle Frische',
 	'280M+ Reels Views' => 'Über 280 Mio. Reels-Aufrufe',
-	'4.9/5 (18.2K+ Glaze Addicts)' => '4,9/5 (über 18.200 Glaze-Fans)',
+	'4.9/5 (1.8M+ Glaze Addicts)' => '4,9/5 (über 1,8 Mio. Glaze-Fans)',
 	'Glaze' => 'Glaze',
 	'Certified' => 'Zertifiziert',
 	'Free Shipping' => 'Kostenloser Versand',

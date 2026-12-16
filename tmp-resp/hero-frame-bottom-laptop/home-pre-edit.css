@@ -1,0 +1,2177 @@
+/* =========================================
+   DRAGON GLOW — HOME STYLES
+   Mobile-first layout for the front page: hero, trust badges, categories,
+   best sellers carousel, brand story, testimonials, Instagram, newsletter.
+   Breakpoints: 640 / 768 / 1024 (+1280 gutter step). Tokens: style.css (--home-*).
+   Colours, shadows and radii on cards stay in the Tailwind utilities in markup;
+   this file owns spacing, grids, sizing and touch behaviour.
+   ========================================= */
+
+/* ═══════════════════════════════════════
+   HOME PAGE BACKGROUND
+   ═══════════════════════════════════════ */
+
+/* Apply semantic token (scoped to front-page only) */
+.dg-home {
+    background-color: var(--home-page-bg);
+}
+
+/* ═══════════════════════════════════════
+   1. SHARED CONTAINER & SECTION RHYTHM
+   ═══════════════════════════════════════ */
+
+.dg-home-container {
+    width: 100%;
+    max-width: var(--home-container-max);
+    margin-inline: auto;
+    padding-inline: var(--home-gutter);
+}
+
+/* Tablet + desktop container gutters → consolidated at §RESPONSIVE (min-width 768 / 1280). */
+
+.dg-home-section {
+    padding-block: var(--home-section-gap);
+}
+
+.dg-home-section__head {
+    margin-bottom: var(--home-head-gap);
+    text-align: center;
+}
+
+.dg-home a:focus-visible,
+.dg-home button:focus-visible {
+    outline: var(--home-focus-ring);
+    outline-offset: 3px;
+}
+
+/* ═══════════════════════════════════════
+   1.5. TRUST BADGES — SPACING & LAYOUT
+   ═══════════════════════════════════════ */
+
+.dg-trust-badges {
+    background-color: var(--trust-badges-bg);
+    padding-top: var(--trust-badges-padding-y);
+}
+
+/* Full-bleed row: no max-width, so badges reach the screen gutters.
+   < 1024px: 2-col / 4-col grid (text needs the room to avoid cramped wrapping).
+   >= 1024px: first badge sits on the left gutter, last on the right gutter,
+   the rest are distributed evenly between them. */
+.dg-trust-badges__inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--trust-badges-gap);
+    padding-inline: var(--trust-badges-gutter);
+}
+
+/* Mobile only (< 640px): compact 2x2 grid. Title and description each stay on
+   one line and are never truncated; fit is controlled by the fluid font-size
+   tokens (--trust-badges-*-size-mobile). The 2-col grid from the base rule is kept.
+   Selectors use `.dg-trust-badges__inner` as a parent to outrank the Tailwind
+   utilities (text-3xl, text-sm, gap-4) that the CDN injects after this file.
+   Rules live in the consolidated 639px block at §RESPONSIVE. */
+
+/* Tablet 4-col row (768–1023px): keep the 4-col layout but stop titles and
+   descriptions from wrapping ("Expert Tested" / "Dermatologist approved").
+   Tighter column gap + icon free up width; fluid font-size tokens
+   (--trust-badges-*-size-tablet) shrink text only as much as the column needs.
+   Vertical padding is tightened here as well (--trust-badges-padding-y-tablet).
+   640–767px (2-col) already fits on one line, so it is left untouched.
+   Rules live in the consolidated tablet-range block at §RESPONSIVE. */
+
+/* ≥ 768px: 4-col grid; ≥ 1024px: flex row spread edge to edge.
+   Both live in the consolidated breakpoint sections at §RESPONSIVE. */
+
+/* ═══════════════════════════════════════
+   2. HERO — NEW 2-COLUMN LAYOUT
+   Left: Copy (badge, gradient headline, description, CTAs, stats)
+   Right: Product frame with floating badges & info card
+   ═══════════════════════════════════════ */
+
+/* Full-width wrapper — background extends edge-to-edge */
+.dg-home-hero-wrapper {
+    width: 100%;
+    background-color: var(--hero-section-bg);
+}
+
+/* Inner container (max-width + centered layout) */
+.dg-home-hero {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    /* Tailwind grid classes (grid-cols-1 lg:grid-cols-12) handle column setup */
+}
+
+/* Ensure grid columns span correctly */
+.dg-home-hero > div {
+    min-width: 0; /* Prevent grid children from overflowing */
+}
+
+/* ═══════════════════════════════════════
+   Gradient Headline — Hero
+   Warm luxury gradient: reddish-brown → coral → gold
+   ═══════════════════════════════════════ */
+
+.dg-home-hero__gradient-text {
+    /* Layer 1 = light band (sheen), layer 2 = warm gradient. Both are clipped
+       to the glyphs by Tailwind's `bg-clip-text` on the element. */
+    background-image: var(--hero-sheen-gradient), var(--hero-gradient);
+    background-repeat: no-repeat;
+    background-size: var(--hero-sheen-size), 100% 100%;
+    /* Resting state: band parked off the left edge of the text. */
+    background-position: 100% 0, left center;
+    /* Declared on the base state so it applies in BOTH directions:
+       hover-in sweeps left → right, hover-out sweeps back right → left.
+       Releasing mid-sweep reverses from the current position (no jump). */
+    transition: background-position var(--hero-sheen-duration) var(--hero-sheen-easing);
+}
+
+/* One-time intro sweep — JS adds the class once after the hero is visible. */
+.dg-home-hero__gradient-text-wrapper.is-intro-hover .dg-home-hero__gradient-text {
+    background-position: 0 0, left center;
+}
+
+/* Hover: band glides left → right and exits past the right edge.
+   The trigger is the shared wrapper (text + emoji), so hovering either one
+   plays the text sheen and the emoji accent at the same time.
+   Gated to real hover devices so touch screens never get a stuck sheen.
+   Rule lives in the consolidated `hover: hover` block at §RESPONSIVE. */
+
+/* Reduced-motion counterpart → consolidated reduced-motion block at §RESPONSIVE. */
+
+/* Underline SVG — scales with text */
+.dg-home-hero__gradient-underline {
+    color: var(--hero-gradient-underline);
+}
+
+/* ═══════════════════════════════════════
+   CTA Primary Button — Hero
+   Warm luxury gradient with white text
+   ═══════════════════════════════════════ */
+
+.dg-home-hero__cta-primary {
+    background: var(--cta-primary-gradient);
+    color: var(--cta-primary-text);
+}
+
+.dg-home-hero__cta-primary:hover {
+    color: var(--cta-primary-text);
+}
+
+/* Product Frame Styling */
+.dg-home-hero__product-frame {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--surface-container-lowest) 0%, var(--surface-container-low) 50%, var(--surface-container-lowest) 100%);
+    box-shadow: 0 24px 64px -8px rgba(26, 26, 26, 0.08), 0 12px 24px -4px rgba(212, 175, 55, 0.12);
+}
+
+.dg-home-hero__product-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 2rem;
+    transform: scale(var(--hero-image-default-scale));
+    transition: none; /* Motion JS controls animation, not CSS */
+}
+
+/* Hover overlay layer — animates with Motion */
+.dg-home-hero__product-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 2rem;
+    background: var(--hero-image-overlay-tint);
+    opacity: var(--overlay-opacity, 0);
+    pointer-events: none;
+    z-index: 2;
+    transition: none; /* Motion JS controls animation */
+}
+
+/* Product frame hover shadow — animates with Motion */
+.dg-home-hero__product-frame.is-hover {
+    box-shadow: 0 32px 80px -12px var(--hero-image-hover-shadow-color),
+                0 12px 24px -4px rgba(212, 175, 55, 0.12);
+}
+
+/* Floating Stickers — Scoped Component Tokens */
+.dg-home-hero__sticker {
+    z-index: 10;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dg-home-hero__sticker--1 {
+    /* "100% Juicy Bounce" — Glassmorphism Pill */
+    background: var(--hero-sticker-1-bg);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--hero-sticker-1-shadow);
+}
+
+.dg-home-hero__sticker--1 .w-2\.5 {
+    /* Animated pulse dot */
+    background-color: var(--hero-sticker-1-dot-bg);
+}
+
+.dg-home-hero__sticker--1 span:not(.w-2\.5) {
+    /* Text label */
+    color: var(--hero-sticker-1-text);
+}
+
+.dg-home-hero__sticker--2 {
+    /* "280M+ Reels Views" — Solid Secondary Badge */
+    background-color: var(--hero-sticker-2-bg);
+    color: var(--hero-sticker-2-text);
+    box-shadow: var(--hero-sticker-2-shadow);
+}
+
+.dg-home-hero__sticker--2 .material-symbols-outlined {
+    /* Icon color */
+    color: var(--hero-sticker-2-icon);
+}
+
+.dg-home-hero__sticker--2 span:not(.material-symbols-outlined) {
+    /* Text label */
+    color: var(--hero-sticker-2-text);
+}
+
+/* German copy needs smaller labels to keep the opposing stickers separated.
+   Target the label class so the pulse dot and movie icon retain their sizes.
+   The narrow-laptop (1024–1279px) and mobile (< 640px) variants live in their
+   own consolidated breakpoint blocks at §RESPONSIVE. */
+html:lang(de) .dg-home-hero .dg-home-hero__sticker .font-label-sm {
+    font-size: var(--hero-sticker-de-font-size);
+}
+
+/* Hover state for stickers (only on devices with hover).
+   Triggered by the whole visual column, so hovering the product frame, a
+   sticker or the orb plays every hover effect (image zoom + stickers) together.
+   Rule lives in the consolidated `hover: hover` block at §RESPONSIVE. */
+
+/* Info Card */
+.dg-home-hero__info-card {
+    z-index: 11;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.68) 100%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    animation: slideUpIn 0.6s ease-out 0.3s both;
+    
+    /* Compact, elegant sizing */
+    padding: var(--info-card-padding);
+    gap: var(--info-card-gap);
+}
+
+/* Decorative Orb */
+.dg-home-hero__orb {
+    z-index: 5;
+}
+
+/* Mobile: stacked layout → consolidated `max-width: 1023px` block at §RESPONSIVE. */
+
+/* Desktop: 2-column grid → part of the consolidated `min-width: 1024px` block
+   at §RESPONSIVE (Tailwind grid-cols-12 and lg:col-span-6 handle the layout). */
+
+/* Proof stats row — 2-row grid with subgrid columns.
+   Every stat column is a stack of "figure + label", except the rating column,
+   which is "stars + caption". As flex items the three columns were laid out
+   independently, so the second line of each column started wherever its own
+   first line ended: the figures use a 22px/1.2 line box but the stars only
+   19.2px, which pushed the rating caption ~10px below the two labels, and the
+   rating caption also used a smaller font (12px/1) than the labels (16px/1.6).
+   Laying the row out as a grid and letting each column `subgrid` the two rows
+   (instead of `display: contents`, which would drop the `.dg-home-hero__stat`
+   box and its width/`min-width` rules) puts all three second-line items into
+   ONE shared row, so their baselines are identical by construction.
+   `row-gap: 0` is required: Tailwind's `gap-*` on this element is a shorthand
+   and would otherwise become a 40px ROW gap — it was column-only while the
+   row was flex. */
+.dg-home-hero .dg-home-hero__stats {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: auto auto;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    align-items: baseline;
+    row-gap: 0;
+}
+
+.dg-home-hero .dg-home-hero__stat {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    align-items: baseline;
+}
+
+/* Proof figures: 21px for every language. `text-headline-sm` (22px, applied in
+   the template) is one step too wide for "72 Std." in the German copy column,
+   and German used to override it — English now uses the same size, so this one
+   rule covers both instead of a `html:lang(de)` exception. */
+.dg-home-hero .dg-home-hero__stat-value {
+    font-size: var(--hero-stat-value-size);
+}
+
+/* Rating column sizing (desktop ≥ 1024px) — mirrors the other two proof columns.
+   Those are `.dg-home-hero__stat-value` (22px / headline-sm) over
+   `.dg-home-hero__stat-label` (16px / body-sm / 1.6). The rating column sat on
+   the shared component defaults instead (16px stars, 12px count, 12px caption
+   at label-sm's 0.1em), which made it read as a footnote. Now: stars match the
+   figure size, the caption matches the label size, and the raw count sits one
+   step under the stars because it is metadata on their line.
+   The caption got ~234px of single-line text at 16px, wider than the space this
+   column already had, so its box is capped and it wraps to two lines instead of
+   widening the row — the subgrid row keeps that second line on the labels'
+   baseline. */
+.dg-home-hero .dg-home-hero__stat--rating .dg-stars {
+    --star-size: var(--hero-rating-star-size);
+}
+
+/* The half-star wrapper sizes its own box from `font-size` (inline
+   `--dg-star-size: 16px`); the glyphs inside pick up `--star-size` from the
+   rule above. Both must move together or the clipped half stops covering the
+   base glyph. */
+.dg-home-hero .dg-home-hero__stat--rating .dg-star-half {
+    font-size: var(--hero-rating-star-size);
+}
+
+.dg-home-hero .dg-home-hero__stat-caption {
+    max-width: var(--hero-rating-caption-max);
+    font-size: var(--hero-rating-caption-size);
+    line-height: var(--hero-rating-caption-leading);
+    letter-spacing: var(--hero-rating-caption-tracking);
+}
+
+/* German proof figures and labels reserve room for the longer translations in
+   the desktop copy column → consolidated `min-width: 1024px` block at
+   §RESPONSIVE; the narrow-laptop (1024–1279px) variant → its own block at
+   §RESPONSIVE. */
+
+/* Laptop preset only (exact 1024px) → consolidated `width: 1024px` block at
+   §RESPONSIVE. Other viewport widths retain their existing alignment. */
+
+/* Gradient headline text */
+.dg-home-hero h1 {
+    text-wrap: balance;
+}
+
+.dg-home-hero h1 span {
+    position: relative;
+    display: inline-block;
+}
+
+/* SVG underline in heading */
+.dg-home-hero h1 svg {
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    opacity: 0.7;
+}
+
+/* CTA buttons */
+.dg-home-hero a {
+    text-decoration: none;
+}
+
+.dg-home-hero a[class*="gradient-to-r"] {
+    box-shadow: 0 8px 24px -4px rgba(255, 117, 86, 0.35);
+    transition: all 0.3s ease;
+}
+
+/* CTA hover glow → consolidated `hover: hover` block at §RESPONSIVE. */
+
+/* Scroll animations (if needed) */
+@keyframes slideUpIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ═══════════════════════════════════════
+   3. TRUST BADGES
+   ═══════════════════════════════════════ */
+
+.dg-home-trust__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px var(--home-grid-gap);
+}
+
+.dg-home-trust__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.dg-home-trust__icon {
+    flex-shrink: 0;
+}
+
+/* Wide-phone trust-item row + 4-col grid → consolidated `min-width: 480px`
+   and `min-width: 1024px` blocks at §RESPONSIVE. */
+
+/* ═══════════════════════════════════════
+   4. FEATURED CATEGORIES
+   ═══════════════════════════════════════ */
+
+.dg-home-categories__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--home-grid-gap);
+}
+
+/* Categories grid 2-col (480px) / 3-col (1024px) → consolidated blocks at
+   §RESPONSIVE. */
+
+.dg-home-category {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--home-category-radius);
+}
+
+/* Wide-phone / tablet aspect ratio → consolidated `min-width: 480px` block at
+   §RESPONSIVE. */
+
+/* The whole card is the tap target, not just the image. */
+.dg-home-category__link {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border-radius: inherit;
+}
+
+.dg-home-category__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--home-category-scrim);
+    pointer-events: none;
+}
+
+.dg-home-category__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.dg-home-category__caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    padding: var(--home-category-pad);
+}
+
+.dg-home-category__name {
+    font-size: var(--home-category-name-size);
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+/* Hover motion only for real pointers; touch users get the resting state.
+   Rules live in the consolidated `hover: hover` block at §RESPONSIVE. */
+
+/* ═══════════════════════════════════════
+   5. BEST SELLERS CAROUSEL
+   Cards: 1 + peek (<640) → 2 (640–1023) → 3 (≥1024).
+   Below 1024px the scroller bleeds to the screen edge.
+   ═══════════════════════════════════════ */
+
+.dg-home-favorites__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: var(--home-head-gap);
+}
+
+.dg-home-favorites__intro {
+    min-width: 0;
+}
+
+.dg-home-favorites__nav {
+    display: flex;
+    flex-shrink: 0;
+    gap: 12px;
+}
+
+/* Mobile nav tap size → consolidated `max-width: 639px` block at §RESPONSIVE. */
+
+.dg-home-carousel {
+    display: flex;
+    gap: var(--home-carousel-gap);
+    margin-inline: calc(var(--home-gutter) * -1);
+    padding: 0 var(--home-gutter) 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+    scroll-padding-inline: var(--home-gutter);
+    scroll-snap-type: x mandatory;
+}
+
+.dg-home-carousel > .dg-home-product {
+    flex: 0 0 var(--home-carousel-card-mobile);
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+/* Carousel card width / bleeding → consolidated 640px, 768px and 1024px blocks
+   at §RESPONSIVE (2-up at 640, tablet gutter bleed at 768, flush 3-up at 1024). */
+
+.dg-home-product {
+    padding: clamp(12px, 1.2vw + 6px, 16px);
+    border-radius: var(--home-category-radius);
+}
+
+.dg-home-product__row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.dg-home-product__price {
+    flex-shrink: 0;
+}
+
+/* Touch screens have no hover: keep quick-add visible and tappable
+   → consolidated `hover: none` block at §RESPONSIVE. */
+
+.dg-home-favorites__more {
+    margin-top: var(--home-head-gap);
+    text-align: center;
+}
+
+.dg-home-favorites__more .btn-ghost {
+    min-height: var(--home-tap-size);
+}
+
+/* Keep the longer German shop link and its arrow together on mobile
+   → consolidated `max-width: 639px` block at §RESPONSIVE. */
+
+/* ═══════════════════════════════════════
+   6. BRAND STORY
+   ═══════════════════════════════════════ */
+
+.dg-home-story__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--home-split-gap);
+}
+
+/* Split grid at desktop → consolidated `min-width: 1024px` block at §RESPONSIVE. */
+
+.dg-home-story__frame {
+    width: min(80%, var(--home-story-frame-max));
+}
+
+/* Brand Story — Eyebrow Label ("Our Philosophy") */
+.dg-home-story__eyebrow {
+    color: var(--home-story-eyebrow-color);
+}
+
+/* Brand Story — Feature icon tile + glyph (same colors for all three features) */
+.dg-home-story__icon {
+    background-color: var(--home-story-icon-bg);
+}
+
+.dg-home-story__icon-glyph {
+    color: var(--home-story-icon-color);
+}
+
+/* ═══════════════════════════════════════
+   7. TESTIMONIALS
+   One column up to 1023px (capped for line length), three from 1024px.
+   ═══════════════════════════════════════ */
+
+.dg-home-testimonials__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--home-grid-gap);
+    max-width: var(--home-testimonials-max);
+    margin-inline: auto;
+}
+
+/* Three columns from desktop → consolidated `min-width: 1024px` block at §RESPONSIVE. */
+
+/* Testimonial star rating — reuses .dg-stars (main.css) for color + FILL axis;
+   only size and gap are overridden here via the component's own variables.
+   Ghi đè có chủ đích trên scope component (--star-size/--star-gap khai ở
+   style.css :root là giá trị mặc định 16px / 2px cho toàn theme). */
+.dg-home-testimonial__stars {
+    --star-size: var(--home-testimonial-star-size);
+    --star-gap: var(--home-testimonial-star-gap);
+}
+
+.dg-home-testimonial {
+    padding: var(--home-testimonial-pad);
+    border-radius: clamp(1.25rem, 2vw + 0.5rem, 2rem);
+}
+
+/* ═══════════════════════════════════════
+   8. INSTAGRAM GRID
+   ═══════════════════════════════════════ */
+
+.dg-home-instagram__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(8px, 2vw, 16px);
+}
+
+/* 4-col Instagram grid from tablet → consolidated `min-width: 768px` block at
+   §RESPONSIVE. */
+
+/* ═══════════════════════════════════════
+   9. REDUCED MOTION
+   Content must stay visible and static. All `prefers-reduced-motion` overrides
+   in this file live in the single consolidated block at §RESPONSIVE.
+   ═══════════════════════════════════════ */
+
+/* =========================================
+   RESPONSIVE — HERO SECTION
+   The legacy `.hero-section` / `.hero-cta` targets live in the consolidated
+   `max-width: 768px` block at §RESPONSIVE (kept separate from the 767px /
+   1023px preludes — different breakpoint values are never merged).
+   ========================================= */
+
+/* =========================================
+   RESPONSIVE — TESTIMONIALS
+   Legacy `.testimonials-grid` targets live in the consolidated
+   `max-width: 768px` and `769–1024px` blocks at §RESPONSIVE.
+   ========================================= */
+
+/* =========================================
+   HERO SECTION — COMPONENT-SCOPED STYLES
+   Page-specific token consumers (style.css defines tokens)
+   ========================================= */
+
+/* ========== Badge Vibrant (Water Drop Icon) ========== */
+.dg-badge-vibrant {
+    background: var(--badge-vibrant-gradient);
+    box-shadow: var(--badge-vibrant-shadow);
+    color: var(--badge-icon-color);
+    width: var(--info-card-icon-size);
+    height: var(--info-card-icon-size);
+    flex-shrink: 0;
+}
+
+.dg-badge-vibrant:hover {
+    box-shadow: 0 6px 16px rgba(253, 116, 85, 0.3);
+}
+
+/* ========== Info Card Typography Colors ========== */
+.dg-info-card-price {
+    color: var(--info-card-price-text);
+}
+
+.dg-info-card-restock {
+    color: var(--info-card-restock-text);
+}
+
+/* Keep wrapped German restock lines aligned with the price above. */
+html:lang(de) .dg-home-hero .dg-info-card-restock {
+    text-align: right;
+}
+
+/* Compact info card title styling */
+.dg-home-hero__info-card h4 {
+    font-size: var(--info-card-title-font-size) !important;
+    line-height: var(--info-card-title-line-height) !important;
+}
+
+.dg-home-hero__info-card p {
+    font-size: var(--info-card-desc-font-size) !important;
+    line-height: var(--info-card-desc-line-height) !important;
+    margin: 0 !important;
+}
+
+/* ========== Glaze Certified Orb ========== */
+.dg-glaze-orb {
+    background: var(--orb-gradient);
+    bottom: var(--orb-position-bottom);
+    right: var(--orb-position-right);
+}
+
+.dg-glaze-orb-text {
+    color: var(--orb-text-color);
+}
+
+/* German translation is longer than the English seal label.
+   Match each orb size without changing the English typography or badge geometry. */
+html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
+    font-size: var(--orb-de-font-size);
+    letter-spacing: var(--orb-de-letter-spacing);
+}
+
+/* German orb label size tweaks (exact 1024px laptop + mobile) → consolidated
+   `width: 1024px` and `max-width: 639px` blocks at §RESPONSIVE. */
+
+/* ========== Hero Headline Gradient Text Wrapper ========== */
+.dg-home-hero__gradient-text-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* ========== Hero Headline Emoji Accent ========== */
+.dg-hero-emoji-accent {
+    font-size: var(--emoji-accent-size);
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Triggered by the wrapper so it fires together with the text sheen. */
+.dg-home-hero__gradient-text-wrapper.is-intro-hover .dg-hero-emoji-accent {
+    transform: rotate(12deg) scale(1.15);
+}
+
+/* Hover + reduced-motion counterparts → consolidated blocks at §RESPONSIVE. */
+
+/* ═══════════════════════════════════════
+   HERO — RESPONSIVE (mobile + tablet only)
+   Everything below sits inside max-width media queries, so the desktop
+   layout (>= 1024px) is untouched. Selectors use `.dg-home-hero .dg-*` (two
+   classes) so they beat the Tailwind CDN utilities, which are injected at
+   runtime after this file (see CLAUDE.md §8b).
+   ═══════════════════════════════════════ */
+
+/* Mobile + tablet (< 1024px): headline, emoji, description, bottom spacing
+   → consolidated `max-width: 1023px` block at §RESPONSIVE. */
+
+/* ═══════════════════════════════════════
+   Hero Badge Separator Alignment
+   ═══════════════════════════════════════ */
+
+/* Nudge separator bullet (•) slightly upward to align optically with uppercase label baseline.
+   Uses `display: inline-block` to enable transform, and relative positioning for fine-tuning. */
+.dg-home-hero__badge-sep {
+    display: inline-block;
+    transform: translateY(var(--hero-badge-sep-offset));
+}
+
+/* Mobile (< 640px): badge, description, stats grid, stickers, info card
+   → consolidated `max-width: 639px` block at §RESPONSIVE. */
+
+/* Tablet (640–1023px): Glaze Certified orb pulled left onto the frame edge.
+   The visual column is wider than the 520px frame here, so the desktop
+   `right: -4.1rem` (measured from the column) left the orb floating beside the
+   frame and past the viewport edge. Capping the column to the frame width makes
+   `right` relative to the frame, exactly like the mobile block above.
+   Mobile (< 640px) and desktop (>= 1024px) are untouched.
+   Rules live in the consolidated `640–1023px` block at §RESPONSIVE. */
+
+/* ═══════════════════════════════════════
+   8. INSTAGRAM REELS SECTION
+   Shoppable reel cards with gradient overlay, creator info, quote, product CTA.
+   ═══════════════════════════════════════ */
+
+/* Section wrapper — top spacing (bottom spacing stays on Tailwind pb-16 / lg:pb-24 in the template) */
+.dg-home-instagram {
+    padding-top: var(--instagram-section-padding-top);
+}
+
+/* Reel Card Base */
+.dg-home-instagram-reel {
+    /* Token-first styling: all semantic values come from style.css */
+    background: var(--surface-container-lowest);
+    border-radius: 1.5rem; /* 24px — rounded-3xl */
+}
+
+.dg-home-instagram-reel:focus-within {
+    outline: var(--home-focus-ring);
+    outline-offset: 3px;
+}
+
+/* Image Container Aspect Ratio */
+.dg-home-instagram-reel .aspect-\[9\/14\] {
+    /* 9/14 ratio preserved via Tailwind aspect-[9/14] */
+}
+
+/* Image Hover Scale Effect */
+.dg-home-instagram-reel img {
+    will-change: transform;
+}
+
+/* Reel image hover scale → motion disabled in the consolidated
+   `prefers-reduced-motion` block at §RESPONSIVE. */
+
+/* Product Button — Compact & Elegant (now semantic <a> link) */
+.dg-home-instagram-reel__product-button {
+    width: 100%;
+    padding: var(--instagram-button-padding-y) var(--instagram-button-padding-x);
+    border-radius: var(--instagram-button-radius);
+    background: var(--instagram-button-bg-default);
+    backdrop-filter: blur(var(--instagram-button-backdrop-blur));
+    color: var(--instagram-button-text-primary);
+    border: none;
+    font-family: var(--font-label-sm, sans-serif);
+    font-size: var(--instagram-button-font-size);
+    font-weight: var(--instagram-button-font-weight-name);
+    letter-spacing: var(--instagram-button-letter-spacing);
+    text-transform: var(--instagram-button-text-transform);
+    box-shadow: var(--instagram-button-shadow-default);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    transition: all var(--instagram-button-motion-duration) var(--instagram-button-motion-easing);
+    cursor: pointer;
+    text-decoration: none;
+    /* Link reset: remove default underline */
+}
+
+.dg-home-instagram-reel__product-button:hover {
+    background: var(--instagram-button-bg-hover);
+    box-shadow: var(--instagram-button-shadow-hover);
+    transform: translateY(var(--instagram-button-hover-lift));
+}
+
+.dg-home-instagram-reel__product-button:active {
+    transform: translateY(0);
+    box-shadow: var(--instagram-button-shadow-active);
+}
+
+.dg-home-instagram-reel__product-button:focus-visible {
+    outline: var(--home-focus-ring);
+    outline-offset: 2px;
+}
+
+/* Bottom overlay — quote block + product button in one flex column, so a
+   wrapped (taller) button pushes the quote up instead of overlapping it. */
+.dg-home-instagram-reel__overlay {
+    display: flex;
+    flex-direction: column;
+    gap: var(--instagram-reel-overlay-gap);
+}
+
+/* Product Name — single line, never truncated (inherit button color).
+   Fits because the data file supplies a short `product_label` per reel. */
+.dg-home-instagram-reel__product-button .product-name {
+    flex: 1;
+    white-space: nowrap;
+    text-align: left;
+    font-weight: var(--instagram-button-font-weight-name);
+    /* color: inherit from button (text-primary) */
+}
+
+/* 1024–1279px: 4 columns but narrowest cards (~206px) — tighten the button
+   so labels like "Radiance Serum" stay on one line next to the price.
+   Moved to the consolidated `1024–1279.98px` block at §RESPONSIVE. */
+
+/* Price & CTA — Secondary Color (Bold) */
+.dg-home-instagram-reel__product-button .product-price {
+    color: var(--instagram-button-text-secondary);
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-weight: var(--instagram-button-font-weight-price);
+}
+
+/* Quote Text — Creator Testimonial */
+.dg-home-instagram-reel__quote {
+    font-family: var(--instagram-reel-quote-font-family);
+    font-size: var(--instagram-reel-quote-font-size);
+    line-height: var(--instagram-reel-quote-line-height);
+    font-weight: var(--instagram-reel-quote-font-weight);
+    color: var(--instagram-reel-quote-color);
+    margin-top: var(--instagram-reel-quote-margin-top);
+}
+
+/* Audio Label — Icon + Text (Single Line) */
+.dg-home-instagram-reel__audio-label {
+    display: var(--instagram-reel-audio-label-display);
+    align-items: var(--instagram-reel-audio-label-align);
+    gap: var(--instagram-reel-audio-label-gap);
+    white-space: var(--instagram-reel-audio-label-whitespace);
+    font-family: var(--instagram-reel-audio-label-font-family);
+    font-size: var(--instagram-reel-audio-label-font-size);
+    color: var(--instagram-reel-audio-label-color);
+}
+
+/* Audio Icon — Graphic Equalizer */
+.dg-home-instagram-reel__audio-label .audio-icon {
+    font-size: var(--instagram-reel-audio-icon-size);
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+/* Instagram Section Header — Eyebrow Label */
+.dg-home-instagram-header__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--instagram-header-eyebrow-color);
+    font-size: var(--instagram-header-eyebrow-font-size);
+    font-weight: var(--instagram-header-eyebrow-font-weight);
+    letter-spacing: var(--instagram-header-eyebrow-letter-spacing);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+/* Instagram Section Header — Headline */
+.dg-home-instagram-header__headline {
+    color: var(--instagram-header-headline-color);
+}
+
+/* Instagram Section Header — CTA Link */
+.dg-home-instagram-header__cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--instagram-header-text-color);
+    font-size: var(--instagram-header-cta-font-size);
+    font-weight: var(--instagram-header-cta-font-weight);
+    letter-spacing: var(--instagram-header-cta-letter-spacing);
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: var(--instagram-header-cta-transition);
+}
+
+.dg-home-instagram-header__cta-link:hover {
+    opacity: var(--instagram-header-cta-hover-opacity);
+}
+
+.dg-home-instagram-header__cta-link:focus-visible {
+    outline: 2px solid var(--instagram-header-text-color);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* CTA Link Icons */
+.dg-home-instagram-header__cta-link .cta-icon-primary {
+    font-size: var(--instagram-header-cta-icon-primary-size);
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.dg-home-instagram-header__cta-link .cta-icon-secondary {
+    font-size: var(--instagram-header-cta-icon-secondary-size);
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+/* Tablet only (768–1023.98px): tighten spacing between text and arrow icon
+   → consolidated tablet-range block at §RESPONSIVE. */
+
+/* Laptop preset (exact 1024px): keep the Instagram description and CTA on
+   single lines → consolidated `width: 1024px` block at §RESPONSIVE. */
+
+/* Reduced motion (hover lift) → consolidated reduced-motion block at §RESPONSIVE. */
+
+/* ════════════════════════════════════════════════════════════════
+   RESPONSIVE — CONSOLIDATED BREAKPOINT SECTIONS
+   One block per breakpoint prelude. Preludes are never mixed: 480, 640,
+   768, 1024, 1280, the named ranges, the exact-1024px laptop tier, the
+   pointer-capability queries and reduced-motion each keep their own block.
+   Every media rule is declared after the base rules it competes with, so the
+   cascade is unchanged.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── Touch devices only (no hover) ─────────────────────────────── */
+/* Touch screens have no hover: keep quick-add visible and tappable. */
+@media (hover: none) {
+    .dg-home-product .dg-quick-add {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ── Pointer devices (hover) ───────────────────────────────────── */
+/* Everything here only fires on real pointers so touch screens never get a
+   stuck hover state. The reduced-motion counterparts live in the final block,
+   declared later — they win for visitors who ask for less motion. */
+@media (hover: hover) {
+    /* Hero gradient sheen: band glides left → right and exits past the right
+       edge. The trigger is the shared wrapper (text + emoji), so hovering
+       either one plays the text sheen and the emoji accent together. */
+    .dg-home-hero__gradient-text-wrapper:hover .dg-home-hero__gradient-text,
+    .dg-home-hero__gradient-text-wrapper.is-intro-hover .dg-home-hero__gradient-text {
+        background-position: 0 0, left center;
+    }
+
+    /* Sticker lift — triggered by the whole visual column, so hovering the
+       product frame, a sticker or the orb plays every hover effect together. */
+    .dg-home-hero__visual:hover .dg-home-hero__sticker {
+        transform: rotate(0deg) scale(1.05);
+    }
+
+    /* Category card: caption rises and the image zooms in. */
+    .dg-home-category__caption {
+        transform: translateY(1rem);
+        transition: transform 0.3s ease;
+    }
+
+    .dg-home-category:hover .dg-home-category__caption,
+    .dg-home-category__link:focus-visible .dg-home-category__caption {
+        transform: translateY(0);
+    }
+
+    .dg-home-category:hover .dg-home-category__img {
+        transform: scale(1.1);
+    }
+
+    /* Hero CTA gradient glow deepens on hover. */
+    .dg-home-hero a[class*="gradient-to-r"]:hover {
+        box-shadow: 0 12px 32px -4px rgba(255, 117, 86, 0.45);
+    }
+
+    /* Emoji accent tilts with the text sheen. */
+    .dg-home-hero__gradient-text-wrapper:hover .dg-hero-emoji-accent,
+    .dg-home-hero__gradient-text-wrapper.is-intro-hover .dg-hero-emoji-accent {
+        transform: rotate(12deg) scale(1.15);
+    }
+}
+
+/* ── Wide phones (≥ 480px) ─────────────────────────────────────── */
+@media (min-width: 480px) {
+    .dg-home-trust__item {
+        flex-direction: row;
+        gap: 16px;
+        text-align: left;
+    }
+
+    .dg-home-categories__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dg-home-category {
+        aspect-ratio: 4 / 5;
+    }
+}
+
+/* ── Small tablets (≥ 640px) ───────────────────────────────────── */
+@media (min-width: 640px) {
+    .dg-home-carousel > .dg-home-product {
+        flex-basis: calc((100% - var(--home-carousel-gap)) / 2);
+    }
+}
+
+/* ── Tablets (≥ 768px) ─────────────────────────────────────────── */
+@media (min-width: 768px) {
+    .dg-home-container {
+        padding-inline: var(--home-gutter-tablet);
+    }
+
+    .dg-trust-badges__inner {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .dg-home-carousel {
+        margin-inline: calc(var(--home-gutter-tablet) * -1);
+        padding-inline: var(--home-gutter-tablet);
+        scroll-padding-inline: var(--home-gutter-tablet);
+    }
+
+    .dg-home-instagram__grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* Laptop-tier layout declarations (1024px – 1279px) live in the merged
+   laptop block inside §RESPONSIVE at the end of this file. */
+
+/* ── Desktop tier (≥ 1280px) ───────────────────────────────────── */
+/* Same layout declarations as the laptop tier above, re-stated so the wider
+   tier keeps the desktop layout. Keep in sync with the 1024–1279px block. */
+@media (min-width: 1280px) {
+    .dg-home-container {
+        padding-inline: var(--home-gutter-desktop);
+    }
+
+    .dg-trust-badges__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--trust-badges-gap);
+    }
+
+    .dg-home-hero {
+        gap: 3rem;
+        align-items: center;
+    }
+
+    /* Both hero columns span the full grid row.
+       The hero row is sized by the copy column (it is the taller one), so
+       stretching the visual column to the row height and letting the frame
+       fill it makes the frame grow with the copy — no dead space under the
+       image (measured before: the frame stopped at 809 while the stats ran to
+       837.8px in English / 889.4px in German).
+       The frame's Tailwind `aspect-[4/5]` only derives a height while height
+       is `auto`, so `height` below overrides it, and the `<img>` is already
+       `object-fit: cover`, so it re-crops into the taller box instead of
+       distorting.
+       German is taller than English because its proof labels wrap to two
+       lines; that is a content difference, not a bug — both languages end
+       flush with their own stats row. */
+    .dg-home-hero .dg-home-hero__visual {
+        align-self: stretch;
+    }
+
+    /* Frame bottom sits on the glyph foot of the stats label.
+       Stretching to the row aligned the frame with the stats BLOCK's border
+       box, which is not the same line as the text: a line box carries
+       half-leading below the glyphs. Measured: the frame ended 5.2px below the
+       foot of "Hydration" in English and 4.8px in German. `align-self:
+       flex-start` keeps the top edge pinned (so it still lines up with the
+       badge pill) and pushes the whole trim to the bottom; the token removes
+       exactly that leading. Residual is under 0.25px in both languages. */
+    .dg-home-hero .dg-home-hero__product-frame {
+        align-self: flex-start;
+        height: calc(100% - var(--hero-frame-bottom-trim));
+    }
+
+    .dg-home-categories__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .dg-home-carousel {
+        margin-inline: 0;
+        padding-inline: 0;
+        scroll-padding-inline: 0;
+    }
+
+    .dg-home-carousel > .dg-home-product {
+        flex-basis: calc((100% - 2 * var(--home-carousel-gap)) / 3);
+    }
+
+    .dg-home-trust__grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .dg-home-story__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dg-home-testimonials__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: none;
+    }
+
+    html:lang(de) .dg-home-hero .dg-home-hero__stats {
+        display: grid;
+        grid-template-columns: var(--hero-stats-de-columns);
+        column-gap: var(--hero-stats-de-gap);
+    }
+
+    html:lang(de) .dg-home-hero .dg-home-hero__stat {
+        min-width: 0;
+    }
+
+    html:lang(de) .dg-home-hero .dg-home-hero__stat-label {
+        font-size: var(--hero-stat-label-size-de);
+    }
+
+    /* German only: the DE label above is stepped down to 14px so the longer
+       translations fit the copy column, but the caption kept the EN token
+       (16px) — which made the rating caption LARGER than the label it must
+       match. Tie the caption to the same DE token. English is untouched: its
+       label and caption are both 16px. */
+    html:lang(de) .dg-home-hero .dg-home-hero__stat-caption {
+        font-size: var(--hero-stat-label-size-de);
+    }
+}
+
+/* ── Back to base rules ────────────────────────────────────────── */
+
+/* ── Below desktop (≤ 1023px) ──────────────────────────────────── */
+@media (max-width: 1023px) {
+    /* Mobile + tablet: headline, emoji, CTA height and bottom spacing.
+       Two classes on the wrapper: must beat the template's Tailwind `pb-0`. */
+    .dg-home-hero-wrapper .dg-home-hero {
+        padding-bottom: var(--hero-padding-bottom-compact);
+    }
+
+    /* `text-display-xl` is not defined in the Tailwind config, so without this
+       the headline falls back to the browser default and looks tiny. */
+    .dg-home-hero .dg-home-hero__title {
+        font-size: var(--hero-title-size-compact);
+        line-height: var(--hero-title-line-height-compact);
+    }
+
+    .dg-home-hero .dg-hero-emoji-accent {
+        font-size: var(--hero-emoji-size-compact);
+    }
+
+    .dg-home-hero .dg-home-hero__cta-primary,
+    .dg-home-hero .dg-home-hero__cta-secondary {
+        min-height: var(--hero-cta-min-height);
+    }
+
+    /* Mobile: stacked layout. */
+    .dg-home-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .dg-home-hero__product-frame {
+        margin-top: 2rem;
+        max-width: 100%;
+    }
+
+    .dg-home-hero__sticker {
+        opacity: 0.9;
+    }
+
+    .dg-home-hero__orb {
+        display: none;
+    }
+}
+
+/* ── Legacy hero/testimonial markup (≤ 768px) ──────────────────── */
+@media (max-width: 768px) {
+    .hero-section {
+        height: 70vh;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    /* Stack CTA buttons */
+    .hero-cta {
+        flex-direction: column;
+    }
+
+    .hero-cta a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .testimonials-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ── Phones (≤ 639px) ──────────────────────────────────────────── */
+@media (max-width: 639px) {
+    /* ── Trust badges: compact 2x2 grid ────────────────────────────
+       Title and description each stay on one line and are never truncated;
+       fit is controlled by the fluid font-size tokens
+       (--trust-badges-*-size-mobile). The 2-col grid from the base rule is
+       kept. Selectors use `.dg-trust-badges__inner` as a parent to outrank
+       the Tailwind utilities (text-3xl, text-sm, gap-4) that the CDN injects
+       after this file. */
+    .dg-trust-badges {
+        padding-top: var(--trust-badges-padding-y-mobile);
+    }
+
+    .dg-trust-badges__inner {
+        gap: var(--trust-badges-row-gap-mobile) var(--trust-badges-col-gap-mobile);
+    }
+
+    .dg-trust-badges__inner .dg-trust-badges__item {
+        gap: var(--trust-badges-item-gap-mobile);
+    }
+
+    .dg-trust-badges__inner .dg-trust-badges__icon {
+        flex-shrink: 0;
+        font-size: var(--trust-badges-icon-size-mobile);
+        line-height: 1;
+    }
+
+    .dg-trust-badges__inner .dg-trust-badges__text {
+        min-width: 0;
+        line-height: var(--trust-badges-text-leading-mobile);
+    }
+
+    .dg-trust-badges__inner .dg-trust-badges__title,
+    .dg-trust-badges__inner .dg-trust-badges__desc {
+        white-space: nowrap;
+        line-height: inherit;
+    }
+
+    .dg-trust-badges__inner .dg-trust-badges__title {
+        font-size: var(--trust-badges-title-size-mobile);
+    }
+
+    .dg-trust-badges__inner .dg-trust-badges__desc {
+        font-size: var(--trust-badges-desc-size-mobile);
+    }
+
+    /* German text wrapping: allow description to wrap when longer. */
+    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__title,
+    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__desc {
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
+
+    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__desc {
+        line-height: var(--trust-badges-desc-leading-mobile-de);
+    }
+
+    /* German sticker label: one more size step down. */
+    html:lang(de) .dg-home-hero .dg-home-hero__sticker .font-label-sm {
+        font-size: var(--hero-sticker-de-font-size-mobile);
+    }
+
+    /* German orb seal label: one more size step down. */
+    html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
+        font-size: var(--orb-de-font-size-mobile);
+    }
+
+    /* German hero CTA "Unsere Geschichte entdecken" is ~80px longer than
+       "Discover Our Story" and broke onto two lines inside the full-width pill
+       at 320px. Keep it on one line: trim the side padding (the label is
+       centred, so the pill looks unchanged) and tighten the 0.1em uppercaps
+       tracking just enough to fit. English is untouched — it already fits. */
+    html:lang(de) .dg-home-hero .dg-home-hero__cta-secondary {
+        padding-inline: var(--hero-cta-padding-inline-de-mobile);
+    }
+
+    html:lang(de) .dg-home-hero .dg-home-hero__cta-secondary [data-dg-loading-text] {
+        white-space: nowrap;
+        letter-spacing: var(--hero-cta-tracking-de-mobile);
+    }
+
+    /* Mobile carousel nav buttons: full 44px tap target. */
+    .dg-home-favorites__nav .dg-carousel-nav-btn {
+        width: var(--home-tap-size);
+        height: var(--home-tap-size);
+        padding: 10px;
+    }
+
+    /* Keep the longer German shop link and its arrow together. */
+    html:lang(de) .dg-home-favorites__view-all {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        padding-inline: var(--home-view-all-padding-inline-de-mobile);
+    }
+
+    /* ── Stacked order: badge → product frame → copy body ──────────
+       Desktop keeps the two-column layout (copy left, visual right), so the
+       badge has to live inside the copy column in the DOM. On a 1-column
+       phone layout the product frame leads the fold, but the badge must stay
+       ABOVE it — and the badge is not a sibling of the frame, so a plain
+       `order` swap cannot express "badge, frame, then the rest of the copy".
+
+       `display: contents` dissolves the copy column's box on mobile: its
+       children (badge, headline, description, CTAs, stats) become grid items
+       of the hero grid, so each can be ordered independently. The DOM is
+       untouched, so screen readers and SEO still announce the copy first.
+
+       Two classes on the wrapper: must beat the Tailwind CDN `gap-8` utility,
+       which is injected at runtime after this file (CLAUDE.md §8b). */
+    .dg-home-hero-wrapper .dg-home-hero {
+        row-gap: var(--hero-stack-gap-mobile);
+    }
+
+    .dg-home-hero .dg-home-hero__copy {
+        display: contents;
+    }
+
+    /* Grid items need `min-width: 0` to be allowed to shrink inside the
+       single column (previously guaranteed by `.dg-home-hero > div`).
+       `justify-self: start` reproduces the flex `items-start` behaviour of the
+       original copy column: each block shrinks to its content instead of
+       stretching to the full column width. Blocks that declare their own
+       width (e.g. the stats row `w-full`) keep it. */
+    .dg-home-hero .dg-home-hero__copy > * {
+        min-width: 0;
+        order: 0;
+        justify-self: start;
+    }
+
+    /* Badge: first — above the product frame.
+       Three classes so it clearly beats the `order: 0` reset above. */
+    .dg-home-hero .dg-home-hero__copy > .dg-home-hero__badge {
+        order: -2;
+    }
+
+    .dg-home-hero .dg-home-hero__badge {
+        display: flex;
+        flex-wrap: nowrap;              /* Phone: keep badge content in one row */
+        align-items: center;
+        gap: var(--hero-badge-gap-mobile);
+        padding: var(--hero-badge-padding-mobile);
+        width: fit-content;
+        max-width: calc(100vw - 2.5rem); /* Allow 1.25rem margin each side */
+        border-radius: var(--hero-badge-radius-mobile);
+        font-size: var(--hero-badge-font-size-mobile);
+        letter-spacing: 0.02em;         /* Ultra-tight tracking for compact mobile */
+    }
+
+    /* Ping indicator: scale down for mobile. */
+    .dg-home-hero .dg-home-hero__badge .animate-ping {
+        width: 5px;
+        height: 5px;
+        flex-shrink: 0;
+    }
+
+    /* Separator: stays visible on mobile. */
+    .dg-home-hero .dg-home-hero__badge-sep {
+        display: inline-block;
+        flex-shrink: 0;
+        transform: translateY(var(--hero-badge-sep-offset-mobile));
+        opacity: 0.6;
+    }
+
+    /* Badge text: never wraps, inherits the compact font-size. */
+    .dg-home-hero .dg-home-hero__badge > span {
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-size: inherit;
+    }
+
+    .dg-home-hero .dg-home-hero__desc {
+        font-size: var(--hero-desc-size-mobile);
+    }
+
+    /* Stats: one compact row — 3 equal shrinkable columns.
+       Grid (not flex) so row 2 is shared and the rating caption keeps the same
+       baseline as the two labels; `minmax(0, 1fr)` + `min-width: 0` let the
+       captions wrap inside their column instead of pushing the row wider than
+       the viewport. `column-gap` only — the mobile token must not become a row
+       gap, which is what the `gap` shorthand would do here. */
+    .dg-home-hero .dg-home-hero__stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: var(--hero-stats-gap-mobile);
+        row-gap: 0;
+        justify-content: stretch;
+    }
+
+    .dg-home-hero .dg-home-hero__stat {
+        min-width: 0;
+    }
+
+    .dg-home-hero .dg-home-hero__stat-value {
+        font-size: var(--hero-stat-value-size-mobile);
+        line-height: var(--hero-stat-value-line-height-mobile);
+        white-space: nowrap;
+    }
+
+    .dg-home-hero .dg-home-hero__stat-label {
+        font-size: var(--hero-stat-label-size-mobile);
+        line-height: var(--hero-stat-label-line-height-mobile);
+    }
+
+    /* Rating column: stars use the mobile token so they read as the stand-in
+       for the 18px figure beside them. The review count is not rendered at all
+       any more (see the template), so no rule is needed to hide it. */
+    .dg-home-hero .dg-home-hero__stat--rating .dg-stars {
+        --star-size: var(--hero-stat-star-size-mobile);
+    }
+
+    .dg-home-hero .dg-home-hero__stat--rating .dg-star-half {
+        font-size: var(--hero-stat-star-size-mobile);
+    }
+
+    /* Caption = the labels of the other two columns, size and leading and all
+       (both now consume the same tokens). Its own `max-width` was a desktop
+       concern; on mobile the grid column already bounds it, and keeping a hard
+       cap here would wrap the caption one line earlier than the labels. */
+    .dg-home-hero .dg-home-hero__stat-caption {
+        max-width: none;
+        font-size: var(--hero-stat-caption-size-mobile);
+        line-height: var(--hero-stat-label-line-height-mobile);
+        letter-spacing: var(--hero-stat-caption-letter-spacing-mobile);
+    }
+
+    /* Stickers: compact, single line, same row/tilt as tablet
+       (sticker 2 top-left, sticker 1 top-right). */
+    .dg-home-hero .dg-home-hero__sticker {
+        padding: var(--hero-sticker-padding-mobile);
+        gap: var(--hero-sticker-gap-mobile);
+        white-space: nowrap;
+    }
+
+    .dg-home-hero .dg-home-hero__sticker span:not(.material-symbols-outlined) {
+        font-size: var(--hero-sticker-font-size-mobile);
+        line-height: var(--hero-sticker-line-height-mobile);
+        letter-spacing: var(--hero-sticker-letter-spacing-mobile);
+    }
+
+    /* Tilt is driven by Tailwind's `rotate-6` / `-rotate-6` through --tw-rotate. */
+    .dg-home-hero .dg-home-hero__sticker--1 {
+        top: var(--hero-sticker-1-top-mobile);
+        right: var(--hero-sticker-inset-mobile);
+        --tw-rotate: var(--hero-sticker-rotate-mobile);
+    }
+
+    .dg-home-hero .dg-home-hero__sticker--2 {
+        top: var(--hero-sticker-2-top-mobile);
+        left: var(--hero-sticker-inset-mobile);
+        --tw-rotate: calc(var(--hero-sticker-rotate-mobile) * -1);
+    }
+
+    .dg-home-hero .dg-home-hero__sticker--1 .w-2\.5 {
+        width: var(--hero-sticker-dot-size-mobile);
+        height: var(--hero-sticker-dot-size-mobile);
+    }
+
+    .dg-home-hero .dg-home-hero__sticker--2 .material-symbols-outlined {
+        font-size: var(--hero-sticker-icon-size-mobile);
+        line-height: var(--hero-sticker-line-height-mobile);
+    }
+
+    /* Info card: compact, smaller type so the full text always shows (no
+       ellipsis). Title/description may wrap; the price column stays narrow. */
+    .dg-home-hero .dg-home-hero__info-card {
+        bottom: var(--hero-card-inset-mobile);
+        left: var(--hero-card-inset-mobile);
+        right: var(--hero-card-inset-mobile);
+        padding: var(--hero-info-padding-mobile);
+        gap: var(--hero-info-gap-mobile);
+    }
+
+    .dg-home-hero .dg-home-hero__info-main,
+    .dg-home-hero .dg-home-hero__info-text {
+        min-width: 0;
+    }
+
+    .dg-home-hero .dg-home-hero__info-main {
+        flex: 1 1 auto;
+    }
+
+    .dg-home-hero .dg-badge-vibrant {
+        width: var(--hero-info-icon-size-mobile);
+        height: var(--hero-info-icon-size-mobile);
+    }
+
+    .dg-home-hero .dg-badge-vibrant .material-symbols-outlined {
+        font-size: var(--hero-info-icon-glyph-mobile);
+    }
+
+    .dg-home-hero .dg-home-hero__info-meta {
+        flex-shrink: 0;
+        text-align: right;
+    }
+
+    .dg-home-hero .dg-info-card-price {
+        font-size: var(--hero-info-price-size-mobile);
+        line-height: 1.2;
+    }
+
+    .dg-home-hero .dg-info-card-restock {
+        /* min-content = width of the longest word, so "Restocked 4h ago"
+           breaks into 2 short lines and never overflows its column. */
+        width: min-content;
+        font-size: var(--hero-info-restock-size-mobile);
+        line-height: 1.2;
+    }
+
+    /* `!important` is required here only to beat the global `!important`
+       font-size / line-height rules on `.dg-home-hero__info-card h4 / p`. */
+    .dg-home-hero .dg-home-hero__info-card h4 {
+        font-size: var(--hero-info-title-size-mobile) !important;
+        line-height: var(--hero-info-text-line-height-mobile) !important;
+        margin: 0;
+    }
+
+    .dg-home-hero .dg-home-hero__info-card p {
+        font-size: var(--hero-info-desc-size-mobile) !important;
+        line-height: var(--hero-info-text-line-height-mobile) !important;
+    }
+
+    /* Visual column: capped to the frame width and centred, so the orb is
+       anchored to the frame edge instead of the (wider) grid column.
+
+       Mobile: product frame SECOND — the badge pill leads the fold, then the
+       product shot, then the headline copy underneath. DOM order is
+       copy → visual (desktop reads left-to-right), but on a 1-column phone
+       layout the eye should hit the pill, then the image. `order` reorders
+       grid items without touching the DOM, so screen readers and SEO keep the
+       original (semantic) order: copy is still the first thing announced. */
+    .dg-home-hero .dg-home-hero__visual {
+        width: 100%;
+        max-width: var(--hero-visual-max-width-mobile);
+        margin-inline: auto;
+        order: -1;
+    }
+
+    .dg-home-hero .dg-home-hero__product-frame {
+        /* The frame is no longer the first row of the grid, so the old top
+           margin (added when it followed the copy block) would only push the
+           whole hero down. The grid row-gap handles the spacing instead. */
+        margin-top: 0;
+        margin-bottom: var(--hero-frame-bottom-gap-mobile);
+    }
+
+    /* Glaze Certified orb.
+       The legacy `.dg-home-hero__orb { display: none }` (< 1024px) is overridden
+       by Tailwind's `.flex`, which loads later, so the orb was always visible and
+       pushed 4.1rem past the viewport. Here it is sized down and kept in bounds. */
+    .dg-home-hero .dg-home-hero__orb {
+        display: flex;
+        top: var(--hero-orb-top-mobile);
+        right: var(--hero-orb-right-mobile);
+        bottom: auto;
+        width: var(--hero-orb-size-mobile);
+        height: var(--hero-orb-size-mobile);
+        padding: var(--hero-orb-padding-mobile);
+    }
+
+    .dg-home-hero .dg-glaze-orb-text {
+        font-size: var(--hero-orb-font-size-mobile);
+        letter-spacing: var(--hero-orb-letter-spacing-mobile);
+        line-height: 1.2;
+    }
+}
+
+/* ── Tablet 4-col trust badges (768px – 1023px) ─────────────────── */
+/* Keep the 4-col layout but stop titles and descriptions from wrapping
+   ("Expert Tested" / "Dermatologist approved"). Tighter column gap + icon free
+   up width; fluid font-size tokens (--trust-badges-*-size-tablet) shrink text
+   only as much as the column needs. Vertical padding is tightened here as well
+   (--trust-badges-padding-y-tablet).
+   640–767px (2-col) already fits on one line, so it is left untouched.
+   Note: this prelude is 1023px (not 1023.98px) — intentionally kept separate. */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .dg-trust-badges {
+        padding-top: var(--trust-badges-padding-y-tablet);
+    }
+
+    .dg-trust-badges__inner {
+        column-gap: var(--trust-badges-col-gap-tablet);
+    }
+
+    .dg-trust-badges__inner .dg-trust-badges__item {
+        gap: var(--trust-badges-item-gap-tablet);
+    }
+
+    .dg-trust-badges__inner .dg-trust-badges__icon {
+        flex-shrink: 0;
+        font-size: var(--trust-badges-icon-size-tablet);
+        line-height: 1;
+    }
+
+    .dg-trust-badges__inner .dg-trust-badges__text {
+        min-width: 0;
+        line-height: var(--trust-badges-text-leading-tablet);
+    }
+
+    .dg-trust-badges__inner .dg-trust-badges__title,
+    .dg-trust-badges__inner .dg-trust-badges__desc {
+        white-space: nowrap;
+        line-height: inherit;
+    }
+
+    .dg-trust-badges__inner .dg-trust-badges__title {
+        font-size: var(--trust-badges-title-size-tablet);
+    }
+
+    .dg-trust-badges__inner .dg-trust-badges__desc {
+        font-size: var(--trust-badges-desc-size-tablet);
+    }
+
+    /* German tablet variant — the translated titles/descriptions are 40–70%
+       longer than English ("Kostenloser Versand" / "Ab einem Bestellwert von
+       69,32 €") and overflow their 164–223px column even after the tablet
+       type step-down, painting into the neighbouring badge. Instead of
+       squeezing the type below a readable size, let the text wrap (same
+       contract as the German mobile block) and shrink the icon, icon→text and
+       column gaps one step so the wrapped lines stay inside their column.
+       Scoped to html:lang(de) + this tablet range: English (section above)
+       and desktop (flex row, ≥ 1024px) keep their current rendering. */
+    html:lang(de) .dg-trust-badges__inner {
+        column-gap: var(--trust-badges-col-gap-tablet-de);
+    }
+
+    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__item {
+        gap: var(--trust-badges-item-gap-tablet-de);
+    }
+
+    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__icon {
+        font-size: var(--trust-badges-icon-size-tablet-de);
+    }
+
+    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__text {
+        line-height: var(--trust-badges-text-leading-tablet-de);
+    }
+
+    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__title,
+    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__desc {
+        white-space: normal;
+        overflow-wrap: break-word;
+        line-height: inherit;
+    }
+
+    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__title {
+        font-size: var(--trust-badges-title-size-tablet-de);
+    }
+
+    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__desc {
+        font-size: var(--trust-badges-desc-size-tablet-de);
+    }
+}
+
+/* ── Tablet range (640px – 1023px) ─────────────────────────────── */
+/* Glaze Certified orb pulled left onto the frame edge. The visual column is
+   wider than the 520px frame here, so the desktop `right: -4.1rem` (measured
+   from the column) left the orb floating beside the frame and past the
+   viewport edge. Capping the column to the frame width makes `right` relative
+   to the frame, exactly like the mobile block above.
+   Mobile (< 640px) and desktop (≥ 1024px) are untouched. */
+@media (min-width: 640px) and (max-width: 1023px) {
+    .dg-home-hero .dg-home-hero__visual {
+        width: 100%;
+        max-width: var(--hero-visual-max-width-tablet);
+        margin-inline: auto;
+
+        /* Tablet: product frame SECOND — same stacking as the mobile block,
+           for the same reason: the badge lives inside the copy column in the
+           DOM, so it needs `display: contents` to become an independent grid
+           item. */
+        order: -1;
+    }
+
+    .dg-home-hero .dg-home-hero__orb {
+        right: var(--hero-orb-right-tablet);
+    }
+
+    /* ── Stacked order: badge → product frame → copy body ──────────
+       Same technique as the mobile block, scoped to tablet only.
+       Two classes on the wrapper: must beat the Tailwind CDN `gap-8`. */
+    .dg-home-hero-wrapper .dg-home-hero {
+        row-gap: var(--hero-stack-gap-tablet);
+    }
+
+    .dg-home-hero .dg-home-hero__copy {
+        display: contents;
+    }
+
+    .dg-home-hero .dg-home-hero__copy > * {
+        min-width: 0;
+        order: 0;
+        justify-self: start;
+    }
+
+    /* Badge first — three classes so it beats the `order: 0` reset above. */
+    .dg-home-hero .dg-home-hero__copy > .dg-home-hero__badge {
+        order: -2;
+    }
+
+    .dg-home-hero .dg-home-hero__product-frame {
+        margin-top: 0;
+        margin-bottom: var(--hero-frame-bottom-gap-tablet);
+    }
+}
+
+/* ── Legacy testimonials, 2-up (769px – 1024px) ────────────────── */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+/* ── Narrow laptop (1024px – 1279px) ───────────────────────────── */
+/* Single laptop-tier block for the whole file (§8d). It holds, in source
+   order: (1) the desktop layout rules, (2) the German narrow-laptop tuning,
+   (3) the narrow-frame hero preset that used to live in a separate
+   `@media (width: 1024px)` block — a single-pixel query that only fired at
+   exactly 1024px. Order is preserved so later rules keep outranking earlier
+   ones exactly as they did before the merge. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+    /* ── Desktop layout under the laptop tier ── */
+    .dg-trust-badges__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--trust-badges-gap);
+    }
+
+    /* Tailwind grid-cols-12 and lg:col-span-6 handle the hero column setup. */
+    .dg-home-hero {
+        gap: 3rem;
+        align-items: center;
+    }
+
+    .dg-home-categories__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Flush 3-up carousel — no gutter bleed at desktop. */
+    .dg-home-carousel {
+        margin-inline: 0;
+        padding-inline: 0;
+        scroll-padding-inline: 0;
+    }
+
+    .dg-home-carousel > .dg-home-product {
+        flex-basis: calc((100% - 2 * var(--home-carousel-gap)) / 3);
+    }
+
+    .dg-home-trust__grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .dg-home-story__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dg-home-testimonials__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: none;
+    }
+
+    /* Reserve room for the longer German proof labels in the desktop copy column. */
+    html:lang(de) .dg-home-hero .dg-home-hero__stats {
+        display: grid;
+        grid-template-columns: var(--hero-stats-de-columns);
+        column-gap: var(--hero-stats-de-gap);
+    }
+
+    html:lang(de) .dg-home-hero .dg-home-hero__stat {
+        min-width: 0;
+    }
+
+    html:lang(de) .dg-home-hero .dg-home-hero__stat-label {
+        font-size: var(--hero-stat-label-size-de);
+    }
+
+    /* German caption follows the DE label size, exactly as it does at the
+       desktop tier. Typography is otherwise NOT tuned at this tier: every
+       other `font-size` / `line-height` on the proof stats now comes from the
+       `>=1280px` block + the component base rules, so both tiers read alike. */
+    html:lang(de) .dg-home-hero .dg-home-hero__stat-caption {
+        font-size: var(--hero-stat-label-size-de);
+    }
+
+    /* German narrow-laptop tuning. */
+    /* German sticker label: tighter step at the narrow laptop width. */
+    html:lang(de) .dg-home-hero .dg-home-hero__sticker .font-label-sm {
+        font-size: var(--hero-sticker-de-font-size-narrow);
+    }
+
+    html:lang(de) .dg-home-hero .dg-home-hero__stats {
+        column-gap: var(--hero-stats-de-gap-narrow);
+    }
+
+    /* ── Narrow-frame hero tuning (formerly `width: 1024px`) ─────────
+       The taller copy must not vertically centre the image below the hero
+       badge; the narrow copy column also needs compact CTAs and stats. */
+
+    /* German orb seal label */
+    html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
+        font-size: var(--orb-de-font-size-laptop);
+    }
+
+    .dg-home-hero .dg-home-hero__title {
+        font-size: 3.5rem;
+        line-height: 1.1;
+    }
+
+    .dg-home-hero .dg-hero-emoji-accent {
+        font-size: 0.85em;
+    }
+
+    /* The copy column is pinned to the row's top edge, so the badge pill's top
+       border and the product frame's top border share one line (the frame is
+       anchored to the top of its column, below). The copy column was still
+       centre-aligned, and once the compact CTA row shortened it below the
+       fixed 650px frame height, centring dragged the whole copy block DOWN —
+       measured 7.8px at 1024px and 22.5px at 1100px, i.e. the badge fell BELOW
+       the frame top. The visual column stretches instead (see below), which
+       starts it on the same line. */
+    .dg-home-hero .dg-home-hero__copy {
+        align-self: start;
+    }
+
+    .dg-home-hero .dg-home-hero__visual {
+        /* Reserve space for the orb overhang and keep it clear of the viewport edge. */
+        width: calc(100% - var(--hero-visual-inset-laptop));
+        justify-self: start;
+
+        /* The visual column is now the positioning context for the frame
+           (see below) and must carry the copy column's height. */
+        position: relative;
+        align-self: stretch;
+    }
+
+    /* Frame bottom sits on the glyph foot of "Continuous Lipid Hydration",
+       matching the desktop tier. Two things make the in-flow version
+       impossible here:
+
+       1. `aspect-[4/5]` (Tailwind) derives a height from the column width, so
+          an in-flow frame OUT-VOTES the copy column when the row is sized and
+          pins it ~100px taller than the text at 1100–1279px (measured: the
+          frame ended 76px below the label foot in English at 1279px).
+       2. The old fixed 650px height made the frame ignore the copy column
+          entirely — measured −83px in German at 1024px, +102px in English at
+          1279px.
+
+       Taking the frame out of flow (`position: absolute`) keeps the row sized
+       purely by the copy column, and `100%` resolves against that column, so
+       the frame ends exactly where the copy block ends. `height` overrides the
+       aspect ratio for the same reason documented at the desktop tier, and the
+       `<img>` (`object-fit: cover`) re-crops instead of distorting.
+       `left: 50% / translateX(-50%)` preserves the column's centring now that
+       the frame no longer participates in its flex layout. */
+    .dg-home-hero .dg-home-hero__product-frame {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        /* Laptop-specific trim: this tier's stats row is 2 lines tall, so its
+           trailing half-leading differs from desktop (see the token). */
+        height: calc(100% - var(--hero-frame-bottom-trim-laptop));
+    }
+
+    /* Scale the decorative seal to suit the narrower laptop frame. */
+    .dg-home-hero .dg-home-hero__orb {
+        width: var(--hero-orb-size-laptop);
+        height: var(--hero-orb-size-laptop);
+    }
+
+    .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
+        font-size: var(--hero-orb-font-size-laptop);
+    }
+
+    /* Hero actions at this tier are compacted by the CTA-row block below, so
+       both pills stay on one row inside the narrow copy column. */
+
+    /* ── Hero CTA row: both pills on ONE row at the laptop tier ──────
+       The copy column at this tier is only 424–551px wide, while the
+       desktop pill metrics (12px label, px-6/px-5, 18px icon, 16px gap)
+       need ~480px — so the row wrapped onto two stacked rows at 1024–1100px
+       (measured) and the German pair also had to be stacked by hand. Compact
+       the shared metrics instead: `nowrap` + a 10px gap + an 11px label with
+       trimmed padding brings the English row to ~406px and the German row to
+       ~470px, which fits the narrowest column (424px / 462px respectively)
+       without touching the desktop tier. */
+    .dg-home-hero .flex.flex-wrap.items-center.gap-4.pt-2.w-full {
+        flex-wrap: nowrap;
+        flex-direction: row;
+        gap: var(--hero-cta-row-gap-laptop);
+    }
+
+    .dg-home-hero .dg-home-hero__cta-primary,
+    .dg-home-hero .dg-home-hero__cta-secondary {
+        gap: var(--hero-cta-label-icon-gap-laptop);
+        min-width: 0;
+        font-size: var(--hero-cta-font-size-laptop);
+        white-space: nowrap;
+    }
+
+    .dg-home-hero .dg-home-hero__cta-primary {
+        padding-inline: var(--hero-cta-padding-inline-primary-laptop);
+    }
+
+    .dg-home-hero .dg-home-hero__cta-secondary {
+        padding-inline: var(--hero-cta-padding-inline-secondary-laptop);
+    }
+
+    .dg-home-hero .dg-home-hero__cta-primary .material-symbols-outlined,
+    .dg-home-hero .dg-home-hero__cta-secondary .material-symbols-outlined {
+        font-size: var(--hero-cta-icon-size-laptop);
+    }
+
+    /* German fallback: "Glaze Ritual entdecken" + "Unsere Geschichte
+       entdecken" still need ~490px even after the compaction above, and the
+       narrowest copy column in this tier is 424px (1024px viewport). One row
+       is physically impossible at a readable label size, so German keeps the
+       stacked layout it had before. Higher specificity than the row rule
+       above (three classes + `:lang()`), so order is not load-bearing. */
+    html:lang(de) .dg-home-hero .flex.flex-wrap.items-center.gap-4.pt-2.w-full {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        row-gap: var(--hero-cta-row-gap-laptop);
+    }
+
+    /* Compact proof stats inside the narrow copy column.
+       This tier used `repeat(3, auto)` + `justify-content: space-between`: the
+       auto tracks are max-content sized, so once the rating column grew (stars
+       + the raw review count) the three tracks were wider than the copy column
+       and the grid overflowed to the RIGHT — past the copy column, across the
+       48px column gap, until the count sat flush against the product frame.
+       `minmax(0, 1fr)` keeps the tracks inside the column (text wraps instead)
+       and a real `column-gap` replaces `space-between`, which by definition
+       pins the last track to the edge with zero gutter. */
+    .dg-home-hero .dg-home-hero__stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: var(--hero-stats-gap-narrow);
+        row-gap: 0;
+        justify-content: stretch;
+    }
+
+    .dg-home-hero .dg-home-hero__stat {
+        min-width: 0;
+    }
+
+    /* Proof typography at this tier is deliberately NOT overridden: label,
+       caption, letter-spacing and max-width all come from the desktop rules,
+       so the laptop and desktop tiers render the same sizes.
+       Rating column: the stars keep the desktop 22px (text-headline-sm) so
+       they read as the peer of the other two proof figures; only the raw
+       review count is dropped, which is what frees the width
+       (5 × 22px + 4 × 2px gap = 118px inside a ~133px column). */
+    .dg-home-hero .dg-home-hero__stat--rating .dg-stars {
+        --star-size: var(--hero-rating-star-size-narrow);
+    }
+
+    .dg-home-hero .dg-home-hero__stat--rating .dg-star-half {
+        font-size: var(--hero-rating-star-size-narrow);
+    }
+
+    .dg-home-hero .dg-home-hero__sticker {
+        padding: 0.375rem 0.625rem;
+        gap: 0.375rem;
+    }
+
+    .dg-home-hero .dg-home-hero__sticker span:not(.material-symbols-outlined):not(.w-2\.5) {
+        font-size: 0.625rem;
+        line-height: 1rem;
+        letter-spacing: 0.08em;
+    }
+
+    .dg-home-hero .dg-home-hero__sticker--1 {
+        --tw-rotate: 3deg;
+    }
+
+    .dg-home-hero .dg-home-hero__sticker--2 {
+        --tw-rotate: -3deg;
+    }
+
+    .dg-home-hero .dg-home-hero__sticker--1 .w-2\.5 {
+        width: 0.5rem;
+        height: 0.5rem;
+    }
+
+    .dg-home-hero .dg-home-hero__sticker--2 .material-symbols-outlined {
+        font-size: 0.875rem;
+        line-height: 1rem;
+    }
+
+    /* Laptop preset: keep the Instagram description and CTA on single lines. */
+    .dg-home-instagram .dg-home-instagram-header__description {
+        font-size: var(--instagram-header-description-size-laptop);
+        white-space: nowrap;
+    }
+
+    .dg-home-instagram .dg-home-instagram-header__cta-link {
+        flex-shrink: 0;
+        font-size: var(--instagram-header-cta-size-laptop);
+        white-space: nowrap;
+    }
+}
+
+/* ── Narrow laptop, Instagram buttons (1024px – 1279.98px) ─────── */
+/* 4 columns but narrowest cards (~206px) — tighten the button so labels like
+   "Radiance Serum" stay on one line next to the price. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+    .dg-home-instagram-reel__product-button {
+        padding-left: var(--instagram-button-padding-x-compact);
+        padding-right: var(--instagram-button-padding-x-compact);
+        gap: var(--instagram-button-gap-compact);
+        letter-spacing: var(--instagram-button-letter-spacing-compact);
+    }
+}
+
+/* ── Tablet range, Instagram header (768px – 1023.98px) ────────── */
+/* Tighten spacing between text and arrow icon. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+    .dg-home-instagram-header__cta-link {
+        gap: 0;
+    }
+
+    /* Preserve spacing after the play icon */
+    .dg-home-instagram-header__cta-link .cta-icon-primary {
+        margin-right: 0.5rem; /* 8px gap after play icon */
+    }
+
+    /* Preserve spacing after the text, before the arrow icon */
+    .dg-home-instagram-header__cta-link > span:nth-child(2) {
+        margin-right: -4.75rem; /* 4px gap — tighter spacing */
+    }
+}
+
+/* The former `@media (width: 1024px)` block — a single-pixel query that only
+   fired at exactly 1024px — is folded into the laptop-tier block
+   (1024px – 1279px) inside §RESPONSIVE at the end of this file. */
+
+/* ── Reduced motion ────────────────────────────────────────────── */
+/* Every `prefers-reduced-motion: reduce` override in this file lives here.
+   Content must stay visible and static; declared last so it wins over the
+   hover block and every animated base rule above. */
+@media (prefers-reduced-motion: reduce) {
+    /* Hero gradient sheen: keep the static warm gradient, skip the sweep. */
+    .dg-home-hero__gradient-text {
+        transition: none;
+    }
+
+    .dg-home-hero__gradient-text-wrapper:hover .dg-home-hero__gradient-text,
+    .dg-home-hero__gradient-text-wrapper.is-intro-hover .dg-home-hero__gradient-text {
+        background-position: 100% 0, left center;
+    }
+
+    /* Emoji accent */
+    .dg-hero-emoji-accent {
+        transition: none;
+    }
+
+    .dg-home-hero__gradient-text-wrapper:hover .dg-hero-emoji-accent {
+        transform: none;
+    }
+
+    /* Reveal + category motion */
+    .dg-home .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .dg-home-hero__img,
+    .dg-home-category__img,
+    .dg-home-category__caption {
+        transform: none;
+        transition: none;
+    }
+
+    /* Stickers — disable the hover scale */
+    .dg-home-hero__sticker,
+    .dg-home-hero__visual:hover .dg-home-hero__sticker {
+        transform: none;
+        transition: none;
+    }
+
+    .dg-home-hero__product-frame {
+        animation: none;
+    }
+
+    .dg-home-hero__product-frame img {
+        transition: none;
+    }
+
+    .dg-home-hero__sticker,
+    .dg-home-hero__info-card,
+    .dg-home-hero__orb {
+        animation: none;
+        transition: none;
+        transform: none;
+    }
+
+    .dg-home .animate-pulse,
+    .dg-home .animate-float,
+    .dg-home .animate-bounce {
+        animation: none;
+    }
+
+    .dg-home-carousel {
+        scroll-behavior: auto;
+    }
+
+    /* Instagram reel image hover scale */
+    .dg-home-instagram-reel img,
+    .dg-home-instagram-reel .group-hover\:scale-105 {
+        transition: none !important;
+        transform: none !important;
+    }
+
+    /* Instagram product button hover lift */
+    .dg-home-instagram-reel__product-button:hover {
+        transform: none;
+    }
+}

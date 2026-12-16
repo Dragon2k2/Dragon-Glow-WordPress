@@ -352,6 +352,11 @@
 	box-sizing: border-box;
 	width: var(--nav-language-panel-width);
 	max-width: calc(100vw - 2rem);
+	/* Column + gap: the rows are rounded rectangles, so butting them together
+	   made the current row and a hovered row read as one blob. */
+	display: flex;
+	flex-direction: column;
+	gap: var(--nav-language-option-gap-y);
 	padding: var(--nav-language-panel-padding);
 	border: var(--nav-action-border-width) solid var(--nav-language-panel-border);
 	border-radius: var(--nav-language-panel-radius);
@@ -387,8 +392,16 @@
 	height: var(--nav-language-option-flag-height);
 }
 
-.dg-language__option[aria-current],
-.dg-language__option:hover,
+/* Selected language keeps the brand fill unconditionally — it is the state the
+   panel reports, not a pointer artefact. The hover/focus fills are declared
+   separately: hover lives in §10a (pointer devices only) because a touch tap
+   latches `:hover` with no way to release it, which painted the tapped row AND
+   the current row at the same time on phone and tablet. */
+.dg-language__option[aria-current] {
+	background: var(--nav-language-panel-active);
+	border-color: var(--nav-language-panel-border);
+}
+
 .dg-language__option:focus-visible {
 	background: var(--nav-language-panel-active);
 	border-color: var(--nav-language-panel-border);
@@ -417,10 +430,18 @@
 	color: var(--nav-language-panel-muted);
 }
 
+/* Both rows carry the glyph now; only the reported selection shows it. The
+   switcher script moves `aria-current` the moment a language is picked, so the
+   tick travels with the fill while the next page is still loading. Hidden with
+   `display: none` (not visibility/opacity) so an unselected row keeps exactly
+   the width it had when the tick was absent from the markup. */
 .dg-language__check {
+	display: none;
 	color: var(--nav-language-panel-check);
 	font-size: var(--nav-language-check-size);
 }
+
+.dg-language__option[aria-current] .dg-language__check { display: inline; }
 
 .dg-language-switch {
 	display: inline-flex;
@@ -486,6 +507,9 @@
 	width: 100%;
 	max-width: none;
 	margin-block-start: var(--nav-language-panel-offset);
+	/* Kept in sync with the desktop panel: same `display: flex` + gap, so the
+	   drawer's rows keep the same rhythm. */
+	box-sizing: border-box;
 }
 
 .dg-mobile-menu__language .dg-language__panel::before { display: none; }
@@ -1099,11 +1123,21 @@ body.dg-hide-site-chrome .dg-announcement-bar {
    ════════════════════════════════════════════════════════════════ */
 
 /* ── 10a. Pointer devices only (hover + fine pointer) ──────────── */
+/* Language option hover belongs here, not in the base rules: a touch tap
+   latches `:hover` on the tapped row and never releases it, so on phone and
+   tablet the tapped language stayed painted while the real `[aria-current]`
+   row was painted too — two active rows at once. `(hover: hover)` excludes
+   touch, so the highlighted row is always exactly the selected one there. */
 @media (hover: hover) and (pointer: fine) {
 	.dg-nav-actions__link:hover,
 	.dg-language-switch:hover {
 		border-color: var(--nav-action-border-hover);
 		background-color: var(--nav-action-bg-hover);
+	}
+
+	.dg-language__option:hover {
+		background: var(--nav-language-panel-active);
+		border-color: var(--nav-language-panel-border);
 	}
 }
 

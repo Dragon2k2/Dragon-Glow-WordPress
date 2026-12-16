@@ -20,12 +20,12 @@ defined( 'ABSPATH' ) || exit;
 		<a class="dg-language__option" href="<?php echo esc_url( dg_language_switch_url( 'en' ) ); ?>" lang="en" hreflang="en"<?php if ( 'en' === dg_language() ) : ?> aria-current="true"<?php endif; ?>>
 			<img class="dg-language-switch__flag" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/flags/gb.svg' ) ); ?>" width="30" height="20" alt="" />
 			<span class="dg-language__text"><span class="dg-language__name">English</span><span class="dg-language__code">EN</span></span>
-			<?php if ( 'en' === dg_language() ) : ?><span class="dg-language__check" aria-hidden="true">✓</span><?php endif; ?>
+			<span class="dg-language__check" aria-hidden="true">✓</span>
 		</a>
 		<a class="dg-language__option" href="<?php echo esc_url( dg_language_switch_url( 'de' ) ); ?>" lang="de" hreflang="de"<?php if ( 'de' === dg_language() ) : ?> aria-current="true"<?php endif; ?>>
 			<img class="dg-language-switch__flag" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/flags/de.svg' ) ); ?>" width="30" height="20" alt="" />
 			<span class="dg-language__text"><span class="dg-language__name">Deutsch</span><span class="dg-language__code">DE</span></span>
-			<?php if ( 'de' === dg_language() ) : ?><span class="dg-language__check" aria-hidden="true">✓</span><?php endif; ?>
+			<span class="dg-language__check" aria-hidden="true">✓</span>
 		</a>
 	</nav>
 </details>

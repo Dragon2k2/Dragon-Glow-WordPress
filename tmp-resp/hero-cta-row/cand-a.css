@@ -1,0 +1,29 @@
+/* CANDIDATE A — compact pill metrics at the laptop tier only.
+   No layout/grid change: same copy column, pills shrink so both share one row. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+    .dg-home-hero .flex.flex-wrap.items-center.gap-4.pt-2.w-full {
+        flex-wrap: nowrap;
+        flex-direction: row;
+        gap: 12px;
+    }
+
+    .dg-home-hero .dg-home-hero__cta-primary,
+    .dg-home-hero .dg-home-hero__cta-secondary {
+        font-size: 11px;
+        gap: 6px;
+        min-width: 0;
+    }
+
+    .dg-home-hero .dg-home-hero__cta-primary {
+        padding-inline: 16px;
+    }
+
+    .dg-home-hero .dg-home-hero__cta-secondary {
+        padding-inline: 14px;
+    }
+
+    .dg-home-hero .dg-home-hero__cta-primary .material-symbols-outlined,
+    .dg-home-hero .dg-home-hero__cta-secondary .material-symbols-outlined {
+        font-size: 16px;
+    }
+}

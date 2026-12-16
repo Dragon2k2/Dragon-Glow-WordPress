@@ -132,9 +132,14 @@ $sticker2_text = get_theme_mod( 'dg_hero_sticker2_text', __( '280M+ Reels Views'
                     </span>
                 </div>
                 <div class="dg-home-hero__stat dg-home-hero__stat--rating flex flex-col">
-                    <?php dg_star_rating( 4.9, 18200 ); /* Proof stat: 4.9/5 stars, 18.2K+ reviews */ ?>
+                    <?php
+                    // Count intentionally omitted (0): the caption below already
+                    // states "1.8M+", so repeating the raw number only crowded
+                    // the stars row at every breakpoint.
+                    dg_star_rating( 4.9, 0 ); /* Proof stat: 4.9/5 stars; review count lives in the caption */
+                    ?>
                     <span class="dg-home-hero__stat-caption font-label-sm text-label-sm text-on-surface-variant mt-0.5">
-                        <?php echo esc_html( __( '4.9/5 (18.2K+ Glaze Addicts)', 'dragon-glow' ) ); ?>
+                        <?php echo esc_html( __( '4.9/5 (1.8M+ Glaze Addicts)', 'dragon-glow' ) ); ?>
                     </span>
                 </div>
             </div>

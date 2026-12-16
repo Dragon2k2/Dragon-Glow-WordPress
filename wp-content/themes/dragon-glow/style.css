@@ -384,9 +384,22 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     /* Increased to 44px (60% of 72px headline) for visual prominence */
     --emoji-accent-size: 72px;                          /* font-size for sparkle emoji */
 
-    /* Home hero frame: match the full-size desktop height at the 1024px laptop preset. */
-    --hero-frame-height-laptop: 40.625rem;
+    /* Home hero frame: the visual column reserves room for the orb overhang
+       and keeps the frame clear of the viewport edge at the laptop tier. */
     --hero-visual-inset-laptop: 3rem;
+    /* Both the laptop (1024–1279px) and desktop (≥1280px) tiers grow the
+       product frame with the copy column so its bottom lands on the GLYPH FOOT
+       of the stats label, not on the stats block's border box — a line box
+       always carries half-leading below the glyphs. That leading measures
+       5.2px at 16px/24px (English labels) and 4.8px at 14px/21px (German
+       labels), so one 5px trim covers both with a residual under 0.25px. */
+    --hero-frame-bottom-trim: 5px;
+    /* Laptop tier only: the stats row there is 2 lines tall (the rating caption
+       shares the labels' row), so the trailing half-leading under the deepest
+       line measures 3.6px in English and 2.0–2.4px in German. 3px splits the
+       difference — verified residual under 1px against the deepest glyph line
+       in both languages at 1024 / 1100 / 1200 / 1279px. */
+    --hero-frame-bottom-trim-laptop: 3px;
     --hero-orb-size-laptop: 5rem;
     --hero-orb-font-size-laptop: 0.625rem;
 
@@ -398,6 +411,18 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --hero-padding-bottom-compact: 2.5rem;                      /* 40px — breathing room under the product frame (desktop keeps pb-0) */
     --hero-desc-size-mobile: 1rem;                              /* 16px body copy under 640px (desktop 18px) */
     --hero-cta-min-height: 2.75rem;                             /* 44px minimum touch target */
+    /* Narrow laptop (1024–1279px): the copy column is only 424–551px, so the
+       desktop pill metrics (12px label, px-6/px-5, 18px icon, 16px row gap)
+       need 480px and wrapped onto two rows. These compact metrics bring the
+       row down to ~406px, which fits the narrowest column (424px at 1024px). */
+    --hero-cta-row-gap-laptop: 0.625rem;                        /* 10px — row gap between the two pills (desktop 16px) */
+    --hero-cta-font-size-laptop: 0.6875rem;                     /* 11px label (desktop 12px) */
+    --hero-cta-padding-inline-primary-laptop: 0.875rem;         /* 14px per side (desktop 24px / px-6) */
+    --hero-cta-padding-inline-secondary-laptop: 0.75rem;        /* 12px per side (desktop 20px / px-5) */
+    --hero-cta-icon-size-laptop: 1rem;                          /* 16px icon (desktop 18px) */
+    --hero-cta-label-icon-gap-laptop: 0.375rem;                 /* 6px label→icon gap (desktop 10px / gap-2.5, 8px / gap-2) */
+    --hero-cta-tracking-de-mobile: 0.04em;                      /* German label is ~80px longer than English; tightens uppercaps just enough to stay on one line at 320px */
+    --hero-cta-padding-inline-de-mobile: 0.5rem;                /* 8px — the label is centred inside a full-width pill, so this only frees space, it does not change the look */
     --hero-badge-radius-mobile: 1.25rem;                        /* Rounded corners for horizontal badge (single-line layout) */
     --hero-badge-sep-offset: -2px;                              /* Vertical nudge upward for separator bullet (•) to align with label baseline */
     --hero-badge-sep-offset-mobile: -1px;                        /* Smaller upward nudge on mobile — 8px badge text needs less travel than 12px desktop text */
@@ -412,17 +437,37 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --hero-stats-de-gap-narrow: 0.625rem;
     --story-commitment-padding-inline-de-tablet: 1rem;
     --home-view-all-padding-inline-de-mobile: 1.25rem;
-    --hero-stat-value-size-de: 1.3125rem;                      /* 21px German proof figures */
+    /* Proof figures — shared by every language. German used to need its own
+       21px override because "+98.4%"/"72 Hrs" fit at 22px (headline-sm) while
+       "72 Std." did not; English now uses the same 21px, so one token covers
+       both and the `html:lang(de)` override is gone. */
+    --hero-stat-value-size: 1.3125rem;                         /* 21px proof figures, all languages */
     --hero-stat-label-size-de: 0.875rem;
-    --hero-stat-label-size-de-narrow: 0.6875rem;
     --hero-stats-gap-mobile: 0.625rem;                          /* 10px column gap — 3 stats share one row */
+    --hero-stats-gap-narrow: 0.75rem;                           /* 12px — narrow-laptop gutter between the 3 proof columns; a real gap, not `space-between`, so the last column never touches the product frame */
     --hero-stat-value-size-mobile: 1.125rem;                    /* 18px stat figures (+98.4%, 72 Hrs) */
     --hero-stat-value-line-height-mobile: 1.2;                  /* Tight figure leading */
     --hero-stat-label-size-mobile: clamp(0.625rem, 0.125rem + 2.5vw, 0.6875rem); /* 10px @320px → 11px @≥360px: keeps "Glass Reflection" on one line so both captions wrap to exactly 2 lines */
     --hero-stat-label-line-height-mobile: 1.35;                 /* Caption leading */
-    --hero-stat-caption-size-mobile: 0.625rem;                  /* 10px rating caption "4.9/5 (18.2K+ …)" */
-    --hero-stat-caption-letter-spacing-mobile: 0.02em;          /* Tighter than label-sm 0.1em so the caption fits the column */
-    --hero-stat-star-size-mobile: 0.8125rem;                    /* 13px rating stars (global 16px) */
+    --hero-stat-caption-size-mobile: clamp(0.625rem, 0.125rem + 2.5vw, 0.6875rem); /* Same size as --hero-stat-label-size-mobile: the rating caption is the label of its column, so it must not step down on its own (desktop does the same with body-sm) */
+    --hero-stat-caption-letter-spacing-mobile: 0.01em;          /* body-sm is untracked; label-sm's 0.1em would widen the caption past its column */
+    --hero-stat-star-size-mobile: 0.9375rem;                    /* 15px rating stars — closest step to the 18px figure that still fits 5 glyphs + gaps in the 87px column at 320px (5×15 + 4×2 = 83px) */
+    /* Rating column sizing (desktop ≥ 1024px) — matches the OTHER two proof
+       columns' type scale, which is what makes the three read as one row:
+         line 1  stars  = the `.dg-home-hero__stat-value` size (22px, headline-sm)
+                 count  = one step under the stars, never 22px (it is metadata)
+         line 2  caption = the `.dg-home-hero__stat-label` size (16px, body-sm,
+                           1.6 leading) — identical to "Continuous Lipid Hydration"
+       The caption at 16px needs ~234px for a single line, which is wider than
+       the width this column already occupied, so its box is capped (below) and
+       the string wraps to two lines instead of widening the row. The subgrid
+       row keeps a wrapped caption on the same baseline as the one-line labels. */
+    --hero-rating-star-size: 1.375rem;                          /* 22px — = text-headline-sm, the stat-value size */
+    --hero-rating-caption-size: 1rem;                           /* 16px — = text-body-sm, the stat-label size */
+    --hero-rating-caption-leading: 1.6;                         /* = text-body-sm leading */
+    --hero-rating-caption-tracking: 0.01em;                     /* body-sm is untracked; label-sm's 0.1em would add ~37px at 16px */
+    --hero-rating-caption-max: 13.5rem;                         /* 216px — caps the column so the row cannot widen */
+    --hero-rating-star-size-narrow: 1.375rem;                   /* 22px — same as desktop (text-headline-sm) so the stars keep their weight at this tier; 5 glyphs + gaps = 118px, which still fits the ~133px column once the raw review count is dropped */
     --hero-sticker-font-size-mobile: 0.5rem;                    /* 8px sticker text (desktop 12px) — small enough for both stickers to share one row at 320px */
     --hero-sticker-line-height-mobile: 1;                       /* Label box = font size, so sticker height comes from padding only */
     --hero-sticker-padding-mobile: 0.25rem 0.5rem;              /* 4px / 8px compact sticker padding (half of tablet px-4 py-2) */
@@ -739,6 +784,49 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --login-eyebrow-weight: 700;
     --login-eyebrow-tracking-desktop: 0.2em;
     --login-eyebrow-tracking-mobile: clamp(0.06em, 2vw - 5.8px, 0.2em);
+    /* Desktop only: shifts the "Welcome Back" rule pair up so its hairlines sit
+       exactly on the horizontal axis of the opposite column's `.dg-login__showcase-top`
+       border-bottom. Measured residual between the two columns' vertical rhythm
+       (panel padding-top 64px vs showcase 40px + 38.19px header) after the
+       eyebrow row is optically centred. 0 at stacked widths, where the two
+       rules are not side by side. Retune only against a pixel measurement. */
+    --login-eyebrow-row-offset-desktop: 4.31px;
+    /* Desktop two-column only: the showcase's `.dg-login__ritual` band and the
+       panel's `.dg-login__footnote` band are the two column footers, each opened
+       by a 1px border-top. Both are pinned to the bottom of their column, so
+       their rules only share one horizontal axis when the bands are the same
+       height. This is that shared height — the taller band's natural height
+       (measured 105.38px at 1024–1920px in both EN and DE), rounded up so the
+       quote + three steps always fit. Both bands must keep consuming this one
+       token; changing either indepenently breaks the alignment. */
+    --login-footer-band-height: 106px;
+    /* Desktop two-column only: bottom inset shared by both columns. The showcase
+       column pads itself with `clamp(1.5rem, 4vw, 2.5rem)` (→ 40px at these
+       widths) while the panel used a flat `4rem`. Equalising the bottom inset is
+       half of what puts the two footer rules on one axis; the shared band height
+       above is the other half. */
+    --login-column-padding-bottom-desktop: 40px;
+    /* Desktop two-column only: baseline correction for the panel footnote.
+       `.dg-login__quote` (Cormorant 15px / line-height 24px) and
+       `.dg-login__footnote-item` (Jakarta 11px / line-height 17.6px) already
+       start on the same border-top, but their half-leading differs — the
+       quote's baseline lands 4px BELOW the footnote's, so the two text lines
+       read as misaligned. Shifting the footnote band by this offset puts the
+       two baselines on one axis (measured 4.00px, identical at 1024-1920px in
+       EN and DE). Retune only against a baseline measurement, never by eye. */
+    --login-footnote-baseline-offset: 4px;
+    /* Line-height shared by the footnote text and its bullet, so the bullet's
+       line box matches the words' and `align-self: baseline` centres it on the
+       right row. 1.6 × 11px = 17.6px — the item's own computed line-height. */
+    --login-footnote-line-height: 1.6;
+    /* Optical gap between the "Create Account" words and their underline rule.
+       The rule is `text-decoration-line: underline`, so this is a
+       `text-underline-offset` — measured from the text baseline, independent of
+       line-height and of the 20px box. 3px = 2.75px of clear space below the
+       glyph bottoms (the pre-change `border-bottom` sat 4.75px below them and
+       read as an unrelated line). Retune only against a pixel measurement. */
+    --login-register-link-underline-offset: 3px;
+    --login-register-link-rule: #8c6d23;
 
     /* Login member-badge (Member Access) — matches register badge style */
     --login-member-badge-bg: linear-gradient(135deg, rgba(255, 253, 249, 0.95) 0%, rgba(var(--gold-rgb), 0.14) 100%);  /* Ivory → soft gold glass pill */
@@ -1648,6 +1736,12 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --nav-language-option-gap: 0.625rem;
     --nav-language-option-padding: 0.375rem 0.625rem;
     --nav-language-option-height: var(--nav-action-size);
+    /* Vertical rhythm between the two option rows. They are rounded rectangles
+       (10px radius) 49px tall that used to butt together, so when the current
+       language AND a hovered one were both highlighted the two fills merged
+       into one blob with a seam. Matches the panel's 4px padding, so the panel
+       reads as 5/5/4/5/5 — even margin all round, plus one row gutter. */
+    --nav-language-option-gap-y: 0.25rem;
     --nav-language-option-flag-width: 1.5rem;
     --nav-language-option-flag-height: 1rem;
     --nav-language-name-size: 0.875rem;
