@@ -214,13 +214,25 @@ $review_counts = dg_get_review_count_variants( (int) $review_count );
                             <?php wp_nonce_field( 'dg_review_nonce', 'dg_review_nonce' ) ?>
 
                             <div>
-                                <label for="review-rating" class="block text-label-sm text-on-surface-variant mb-2">
+                                <label id="review-rating-label" class="block text-label-sm text-on-surface-variant mb-2">
                                     <?php esc_html_e( 'Your Rating', 'dragon-glow' ); ?>
                                 </label>
-                                <div class="flex gap-2" id="review-stars">
+                                <div class="dg-stars dg-review-stars" id="review-stars" role="radiogroup" aria-labelledby="review-rating-label">
                                     <?php for ( $i = 1; $i <= 5; $i++ ) : ?>
-                                        <button type="button" class="text-2xl text-outline-variant hover:text-tertiary transition-colors" data-rating="<?php echo esc_attr( $i ); ?>">
-                                            <span class="material-symbols-outlined" style="--dg-star-fill:0">star</span>
+                                        <button type="button"
+                                                class="dg-review-stars__star"
+                                                role="radio"
+                                                aria-checked="<?php echo 5 === $i ? 'true' : 'false'; ?>"
+                                                aria-label="<?php
+                                                printf(
+                                                    /* translators: %d: star position (1-5). */
+                                                    esc_attr__( '%d out of 5 stars', 'dragon-glow' ),
+                                                    $i
+                                                );
+                                                ?>"
+                                                tabindex="<?php echo 5 === $i ? '0' : '-1'; ?>"
+                                                data-rating="<?php echo esc_attr( $i ); ?>">
+                                            <span class="material-symbols-outlined" style="--dg-star-fill:<?php echo 5 === $i ? '1' : '0'; ?>" aria-hidden="true">star</span>
                                         </button>
                                     <?php endfor; ?>
                                 </div>
@@ -323,47 +335,3 @@ $review_counts = dg_get_review_count_variants( (int) $review_count );
         </div>
     </div>
 </section>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Tab switching
-    document.querySelectorAll('.dg-tab-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-            const tabId = this.dataset.tab;
-            window.dgSwitchTab ? window.dgSwitchTab(tabId) : null;
-        });
-    });
-
-    // Star rating in review form
-    const stars = document.querySelectorAll('#review-stars button');
-    const ratingInput = document.getElementById('review-rating-value');
-
-    stars.forEach(function(star) {
-        star.addEventListener('mouseenter', function() {
-            const rating = parseInt(this.dataset.rating);
-            updateStars(rating);
-        });
-
-        star.addEventListener('click', function() {
-            const rating = parseInt(this.dataset.rating);
-            ratingInput.value = rating;
-            updateStars(rating);
-        });
-    });
-
-    function updateStars(rating) {
-        stars.forEach(function(star, index) {
-            const icon = star.querySelector('.material-symbols-outlined');
-            if (index < rating) {
-                icon.style.setProperty('--dg-star-fill', '1');
-                icon.classList.remove('text-outline-variant');
-                icon.classList.add('text-tertiary');
-            } else {
-                icon.style.setProperty('--dg-star-fill', '0');
-                icon.classList.add('text-outline-variant');
-                icon.classList.remove('text-tertiary');
-            }
-        });
-    }
-});
-</script>

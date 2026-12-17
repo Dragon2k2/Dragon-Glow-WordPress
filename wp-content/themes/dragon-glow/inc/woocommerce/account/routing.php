@@ -385,6 +385,13 @@ add_filter( 'template_include', 'dg_use_wc_account_template' );
  * @return array Modified body classes.
  */
 function dg_auth_portal_body_class( array $classes ): array {
+	// Guard: is_account_page() is a WooCommerce function and this filter runs
+	// while building body_class on every request, so without the guard a
+	// deactivated WooCommerce 500s the whole site.
+	if ( ! dg_is_woocommerce_active() ) {
+		return $classes;
+	}
+
 	// Sign-in page (not logged in)
 	if ( is_account_page() && ! is_user_logged_in() ) {
 		$classes[] = 'dg-hide-site-chrome';

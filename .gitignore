@@ -21,3 +21,7 @@ vendor/
 
 # sessionStart hook cache (regenerated on demand, machine-specific)
 .cursor/hooks/.chrome-devtools-tools-cache.json
+
+# Local WordPress dev environment: downloaded WooCommerce, DB dumps, SQL helpers.
+# Nothing here is part of the theme. Re-create with scripts/local-wp-setup.ps1.
+tmp-local/

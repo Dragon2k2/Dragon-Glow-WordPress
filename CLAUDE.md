@@ -29,6 +29,7 @@ Hướng dẫn cho Claude khi làm việc trong dự án này. Đọc kỹ trư�
 - 🚫 **KHÔNG React/Vue/Svelte.** Đây là PHP templates + vanilla JS.
 - 🚫 **KHÔNG build step trong theme.** Theme phải chạy trên shared hosting (AwardSpace, PHP 8.x).
 - 🚫 **KHÔNG npm runtime dependencies trong theme.** Mọi thư viện nạp qua CDN.
+- 🚫 **KHÔNG chạy kiểm chứng trên host thật.** Mọi Playwright/harness chạy trên localhost — xem **§F.0**: harness trỏ host thật đã làm InfinityFree suspend `dragonglow.freehosting.dev` (2026-12-16).
 - ✅ **Dev tooling** (`package.json` ở gốc repo): chỉ cho playwright (verify) + sharp (optimize ảnh), **không phải dependency của theme**.
 
 ### Animation Stack
@@ -100,6 +101,17 @@ Expected output:
 ```
 
 Nếu output khác → báo ngay, đừng assume.
+
+### C.0 Bước 0 — bật local trước khi làm bất cứ gì
+
+Không có local đang chạy thì không có cách nào kiểm chứng thay đổi mà không đụng host thật. Bật local ngay từ đầu phiên:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\local-wp-setup.ps1 -WooCommerce on
+node tmp-resp/lib/smoke.cjs     # phải PASS 10/10 trang, 0 request ra ngoài
+```
+
+Script idempotent: tự start Apache + MySQL, tự tạo junction theme (repo ↔ XAMPP) nếu thiếu, tự bật/tắt WooCommerce. Chạy lại bao nhiêu lần cũng an toàn. Chi tiết + lý do ở **§F.0**.
 
 ---
 
@@ -721,9 +733,87 @@ wp_enqueue_script( 'dg-cart-api', DG_URI . '/assets/js/lib/cart-api.js', array( 
 
 ---
 
-## F. Kiểm chứng thay đổi
+## F. Kiểm chứng thay đổi — CHỈ TRÊN LOCAL
 
-Trước khi tuyên bố xong, hãy verify:
+> **Quy tắc số 1 của section này: mọi kiểm chứng chạy trên localhost. Không bao giờ trên host thật.**
+
+### F.0 Vì sao — sự cố thật đã xảy ra
+
+Ngày 2026-12-16, `dragonglow.freehosting.dev` bị InfinityFree suspend:
+
+> *"This domain has been suspended for reaching server limits or similar."*
+
+Nguyên nhân là chính các harness kiểm chứng trong `tmp-resp/`, không phải người dùng site:
+
+| Nguyên nhân | Bằng chứng đo được (2026-12-16) |
+|---|---|
+| Harness hard-code domain thật | **345 file**, **414 occurrence** `dragonglow.freehosting.dev` |
+| Cache buster `cb=Date.now()` trên mỗi `goto` | **127 chỗ** → mỗi request là một cold PHP boot, không gì được cache |
+| `Promise.all` bắn request song song | **31 chỗ** → nhân số entry process đồng thời |
+| Tổng số `goto` trong toàn bộ harness | **486** |
+| Tổng số harness script | **522 file** |
+
+Shared hosting giới hạn **~20 entry process đồng thời**. Một lượt sweep 9 viewport × 3 ngôn ngữ × `Promise.all` vượt ngưỡng đó ngay, và InfinityFree khoá domain — mất cả site lẫn khả năng lấy dump DB.
+
+### F.1 Ba luật cứng
+
+1. **Target luôn là localhost.** Dùng `tmp-resp/lib/target.cjs` (`baseURL`, `openPage`, `sweepWidths`). Không viết `page.goto('https://dragonglow...')` trong bất kỳ file nào, kể cả file nháp.
+2. **Không bao giờ chạy harness với `DG_BASE` trỏ host thật.** Biến môi trường chỉ dùng để trỏ sang một local khác (port khác, Docker). Kiểm trước khi chạy:
+   ```powershell
+   $env:DG_BASE   # phải là localhost/... — nếu là https://dragonglow.freehosting.dev thì DỪNG
+   ```
+3. **Không gỡ các biện pháp bảo vệ trong `target.cjs`.** `openPage()` cố tình (a) bỏ `cb=` cache buster, (b) `route.abort()` ảnh + analytics. Đó không phải "tối ưu cho nhanh" — đó là thứ giữ số request ở mức 1 load/trang thay vì 3–9.
+
+### F.2 Quy trình chuẩn
+
+```powershell
+# 1. Bật local (idempotent — tự start Apache/MySQL, tự tạo junction theme)
+powershell -ExecutionPolicy Bypass -File scripts\local-wp-setup.ps1 -WooCommerce on
+
+# 2. Smoke test: phải trả về 200 ở cả 10 trang, KHÔNG gọi ra ngoài
+node tmp-resp/lib/smoke.cjs
+
+# 3. Chạy harness cụ thể (mỗi file tự resolve qua target.cjs)
+node tmp-resp/lib/wc-off-surface.cjs
+```
+
+### F.3 Sweep nhiều viewport — resize tại chỗ, không reload
+
+```js
+// ✅ ĐÚNG — 1 request, 9 lần đo
+const { page, done } = await openPage(browser, { path: '/shop/' });
+const rows = await sweepWidths(page, [320, 390, 640, 768, 1024, 1280, 1440], () => ({
+  overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+}));
+
+// ❌ SAI — 7 request, và trên shared hosting là 7 entry process
+for (const w of [320, 390, 640, 768, 1024, 1280, 1440]) {
+  await page.setViewportSize({ width: w, height: 900 });
+  await page.goto(url);          // ← reload cho mỗi viewport
+}
+```
+
+`setViewportSize()` **không** gây network request. `page.goto()` mới gây. Đây là khác biệt giữa 1 và 7 lượt truy cập trên mỗi lần sweep.
+
+### F.4 Checklist trước khi chạy bất kỳ harness
+
+- [ ] `$env:DG_BASE` trống hoặc là `localhost`?
+- [ ] File harness dùng `target.cjs`, không hard-code domain? (`Select-String -Path <file> -Pattern 'freehosting\.dev'` phải rỗng)
+- [ ] Không có `Promise.all` bọc quanh `goto`?
+- [ ] Không có `cb=${Date.now()}` trong URL?
+- [ ] Nếu sweep nhiều viewport: dùng `sweepWidths()`, không loop `goto`?
+
+### F.5 Nếu buộc phải kiểm tra host thật
+
+Chỉ khi không thể tái hiện lỗi trên local (bug do dữ liệu, do hosting, do CDN). Khi đó:
+
+- **1 request mỗi lần**, thủ công, không harness.
+- Không chạy song song, không sweep.
+- Không bao giờ để một harness trong repo có target là host thật — chạy xong xoá file hoặc dùng `DG_BASE` dạng biến tạm.
+
+### F.6 Kiểm chứng nội dung (không liên quan hosting)
+
+Trước khi tuyên bố xong, hãy verify **trên local**:
 
 - Mở trang liên quan trên trình duyệt (playwright có ở gốc repo) và **quan sát**: render đúng, đúng layout/section, animation chạy mượt.
 - Kiểm **responsive** ở 3 mốc **640 / 768 / 1024px**.
@@ -769,6 +859,10 @@ node .cursor/skills/wp-project-triage/scripts/detect_wp_project.mjs
 ## H. Changelog
 
 > Đầy đủ ở `docs/CHANGELOG.md`. Dưới đây chỉ là mốc gần nhất — lịch sử không cần nạp mỗi phiên.
+
+- `2026-12-16b`: **Thêm §F "Kiểm chứng thay đổi — CHỈ TRÊN LOCAL" để chống suspend host thật.** Yêu cầu: *"bạn hãy thêm rule local vào CLAUDE.md để tránh bị chặn suspend"*. Bối cảnh: `dragonglow.freehosting.dev` vừa bị InfinityFree suspend (*"reaching server limits or similar"*) — xác minh lại ngày 2026-12-16 bằng Playwright trên browser thật: HTTP 200 trả 853 byte chỉ là JS challenge `aes.js`, sau challenge là trang **"Domain Suspended"**. Nguyên nhân đo được từ chính repo, không phải cảm tính: **345 file** trong `tmp-resp/` hard-code `dragonglow.freehosting.dev` (**414 occurrence**), **127 chỗ** có cache buster `cb=${Date.now()}`, **31 chỗ** bọc `Promise.all` bắn request song song, tổng **486** lệnh `goto` trên **522** harness script — shared hosting giới hạn ~20 entry process đồng thời nên một lượt sweep vượt ngưỡng ngay. Sửa: (1) §F viết lại thành **F.0→F.6** — F.0 nêu sự cố + bảng số liệu, F.1 ba luật cứng (target luôn localhost / không bao giờ `DG_BASE` trỏ host thật / không gỡ biện pháp bảo vệ trong `target.cjs`), F.2 quy trình chuẩn 3 lệnh, F.3 dạy `sweepWidths()` (resize tại chỗ = 1 request) thay vì loop `goto` (7 request), F.4 checklist 5 mục, F.5 ngoại lệ "buộc phải kiểm host thật", F.6 giữ nguyên nội dung verify cũ. (2) §A Hard Constraints thêm 1 dòng trỏ §F.0. (3) §C thêm **C.0 "Bước 0 — bật local trước khi làm bất cứ gì"**. Kiểm chứng rule **có hiệu lực, không chỉ là văn bản**: harness xấu giả lập (`goto` + `freehosting.dev` + `cb=`) → checklist bắt được; `target.cjs` default trả `http://localhost/wordpress-6.8.3-vi/wordpress`; đặt `DG_BASE` thành host thật → phát hiện được `isLiveHost: true`. **Lỗ hổng còn lại đã biết:** `target.cjs` chỉ *đọc* `DG_BASE`, không tự abort khi trỏ live — F.1 bù bằng bước kiểm trước khi chạy vì file harness cũ chưa import lib này. Encoding: file vốn có sẵn UTF-8 BOM trong `HEAD` (102.152 bytes) nên bản sửa giữ nguyên BOM, không gây drift; `{`/backtick fences cân bằng (46 = chẵn). Chưa commit git.
+
+- `2026-12-16a`: **Sửa 16 guard WooCommerce + bug `header()` gây PHP warning.** Yêu cầu: *"sửa 27 guard đó"*, rồi chọn sửa bug `header()`. **Phần 1 — 16 guard:** audit tìm 27 hàm gọi WC function không guard trong `inc/`; kiểm từng chỗ thay vì sửa mù → **11 là false positive** (caller đã guard `function_exists( 'wc_get_order' )`, hook `woocommerce_*` không tồn tại khi plugin tắt, hoặc đã có `class_exists( 'WC_Customer' )`/`function_exists( 'WC' )`; riêng 9 hàm nhận type hint `WC_Order`/`WC_Product`/`WC_Customer` thì guard trong thân **vô nghĩa** vì PHP ném `TypeError` ở ranh giới gọi hàm trước khi vào thân). Sửa 16 hàm / 6 file: `cart-selection.php` (5), `buy-now.php` (6), `account/login-route.php`, `account/register-route.php`, `account/routing.php`, `account/social-login/routing.php`, `checkout-locale.php` — tất cả là hook chạy **mọi request** (`template_redirect`, `wp_enqueue_scripts`, `body_class`) nên WC tắt là **10/10 trang HTTP 500**. Riêng `dg_breadcrumb()` xử lý khác: guard `return` sẽ làm mất breadcrumb ở mọi trang WordPress-native, nên gate từng nhánh WC bằng biến `$wc_active` để `is_page()` vẫn chạy. **Phần 2 — bug `header()`:** log chỉ đúng `header-nav.php:14`, `header()` gọi trong template part (render sau `wp_head()`) → `Cannot modify header information`. Truy `git log -S` ra commit `b689727` (23/10/2026) thêm 3 dòng đó. Đo 5 lần/trang mới tách được biến thật: `/cart/` + `/checkout/` = **3,3,3,3,3** warning (WC gọi `nocache_headers()` qua `wp_headers` → buffer flush sớm), các trang khác **0,0,0,0,0** (lần đo đầu `/shop/` ra 3 rồi 0 → race, phải đo lặp). Sửa: chuyển 3 lệnh sang `dg_send_nocache_headers()` gắn `send_headers` trong `inc/enqueue.php`. Kiểm chứng **RED→GREEN**: warning 30→**0** (6 trang × 5 lần), header vẫn đúng trên **mọi** trang kể cả 404 (trước đây 404 không có); 10 trang × 3 vòng WC bật = **0 fatal, 0 dòng log mới**; WC tắt = **10/10 trang 200** (trước 10/10 = 500). Auth routes với WC bật: `/my-account/` → `/login/`, `lost-password` → `/login/?auth=forgot-password`, `/register/` giữ nguyên, `hideChrome=true` cả 3 (chứng minh guard không chặn nhầm). **2 bug có sẵn phát hiện thêm, không sửa (ngoài phạm vi):** (i) `dg_breadcrumb()` là dead code, không được gọi ở đâu; (ii) `/cart/` hiện Subtotal `$0.00` — đã chứng minh bằng `git stash` rằng bỏ hết thay đổi vẫn `$0.00` nên không phải do guard. `DG_VERSION` → `1.20.04`. Chưa commit git.
 
 - `2026-12-13b`: **Dải hoá toàn bộ breakpoint `1024px` thành dải laptop `1024–1279px` trên 15 file CSS + thêm quy ước §8e vào `CLAUDE.md`.** Yêu cầu: *"bạn hãy làm ở từng file css là ở những breakpoint 1024px thì chuyển thành Dải 1024–1279px … chuẩn như coder chuyên nghiệp đang làm cho dự án doanh nghiệp lớn WordPress thực tế … không tự động commit git"*, chốt qua `AskQuestion` hướng **A** (dải hoá **và** re-declare tầng `≥1280px` để desktop không sập). Phạm vi: **21 block `@media (min-width: 1024px)`** (accessibility-statement, account ×2, cart, cookie-policy ×2, faq, gift-cards, header-nav, home ×3, login, privacy-policy, register, shipping-returns, sustainability, terms-of-service, wishlist) + **3 block `@media (width: 1024px)`** (hack 1 điểm ảnh: `home.css`, `cart.css`, `header-nav.css`). Sửa **thủ công từng file** bằng `Read`/`StrReplace` — không script biến đổi. Nguyên tắc: mỗi block `min-width: 1024px` → dải `(min-width: 1024px) and (max-width: 1279px)` **giữ nguyên vị trí cascade cũ** (ở `account.css`/`cart.css` các block `max-width: 1279/1024/1023` đang thắng trong vùng chồng lấn 1024–1279 — dời xuống nhóm bounded sẽ lật ngược precedence) + block `(min-width: 1280px)` re-declare **y nguyên** ngay sau. Rule **tinh chỉnh hẹp** (chữ Đức co lại, sticker/CTA/stats compact, hero frame laptop) vào block laptop và **không** chép sang desktop — trước đây chúng nằm trong `width: 1024px`, chưa bao giờ áp cho desktop. 3 block `width: 1024px` **gộp vào** block dải sẵn có của cùng file (§8d), rule cũ xếp cuối để giữ thứ tự thắng. 2 file phát sinh prelude trùng đã gộp: `account.css` (block bounded `1024–1279px` của detail-grid + sidebar → 1 block), `cookie-policy.css` (block bảng cookie laptop → gộp vào block dải). **Cạm bẫy đã sửa**: (i) `cart.css` block `min-width: 1280px` **dựa vào** `padding-inline` gutter khai báo ở block 1024px → phải chép gutter sang tầng desktop, không thì desktop mất gutter; (ii) lần đầu ở `home.css` tôi xoá block layout 1024px mà chỉ để lại bản 1280px → 1024–1279px rơi về layout mobile, phát hiện khi đọc lại và đã chèn đủ layout vào block dải. Kiểm chứng **bằng phân tích CSS** (live site timeout nên không dùng được Playwright render): `tmp-resp/bp-1024/semantic-check.cjs` parse `HEAD` vs working tree bằng `postcss` + đánh giá `matchMedia` từng prelude → **60/60 invariant PASS**: tablet `800`/`1023` **giống hệt** (kể cả thứ tự cascade), desktop `1280`/`1440` **giống hệt**, laptop `1024/1100/1279` được phép khác; `tmp-resp/bp-1024/carryover-check.cjs` → **45/45 PASS**, **1812 rule** active ở 1024px bản `HEAD` vẫn active ở **cả** 1024, 1100, 1279. `{`/`}` cân bằng 100% trên toàn bộ `assets/css/*.css`, **0 prelude trùng** ở mọi file. `php -l functions.php` sạch. Thêm **§8e "Hai tầng laptop 1024–1279px và desktop ≥1280px — KHÔNG dùng `width: 1024px`"** vào `CLAUDE.md` (3 quy tắc cứng, bảng rule nào phải chép sang desktop, cạm bẫy gutter, quy trình kiểm chứng 2 chiều) + cập nhật bảng §8d và dòng trỏ trong §8. `DG_VERSION` → `1.19.80`. Không commit git.
 

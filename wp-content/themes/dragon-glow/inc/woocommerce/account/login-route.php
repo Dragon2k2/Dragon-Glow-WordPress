@@ -145,6 +145,12 @@ add_filter( 'redirect_canonical', 'dg_login_route_disable_canonical' );
  * @return void
  */
 function dg_login_route_dispatch(): void {
+	// Guard: is_account_page() is a WooCommerce function and this runs on
+	// `template_redirect` for every request, so without the guard a deactivated
+	// WooCommerce 500s the whole site.
+	if ( ! dg_is_woocommerce_active() ) {
+		return;
+	}
 	if ( ! dg_login_route_enabled() || ! is_account_page() ) {
 		return;
 	}

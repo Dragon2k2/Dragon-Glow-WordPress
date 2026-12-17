@@ -8,10 +8,15 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// Disable all server caching for this template
-header( 'Cache-Control: no-cache, no-store, must-revalidate, max-age=0' );
-header( 'Pragma: no-cache' );
-header( 'Expires: 0' );
+/*
+ * Server-side caching is disabled for this theme via the `send_headers` hook
+ * (registered in inc/enqueue.php). It used to be done with three `header()`
+ * calls right here, but this template part renders AFTER `wp_head()` has
+ * already flushed output, so the calls emitted "Cannot modify header
+ * information - headers already sent" warnings on every /cart/ and /checkout/
+ * request (WooCommerce sends its own `nocache_headers()` first there, which
+ * makes the buffer flush earlier). Headers must be sent from `send_headers`.
+ */
 
 $cart_count   = dg_get_cart_item_count();
 $wishlist_count = dg_get_wishlist_count();

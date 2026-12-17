@@ -102,7 +102,7 @@ if ( 'project' === $use_source && ! empty( $detail_shots ) ) {
 <!-- =====================================================
      Product Section — gallery (left) + details (right)
      ===================================================== -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start mb-16">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
 
 	<!-- LEFT: Gallery -->
 	<div class="lg:sticky lg:top-28">

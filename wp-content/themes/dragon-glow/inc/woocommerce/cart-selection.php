@@ -188,6 +188,13 @@ function dg_clear_session_selection(): void {
  * @return void
  */
 function dg_clear_stale_selection_on_cart_load(): void {
+	// Guard: is_cart() / is_wc_endpoint_url() are WooCommerce functions and do
+	// not exist when the plugin is deactivated. This hook runs on
+	// `template_redirect` for EVERY request, so without the guard a deactivated
+	// WooCommerce takes down the entire site (all pages 500), not just /cart/.
+	if ( ! dg_is_woocommerce_active() ) {
+		return;
+	}
 	if ( ! is_cart() || is_wc_endpoint_url( 'order-received' ) ) {
 		return;
 	}
@@ -206,6 +213,11 @@ add_action( 'template_redirect', 'dg_clear_stale_selection_on_cart_load', 1 );
  * @return void
  */
 function dg_force_calculate_totals_on_checkout_selection(): void {
+	// See dg_clear_stale_selection_on_cart_load(): WC functions are undefined
+	// without the plugin, and this runs on every template_redirect.
+	if ( ! dg_is_woocommerce_active() ) {
+		return;
+	}
 	if ( ! is_checkout() || is_wc_endpoint_url( 'order-received' ) ) {
 		return;
 	}
@@ -234,6 +246,12 @@ add_action( 'template_redirect', 'dg_force_calculate_totals_on_checkout_selectio
  * @return void
  */
 function dg_exclude_non_selected_from_checkout_totals( $cart ): void {
+	// Guard: `woocommerce_before_calculate_totals` is a WooCommerce hook, so
+	// this only fires when the plugin is active — but the function is also
+	// callable directly, and is_checkout() would fatal without WC.
+	if ( ! dg_is_woocommerce_active() ) {
+		return;
+	}
 	if ( ! is_checkout() || is_wc_endpoint_url( 'order-received' ) ) {
 		return;
 	}
@@ -274,6 +292,10 @@ add_action( 'woocommerce_before_calculate_totals', 'dg_exclude_non_selected_from
  * @return void
  */
 function dg_restore_selection_prices_after_totals( $cart ): void {
+	// Guard: see dg_exclude_non_selected_from_checkout_totals().
+	if ( ! dg_is_woocommerce_active() ) {
+		return;
+	}
 	if ( ! is_checkout() || is_wc_endpoint_url( 'order-received' ) ) {
 		return;
 	}
@@ -396,6 +418,12 @@ add_action( 'woocommerce_new_order', 'dg_cleanup_selection_order_items', 20, 2 )
  * @return bool
  */
 function dg_hide_non_selected_from_checkout_review( $visible, $cart_item, $cart_item_key ) {
+	// Guard: is_checkout() is a WooCommerce function. The hook only fires with
+	// WC active, but the guard keeps every entry point in this file consistent
+	// and safe to call directly.
+	if ( ! dg_is_woocommerce_active() ) {
+		return $visible;
+	}
 	if ( ! is_checkout() || is_wc_endpoint_url( 'order-received' ) ) {
 		return $visible;
 	}

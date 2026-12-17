@@ -31,6 +31,12 @@ defined( 'ABSPATH' ) || exit;
  * @return void
  */
 function dg_social_login_route_start(): void {
+	// Guard: is_account_page() is a WooCommerce function and this runs on
+	// `template_redirect`, so without the guard a deactivated WooCommerce 500s
+	// the whole site.
+	if ( ! dg_is_woocommerce_active() ) {
+		return;
+	}
 	if ( ! is_account_page() || is_user_logged_in() ) {
 		return;
 	}

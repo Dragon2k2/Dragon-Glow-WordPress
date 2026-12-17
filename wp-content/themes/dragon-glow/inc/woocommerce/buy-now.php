@@ -24,6 +24,12 @@ defined( 'ABSPATH' ) || exit;
  * This ensures totals are calculated (triggering our hook) before any output.
  */
 function dg_force_calculate_totals_on_checkout(): void {
+	// Guard: is_checkout() / is_wc_endpoint_url() are WooCommerce functions and
+	// are undefined when the plugin is deactivated. This runs on
+	// `template_redirect` for every request, so the guard protects all pages.
+	if ( ! dg_is_woocommerce_active() ) {
+		return;
+	}
 	if ( ! is_checkout() || is_wc_endpoint_url( 'order-received' ) ) {
 		return;
 	}
@@ -65,6 +71,12 @@ add_action( 'template_redirect', 'dg_force_calculate_totals_on_checkout', 5 );
  * @return void
  */
 function dg_exclude_non_buy_now_from_checkout_totals( $cart ): void {
+	// Guard: is_checkout() is WooCommerce-only. This hook is registered by WC so
+	// it cannot fire without the plugin, but the guard keeps the function safe to
+	// call directly and documents the dependency.
+	if ( ! dg_is_woocommerce_active() ) {
+		return;
+	}
 	// Only run on checkout page, not cart or other pages.
 	if ( ! is_checkout() || is_wc_endpoint_url( 'order-received' ) ) {
 		return;
@@ -121,6 +133,10 @@ add_action( 'woocommerce_before_calculate_totals', 'dg_exclude_non_buy_now_from_
  * @return void
  */
 function dg_log_checkout_totals_after_calculation( $cart ): void {
+	// Guard: see dg_exclude_non_buy_now_from_checkout_totals().
+	if ( ! dg_is_woocommerce_active() ) {
+		return;
+	}
 	// Only run on checkout page.
 	if ( ! is_checkout() || is_wc_endpoint_url( 'order-received' ) ) {
 		return;
@@ -150,6 +166,10 @@ add_action( 'woocommerce_after_calculate_totals', 'dg_log_checkout_totals_after_
  * @return void
  */
 function dg_restore_prices_after_checkout_totals( $cart ): void {
+	// Guard: see dg_exclude_non_buy_now_from_checkout_totals().
+	if ( ! dg_is_woocommerce_active() ) {
+		return;
+	}
 	// Only run on checkout page.
 	if ( ! is_checkout() || is_wc_endpoint_url( 'order-received' ) ) {
 		return;
@@ -300,6 +320,10 @@ add_action( 'woocommerce_new_order', 'dg_cleanup_buy_now_order_items', 20, 2 );
  * @return bool False to hide, true to show.
  */
 function dg_hide_non_buy_now_from_checkout_review( $visible, $cart_item, $cart_item_key ) {
+	// Guard: see dg_exclude_non_buy_now_from_checkout_totals().
+	if ( ! dg_is_woocommerce_active() ) {
+		return $visible;
+	}
 	// Only run on checkout page.
 	if ( ! is_checkout() || is_wc_endpoint_url( 'order-received' ) ) {
 		return $visible;
@@ -557,6 +581,12 @@ add_action( 'woocommerce_before_thankyou', 'dg_restore_regular_items_on_thankyou
  * @return void
  */
 function dg_clear_preserved_items_on_cart_page(): void {
+	// Guard: is_cart() is a WooCommerce function. This runs on
+	// `template_redirect` for every request, so without the guard a deactivated
+	// WooCommerce takes down every page of the site.
+	if ( ! dg_is_woocommerce_active() ) {
+		return;
+	}
 	if ( ! is_cart() || ! WC()->session ) {
 		return;
 	}

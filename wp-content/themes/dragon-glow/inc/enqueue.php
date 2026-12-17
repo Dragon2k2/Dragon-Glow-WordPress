@@ -34,6 +34,33 @@ function dg_enqueue_assets(): void {
 add_action( 'wp_enqueue_scripts', 'dg_enqueue_assets' );
 
 /**
+ * Send no-cache headers for the whole theme.
+ *
+ * Replaces three `header()` calls that used to live at the top of
+ * `template-parts/global/header-nav.php`. A template part renders after
+ * `wp_head()` has already emitted markup, so calling `header()` there threw
+ * "Cannot modify header information - headers already sent" on every /cart/
+ * and /checkout/ request (WooCommerce calls `nocache_headers()` there, which
+ * flushes the output buffer earlier than on regular pages).
+ *
+ * `send_headers` fires before any output is produced, so the headers are
+ * always accepted. It also runs for pages that never load the header part
+ * (404, feed endpoints), which is a superset of the previous behaviour — the
+ * theme wants these directives everywhere.
+ *
+ * @return void
+ */
+function dg_send_nocache_headers(): void {
+    if ( headers_sent() ) {
+        return;
+    }
+    header( 'Cache-Control: no-cache, no-store, must-revalidate, max-age=0' );
+    header( 'Pragma: no-cache' );
+    header( 'Expires: 0' );
+}
+add_action( 'send_headers', 'dg_send_nocache_headers' );
+
+/**
  * Dequeue unnecessary styles.
  *
  * @return void

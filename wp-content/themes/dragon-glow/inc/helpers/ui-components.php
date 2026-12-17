@@ -89,6 +89,13 @@ function dg_star_rating( float $rating = 5.0, int $count = 0, string $extra_clas
  * @return void
  */
 function dg_breadcrumb(): void {
+    // Guard: is_shop(), is_product_category(), is_product(), is_cart(),
+    // is_checkout() and is_account_page() are WooCommerce functions and are
+    // undefined without the plugin. is_page() is WordPress-native and must keep
+    // working, so the WC-only branches are gated behind a single flag instead
+    // of returning early — a plain return would drop the breadcrumb from every
+    // non-WooCommerce page too.
+    $wc_active = dg_is_woocommerce_active();
     ?>
     <nav class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant mb-8" aria-label="Breadcrumb">
         <a href="<?php echo esc_url( home_url( '/' ) ); ?>"
@@ -96,12 +103,12 @@ function dg_breadcrumb(): void {
            aria-label="<?php esc_attr_e( 'Home', 'dragon-glow' ); ?>">
             <?php esc_html_e( 'Home', 'dragon-glow' ); ?>
         </a>
-        <?php if ( is_shop() ) : ?>
+        <?php if ( $wc_active && is_shop() ) : ?>
             <span class="text-primary font-bold"><?php esc_html_e( 'Shop', 'dragon-glow' ); ?></span>
-        <?php elseif ( is_product_category() ) : ?>
+        <?php elseif ( $wc_active && is_product_category() ) : ?>
             <span>/</span>
             <span class="text-primary font-bold"><?php single_cat_title(); ?></span>
-        <?php elseif ( is_product() ) : ?>
+        <?php elseif ( $wc_active && is_product() ) : ?>
             <span>/</span>
             <a href="<?php echo esc_url( get_permalink( wc_get_page_id( 'shop' ) ) ); ?>"
                class="hover:text-primary">
@@ -112,10 +119,10 @@ function dg_breadcrumb(): void {
         <?php elseif ( is_page() ) : ?>
             <span>/</span>
             <span class="text-primary font-bold"><?php the_title(); ?></span>
-        <?php elseif ( is_cart() ) : ?>
+        <?php elseif ( $wc_active && is_cart() ) : ?>
             <span>/</span>
             <span class="text-primary font-bold"><?php esc_html_e( 'Your Bag', 'dragon-glow' ); ?></span>
-        <?php elseif ( is_checkout() ) : ?>
+        <?php elseif ( $wc_active && is_checkout() ) : ?>
             <span>/</span>
             <a href="<?php echo esc_url( dg_get_cart_url() ); ?>"
                class="hover:text-primary">
@@ -123,7 +130,7 @@ function dg_breadcrumb(): void {
             </a>
             <span>/</span>
             <span class="text-primary font-bold"><?php esc_html_e( 'Checkout', 'dragon-glow' ); ?></span>
-        <?php elseif ( is_account_page() ) : ?>
+        <?php elseif ( $wc_active && is_account_page() ) : ?>
             <span>/</span>
             <span class="text-primary font-bold"><?php esc_html_e( 'My Account', 'dragon-glow' ); ?></span>
         <?php endif; ?>

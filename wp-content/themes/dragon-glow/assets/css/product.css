@@ -89,6 +89,43 @@
 	display: none;
 }
 
+/* ── Review form — star selector ────────────────────────────────────
+   Reuses the canonical `.dg-stars` component from main.css so the selector
+   is painted by --star-color — the exact same rule that colours the
+   read-only rating block directly above it. Colour parity is therefore
+   structural, not a copied hex value: the two blocks cannot drift apart.
+
+   Deliberately NO Tailwind text-* utility on the buttons. A colour class
+   there is inherited by the glyph and silently overrides the shared rule
+   (that is the exact bug this block replaces: `hover:text-tertiary` painted
+   the selected stars #5d5f5f grey while the rating block stayed gold).
+
+   Only size and rhythm differ from the inline rating, so only those two
+   tokens are overridden — the FILL axis stays driven by --dg-star-fill,
+   which product.js writes. */
+.dg-review-stars {
+	--star-size: 1.5rem; /* 24px — same as the former text-2xl */
+	--star-gap: 0.5rem; /* 8px  — same as the former gap-2 */
+	width: fit-content;
+}
+
+.dg-review-stars__star {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	background: none;
+	border: 0;
+	line-height: 0;
+	cursor: pointer;
+}
+
+.dg-review-stars__star:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 2px;
+	border-radius: 0.25rem;
+}
+
 /* ═══════════════════════════════════════════════════════════════════
    MOBILE — max-width: 767px
    ═══════════════════════════════════════════════════════════════════
@@ -100,12 +137,11 @@
    and desktop never enter this block. */
 @media (max-width: 767px) {
 	/* ── Product tabs section — top spacing ──
-	   .mt-section-gap (Tailwind CDN, inject runtime vào <head>) đặt margin-top: 120px
-	   ở mọi breakpoint. Trên mobile khoảng trống này quá lớn → ghi đè bằng giá trị nhỏ hơn.
+	   `.mt-section-gap` (Tailwind CDN, inject runtime vào <head>) đặt margin-top: 120px
+	   ở mọi breakpoint. Mobile dùng nhịp 32px (--product-tabs-gap-mobile); tablet dùng
+	   ống 64px (--product-tabs-gap-tablet, block ngay dưới); desktop giữ nguyên 120px.
 	   Dùng ID selector (specificity 1,0,0) để thắng utility class (0,1,0) của Tailwind,
-	   vì Tailwind CDN nạp sau cùng các file CSS của theme.
-	   Breakpoint 768px khớp với product.js (window.innerWidth < 768 = mobile),
-	   nên tablet (≥768px) và desktop giữ nguyên 120px như thiết kế. */
+	   vì Tailwind CDN nạp sau cùng các file CSS của theme. */
 	#product-tabs {
 		margin-top: var(--product-tabs-gap-mobile);
 	}
@@ -204,5 +240,12 @@
 	.dg-product-review-card .dg-stars {
 		flex-wrap: wrap;
 		row-gap: 0.25rem;
+	}
+}
+
+/* Tablet — 768–1023px. Desktop (>=1024px) keeps the stock 120px. */
+@media (min-width: 768px) and (max-width: 1023px) {
+	#product-tabs {
+		margin-top: var(--product-tabs-gap-tablet);
 	}
 }

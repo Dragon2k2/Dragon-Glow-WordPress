@@ -61,6 +61,12 @@ add_filter( 'woocommerce_get_country_states', 'dg_get_states_for_country', 10, 2
  * @return void
  */
 function dg_inject_custom_states_to_js(): void {
+	// Guard: is_checkout() / is_account_page() are WooCommerce functions and
+	// this runs on `wp_enqueue_scripts` for every request, so without the guard
+	// a deactivated WooCommerce 500s every page of the site.
+	if ( ! dg_is_woocommerce_active() ) {
+		return;
+	}
 	if ( ! is_checkout() && ! is_account_page() ) {
 		return;
 	}

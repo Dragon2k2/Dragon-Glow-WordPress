@@ -1372,7 +1372,8 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --product-cart-icon-size-mobile: 1.125rem;
     --product-cart-icon-gap: 0.5rem;
     /* Khoảng cách trên của section #product-tabs ở mobile (ghi đè .mt-section-gap 120px) */
-    --product-tabs-gap-mobile: 48px;
+    --product-tabs-gap-mobile: 32px;
+    --product-tabs-gap-tablet: 30px;
     /* Horizontal padding of the "Read Reviews" CTA in the review summary card
        at mobile only. .btn-primary ships 40px each side; translated labels
        (German, French) need the pill to stay on one line inside a 320px card.

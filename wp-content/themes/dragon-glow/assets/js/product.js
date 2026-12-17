@@ -156,6 +156,15 @@
         }
     };
 
+    // Bind the tab buttons once. Moved here from an inline <script> in
+    // template-parts/product/product-tabs.php so every behaviour on this page
+    // lives in one file — and so dgSwitchTab() and its listeners cannot drift.
+    document.querySelectorAll('.dg-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            window.dgSwitchTab(btn.dataset.tab);
+        });
+    });
+
     // ── Size Selector ─────────────────────────────────────────
     // Single-select group rendered by woocommerce/content-single-product.php.
     // buy-now.js reads the selection from `.dg-size-btn.is-active`, so the
@@ -254,44 +263,91 @@
     });
 
     // ── Star Rating in Review Form ───────────────────────────
-    var reviewStars = document.getElementById('review-stars');
-    if (reviewStars) {
+    // Colour comes entirely from the theme's .dg-stars rule (--star-color), so
+    // this script only drives the FILL axis via --dg-star-fill. It must never
+    // set a colour: the previous version toggled Tailwind text-* classes, which
+    // repainted selected stars grey while the read-only rating block above
+    // stayed gold.
+    (function initReviewStars() {
+        var group = document.getElementById('review-stars');
+        if (!group) return;
+
         var ratingInput = document.getElementById('review-rating-value');
-        var buttons = reviewStars.querySelectorAll('button');
+        var buttons = Array.prototype.slice.call(group.querySelectorAll('[data-rating]'));
+        if (!buttons.length) return;
+
+        // The committed rating (what the form submits) is separate from the
+        // hover preview, so leaving the group restores the user's choice
+        // instead of snapping back to a hard-coded 5.
+        var committed = ratingInput ? parseInt(ratingInput.value, 10) || 5 : 5;
+
+        function paint(count, focusIndex) {
+            buttons.forEach(function (btn, index) {
+                var filled = index < count;
+                var icon = btn.querySelector('.material-symbols-outlined');
+
+                if (icon) {
+                    icon.style.setProperty('--dg-star-fill', filled ? '1' : '0');
+                }
+
+                btn.setAttribute('aria-checked', filled ? 'true' : 'false');
+
+                // Roving tabindex: exactly one stop in the group.
+                var isStop = index === focusIndex;
+                btn.tabIndex = isStop ? 0 : -1;
+            });
+        }
+
+        function commit(rating) {
+            committed = rating;
+            if (ratingInput) {
+                ratingInput.value = rating;
+            }
+            paint(rating, rating - 1);
+        }
 
         buttons.forEach(function (btn, index) {
             btn.addEventListener('mouseenter', function () {
-                highlightStars(index + 1);
+                paint(index + 1, index);
+            });
+
+            btn.addEventListener('focus', function () {
+                paint(index + 1, index);
             });
 
             btn.addEventListener('click', function () {
-                if (ratingInput) {
-                    ratingInput.value = index + 1;
+                commit(index + 1);
+            });
+
+            btn.addEventListener('keydown', function (e) {
+                var next = null;
+
+                if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+                    next = (index + 1) % buttons.length;
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+                    next = (index - 1 + buttons.length) % buttons.length;
+                } else if (e.key === 'Home') {
+                    next = 0;
+                } else if (e.key === 'End') {
+                    next = buttons.length - 1;
                 }
-                highlightStars(index + 1);
+
+                if (next === null) return;
+
+                e.preventDefault();
+                commit(next + 1);
+                buttons[next].focus();
             });
         });
 
-        reviewStars.addEventListener('mouseleave', function () {
-            var current = parseInt(ratingInput ? ratingInput.value : 5);
-            highlightStars(current);
+        group.addEventListener('mouseleave', function () {
+            paint(committed, committed - 1);
         });
 
-        function highlightStars(count) {
-            buttons.forEach(function (btn, idx) {
-                var icon = btn.querySelector('.material-symbols-outlined');
-                if (idx < count) {
-                    icon.style.fontVariationSettings = "'FILL' 1";
-                    icon.classList.remove('text-outline-variant');
-                    icon.classList.add('text-tertiary');
-                } else {
-                    icon.style.fontVariationSettings = "'FILL' 0";
-                    icon.classList.add('text-outline-variant');
-                    icon.classList.remove('text-tertiary');
-                }
-            });
-        }
-    }
+        // Sync the initial paint with the hidden input so the stars the user
+        // sees on load match the value the form will submit.
+        paint(committed, committed - 1);
+    })();
 
     // ── Sticky Product Info ───────────────────────────────────
     var productInfo = document.getElementById('sticky-add-to-bag');
