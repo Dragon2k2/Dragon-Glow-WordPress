@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Dragon Glow — 10 primary-nav active &amp; hover styles</title>
+	<style>
+		/* ============================================================
+		   Standalone demo — 10 distinct active + hover treatments for a
+		   <li> inside a primary nav. Tokens mirror
+		   wp-content/themes/dragon-glow/style.css :root (copied here so
+		   the file opens by double-click with no server, no CDN).
+		   Click an item to make it active; hover or keyboard-focus to
+		   preview the interaction. prefers-reduced-motion is honoured.
+		   ============================================================ */
+
+		:root {
+			--gold-400: #d4af37;
+			--gold-500: #c9a24b;
+			--gold-600: #a67c1e;
+			--gold-dark: #735c00;
+			--gold-rgb: 201, 162, 75;
+			--champagne-100: #f3ead5;
+			--champagne-300: #dfc997;
+			--ivory: #fbf9f5;
+			--neutral-600: #504444;
+			--neutral-700: #1b1c1a;
+			--ease-out: cubic-bezier(.22, 1, .36, 1);
+			--ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+		}
+
+		*, *::before, *::after { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+			color: var(--neutral-700);
+			background:
+				radial-gradient(60rem 30rem at 10% -10%, rgba(var(--gold-rgb), .14), transparent 60%),
+				radial-gradient(50rem 28rem at 100% 0%, rgba(243, 234, 213, .8), transparent 60%),
+				var(--ivory);
+		}
+
+		.demo-head {
+			max-width: 72rem;
+			margin: 0 auto;
+			padding: 3.25rem 1.5rem 1.25rem;
+		}
+
+		.demo-eyebrow {
+			margin: 0 0 .6rem;
+			font-size: .72rem;
+			font-weight: 700;
+			letter-spacing: .22em;
+			text-transform: uppercase;
+			color: var(--gold-dark);
+		}
+
+		.demo-title {
+			margin: 0 0 .8rem;
+			font-family: "Playfair Display", Georgia, serif;
+			font-size: clamp(1.9rem, 4vw, 3rem);
+			line-height: 1.1;
+			color: var(--gold-dark);
+		}
+
+		.demo-lead {
+			margin: 0;
+			max-width: 46rem;
+			font-size: .95rem;
+			line-height: 1.6;
+			color: var(--neutral-600);
+		}
+
+		.demo-grid {
+			max-width: 72rem;
+			margin: 0 auto;
+			padding: 1rem 1.5rem 4rem;
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+			gap: 1.25rem;
+		}
+
+		.demo-card {
+			display: flex;
+			flex-direction: column;
+			gap: 1.35rem;
+			padding: 1.4rem 1.5rem 1.8rem;
+			border: 1px solid rgba(var(--gold-rgb), .22);
+			border-radius: 1.25rem;
+			background: rgba(255, 255, 255, .62);
+			backdrop-filter: blur(14px);
+			-webkit-backdrop-filter: blur(14px);
+			box-shadow: 0 14px 34px -22px rgba(115, 92, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .85);
+		}
+
+		.demo-card__head {
+			display: flex;
+			align-items: baseline;
+			gap: .6rem;
+		}
+
+		.demo-card__num {
+			flex: 0 0 auto;
+			font-size: .72rem;
+			font-weight: 700;
+			letter-spacing: .12em;
+			color: var(--gold-600);
+		}
+
+		.demo-card__name {
+			margin: 0;
+			font-family: "Playfair Display", Georgia, serif;
+			font-size: 1.15rem;
+			color: var(--neutral-700);
+		}
+
+		.demo-card__desc {
+			margin: .4rem 0 0;
+			font-size: .8rem;
+			line-height: 1.55;
+			color: var(--neutral-600);
+		}
+
+		.demo-nav { margin-top: auto; }
+
+		.demo-nav ul {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 1.4rem;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.demo-nav li {
+			position: relative;
+			margin: 0;
+		}
+
+		.demo-nav a {
+			position: relative;
+			display: inline-flex;
+			align-items: center;
+			padding: .45rem .25rem;
+			border-radius: .5rem;
+			color: var(--neutral-700);
+			font-size: .95rem;
+			font-weight: 500;
+			line-height: 1.5;
+			text-decoration: none;
+			transition: color .3s ease;
+		}
+
+		.demo-nav a:focus-visible {
+			outline: 2px solid var(--gold-dark);
+			outline-offset: 4px;
+		}
+
+		/* ── 01 — Underline Slide ─────────────────────────────────── */
+		.s1 a::after {
+			content: "";
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			height: 2px;
+			border-radius: 999px;
+			background: linear-gradient(90deg, var(--gold-400), var(--gold-600));
+			transform: scaleX(0);
+			transform-origin: center;
+			transition: transform .38s var(--ease-out);
+		}
+		.s1 a:hover::after,
+		.s1 a:focus-visible::after { transform: scaleX(1); }
+		.s1 li.is-active a { color: var(--gold-dark); font-weight: 600; }
+		.s1 li.is-active a::after { transform: scaleX(1); }
+
+		/* ── 02 — Pill Rise ───────────────────────────────────────── */
+		.s2 ul { gap: .7rem; }
+		.s2 a {
+			z-index: 0;
+			isolation: isolate;
+			padding: .5rem 1.05rem;
+			border-radius: 999px;
+			overflow: hidden;
+		}
+		.s2 a::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			border-radius: inherit;
+			background: linear-gradient(180deg, var(--champagne-100), var(--champagne-300));
+			transform: scaleY(0);
+			transform-origin: bottom;
+			transition: transform .38s var(--ease-out);
+		}
+		.s2 a:hover,
+		.s2 a:focus-visible { color: var(--gold-dark); }
+		.s2 a:hover::before,
+		.s2 a:focus-visible::before { transform: scaleY(1); }
+		.s2 li.is-active a {
+			color: var(--gold-dark);
+			font-weight: 600;
+			box-shadow: inset 0 0 0 1px rgba(var(--gold-rgb), .55);
+		}
+		.s2 li.is-active a::before { transform: scaleY(1); }
+
+		/* ── 03 — Halo Glow ───────────────────────────────────────── */
+		.s3 a {
+			padding: .5rem .9rem;
+			transition: color .3s ease, text-shadow .35s ease;
+		}
+		.s3 a::before {
+			content: "";
+			position: absolute;
+			inset: -.4rem -.7rem;
+			z-index: -1;
+			border-radius: 999px;
+			background: radial-gradient(closest-side, rgba(var(--gold-rgb), .42), transparent 75%);
+			opacity: 0;
+			transform: scale(.55);
+			transition: opacity .35s ease, transform .5s var(--ease-out);
+		}
+		.s3 a:hover,
+		.s3 a:focus-visible { color: var(--gold-dark); text-shadow: 0 0 12px rgba(212, 175, 55, .7); }
+		.s3 a:hover::before,
+		.s3 a:focus-visible::before { opacity: 1; transform: scale(1); }
+		.s3 li.is-active a {
+			color: var(--gold-dark);
+			font-weight: 600;
+			text-shadow: 0 0 14px rgba(212, 175, 55, .6);
+		}
+		.s3 li.is-active a::before { opacity: 1; transform: scale(1); }
+
+		/* ── 04 — Border Draw ─────────────────────────────────────── */
+		.s4 a { padding: .45rem .8rem; }
+		.s4 a::before,
+		.s4 a::after {
+			content: "";
+			position: absolute;
+			left: 0;
+			right: 0;
+			height: 1.5px;
+			background: linear-gradient(90deg, var(--gold-400), var(--gold-600));
+			transition: transform .42s var(--ease-out);
+		}
+		.s4 a::before { top: 0; transform: scaleX(0); transform-origin: left; }
+		.s4 a::after { bottom: 0; transform: scaleX(0); transform-origin: right; }
+		.s4 a:hover,
+		.s4 a:focus-visible { color: var(--gold-dark); }
+		.s4 a:hover::before,
+		.s4 a:hover::after,
+		.s4 a:focus-visible::before,
+		.s4 a:focus-visible::after { transform: scaleX(1); }
+		.s4 li.is-active a { color: var(--gold-dark); font-weight: 600; }
+		.s4 li.is-active a::before,
+		.s4 li.is-active a::after { transform: scaleX(1); }
+
+		/* ── 05 — Bouncing Dot ────────────────────────────────────── */
+		.s5 a { padding: .45rem .5rem 1.05rem; }
+		.s5 a::after {
+			content: "";
+			position: absolute;
+			left: 50%;
+			bottom: .15rem;
+			width: 5px;
+			height: 5px;
+			margin-left: -2.5px;
+			border-radius: 50%;
+			background: var(--gold-600);
+			opacity: 0;
+			transform: translateY(6px) scale(.4);
+			transition: transform .45s var(--ease-spring), opacity .25s ease;
+		}
+		.s5 a:hover,
+		.s5 a:focus-visible { color: var(--gold-dark); }
+		.s5 a:hover::after,
+		.s5 a:focus-visible::after { opacity: 1; transform: translateY(0) scale(1.25); }
+		.s5 li.is-active a { color: var(--gold-dark); font-weight: 600; }
+		.s5 li.is-active a::after {
+			opacity: 1;
+			width: 16px;
+			margin-left: -8px;
+			border-radius: 999px;
+			transform: translateY(0) scale(1);
+		}
+
+		/* ── 06 — 3D Tilt Lift ────────────────────────────────────── */
+		.s6 ul { perspective: 600px; }
+		.s6 a {
+			padding: .45rem .8rem;
+			transform-origin: center bottom;
+			transition: transform .45s var(--ease-spring), color .3s ease, box-shadow .45s ease, background-color .3s ease;
+		}
+		.s6 a:hover,
+		.s6 a:focus-visible {
+			color: var(--gold-dark);
+			background: rgba(255, 255, 255, .75);
+			transform: translateY(-4px) rotateX(12deg);
+			box-shadow: 0 12px 18px -10px rgba(115, 92, 0, .45);
+		}
+		.s6 li.is-active a {
+			color: var(--gold-dark);
+			font-weight: 600;
+			background: linear-gradient(180deg, rgba(255, 255, 255, .9), var(--champagne-100));
+			transform: translateY(-2px) rotateX(6deg);
+			box-shadow: 0 12px 20px -10px rgba(115, 92, 0, .5), inset 0 0 0 1px rgba(var(--gold-rgb), .4);
+		}
+
+		/* ── 07 — Gradient Sweep ──────────────────────────────────── */
+		.s7 a {
+			z-index: 0;
+			isolation: isolate;
+			padding: .5rem 1rem;
+			border-radius: .45rem;
+			overflow: hidden;
+		}
+		.s7 a::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			border-radius: inherit;
+			background: linear-gradient(90deg, var(--gold-400), var(--gold-600));
+			transform: translateX(-102%);
+			transition: transform .42s var(--ease-out);
+		}
+		.s7 a:hover,
+		.s7 a:focus-visible { color: #fff; }
+		.s7 a:hover::before,
+		.s7 a:focus-visible::before { transform: translateX(0); }
+		.s7 li.is-active a { color: #fff; font-weight: 600; }
+		.s7 li.is-active a::before { transform: translateX(0); }
+
+		/* ── 08 — Tracking Expand ─────────────────────────────────── */
+		.s8 a {
+			padding: .45rem .35rem;
+			letter-spacing: 0;
+			transition: letter-spacing .4s var(--ease-out), color .3s ease;
+		}
+		.s8 a::after {
+			content: "";
+			position: absolute;
+			left: 50%;
+			bottom: .05rem;
+			width: 0;
+			height: 1px;
+			background: var(--gold-600);
+			transition: width .4s var(--ease-out), left .4s var(--ease-out);
+		}
+		.s8 a:hover,
+		.s8 a:focus-visible { color: var(--gold-dark); letter-spacing: .06em; }
+		.s8 a:hover::after,
+		.s8 a:focus-visible::after { width: 70%; left: 15%; }
+		.s8 li.is-active a { color: var(--gold-dark); font-weight: 600; letter-spacing: .06em; }
+		.s8 li.is-active a::after { width: 70%; left: 15%; }
+
+		/* ── 09 — Dark Chip Reveal ────────────────────────────────── */
+		.s9 ul { gap: .6rem; }
+		.s9 a {
+			padding: .48rem 1rem;
+			border-radius: .55rem;
+			box-shadow: inset 0 0 0 1px rgba(var(--gold-rgb), .3);
+			transition: color .35s ease, background-color .35s ease, box-shadow .35s ease, transform .35s var(--ease-out);
+		}
+		.s9 a:hover,
+		.s9 a:focus-visible {
+			color: #ffe088;
+			background: var(--gold-dark);
+			box-shadow: inset 0 0 0 1px var(--gold-dark);
+			transform: translateY(-2px);
+		}
+		.s9 li.is-active a {
+			color: #ffe088;
+			font-weight: 600;
+			background: var(--gold-dark);
+			box-shadow: inset 0 0 0 1px var(--gold-dark), 0 8px 16px -8px rgba(115, 92, 0, .6);
+		}
+
+		/* ── 10 — Elastic Pop + Ripple ────────────────────────────── */
+		.s10 a {
+			z-index: 0;
+			isolation: isolate;
+			padding: .45rem .85rem;
+			border-radius: 999px;
+			transition: transform .4s var(--ease-spring), color .3s ease;
+		}
+		.s10 a::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			border-radius: inherit;
+			background: rgba(var(--gold-rgb), .16);
+			box-shadow: inset 0 0 0 1px rgba(var(--gold-rgb), .4);
+			opacity: 0;
+			transform: scale(.7);
+			transition: opacity .3s ease, transform .45s var(--ease-spring);
+		}
+		.s10 a:hover,
+		.s10 a:focus-visible { color: var(--gold-dark); transform: scale(1.06); }
+		.s10 a:hover::before,
+		.s10 a:focus-visible::before { opacity: 1; transform: scale(1); }
+		.s10 li.is-active a {
+			color: var(--gold-dark);
+			font-weight: 600;
+			transform: scale(1.03);
+		}
+		.s10 li.is-active a::before { opacity: 1; transform: scale(1); }
+
+		/* ── Reduced motion — every opt-out in one block ──────────── */
+		@media (prefers-reduced-motion: reduce) {
+			.demo-nav a,
+			.demo-nav a::before,
+			.demo-nav a::after {
+				transition: none !important;
+			}
+			.demo-nav a:hover,
+			.demo-nav a:focus-visible,
+			.demo-nav li.is-active a {
+				transform: none !important;
+			}
+		}
+	</style>
+</head>
+<body>
+	<header class="demo-head">
+		<p class="demo-eyebrow">Dragon Glow · Primary nav</p>
+		<h1 class="demo-title">10 ways to say “you are here”</h1>
+		<p class="demo-lead">
+			Ten distinct active &amp; hover treatments for a primary-nav <code>&lt;li&gt;</code>, each with its own
+			transition. <strong>Click</strong> any item to make it active (it keeps the final state);
+			<strong>hover</strong> or <strong>Tab</strong> to preview the in-between motion.
+			Every style respects <code>prefers-reduced-motion</code>.
+		</p>
+	</header>
+
+	<main class="demo-grid">
+		<article class="demo-card s1">
+			<div class="demo-card__head">
+				<span class="demo-card__num">01</span>
+				<h2 class="demo-card__name">Underline Slide</h2>
+			</div>
+			<p class="demo-card__desc">A 2px gold gradient rule grows from the centre on hover and stays locked under the active item. Quiet, editorial, closest to the live header.</p>
+			<nav class="demo-nav" aria-label="Underline slide demo">
+				<ul>
+					<li class="is-active"><a href="#s1">Home</a></li>
+					<li><a href="#s1">Shop</a></li>
+					<li><a href="#s1">Our Story</a></li>
+					<li><a href="#s1">Contact</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card s2">
+			<div class="demo-card__head">
+				<span class="demo-card__num">02</span>
+				<h2 class="demo-card__name">Pill Rise</h2>
+			</div>
+			<p class="demo-card__desc">A champagne capsule rises from the bottom edge of the link; the active state keeps a hairline gold inset ring around it.</p>
+			<nav class="demo-nav" aria-label="Pill rise demo">
+				<ul>
+					<li><a href="#s2">Home</a></li>
+					<li class="is-active"><a href="#s2">Shop</a></li>
+					<li><a href="#s2">Our Story</a></li>
+					<li><a href="#s2">Contact</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card s3">
+			<div class="demo-card__head">
+				<span class="demo-card__num">03</span>
+				<h2 class="demo-card__name">Halo Glow</h2>
+			</div>
+			<p class="demo-card__desc">A soft gold bloom scales up behind the label while the text picks up a faint gold text-shadow. Warm, luminous, zero layout cost.</p>
+			<nav class="demo-nav" aria-label="Halo glow demo">
+				<ul>
+					<li><a href="#s3">Home</a></li>
+					<li><a href="#s3">Shop</a></li>
+					<li class="is-active"><a href="#s3">Our Story</a></li>
+					<li><a href="#s3">Contact</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card s4">
+			<div class="demo-card__head">
+				<span class="demo-card__num">04</span>
+				<h2 class="demo-card__name">Border Draw</h2>
+			</div>
+			<p class="demo-card__desc">Two hairlines — top from the left, bottom from the right — sweep across and meet. The active item holds the full bracket.</p>
+			<nav class="demo-nav" aria-label="Border draw demo">
+				<ul>
+					<li><a href="#s4">Home</a></li>
+					<li><a href="#s4">Shop</a></li>
+					<li><a href="#s4">Our Story</a></li>
+					<li class="is-active"><a href="#s4">Contact</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card s5">
+			<div class="demo-card__head">
+				<span class="demo-card__num">05</span>
+				<h2 class="demo-card__name">Bouncing Dot</h2>
+			</div>
+			<p class="demo-card__desc">A 5px gold dot springs up under the word on hover, then stretches into a 16px capsule for the active item. The only style with overshoot.</p>
+			<nav class="demo-nav" aria-label="Bouncing dot demo">
+				<ul>
+					<li><a href="#s5">Home</a></li>
+					<li class="is-active"><a href="#s5">Shop</a></li>
+					<li><a href="#s5">Our Story</a></li>
+					<li><a href="#s5">Contact</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card s6">
+			<div class="demo-card__head">
+				<span class="demo-card__num">06</span>
+				<h2 class="demo-card__name">3D Tilt Lift</h2>
+			</div>
+			<p class="demo-card__desc">The link lifts off the bar with a slight rotateX tilt and a drop shadow. Active keeps a smaller tilt plus an ivory-to-champagne fill.</p>
+			<nav class="demo-nav" aria-label="Tilt lift demo">
+				<ul>
+					<li><a href="#s6">Home</a></li>
+					<li><a href="#s6">Shop</a></li>
+					<li class="is-active"><a href="#s6">Our Story</a></li>
+					<li><a href="#s6">Contact</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card s7">
+			<div class="demo-card__head">
+				<span class="demo-card__num">07</span>
+				<h2 class="demo-card__name">Gradient Sweep</h2>
+			</div>
+			<p class="demo-card__desc">A solid gold gradient wipes in from the left; the label flips to white. The boldest of the ten — reads like a filled button.</p>
+			<nav class="demo-nav" aria-label="Gradient sweep demo">
+				<ul>
+					<li><a href="#s7">Home</a></li>
+					<li><a href="#s7">Shop</a></li>
+					<li><a href="#s7">Our Story</a></li>
+					<li class="is-active"><a href="#s7">Contact</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card s8">
+			<div class="demo-card__head">
+				<span class="demo-card__num">08</span>
+				<h2 class="demo-card__name">Tracking Expand</h2>
+			</div>
+			<p class="demo-card__desc">Letter-spacing opens up and a hairline grows outward from the centre. Typographic and restrained — no fill, no shadow.</p>
+			<nav class="demo-nav" aria-label="Tracking expand demo">
+				<ul>
+					<li><a href="#s8">Home</a></li>
+					<li class="is-active"><a href="#s8">Shop</a></li>
+					<li><a href="#s8">Our Story</a></li>
+					<li><a href="#s8">Contact</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card s9">
+			<div class="demo-card__head">
+				<span class="demo-card__num">09</span>
+				<h2 class="demo-card__name">Dark Chip Reveal</h2>
+			</div>
+			<p class="demo-card__desc">On hover the outline fills deep gold-dark and the label turns champagne, with a small lift. Active keeps the filled chip and a soft drop shadow.</p>
+			<nav class="demo-nav" aria-label="Dark chip demo">
+				<ul>
+					<li><a href="#s9">Home</a></li>
+					<li><a href="#s9">Shop</a></li>
+					<li class="is-active"><a href="#s9">Our Story</a></li>
+					<li><a href="#s9">Contact</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card s10">
+			<div class="demo-card__head">
+				<span class="demo-card__num">10</span>
+				<h2 class="demo-card__name">Elastic Pop</h2>
+			</div>
+			<p class="demo-card__desc">The link springs to 1.06× on hover and a soft gold pill scales in behind it; active settles at 1.03× with the pill held.</p>
+			<nav class="demo-nav" aria-label="Elastic pop demo">
+				<ul>
+					<li><a href="#s10">Home</a></li>
+					<li><a href="#s10">Shop</a></li>
+					<li><a href="#s10">Our Story</a></li>
+					<li class="is-active"><a href="#s10">Contact</a></li>
+				</ul>
+			</nav>
+		</article>
+	</main>
+
+	<script>
+		/* Click a link → its <li> becomes the single .is-active in its card.
+		   Links are href="#…" for keyboard reach; preventDefault keeps this
+		   standalone page from scrolling away. */
+		document.querySelectorAll('.demo-nav').forEach((nav) => {
+			nav.addEventListener('click', (event) => {
+				const link = event.target.closest('a');
+				if (!link) return;
+				event.preventDefault();
+				nav.querySelectorAll('li.is-active').forEach((li) => li.classList.remove('is-active'));
+				link.closest('li').classList.add('is-active');
+			});
+		});
+	</script>
+</body>
+</html>

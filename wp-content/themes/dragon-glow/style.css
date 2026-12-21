@@ -1824,6 +1824,25 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --nav-auth-signup-bg-hover: color-mix(in srgb, var(--primary-800) 85%, white 15%);
     --nav-auth-focus-ring: var(--color-primary);
 
+    /* Primary nav active state (desktop) — header-nav.css §4e.
+       Style: "Halo Glow". A soft gold bloom scales up behind the label on
+       hover / focus and is held (opacity 1, scale 1) on the active item;
+       the active label turns gold-dark (#735c00, ~5.9:1 on the glass header,
+       WCAG AA — the old gold-500 #c9a24b was ~2.2:1) and picks up a faint
+       gold text-shadow. The halo is a ::before with position: absolute, so
+       nothing in the nav row shifts size. */
+    --nav-primary-active-text: var(--gold-dark);
+    --nav-primary-active-font-weight: 600;
+    --nav-primary-active-text-shadow: 0 0 14px rgba(var(--gold-400-rgb), 0.6);
+    --nav-primary-halo-color: rgba(var(--gold-rgb), 0.42);
+    --nav-primary-halo-size: 0.9rem; /* Demo #3 bloom reaches ~14px past the label; the link has no padding of its own, so the inset carries the full spread. */
+    --nav-primary-halo-size-x: 1.55rem; /* Demo #3's link padding (.9rem) adds horizontal room the bare theme link lacks. */
+    --nav-primary-halo-radius-x: 58%; /* Horizontal ellipse radius, a % of the ::before width so wide labels (Our Story) bloom as far past the text as short ones (Shop). A fixed px radius left wide labels hugging their letters. */
+    --nav-primary-halo-radius-y: 1.55rem; /* Vertical ellipse radius, keeps the bloom height at 35px. */
+    --nav-primary-halo-scale-rest: 0.55;
+    --nav-primary-halo-scale-active: 1;
+    --nav-primary-halo-transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+
     /* ========== Other Components ========== */
     /* Contact, FAQ, Legal pages, etc. */
     /* (Placeholder — 15 files còn lại có ~200 hard-coded values cần tokenize) */

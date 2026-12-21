@@ -784,6 +784,80 @@
 }
 
 /* =========================================
+   4e. DESKTOP PRIMARY NAV — active + hover halo
+   Markup: header-nav.php (.dg-nav-primary > ul > li > a > span)
+
+   Style: "Halo Glow" (demo #3 of tmp-resp/nav-active-styles).
+   The active item (WP current-menu-item / current_page_item) gets:
+     - gold-dark label + weight 600 (~5.9:1 on the glass header, AA)
+     - a faint gold text-shadow
+     - a radial gold halo held behind the label (opacity 1, scale 1)
+   Resting items keep their colour; hovering or keyboard-focusing one
+   blooms the same halo behind it and lights the same text-shadow, so hover
+   and active speak the same language. On the active item nothing changes:
+   the hover rule only restates the state it already has.
+
+   The halo is a ::before with negative insets + z-index -1 sitting under
+   the label's stacking context — it adds no width or height to the nav
+   row (the German laptop header at 1024–1279px has almost no slack).
+   Glow width: `closest-side` scales the gradient to the SHORTER side of
+   the ::before box, so widening the insets alone never widened the visible
+   glow. The gradient therefore uses explicit ellipse radii
+   (--nav-primary-halo-radius-x = 58% of the ::before width, -y = 1.55rem)
+   so every label — short (Shop) or wide (Our Story) — gets the same
+   ~18–21px visible bloom past its text. Inset tokens: --nav-primary-halo-size
+   (vertical) and --nav-primary-halo-size-x (horizontal, 1.55rem) apply
+   to the same ::before for both active and hover states.
+   Tokens: --nav-primary-* in style.css :root.
+   ========================================= */
+
+.dg-nav-primary > ul > li > a {
+	position: relative;
+	z-index: 0;
+	isolation: isolate;
+	transition: color 0.3s ease, text-shadow 0.35s ease;
+}
+
+.dg-nav-primary > ul > li > a::before {
+	content: '';
+	position: absolute;
+	inset: calc(-1 * var(--nav-primary-halo-size)) calc(-1 * var(--nav-primary-halo-size-x));
+	z-index: -1;
+	border-radius: 9999px;
+	background: radial-gradient(
+		ellipse var(--nav-primary-halo-radius-x) var(--nav-primary-halo-radius-y) at center,
+		var(--nav-primary-halo-color),
+		transparent 75%
+	);
+	opacity: 0;
+	transform: scale(var(--nav-primary-halo-scale-rest));
+	transition: var(--nav-primary-halo-transition);
+	pointer-events: none;
+}
+
+.dg-nav-primary > ul > li.current-menu-item > a,
+.dg-nav-primary > ul > li.current_page_item > a,
+.dg-nav-primary > ul > li > a:focus-visible {
+	color: var(--nav-primary-active-text);
+	text-shadow: var(--nav-primary-active-text-shadow);
+}
+
+.dg-nav-primary > ul > li.current-menu-item > a::before,
+.dg-nav-primary > ul > li.current_page_item > a::before,
+.dg-nav-primary > ul > li > a:focus-visible::before {
+	opacity: 1;
+	transform: scale(var(--nav-primary-halo-scale-active));
+}
+
+/* Active + focus label — beats the `text-on-surface` / `hover:text-primary`
+   Tailwind utilities on the <span> by class count (3 vs 1). */
+.dg-nav-primary > ul > li.current-menu-item > a > span,
+.dg-nav-primary > ul > li.current_page_item > a > span {
+	color: var(--nav-primary-active-text);
+	font-weight: var(--nav-primary-active-font-weight);
+}
+
+/* =========================================
    5. DESKTOP SAFETY — drawer never shows at lg+
    Moved to §10 (min-width: 1024px block) at the end of this file.
    ========================================= */
@@ -1139,6 +1213,26 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 		background: var(--nav-language-panel-active);
 		border-color: var(--nav-language-panel-border);
 	}
+
+	/* Resting primary-nav items bloom the gold halo + text-shadow on hover.
+	   Active items already hold this state (base rule §4e). Kept under the
+	   pointer/hover guard so a touch tap cannot latch the glow. */
+	.dg-nav-primary > ul > li > a:hover {
+		color: var(--nav-primary-active-text);
+		text-shadow: var(--nav-primary-active-text-shadow);
+	}
+
+	/* The label <span> carries Tailwind `hover:text-primary`; pin it to the
+	   same token explicitly so the hover colour does not depend on the CDN
+	   config (class count 2 vs 1 beats the utility). */
+	.dg-nav-primary > ul > li > a:hover > span {
+		color: var(--nav-primary-active-text);
+	}
+
+	.dg-nav-primary > ul > li > a:hover::before {
+		opacity: 1;
+		transform: scale(var(--nav-primary-halo-scale-active));
+	}
 }
 
 /* ── 10b. Laptop + desktop nav reveal (≥ 1024px) ────────────────── */
@@ -1489,6 +1583,13 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 	.dg-mobile-menu__list a,
 	.dg-mobile-menu__list a::before,
 	.dg-mobile-menu__auth-btn {
+		transition: none;
+	}
+
+	/* (d-1) Desktop primary nav halo — no bloom; the active item still
+	   shows the halo and text-shadow in their final state. */
+	.dg-nav-primary > ul > li > a,
+	.dg-nav-primary > ul > li > a::before {
 		transition: none;
 	}
 
