@@ -1,0 +1,486 @@
+{
+ "en/@1024": {
+  "nav": {
+   "x": 390.52,
+   "y": 57.2,
+   "w": 302.55,
+   "h": 25.59
+  },
+  "headerH": 97,
+  "overflow": 0,
+  "lis": [
+   {
+    "text": "Home",
+    "x": 390.52,
+    "y": 58.2,
+    "w": 50.11,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Shop",
+    "x": 464.63,
+    "y": 58.2,
+    "w": 41.55,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Our Story",
+    "x": 530.17,
+    "y": 58.2,
+    "w": 75.84,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Contact",
+    "x": 630.02,
+    "y": 58.2,
+    "w": 63.05,
+    "h": 21,
+    "display": "inline"
+   }
+  ]
+ },
+ "en/@1280": {
+  "nav": {
+   "x": 518.52,
+   "y": 57.2,
+   "w": 302.55,
+   "h": 25.59
+  },
+  "headerH": 97,
+  "overflow": 6,
+  "lis": [
+   {
+    "text": "Home",
+    "x": 518.52,
+    "y": 58.2,
+    "w": 50.11,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Shop",
+    "x": 592.63,
+    "y": 58.2,
+    "w": 41.55,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Our Story",
+    "x": 658.17,
+    "y": 58.2,
+    "w": 75.84,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Contact",
+    "x": 758.02,
+    "y": 58.2,
+    "w": 63.05,
+    "h": 21,
+    "display": "inline"
+   }
+  ]
+ },
+ "en/@1440": {
+  "nav": {
+   "x": 598.52,
+   "y": 57.2,
+   "w": 302.55,
+   "h": 25.59
+  },
+  "headerH": 97,
+  "overflow": 0,
+  "lis": [
+   {
+    "text": "Home",
+    "x": 598.52,
+    "y": 58.2,
+    "w": 50.11,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Shop",
+    "x": 672.63,
+    "y": 58.2,
+    "w": 41.55,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Our Story",
+    "x": 738.17,
+    "y": 58.2,
+    "w": 75.84,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Contact",
+    "x": 838.02,
+    "y": 58.2,
+    "w": 63.05,
+    "h": 21,
+    "display": "inline"
+   }
+  ]
+ },
+ "en/shop/@1024": {
+  "nav": {
+   "x": 390.33,
+   "y": 57.2,
+   "w": 302.92,
+   "h": 25.59
+  },
+  "headerH": 97,
+  "overflow": 0,
+  "lis": [
+   {
+    "text": "Home",
+    "x": 390.33,
+    "y": 58.2,
+    "w": 49.69,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Shop",
+    "x": 464.02,
+    "y": 58.2,
+    "w": 42.34,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Our Story",
+    "x": 530.36,
+    "y": 58.2,
+    "w": 75.84,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Contact",
+    "x": 630.2,
+    "y": 58.2,
+    "w": 63.05,
+    "h": 21,
+    "display": "inline"
+   }
+  ]
+ },
+ "en/shop/@1280": {
+  "nav": {
+   "x": 518.33,
+   "y": 57.2,
+   "w": 302.92,
+   "h": 25.59
+  },
+  "headerH": 97,
+  "overflow": 0,
+  "lis": [
+   {
+    "text": "Home",
+    "x": 518.33,
+    "y": 58.2,
+    "w": 49.69,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Shop",
+    "x": 592.02,
+    "y": 58.2,
+    "w": 42.34,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Our Story",
+    "x": 658.36,
+    "y": 58.2,
+    "w": 75.84,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Contact",
+    "x": 758.2,
+    "y": 58.2,
+    "w": 63.05,
+    "h": 21,
+    "display": "inline"
+   }
+  ]
+ },
+ "en/shop/@1440": {
+  "nav": {
+   "x": 598.33,
+   "y": 57.2,
+   "w": 302.92,
+   "h": 25.59
+  },
+  "headerH": 97,
+  "overflow": 0,
+  "lis": [
+   {
+    "text": "Home",
+    "x": 598.33,
+    "y": 58.2,
+    "w": 49.69,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Shop",
+    "x": 672.02,
+    "y": 58.2,
+    "w": 42.34,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Our Story",
+    "x": 738.36,
+    "y": 58.2,
+    "w": 75.84,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Contact",
+    "x": 838.2,
+    "y": 58.2,
+    "w": 63.05,
+    "h": 21,
+    "display": "inline"
+   }
+  ]
+ },
+ "de/@1024": {
+  "nav": {
+   "x": 312.19,
+   "y": 48.8,
+   "w": 373.17,
+   "h": 51.19
+  },
+  "headerH": 105.78,
+  "overflow": 43,
+  "lis": [
+   {
+    "text": "Startseite",
+    "x": 312.19,
+    "y": 62.59,
+    "w": 79.27,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Shop",
+    "x": 415.45,
+    "y": 62.59,
+    "w": 41.55,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Unsere Geschichte",
+    "x": 481,
+    "y": 75.39,
+    "w": 116.83,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Kontakt",
+    "x": 621.83,
+    "y": 62.59,
+    "w": 63.53,
+    "h": 21,
+    "display": "inline"
+   }
+  ]
+ },
+ "de/@1100": {
+  "nav": {
+   "x": 346,
+   "y": 57.2,
+   "w": 406.78,
+   "h": 25.59
+  },
+  "headerH": 97,
+  "overflow": 0,
+  "lis": [
+   {
+    "text": "Startseite",
+    "x": 346,
+    "y": 58.2,
+    "w": 79.27,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Shop",
+    "x": 449.27,
+    "y": 58.2,
+    "w": 41.55,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Unsere Geschichte",
+    "x": 514.81,
+    "y": 58.2,
+    "w": 150.44,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Kontakt",
+    "x": 689.25,
+    "y": 58.2,
+    "w": 63.53,
+    "h": 21,
+    "display": "inline"
+   }
+  ]
+ },
+ "de/@1279": {
+  "nav": {
+   "x": 435.5,
+   "y": 57.2,
+   "w": 406.78,
+   "h": 25.59
+  },
+  "headerH": 97,
+  "overflow": 0,
+  "lis": [
+   {
+    "text": "Startseite",
+    "x": 435.5,
+    "y": 58.2,
+    "w": 79.27,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Shop",
+    "x": 538.77,
+    "y": 58.2,
+    "w": 41.55,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Unsere Geschichte",
+    "x": 604.31,
+    "y": 58.2,
+    "w": 150.44,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Kontakt",
+    "x": 778.75,
+    "y": 58.2,
+    "w": 63.53,
+    "h": 21,
+    "display": "inline"
+   }
+  ]
+ },
+ "de/@1280": {
+  "nav": {
+   "x": 436,
+   "y": 57.2,
+   "w": 406.78,
+   "h": 25.59
+  },
+  "headerH": 97,
+  "overflow": 6,
+  "lis": [
+   {
+    "text": "Startseite",
+    "x": 436,
+    "y": 58.2,
+    "w": 79.27,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Shop",
+    "x": 539.27,
+    "y": 58.2,
+    "w": 41.55,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Unsere Geschichte",
+    "x": 604.81,
+    "y": 58.2,
+    "w": 150.44,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Kontakt",
+    "x": 779.25,
+    "y": 58.2,
+    "w": 63.53,
+    "h": 21,
+    "display": "inline"
+   }
+  ]
+ },
+ "de/@1440": {
+  "nav": {
+   "x": 516,
+   "y": 57.2,
+   "w": 406.78,
+   "h": 25.59
+  },
+  "headerH": 97,
+  "overflow": 0,
+  "lis": [
+   {
+    "text": "Startseite",
+    "x": 516,
+    "y": 58.2,
+    "w": 79.27,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Shop",
+    "x": 619.27,
+    "y": 58.2,
+    "w": 41.55,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Unsere Geschichte",
+    "x": 684.81,
+    "y": 58.2,
+    "w": 150.44,
+    "h": 21,
+    "display": "inline"
+   },
+   {
+    "text": "Kontakt",
+    "x": 859.25,
+    "y": 58.2,
+    "w": 63.53,
+    "h": 21,
+    "display": "inline"
+   }
+  ]
+ }
+}

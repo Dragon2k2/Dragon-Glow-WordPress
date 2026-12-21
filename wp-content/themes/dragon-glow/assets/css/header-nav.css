@@ -808,6 +808,11 @@
    ~18–21px visible bloom past its text. Inset tokens: --nav-primary-halo-size
    (vertical) and --nav-primary-halo-size-x (horizontal, 1.55rem) apply
    to the same ::before for both active and hover states.
+   Hover lift (option C — minimal): on hover the label <span> lifts 2px
+   via `position: relative` + `top` (keeps display:inline so wrapped German
+   labels break lines as before) with a gentle spring easing
+   (--nav-primary-hover-lift*). The offset lives in §10a (pointer guard)
+   and its transition is disabled under prefers-reduced-motion (§10k).
    Tokens: --nav-primary-* in style.css :root.
    ========================================= */
 
@@ -855,6 +860,19 @@
 .dg-nav-primary > ul > li.current_page_item > a > span {
 	color: var(--nav-primary-active-text);
 	font-weight: var(--nav-primary-active-font-weight);
+}
+
+/* Hover lift: `position: relative` + `top` keeps the label `display: inline`
+   so a wrapped German label ("Unsere Geschichte" at 1024px) still breaks
+   across lines exactly as before. `transform` would require inline-block,
+   which turned that line break into a tall second line and pushed the
+   header taller. The offset itself lives in the pointer/hover guard (§10a);
+   tokens: --nav-primary-hover-lift* and --nav-primary-label-transition in
+   style.css :root. */
+.dg-nav-primary > ul > li > a > span {
+	position: relative;
+	top: 0;
+	transition: var(--nav-primary-label-transition);
 }
 
 /* =========================================
@@ -1224,9 +1242,18 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 
 	/* The label <span> carries Tailwind `hover:text-primary`; pin it to the
 	   same token explicitly so the hover colour does not depend on the CDN
-	   config (class count 2 vs 1 beats the utility). */
+	   config (class count 2 vs 1 beats the utility). It also lifts 2px on
+	   hover (option C — minimal spring lift; see §4e). */
 	.dg-nav-primary > ul > li > a:hover > span {
 		color: var(--nav-primary-active-text);
+		top: var(--nav-primary-hover-lift);
+	}
+
+	/* The active item keeps its halo and gold colour at rest — it must not
+	   lift when the pointer happens to pass over it. */
+	.dg-nav-primary > ul > li.current-menu-item > a:hover > span,
+	.dg-nav-primary > ul > li.current_page_item > a:hover > span {
+		top: 0;
 	}
 
 	.dg-nav-primary > ul > li > a:hover::before {
@@ -1586,9 +1613,11 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 		transition: none;
 	}
 
-	/* (d-1) Desktop primary nav halo — no bloom; the active item still
-	   shows the halo and text-shadow in their final state. */
+	/* (d-1) Desktop primary nav halo + hover lift — no bloom animation; the
+	   active item still shows the halo and text-shadow in their final state,
+	   and a hovered label snaps straight to its lifted position. */
 	.dg-nav-primary > ul > li > a,
+	.dg-nav-primary > ul > li > a > span,
 	.dg-nav-primary > ul > li > a::before {
 		transition: none;
 	}
