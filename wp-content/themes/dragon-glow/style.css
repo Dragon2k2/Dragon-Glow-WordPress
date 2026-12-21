@@ -1398,6 +1398,29 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --product-trust-label-size-wide: 0.875rem;
     --product-trust-icon-size-wide: 1.25rem;
     --product-trust-column-gap-wide: 1.25rem;
+    /* German trust badges (html:lang(de)). German labels are ~25% longer than
+       the English ones, so the three badges cannot share one row at the same
+       sizes — the third one dropped onto its own line. These overrides shrink
+       the label, the column gap, the icon and the icon gap just enough to keep
+       one row. Values are measured against the rendered row, not guessed:
+       free space left in the row is 12.8px @1024, 12.4px @1100, 20.6px @1280.
+       Numerical tokens stay scoped here (§8c) — English keeps its own set.
+       Headroom limit (measured with "Kostenloser Versand ab <amount>"): holds
+       for any three-digit amount ("123,45 €" → 10.1px free @1024). A four-digit
+       amount ("1.234,56 €" → 1.3px free) would need the next size down, and
+       five digits wrap. The free-shipping threshold is a fixed store value
+       (~70 €), so real copy stays well inside the margin. */
+    --product-trust-label-size-de-narrow: 0.625rem;
+    --product-trust-column-gap-de-narrow: 0.25rem;
+    --product-trust-icon-size-de-narrow: 0.875rem;
+    --product-trust-icon-gap-de-narrow: 0.1875rem;
+    --product-trust-label-size-de-mid: 0.6875rem;
+    --product-trust-column-gap-de-mid: 0.375rem;
+    --product-trust-icon-size-de-mid: 0.875rem;
+    --product-trust-icon-gap-de-mid: 0.1875rem;
+    --product-trust-label-size-de-wide: 0.8125rem;
+    --product-trust-column-gap-de-wide: 0.5rem;
+    --product-trust-icon-size-de-wide: 1rem;
     
     --product-qty-border: rgba(123, 84, 85, 0.12);
     --product-qty-shadow: 0 1px 3px rgba(123, 84, 85, 0.06);

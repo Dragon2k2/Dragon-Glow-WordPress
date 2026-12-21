@@ -1105,7 +1105,6 @@ a.dg-product-stretched-link {
 	color: #b8a888;
 	font-size: 14px;
 	letter-spacing: 2px;
-	user-select: none;
 }
 
 /* German mobile labels need tighter internal spacing to preserve page gutters.

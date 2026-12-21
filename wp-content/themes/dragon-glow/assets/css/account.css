@@ -291,6 +291,10 @@
 	background: var(--account-avatar-editor-backdrop);
 	touch-action: none;
 	cursor: grab;
+	/* Canvas is drag-to-position (account-avatar.js setPointerCapture); selecting
+	   it would fight the pan gesture. Site-wide selection stays on elsewhere. */
+	-webkit-user-select: none;
+	user-select: none;
 }
 
 .dg-avatar-editor__preview:active {
@@ -1646,7 +1650,6 @@
 	font-size: var(--account-pagination-ellipsis-font);
 	line-height: 1;
 	letter-spacing: 2px;
-	user-select: none;
 	pointer-events: none;
 }
 
@@ -3323,7 +3326,6 @@ html.dg-signout-open {
 /* Loading state — content area busy */
 .dg-account__content[aria-busy="true"] {
 	pointer-events: none;
-	user-select: none;
 }
 
 /* =========================================
@@ -3565,6 +3567,9 @@ html.dg-signout-open {
 	z-index: 1;
 }
 
+/* Selection is allowed site-wide (main.css §2), so the drag-to-scroll columns
+   must opt out explicitly — otherwise dragging the wheel would select the
+   numbers instead of scrolling them. */
 .dg-dob-wheel__col {
 	overflow-y: scroll;
 	scroll-snap-type: y mandatory;

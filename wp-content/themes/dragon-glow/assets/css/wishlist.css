@@ -504,7 +504,6 @@
 	font-weight: 600;
 	color: var(--wl-muted);
 	cursor: pointer;
-	user-select: none;
 }
 
 .dg-wishlist-toolbar__checkbox,

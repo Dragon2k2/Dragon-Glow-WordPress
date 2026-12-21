@@ -14,19 +14,22 @@
    ========================================= */
 
 /* ── Site-wide text selection & copy ──────────────────────── */
-/* Text content có thể bôi đen; button/link/icon tương tác thì không */
+/* Everything a reader can see should be highlightable, including numbers
+   inside buttons, badges and table cells. `user-select` inherits, so one
+   declaration on the root is enough — there is deliberately NO blanket
+   `user-select: none` on controls. A previous version disabled selection on
+   every <button>/<a>/<label>/[role=button], which made prices, order totals
+   and nav labels impossible to copy.
+   Components that own a pointer gesture (drag-to-scroll, canvas painting)
+   opt out locally instead — see `.dg-dob-wheel__col` and
+   `.dg-avatar-editor__preview` in account.css.
+   Known browser limit, not fixable in CSS: Chrome/Edge/Safari refuse to
+   START a selection inside <button> or <a href>. Their labels can still be
+   selected by dragging across them from adjacent text, and text inside
+   <label>, <summary> and [role="button"] containers selects directly. */
 html, body {
     -webkit-user-select: text;
     user-select: text;
-}
-
-button, a, label,
-[role="button"], [role="tab"], [role="menuitem"],
-.dg-hc-faq-trigger, .dg-hc-faq-icon,
-.dg-tab, .dg-btn, .dg-filter-btn,
-.dg-nav-link, .dg-menu-item {
-    -webkit-user-select: none;
-    user-select: none;
 }
 
 /* Smooth anchor scrolling only when the user has no reduced-motion preference
@@ -838,7 +841,7 @@ table th {
 .glass-nav ul li.current-menu-item > a span,
 .glass-nav ul li.current_page_item > a span {
     padding-bottom: 2px;
-    color: var(--color-accent-alt);;
+    color: var(--color-accent-alt);
 }
 
 /* =========================================

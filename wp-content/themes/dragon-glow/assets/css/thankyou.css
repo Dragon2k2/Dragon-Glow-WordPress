@@ -664,7 +664,6 @@ a.dg-thankyou-contact-value:focus-visible {
 	color: var(--color-payment-accent);
 	cursor: pointer;
 	list-style: none;
-	user-select: none;
 	transition: color 0.2s ease;
 }
 

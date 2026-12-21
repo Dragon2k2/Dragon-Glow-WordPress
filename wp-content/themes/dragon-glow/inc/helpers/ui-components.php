@@ -329,12 +329,32 @@ function dg_render_verified_review_count( int $count ): string {
 }
 
 /**
+ * Whether these wp_nav_menu() args target the primary navigation menu.
+ *
+ * Both the desktop nav and the mobile/tablet drawer render the same `primary`
+ * location. Current-item resolution (from the request path) must cover both,
+ * so this guard checks the location and top-level depth. Drawer-only
+ * decorations (icon classes, injected items, drawer styling) still use
+ * `dg_mobile_menu_is_drawer()`.
+ *
+ * @param object $args  Object of wp_nav_menu() arguments.
+ * @param int    $depth Item depth (0-based).
+ * @return bool
+ */
+function dg_primary_menu_is_current_scope( $args, int $depth = 0 ): bool {
+	if ( ! is_object( $args ) || ! isset( $args->theme_location ) ) {
+		return false;
+	}
+	return 'primary' === $args->theme_location && 0 === $depth;
+}
+
+/**
  * Whether these wp_nav_menu() args target the mobile/tablet drawer.
  *
  * The drawer <ul> is the ONLY element that carries `dg-mobile-menu__list` in
  * `menu_class`; the desktop menu shares the same `primary` location. Every
  * drawer-only filter must go through this guard, otherwise its rules leak
- * onto desktop (see the icon classes).
+ * onto desktop (see the icon classes and the injected account items).
  *
  * @param object $args  Object of wp_nav_menu() arguments.
  * @param int    $depth Item depth (0-based).
@@ -351,13 +371,64 @@ function dg_mobile_menu_is_drawer( $args, int $depth = 0 ): bool {
 }
 
 /**
+ * Normalised path of the site's home URL (no scheme, host, or subdirectory).
+ *
+ * The local install lives under `/wordpress-6.8.3-vi/wordpress`; the same
+ * code also runs at the domain root on production. `$wp->request` is relative
+ * to the home URL, while `REQUEST_URI` is relative to the document root — so
+ * both sides of the comparison must strip the home path before comparing.
+ *
+ * @return string Home path without leading/trailing slash (`''` at root).
+ */
+function dg_nav_menu_home_path(): string {
+	static $home_path = null;
+	if ( null === $home_path ) {
+		$home_path = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+	}
+	return $home_path;
+}
+
+/**
+ * Normalise a path to be relative to the home URL, without trailing slash.
+ *
+ * On a plain install the menu item URL is `<home>/shop/`, while on the local
+ * dev install (and any site whose permalinks were seeded with `index.php`)
+ * it can be `<home>/index.php/shop/`. Both refer to the same route, and both
+ * `$wp->request` and core's rewrite rules resolve as `shop`.
+ *
+ * @param string $path Raw path (leading slash optional).
+ * @return string Normalised path (`''` for the front page).
+ */
+function dg_nav_menu_normalise_path( string $path ): string {
+	$path = trim( $path, '/' );
+
+	$home_path = dg_nav_menu_home_path();
+	if ( '' !== $home_path ) {
+		if ( $path === $home_path ) {
+			$path = '';
+		} elseif ( 0 === strpos( $path, $home_path . '/' ) ) {
+			$path = substr( $path, strlen( $home_path ) + 1 );
+		}
+	}
+
+	// PREFIX permalinks (`/%postname%/` seeded before pretty permalinks
+	// were enabled) prepend `index.php/` to every menu URL. Core accepts
+	// both forms for the same rewrite rule; strip it so they compare equal.
+	if ( 0 === strpos( $path, 'index.php/' ) ) {
+		$path = substr( $path, strlen( 'index.php/' ) );
+	}
+
+	return $path;
+}
+
+/**
  * Normalised request path used to resolve the current menu item.
  *
  * WordPress core matches `custom` menu items by comparing the item URL with
  * `untrailingslashit( $_SERVER['REQUEST_URI'] )` — the query string is part of
  * that comparison. This theme appends `?dg_lang=<locale>` to every nav link
  * (and the host appends its own `?i=1`), so after any navigation the current
- * item never matches and the drawer loses its active state. Comparing paths
+ * item never matches and the nav loses its active state. Comparing paths
  * instead makes the match independent of the query string.
  *
  * `/page/N/` is folded back to the listing root so a paginated archive keeps
@@ -371,14 +442,16 @@ function dg_nav_menu_current_path(): string {
 		return $path;
 	}
 
-	// `$wp->request` is already parsed and query-free; REQUEST_URI is the
-	// fallback for early calls and for permalink structures it cannot express.
+	// `$wp->request` is already parsed, query-free and relative to the home
+	// URL; REQUEST_URI is the fallback for early calls (e.g. a filter runs
+	// before `WP::main()` has populated `$wp->request`) and carries the home
+	// subdirectory prefix, which we strip below.
 	$request = isset( $GLOBALS['wp']->request ) ? (string) $GLOBALS['wp']->request : '';
 	if ( '' === $request && isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ) {
 		$request = (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- parsed as a path only.
 	}
 
-	$path = trim( $request, '/' );
+	$path = dg_nav_menu_normalise_path( $request );
 
 	if ( preg_match( '~^(.*?)/?page/\d+$~', $path, $matches ) ) {
 		$path = $matches[1];
@@ -391,7 +464,8 @@ function dg_nav_menu_current_path(): string {
  * Whether a menu item URL points at the current page.
  *
  * Two URLs match when their normalised paths are equal, so the language
- * argument and any tracking query string are ignored.
+ * argument, any tracking query string, the home subdirectory, and the
+ * `index.php/` permalink prefix are ignored.
  *
  * @param string $url Menu item URL.
  * @return bool
@@ -401,19 +475,20 @@ function dg_nav_menu_item_matches_path( string $url ): bool {
 		return false;
 	}
 
-	$item_path = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+	$item_path = dg_nav_menu_normalise_path( (string) wp_parse_url( $url, PHP_URL_PATH ) );
 
 	return $item_path === dg_nav_menu_current_path();
 }
 
 /**
- * Mark the drawer item that points at the current page as current.
+ * Mark the item that points at the current page as current.
  *
  * Core only resolves items by object id (`post_type`, `taxonomy`) or by a
  * literal URL comparison that the language query string defeats. Items added
  * through the menu editor are `custom` here, so the theme resolves them from
- * the request path. Classes and `aria-current` are set together — an active
- * item without the attribute would be a WCAG 2.4.8 gap.
+ * the request path for both the desktop nav and the mobile/tablet drawer.
+ * Classes and `aria-current` are set together — an active item without the
+ * attribute would be a WCAG 2.4.8 gap.
  *
  * Only `custom` items are touched: everything else is already resolved by core
  * through its object, and overriding it here could double-mark a page.
@@ -424,8 +499,8 @@ function dg_nav_menu_item_matches_path( string $url ): bool {
  * @param int      $depth   Depth of menu item (0-based).
  * @return array
  */
-function dg_mobile_menu_current_classes( array $classes, $item, $args, int $depth ): array {
-	if ( ! dg_mobile_menu_is_drawer( $args, $depth ) ) {
+function dg_nav_menu_current_classes( array $classes, $item, $args, int $depth ): array {
+	if ( ! dg_primary_menu_is_current_scope( $args, $depth ) ) {
 		return $classes;
 	}
 	if ( ! is_object( $item ) || 'custom' !== ( $item->object ?? '' ) ) {
@@ -442,12 +517,12 @@ function dg_mobile_menu_current_classes( array $classes, $item, $args, int $dept
 
 	return $classes;
 }
-add_filter( 'nav_menu_css_class', 'dg_mobile_menu_current_classes', 10, 4 );
+add_filter( 'nav_menu_css_class', 'dg_nav_menu_current_classes', 10, 4 );
 
 /**
- * Add `aria-current="page"` to the drawer link that points at the current page.
+ * Add `aria-current="page"` to the link that points at the current page.
  *
- * Complements `dg_mobile_menu_current_classes()` so the visual active state is
+ * Complements `dg_nav_menu_current_classes()` so the visual active state is
  * also announced to assistive technology. Left alone when core already set the
  * attribute, so the two paths can never fight over it.
  *
@@ -457,8 +532,8 @@ add_filter( 'nav_menu_css_class', 'dg_mobile_menu_current_classes', 10, 4 );
  * @param int      $depth      Depth of menu item (0-based).
  * @return array
  */
-function dg_mobile_menu_current_link_attributes( array $attributes, $item, $args, int $depth ): array {
-	if ( ! dg_mobile_menu_is_drawer( $args, $depth ) ) {
+function dg_nav_menu_current_link_attributes( array $attributes, $item, $args, int $depth ): array {
+	if ( ! dg_primary_menu_is_current_scope( $args, $depth ) ) {
 		return $attributes;
 	}
 	if ( ! empty( $attributes['aria-current'] ) ) {
@@ -473,7 +548,7 @@ function dg_mobile_menu_current_link_attributes( array $attributes, $item, $args
 
 	return $attributes;
 }
-add_filter( 'nav_menu_link_attributes', 'dg_mobile_menu_current_link_attributes', 10, 4 );
+add_filter( 'nav_menu_link_attributes', 'dg_nav_menu_current_link_attributes', 10, 4 );
 
 /**
  * Add icon classes to mobile menu items.

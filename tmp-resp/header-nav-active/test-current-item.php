@@ -29,6 +29,8 @@ function get_permalink( $p = null ) { return 'https://example.test/wishlist/'; }
 function get_page_by_path( $p ) { return null; }
 
 require_once __DIR__ . '/../../wp-content/themes/dragon-glow/inc/helpers/ui-components.php';
+// `dg_primary_menu_is_current_scope()` lives next to the drawer guard in the
+// same helper; tests below exercise the real filters, not a re-implementation.
 
 // ---- Harness ---------------------------------------------------------------
 define( 'DRAWER_CLASS', 'dg-mobile-menu__list flex flex-col px-margin-mobile py-4 gap-4 border-t border-outline-variant/20' );
@@ -61,8 +63,8 @@ function base_classes(): array { return array( 'menu-item', 'menu-item-type-cust
 /** Reset the request context, then apply both real filters to one item. */
 function resolve( string $request, object $item, object $args, array $classes = null ): array {
 	$GLOBALS['wp'] = (object) array( 'request' => $request );
-	$classes = dg_mobile_menu_current_classes( $classes ?? base_classes(), $item, $args, 0 );
-	$attrs   = dg_mobile_menu_current_link_attributes( array(), $item, $args, 0 );
+	$classes = dg_nav_menu_current_classes( $classes ?? base_classes(), $item, $args, 0 );
+	$attrs   = dg_nav_menu_current_link_attributes( array(), $item, $args, 0 );
 	return array( $classes, $attrs );
 }
 
@@ -78,7 +80,9 @@ $items = array(
 
 echo "REQUEST: '" . ( '' === $request ? '(front page)' : $request ) . "'\n";
 
-$expected = '' === $request ? 'home' : ( preg_match( '~^shop(/page/\d+)?$~', $request, $m ) ? 'shop' : $request );
+$expected = '' === $request
+	? 'home'
+	: ( preg_match( '~^(shop|our-story)(/page/\d+)?$~', $request, $m ) ? $m[1] : $request );
 
 foreach ( $items as $slug => $menu_item ) {
 	list( $classes, $attrs ) = resolve( $request, $menu_item, args( DRAWER_CLASS ) );
@@ -94,15 +98,25 @@ foreach ( $items as $slug => $menu_item ) {
 	}
 }
 
-// Desktop must stay untouched.
+// Desktop shares the same `primary` location — it MUST resolve the same item.
+// The request-path guard covers both the desktop nav and the drawer; only the
+// drawer gets the extra decorations (icons, injected account/wishlist/cart).
 $desktop_hits = 0;
 foreach ( $items as $slug => $menu_item ) {
 	list( $classes, $attrs ) = resolve( $request, $menu_item, args( DESKTOP_CLASS ) );
-	if ( in_array( 'current-menu-item', $classes, true ) || isset( $attrs['aria-current'] ) ) {
+	$is_current = in_array( 'current-menu-item', $classes, true );
+	$has_aria   = 'page' === ( $attrs['aria-current'] ?? '' );
+
+	if ( $slug === $expected ) {
+		check( "desktop: {$slug} is current-menu-item", $is_current );
+		check( "desktop: {$slug} has aria-current=page", $has_aria );
 		$desktop_hits++;
+	} else {
+		check( "desktop: {$slug} is NOT current", ! $is_current );
+		check( "desktop: {$slug} has no aria-current", ! $has_aria );
 	}
 }
-check( 'desktop menu: zero markers added', 0 === $desktop_hits, "hits={$desktop_hits}" );
+check( 'desktop menu: exactly one active item', 1 === $desktop_hits, "hits={$desktop_hits}" );
 
 // Items resolved by core (object !== custom) must be left alone.
 list( $classes, $attrs ) = resolve( $request, item( 'https://example.test/contact/', 'page', 'post_type' ), args( DRAWER_CLASS ) );
@@ -118,8 +132,11 @@ check( 'other theme_location untouched', ! in_array( 'current-menu-item', $class
 
 // Depth 1 (submenu) must not be touched.
 $GLOBALS['wp'] = (object) array( 'request' => $request );
-$deep = dg_mobile_menu_current_classes( base_classes(), $items['contact'], args( DRAWER_CLASS ), 1 );
-check( 'depth 1 untouched', ! in_array( 'current-menu-item', $deep, true ) );
+$deep_drawer = dg_nav_menu_current_classes( base_classes(), $items['contact'], args( DRAWER_CLASS ), 1 );
+check( 'depth 1 drawer untouched', ! in_array( 'current-menu-item', $deep_drawer, true ) );
+
+$deep_desktop = dg_nav_menu_current_classes( base_classes(), $items['contact'], args( DESKTOP_CLASS ), 1 );
+check( 'depth 1 desktop untouched', ! in_array( 'current-menu-item', $deep_desktop, true ) );
 
 echo "\n---- " . ( 0 === $fail ? "ALL PASS ({$pass})" : "{$fail} FAILED / {$pass} passed" ) . " ----\n";
 exit( 0 === $fail ? 0 : 1 );

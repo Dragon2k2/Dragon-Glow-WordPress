@@ -658,6 +658,43 @@
     #product-info .dg-product-trust__item {
         font-size: var(--product-trust-label-size-narrow);
     }
+
+    /* German labels are ~25% longer and no longer fit the narrow summary at
+       the sizes above — the third badge used to drop onto its own row. Shrink
+       the label, the column gap, the icon and the icon gap together so all
+       three stay on one line with room to spare (measured: 12.8px free at
+       worst). English is untouched. */
+    html:lang(de) #product-info .dg-product-trust {
+        column-gap: var(--product-trust-column-gap-de-narrow);
+    }
+
+    html:lang(de) #product-info .dg-product-trust__item {
+        gap: var(--product-trust-icon-gap-de-narrow);
+        font-size: var(--product-trust-label-size-de-narrow);
+    }
+
+    html:lang(de) #product-info .dg-product-trust__item .material-symbols-outlined {
+        font-size: var(--product-trust-icon-size-de-narrow);
+    }
+}
+
+/* ── 1100px <= width < 1280px ────────────────────────────── */
+/* The summary widens past 1100px, but German still needs slightly smaller
+   metrics than English to keep one row. 1100-1199px was broken before this
+   rule existed; 1200-1279px was fine and simply keeps more breathing room. */
+@media (1100px <= width < 1280px) {
+    html:lang(de) #product-info .dg-product-trust {
+        column-gap: var(--product-trust-column-gap-de-mid);
+    }
+
+    html:lang(de) #product-info .dg-product-trust__item {
+        gap: var(--product-trust-icon-gap-de-mid);
+        font-size: var(--product-trust-label-size-de-mid);
+    }
+
+    html:lang(de) #product-info .dg-product-trust__item .material-symbols-outlined {
+        font-size: var(--product-trust-icon-size-de-mid);
+    }
 }
 
 /* ── min-width: 1280px ───────────────────────────────────── */
@@ -667,6 +704,20 @@
         --product-trust-label-size: var(--product-trust-label-size-wide);
         --product-trust-icon-size: var(--product-trust-icon-size-wide);
         --product-trust-column-gap: var(--product-trust-column-gap-wide);
+    }
+
+    /* At 14px the German row needs 554px of the 544px available, so the third
+       badge wrapped. 13px with an 8px column gap leaves 20.6px free. */
+    html:lang(de) #product-info .dg-product-trust {
+        column-gap: var(--product-trust-column-gap-de-wide);
+    }
+
+    html:lang(de) #product-info .dg-product-trust__item {
+        font-size: var(--product-trust-label-size-de-wide);
+    }
+
+    html:lang(de) #product-info .dg-product-trust__item .material-symbols-outlined {
+        font-size: var(--product-trust-icon-size-de-wide);
     }
 }
 

@@ -1008,7 +1008,6 @@ body.dg-hide-site-chrome {
 	font-size: 14px;
 	color: var(--auth-brown-400);
 	cursor: pointer;
-	user-select: none;
 }
 
 /* Custom checkbox — native input hidden but kept accessible (focus/keyboard). */
