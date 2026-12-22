@@ -1847,6 +1847,44 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --nav-primary-hover-lift-duration: 0.28s;
     --nav-primary-label-transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1), top var(--nav-primary-hover-lift-duration) var(--nav-primary-hover-lift-easing);
 
+    /* Footer link active + hover — assets/css/footer.css §FOOTER LINK STATES.
+       Style #6 "Nudge Right + Gold Dot" (chosen from the 10-style demo).
+       The link keeps no padding-left, so every label sits flush with its
+       column heading (h5). The 5px gold dot is absolutely positioned at the
+       column's left edge (--footer-link-dot-left = -nudge) so when it shows
+       it is vertically aligned with the h5 heading. The nudge equals dot
+       size + gap, so the appearing dot never touches the label and never
+       shifts layout. Active/hover/focus text colour is --gold-400 (#D4AF37)
+       per user request (2026-12-21i); the 600 weight, nudge and 5px dot
+       keep the active state distinct without relying on colour alone. The
+       dot uses the same #D4AF37 (user request, 2026-12-21j). */
+    --footer-link-color: var(--color-on-secondary-container);
+    --footer-link-active-color: var(--gold-400); /* #D4AF37 — active text colour */
+    --footer-link-active-font-weight: 600;
+    --footer-link-dot-color: var(--gold-400); /* #D4AF37 — indicator dot */
+    --footer-link-dot-size: 5px;
+    --footer-link-dot-gap: 8px; /* clear space between the dot's right edge and the label when visible (user request 2026-12-21n: dot was touching the text) */
+    --footer-link-nudge-x: calc(var(--footer-link-dot-size) + var(--footer-link-dot-gap)); /* label moves right by dot + gap so the dot lands exactly on the column heading (h5) left edge with a clear gap to the text */
+    --footer-link-dot-left: calc(-1 * var(--footer-link-nudge-x)); /* Visible dot sits at the link's un-nudged left edge: dot left = h5 left, dot right = h5 left + 5px, label = h5 left + 13px → 8px gap. At rest the dot is invisible (opacity 0). Absolutely positioned — never shifts layout. */
+    --footer-link-dot-rest-x: -4px;
+    --footer-link-dot-rest-opacity: 0;
+    --footer-link-dot-rest-scale: 0.4;
+    --footer-link-dot-active-opacity: 1;
+    --footer-link-dot-active-scale: 1;
+    --footer-link-dot-active-x: 0;
+    --footer-link-font-size-de-narrow: 11.5px; /* DE longest label (Nutzungsbedingungen) at 600 measures 119.5px in the 149.3px laptop column (29.8px free; labels sit flush with the column heading, no reserved padding). English needs 125px and is untouched. */
+    --footer-link-font-size-de-mid: 12.5px; /* DE 1100–1279px: column widens to 162–191.8px; 12.5px bold measures 129.9px → fits from 1100px up. */
+    --footer-link-font-size-de-tablet: 12.5px; /* DE 768–1023px: column 160–223.8px; 12.5px bold fits at 768px with room to spare. */
+    --footer-link-nudge-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --footer-link-color-duration: 0.3s;
+    --footer-link-nudge-duration: 0.38s;
+    --footer-link-dot-opacity-duration: 0.25s;
+    --footer-link-dot-transform-duration: 0.4s;
+    --footer-link-transition: color var(--footer-link-color-duration) ease,
+        transform var(--footer-link-nudge-duration) var(--footer-link-nudge-easing);
+    --footer-link-dot-transition: opacity var(--footer-link-dot-opacity-duration) ease,
+        transform var(--footer-link-dot-transform-duration) var(--footer-link-nudge-easing);
+
     /* ========== Other Components ========== */
     /* Contact, FAQ, Legal pages, etc. */
     /* (Placeholder — 15 files còn lại có ~200 hard-coded values cần tokenize) */

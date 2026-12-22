@@ -5,25 +5,66 @@
 
 /* =========================================
    FOOTER LINK STATES
-   Matching header navigation patterns
+   Style #6 "Nudge Right + Gold Dot": hover, keyboard focus and the active
+   page turn the label #D4AF37 (--gold-400) and nudge it right with a spring
+   while a gold dot pops in at the column's left edge (aligned with the
+   heading), separated from the label by --footer-link-dot-gap. Labels sit
+   flush with the column heading at rest (no padding-left).
+   Tokens live in style.css :root (single source of truth).
    ========================================= */
 
 /* Footer links — base state */
 .dg-footer-link {
-	color: var(--color-on-secondary-container);
-	transition: color 0.3s ease, opacity 0.3s ease;
 	position: relative;
+	display: inline-flex;
+	align-items: center;
+	color: var(--footer-link-color);
+	white-space: nowrap;
+	transition: var(--footer-link-transition);
 }
 
-/* Footer links — hover state (match header hover) */
-.dg-footer-link:hover {
-	color: var(--color-primary);
+/* Gold dot indicator — hidden at rest, pops in on hover / focus / active */
+.dg-footer-link::before {
+	content: "";
+	position: absolute;
+	left: var(--footer-link-dot-left);
+	top: 50%;
+	width: var(--footer-link-dot-size);
+	height: var(--footer-link-dot-size);
+	border-radius: 50%;
+	background: var(--footer-link-dot-color);
+	opacity: var(--footer-link-dot-rest-opacity);
+	transform: translate(var(--footer-link-dot-rest-x), -50%) scale(var(--footer-link-dot-rest-scale));
+	transition: var(--footer-link-dot-transition);
+	pointer-events: none;
 }
 
-/* Footer links — active state (current page, match header active gold) */
-.dg-footer-link.is-active {
-	color: var(--color-accent-alt);
-	font-weight: 400;
+/* Footer links — active state (current page: gold-dark, 600, held nudge + dot).
+   aria-current="page" is the server-rendered source of truth; footer.js mirrors
+   it to .is-active. Styling both keeps the active state intact before JS runs. */
+.dg-footer-link.is-active,
+.dg-footer-link[aria-current="page"] {
+	color: var(--footer-link-active-color);
+	font-weight: var(--footer-link-active-font-weight);
+	transform: translateX(var(--footer-link-nudge-x));
+}
+
+.dg-footer-link.is-active::before,
+.dg-footer-link[aria-current="page"]::before {
+	opacity: var(--footer-link-dot-active-opacity);
+	transform: translate(var(--footer-link-dot-active-x), -50%) scale(var(--footer-link-dot-active-scale));
+}
+
+/* Footer links — keyboard focus (hover equivalent for pointers is guarded
+   in the hover block at §RESPONSIVE, so touch taps can never latch it). */
+.dg-footer-link:focus-visible {
+	color: var(--footer-link-active-color);
+	transform: translateX(var(--footer-link-nudge-x));
+}
+
+.dg-footer-link:focus-visible::before {
+	opacity: var(--footer-link-dot-active-opacity);
+	transform: translate(var(--footer-link-dot-active-x), -50%) scale(var(--footer-link-dot-active-scale));
 }
 
 /* Social icons — match existing pattern, ensure consistent hover */
@@ -63,18 +104,9 @@
 
 /* =========================================
    ACCESSIBILITY — REDUCED MOTION
+   → §RESPONSIVE (end of file). Kept last so the opt-out always wins over
+   the hover block that precedes it in the cascade.
    ========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-	.dg-footer-link,
-	.dg-footer-social-link {
-		transition: none;
-	}
-	
-	.dg-footer-social-link:hover {
-		transform: none;
-	}
-}
 
 /* =========================================
    FOCUS STATES
@@ -89,10 +121,9 @@
 /* =========================================
    RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
    =========================================
-   The single width block in this file, moved here so every breakpoint lives
-   in one place. It only centres footer blocks inside their containers; no
-   focus/hover rule inside it competes with anything after this point, so the
-   cascade is unchanged. */
+   One block per breakpoint prelude at the end of the file: width first,
+   pointer-hover guard next, reduced-motion opt-out last so it always wins
+   in the cascade. */
 
 /* ── max-width: 767.98px — centre every footer block ───────────── */
 @media (max-width: 767.98px) {
@@ -121,5 +152,61 @@
 	.footer-main .dg-footer-meta {
 		justify-content: center;
 		flex-wrap: wrap;
+	}
+}
+
+/* ── 768–1023px — DE long labels shrink to fit a 768px column ────── */
+@media (min-width: 768px) and (max-width: 1023px) {
+	/* Only DE needs this: EN's longest label (Shipping & Returns at 600)
+	   fits the 160px column with room to spare. */
+	html:lang(de) .footer-main .dg-footer-link {
+		font-size: var(--footer-link-font-size-de-tablet);
+	}
+}
+
+/* ── 1024–1279px — laptop columns shrink as the 4-column row gets 1/6 each */
+@media (min-width: 1024px) and (max-width: 1099px) {
+	/* At 1024px the DE column is 149.3px: 14px bold "Nutzungsbedingungen"
+	   is 154.1px, 4.8px over. Shrink DE only; EN at 600 is 125px, inside. */
+	html:lang(de) .footer-main .dg-footer-link {
+		font-size: var(--footer-link-font-size-de-narrow);
+	}
+}
+
+@media (min-width: 1100px) and (max-width: 1279px) {
+	/* DE 1100–1279px: column widens to 162–191.8px; 12.5px bold = 129.9px
+	   → fits from 1100px up with room to spare. */
+	html:lang(de) .footer-main .dg-footer-link {
+		font-size: var(--footer-link-font-size-de-mid);
+	}
+}
+
+/* ── hover: hover — pointer devices only (nudge + dot on hover) ────
+   Guarded so a touch tap can never latch the hover look; keyboard focus
+   is covered by `:focus-visible` in the base section above. */
+@media (hover: hover) and (pointer: fine) {
+	.dg-footer-link:hover {
+		color: var(--footer-link-active-color);
+		transform: translateX(var(--footer-link-nudge-x));
+	}
+
+	.dg-footer-link:hover::before {
+		opacity: var(--footer-link-dot-active-opacity);
+		transform: translate(var(--footer-link-dot-active-x), -50%) scale(var(--footer-link-dot-active-scale));
+	}
+}
+
+/* ── prefers-reduced-motion: reduce — opt-out, last in cascade ─────
+   Transitions are removed; hover/focus/active still reach their final
+   state (colour, dot, nudge) instantly. Mirrors header-nav §10k. */
+@media (prefers-reduced-motion: reduce) {
+	.dg-footer-link,
+	.dg-footer-link::before,
+	.dg-footer-social-link {
+		transition: none;
+	}
+
+	.dg-footer-social-link:hover {
+		transform: none;
 	}
 }

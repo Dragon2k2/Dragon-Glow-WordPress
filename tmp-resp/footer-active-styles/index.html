@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Dragon Glow — 10 footer link active &amp; hover styles</title>
+	<style>
+		/* ============================================================
+		   Standalone demo — 10 distinct active + hover treatments for a
+		   footer link <li> in the Dragon Glow footer.
+		   Tokens mirror wp-content/themes/dragon-glow/style.css :root
+		   (copied here so the file opens by double-click, no server/CDN).
+		   Click a link to make it active; hover or Tab to preview.
+		   prefers-reduced-motion is honoured.
+		   ============================================================ */
+
+		:root {
+			--gold-400: #d4af37;
+			--gold-500: #c9a24b;
+			--gold-600: #a67c1e;
+			--gold-dark: #735c00;
+			--gold-rgb: 201, 162, 75;
+			--champagne-100: #f3ead5;
+			--champagne-300: #dfc997;
+			--neutral-600: #504444;
+			--neutral-700: #1b1c1a;
+			--neutral-50: #fbf9f5;
+			--footer-link: #6f5f59;
+			--ease-out: cubic-bezier(.22, 1, .36, 1);
+			--ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+		}
+
+		*, *::before, *::after { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+			color: var(--neutral-700);
+			background:
+				radial-gradient(60rem 30rem at 10% -10%, rgba(var(--gold-rgb), .12), transparent 60%),
+				var(--neutral-50);
+		}
+
+		.demo-head {
+			max-width: 72rem;
+			margin: 0 auto;
+			padding: 3.25rem 1.5rem 1.25rem;
+		}
+
+		.demo-eyebrow {
+			margin: 0 0 .6rem;
+			font-size: .72rem;
+			font-weight: 700;
+			letter-spacing: .22em;
+			text-transform: uppercase;
+			color: var(--gold-dark);
+		}
+
+		.demo-title {
+			margin: 0 0 .8rem;
+			font-family: "Playfair Display", Georgia, serif;
+			font-size: clamp(1.9rem, 4vw, 3rem);
+			line-height: 1.1;
+			color: var(--gold-dark);
+		}
+
+		.demo-lead {
+			margin: 0;
+			max-width: 52rem;
+			font-size: .95rem;
+			line-height: 1.6;
+			color: var(--neutral-600);
+		}
+
+		.demo-grid {
+			max-width: 72rem;
+			margin: 0 auto;
+			padding: 1rem 1.5rem 4rem;
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+			gap: 1.25rem;
+		}
+
+		/* Each card previews the real footer backdrop gradient. */
+		.demo-card {
+			display: flex;
+			flex-direction: column;
+			gap: 1rem;
+			padding: 1.4rem 1.5rem 1.8rem;
+			border: 1px solid rgba(var(--gold-rgb), .26);
+			border-radius: 1.25rem;
+			background: linear-gradient(to right bottom, #f4c2c2, #e1e1f5 55%, #e1e1f5);
+			box-shadow: 0 14px 34px -22px rgba(115, 92, 0, .35);
+		}
+
+		.demo-card__head { display: flex; align-items: baseline; gap: .6rem; }
+
+		.demo-card__num {
+			flex: 0 0 auto;
+			font-size: .72rem;
+			font-weight: 700;
+			letter-spacing: .12em;
+			color: var(--gold-600);
+		}
+
+		.demo-card__name {
+			margin: 0;
+			font-family: "Playfair Display", Georgia, serif;
+			font-size: 1.15rem;
+			color: #554300;
+		}
+
+		.demo-card__desc {
+			margin: .35rem 0 0;
+			font-size: .8rem;
+			line-height: 1.55;
+			color: var(--neutral-600);
+		}
+
+		/* Footer column stand-in: h5 + ul, matching footer-main.php. */
+		.demo-col { margin-top: auto; }
+		.demo-col h6 {
+			margin: 0 0 1rem;
+			font-family: "Playfair Display", Georgia, serif;
+			font-size: .95rem;
+			font-weight: 700;
+			color: #554300;
+		}
+
+		.demo-footer-list,
+		.demo-footer-list ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			display: flex;
+			flex-direction: column;
+			gap: .55rem;
+		}
+
+		/* Real footer link base: 14px, weight 400, #6f5f59. */
+		.demo-footer-list a {
+			position: relative;
+			display: inline-flex;
+			align-items: center;
+			inline-size: fit-content;
+			padding: .3rem .15rem;
+			border-radius: .4rem;
+			color: var(--footer-link);
+			font-size: .875rem;
+			font-weight: 400;
+			line-height: 1.4;
+			text-decoration: none;
+			transition: color .3s ease;
+		}
+
+		.demo-footer-list a:focus-visible {
+			outline: 2px solid var(--gold-dark);
+			outline-offset: 4px;
+		}
+
+		/* ── 01 — Gold Underline Slide ─────────────────────────────── */
+		.f1 a::after {
+			content: "";
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: .05rem;
+			height: 1.5px;
+			border-radius: 999px;
+			background: linear-gradient(90deg, var(--gold-400), var(--gold-600));
+			transform: scaleX(0);
+			transform-origin: center;
+			transition: transform .36s var(--ease-out);
+		}
+		.f1 a:hover,
+		.f1 a:focus-visible { color: var(--gold-dark); }
+		.f1 a:hover::after,
+		.f1 a:focus-visible::after { transform: scaleX(1); }
+		.f1 li.is-active a { color: var(--gold-dark); font-weight: 600; }
+		.f1 li.is-active a::after { transform: scaleX(1); }
+
+		/* ── 02 — Champagne Pill ───────────────────────────────────── */
+		.f2 a {
+			z-index: 0;
+			isolation: isolate;
+			padding: .35rem .8rem;
+			border-radius: 999px;
+			overflow: hidden;
+		}
+		.f2 a::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			border-radius: inherit;
+			background: linear-gradient(180deg, rgba(255, 255, 255, .85), var(--champagne-100));
+			box-shadow: inset 0 0 0 1px rgba(var(--gold-rgb), .35);
+			opacity: 0;
+			transform: scale(.85);
+			transition: opacity .3s ease, transform .38s var(--ease-out);
+		}
+		.f2 a:hover,
+		.f2 a:focus-visible { color: var(--gold-dark); }
+		.f2 a:hover::before,
+		.f2 a:focus-visible::before { opacity: 1; transform: scale(1); }
+		.f2 li.is-active a { color: var(--gold-dark); font-weight: 600; }
+		.f2 li.is-active a::before { opacity: 1; transform: scale(1); }
+
+		/* ── 03 — Halo Glow ────────────────────────────────────────── */
+		.f3 a {
+			padding: .35rem .7rem;
+			z-index: 0;
+			isolation: isolate;
+			transition: color .3s ease, text-shadow .35s ease;
+		}
+		.f3 a::before {
+			content: "";
+			position: absolute;
+			inset: -.25rem -.55rem;
+			z-index: -1;
+			border-radius: 999px;
+			background: radial-gradient(ellipse 70% 100% at center, rgba(var(--gold-rgb), .38), transparent 75%);
+			opacity: 0;
+			transform: scale(.6);
+			transition: opacity .35s ease, transform .5s var(--ease-out);
+		}
+		.f3 a:hover,
+		.f3 a:focus-visible { color: var(--gold-dark); text-shadow: 0 0 10px rgba(212, 175, 55, .65); }
+		.f3 a:hover::before,
+		.f3 a:focus-visible::before { opacity: 1; transform: scale(1); }
+		.f3 li.is-active a { color: var(--gold-dark); font-weight: 600; text-shadow: 0 0 12px rgba(212, 175, 55, .55); }
+		.f3 li.is-active a::before { opacity: 1; transform: scale(1); }
+
+		/* ── 04 — Sliding Indicator Bar ────────────────────────────── */
+		.f4 a { padding-left: .85rem; }
+		.f4 a::before {
+			content: "";
+			position: absolute;
+			left: 0;
+			top: 50%;
+			width: 2px;
+			height: 0;
+			border-radius: 999px;
+			background: linear-gradient(180deg, var(--gold-400), var(--gold-600));
+			transform: translateY(-50%);
+			transition: height .34s var(--ease-out);
+		}
+		.f4 a:hover,
+		.f4 a:focus-visible { color: var(--gold-dark); }
+		.f4 a:hover::before,
+		.f4 a:focus-visible::before { height: 100%; }
+		.f4 li.is-active a { color: var(--gold-dark); font-weight: 600; }
+		.f4 li.is-active a::before { height: 100%; }
+
+		/* ── 05 — Gold Glint Sweep ─────────────────────────────────── */
+		.f5 a {
+			z-index: 0;
+			isolation: isolate;
+			padding: .35rem .6rem;
+			border-radius: .35rem;
+			overflow: hidden;
+		}
+		.f5 a::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, .85) 50%, transparent 80%);
+			transform: translateX(-110%);
+			transition: transform .55s var(--ease-out);
+			pointer-events: none;
+		}
+		.f5 a:hover,
+		.f5 a:focus-visible { color: var(--gold-dark); }
+		.f5 a:hover::before,
+		.f5 a:focus-visible::before { transform: translateX(110%); }
+		.f5 li.is-active a { color: var(--gold-dark); font-weight: 600; }
+		.f5 li.is-active a::before {
+			transform: translateX(110%);
+			transition: none;
+		}
+
+		/* ── 06 — Nudge Right + Gold Dot ───────────────────────────── */
+		.f6 a {
+			padding-left: 1.15rem;
+			transition: color .3s ease, transform .38s var(--ease-spring);
+		}
+		.f6 a::before {
+			content: "";
+			position: absolute;
+			left: .35rem;
+			top: 50%;
+			width: 5px;
+			height: 5px;
+			border-radius: 50%;
+			background: var(--gold-600);
+			opacity: 0;
+			transform: translate(-4px, -50%) scale(.4);
+			transition: opacity .25s ease, transform .4s var(--ease-spring);
+		}
+		.f6 a:hover,
+		.f6 a:focus-visible { color: var(--gold-dark); transform: translateX(4px); }
+		.f6 a:hover::before,
+		.f6 a:focus-visible::before { opacity: 1; transform: translate(0, -50%) scale(1); }
+		.f6 li.is-active a { color: var(--gold-dark); font-weight: 600; transform: translateX(4px); }
+		.f6 li.is-active a::before { opacity: 1; transform: translate(0, -50%) scale(1); }
+
+		/* ── 07 — Soft Card Fill ───────────────────────────────────── */
+		.f7 a {
+			padding: .35rem .7rem;
+			border-radius: .5rem;
+			transition: color .3s ease, background-color .35s ease, box-shadow .35s ease;
+		}
+		.f7 a:hover,
+		.f7 a:focus-visible {
+			color: var(--gold-dark);
+			background: rgba(255, 255, 255, .72);
+			box-shadow: inset 0 0 0 1px rgba(var(--gold-rgb), .35), 0 6px 12px -8px rgba(115, 92, 0, .35);
+		}
+		.f7 li.is-active a {
+			color: var(--gold-dark);
+			font-weight: 600;
+			background: rgba(255, 255, 255, .78);
+			box-shadow: inset 0 0 0 1px rgba(var(--gold-rgb), .45), 0 6px 12px -8px rgba(115, 92, 0, .4);
+		}
+
+		/* ── 08 — Lateral Lift + Shadow ────────────────────────────── */
+		.f8 a {
+			padding: .35rem .45rem;
+			border-radius: .35rem;
+			transition: color .3s ease, transform .4s var(--ease-out), box-shadow .4s ease, background-color .3s ease;
+		}
+		.f8 a:hover,
+		.f8 a:focus-visible {
+			color: var(--gold-dark);
+			background: rgba(255, 255, 255, .65);
+			transform: translateY(-2px);
+			box-shadow: 0 5px 10px -6px rgba(115, 92, 0, .45);
+		}
+		.f8 li.is-active a {
+			color: var(--gold-dark);
+			font-weight: 600;
+			background: rgba(255, 255, 255, .7);
+			transform: translateY(-1px);
+			box-shadow: 0 4px 9px -6px rgba(115, 92, 0, .45);
+		}
+
+		/* ── 09 — Marker Highlight Wipe ────────────────────────────── */
+		.f9 a {
+			z-index: 0;
+			isolation: isolate;
+			padding: .3rem .45rem;
+		}
+		.f9 a::before {
+			content: "";
+			position: absolute;
+			left: .15rem;
+			right: .15rem;
+			bottom: .28rem;
+			height: .45rem;
+			z-index: -1;
+			border-radius: .2rem;
+			background: linear-gradient(90deg, rgba(241, 202, 80, .55), rgba(var(--gold-rgb), .35));
+			transform: scaleX(0);
+			transform-origin: left;
+			transition: transform .38s var(--ease-out);
+		}
+		.f9 a:hover,
+		.f9 a:focus-visible { color: #554300; }
+		.f9 a:hover::before,
+		.f9 a:focus-visible::before { transform: scaleX(1); }
+		.f9 li.is-active a { color: #554300; font-weight: 600; }
+		.f9 li.is-active a::before { transform: scaleX(1); }
+
+		/* ── 10 — Elastic Bracket ──────────────────────────────────── */
+		.f10 a {
+			z-index: 0;
+			isolation: isolate;
+			padding: .35rem .65rem;
+		}
+		.f10 a::before,
+		.f10 a::after {
+			content: "";
+			position: absolute;
+			top: .15rem;
+			bottom: .15rem;
+			width: 2px;
+			border-radius: 999px;
+			background: linear-gradient(180deg, var(--gold-400), var(--gold-600));
+			opacity: 0;
+			transition: transform .4s var(--ease-spring), opacity .25s ease;
+		}
+		.f10 a::before { left: 0; transform: scaleY(.3) translateY(30%); }
+		.f10 a::after { right: 0; transform: scaleY(.3) translateY(-30%); }
+		.f10 a:hover,
+		.f10 a:focus-visible { color: var(--gold-dark); }
+		.f10 a:hover::before,
+		.f10 a:hover::after,
+		.f10 a:focus-visible::before,
+		.f10 a:focus-visible::after { opacity: 1; transform: scaleY(1) translateY(0); }
+		.f10 li.is-active a { color: var(--gold-dark); font-weight: 600; }
+		.f10 li.is-active a::before,
+		.f10 li.is-active a::after { opacity: 1; transform: scaleY(1) translateY(0); }
+
+		/* ── Reduced motion — every opt-out in one block ──────────── */
+		@media (prefers-reduced-motion: reduce) {
+			.demo-footer-list a,
+			.demo-footer-list a::before,
+			.demo-footer-list a::after {
+				transition: none !important;
+			}
+			.demo-footer-list a:hover,
+			.demo-footer-list a:focus-visible,
+			.demo-footer-list li.is-active a {
+				transform: none !important;
+			}
+		}
+	</style>
+</head>
+<body>
+	<header class="demo-head">
+		<p class="demo-eyebrow">Dragon Glow · Footer links</p>
+		<h1 class="demo-title">10 ways to say “you are here” in the footer</h1>
+		<p class="demo-lead">
+			Ten distinct active &amp; hover treatments for a footer link <code>&lt;li&gt;</code> (Customer Care, Company, Legal),
+			shown on the real footer gradient. <strong>Click</strong> a link to lock it as the active page;
+			<strong>hover</strong> or <strong>Tab</strong> to preview the motion. Every style respects
+			<code>prefers-reduced-motion</code>.
+		</p>
+	</header>
+
+	<main class="demo-grid">
+		<article class="demo-card f1">
+			<div class="demo-card__head">
+				<span class="demo-card__num">01</span>
+				<h2 class="demo-card__name">Gold Underline Slide</h2>
+			</div>
+			<p class="demo-card__desc">A 1.5px gold gradient rule slides in from the centre. Understated editorial cue that reads as an upgraded version of the current hover.</p>
+			<nav class="demo-col" aria-label="Gold underline demo">
+				<h6>Customer Care</h6>
+				<ul class="demo-footer-list">
+					<li class="is-active"><a href="#f1">Shipping &amp; Returns</a></li>
+					<li><a href="#f1">FAQ</a></li>
+					<li><a href="#f1">Gift Cards</a></li>
+					<li><a href="#f1">Help Center</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card f2">
+			<div class="demo-card__head">
+				<span class="demo-card__num">02</span>
+				<h2 class="demo-card__name">Champagne Pill</h2>
+			</div>
+			<p class="demo-card__desc">A frosted champagne capsule fades in behind the link with a hairline gold inset ring. The active item keeps the pill locked.</p>
+			<nav class="demo-col" aria-label="Champagne pill demo">
+				<h6>Company</h6>
+				<ul class="demo-footer-list">
+					<li><a href="#f2">About Us</a></li>
+					<li class="is-active"><a href="#f2">Our Ingredients</a></li>
+					<li><a href="#f2">Sustainability</a></li>
+					<li><a href="#f2">Careers</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card f3">
+			<div class="demo-card__head">
+				<span class="demo-card__num">03</span>
+				<h2 class="demo-card__name">Halo Glow</h2>
+			</div>
+			<p class="demo-card__desc">The same “Halo Glow” language as the primary nav: a soft gold bloom scales up behind the link and the text warms with a faint glow.</p>
+			<nav class="demo-col" aria-label="Halo glow demo">
+				<h6>Legal</h6>
+				<ul class="demo-footer-list">
+					<li><a href="#f3">Privacy Policy</a></li>
+					<li><a href="#f3">Terms of Service</a></li>
+					<li class="is-active"><a href="#f3">Cookie Policy</a></li>
+					<li><a href="#f3">Accessibility</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card f4">
+			<div class="demo-card__head">
+				<span class="demo-card__num">04</span>
+				<h2 class="demo-card__name">Sliding Indicator Bar</h2>
+			</div>
+			<p class="demo-card__desc">A 2px vertical gold bar grows from the centre on the left edge. Clear wayfinding for long legal lists without touching the text colour much.</p>
+			<nav class="demo-col" aria-label="Sliding indicator bar demo">
+				<h6>Legal</h6>
+				<ul class="demo-footer-list">
+					<li><a href="#f4">Privacy Policy</a></li>
+					<li><a href="#f4">Terms of Service</a></li>
+					<li><a href="#f4">Cookie Policy</a></li>
+					<li class="is-active"><a href="#f4">Accessibility</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card f5">
+			<div class="demo-card__head">
+				<span class="demo-card__num">05</span>
+				<h2 class="demo-card__name">Gold Glint Sweep</h2>
+			</div>
+			<p class="demo-card__desc">A soft light glint sweeps left to right across the word on hover; the active link stays gilded. Playful yet restrained.</p>
+			<nav class="demo-col" aria-label="Gold glint sweep demo">
+				<h6>Company</h6>
+				<ul class="demo-footer-list">
+					<li><a href="#f5">About Us</a></li>
+					<li><a href="#f5">Our Ingredients</a></li>
+					<li class="is-active"><a href="#f5">Sustainability</a></li>
+					<li><a href="#f5">Careers</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card f6">
+			<div class="demo-card__head">
+				<span class="demo-card__num">06</span>
+				<h2 class="demo-card__name">Nudge Right + Gold Dot</h2>
+			</div>
+			<p class="demo-card__desc">The link shifts 4px right with a spring easing while a gold dot pops in at the left. Friendly and clearly directional.</p>
+			<nav class="demo-col" aria-label="Nudge right demo">
+				<h6>Customer Care</h6>
+				<ul class="demo-footer-list">
+					<li><a href="#f6">Shipping &amp; Returns</a></li>
+					<li class="is-active"><a href="#f6">FAQ</a></li>
+					<li><a href="#f6">Gift Cards</a></li>
+					<li><a href="#f6">Help Center</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card f7">
+			<div class="demo-card__head">
+				<span class="demo-card__num">07</span>
+				<h2 class="demo-card__name">Soft Card Fill</h2>
+			</div>
+			<p class="demo-card__desc">The link gets a frosted white soft card with a gold hairline. Closest to an “app-like” selected row; strong affordance.</p>
+			<nav class="demo-col" aria-label="Soft card fill demo">
+				<h6>Legal</h6>
+				<ul class="demo-footer-list">
+					<li><a href="#f7">Privacy Policy</a></li>
+					<li class="is-active"><a href="#f7">Terms of Service</a></li>
+					<li><a href="#f7">Cookie Policy</a></li>
+					<li><a href="#f7">Accessibility</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card f8">
+			<div class="demo-card__head">
+				<span class="demo-card__num">08</span>
+				<h2 class="demo-card__name">Lateral Lift + Shadow</h2>
+			</div>
+			<p class="demo-card__desc">A subtle 2px lift with a warm drop shadow. The active link rests in the lifted state, giving a slight “pressed-in” feel.</p>
+			<nav class="demo-col" aria-label="Lateral lift demo">
+				<h6>Company</h6>
+				<ul class="demo-footer-list">
+					<li><a href="#f8">About Us</a></li>
+					<li><a href="#f8">Our Ingredients</a></li>
+					<li><a href="#f8">Sustainability</a></li>
+					<li class="is-active"><a href="#f8">Careers</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card f9">
+			<div class="demo-card__head">
+				<span class="demo-card__num">09</span>
+				<h2 class="demo-card__name">Marker Highlight Wipe</h2>
+			</div>
+			<p class="demo-card__desc">A translucent gold marker stripe wipes in from the left behind the text. Editorial, warm, and very legible.</p>
+			<nav class="demo-col" aria-label="Marker highlight demo">
+				<h6>Legal</h6>
+				<ul class="demo-footer-list">
+					<li><a href="#f9">Privacy Policy</a></li>
+					<li><a href="#f9">Terms of Service</a></li>
+					<li><a href="#f9">Cookie Policy</a></li>
+					<li class="is-active"><a href="#f9">Accessibility</a></li>
+				</ul>
+			</nav>
+		</article>
+
+		<article class="demo-card f10">
+			<div class="demo-card__head">
+				<span class="demo-card__num">10</span>
+				<h2 class="demo-card__name">Elastic Bracket</h2>
+			</div>
+			<p class="demo-card__desc">Two vertical gold brackets spring out on both sides of the link with overshoot. The most distinctive treatment; great for the active page.</p>
+			<nav class="demo-col" aria-label="Elastic bracket demo">
+				<h6>Customer Care</h6>
+				<ul class="demo-footer-list">
+					<li><a href="#f10">Shipping &amp; Returns</a></li>
+					<li><a href="#f10">FAQ</a></li>
+					<li class="is-active"><a href="#f10">Gift Cards</a></li>
+					<li><a href="#f10">Help Center</a></li>
+				</ul>
+			</nav>
+		</article>
+	</main>
+
+	<script>
+		/* Click a link → its <li> becomes the single .is-active in its card.
+		   Links use href="#…" for keyboard reach; preventDefault keeps this
+		   standalone page from scrolling away. */
+		document.querySelectorAll('.demo-footer-list').forEach((list) => {
+			list.addEventListener('click', (event) => {
+				const link = event.target.closest('a');
+				if (!link) return;
+				event.preventDefault();
+				list.querySelectorAll('li.is-active').forEach((li) => li.classList.remove('is-active'));
+				link.closest('li').classList.add('is-active');
+			});
+		});
+	</script>
+</body>
+</html>
