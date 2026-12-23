@@ -28,7 +28,7 @@ $image_card = get_theme_mod( 'dg_shop_philosophy_image_card', get_template_direc
 ?>
 <section class="bg-surface-container py-section-gap overflow-hidden" id="dg-shop-philosophy">
 	<div class="px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
-		<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
+		<div class="dg-shop-philosophy__grid grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
 
 			<div class="reveal-on-scroll active">
 				<span class="font-label-sm text-label-sm text-primary tracking-[0.2em] mb-4 block" style="font-family: 'Geist', sans-serif">
@@ -52,15 +52,16 @@ $image_card = get_theme_mod( 'dg_shop_philosophy_image_card', get_template_direc
 						<?php endif; ?>
 					<?php endforeach; ?>
 				</ul>
-				<a class="inline-block border-b-2 border-primary-container pb-1 font-label-sm text-label-sm uppercase tracking-widest hover:text-primary hover:border-primary transition-all duration-300 transform hover:translate-x-1"
-				   href="<?php echo esc_url( $cta_url ); ?>"
-				   style="font-family: 'Geist', sans-serif">
+				<a class="dg-shop-philosophy__cta" href="<?php echo esc_url( $cta_url ); ?>">
 					<?php echo esc_html( $cta_text ); ?>
+					<svg class="dg-shop-philosophy__arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M2 12h19m-7-7 7 7-7 7" />
+					</svg>
 				</a>
 			</div>
 
 			<div class="relative reveal-on-scroll active" style="transition-delay: 200ms;">
-				<div class="aspect-square bg-surface overflow-hidden luxury-shadow rotate-2 group hover:rotate-0 transition-transform duration-1000 ease-out">
+				<div class="dg-shop-philosophy__frame aspect-square bg-surface overflow-hidden luxury-shadow rotate-2 group hover:rotate-0 transition-transform duration-1000 ease-out">
 					<?php if ( $image_main ) : ?>
 						<img alt="<?php esc_attr_e( 'Dragon Fruit — The Essence of Glow', 'dragon-glow' ); ?>"
 							 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
@@ -68,7 +69,7 @@ $image_card = get_theme_mod( 'dg_shop_philosophy_image_card', get_template_direc
 					<?php endif; ?>
 				</div>
 				<?php if ( $image_card ) : ?>
-					<div class="absolute -bottom-12 -left-12 hidden md:block w-64 aspect-[4/5] bg-surface-container-high p-4 luxury-shadow -rotate-6 hover:rotate-0 hover:z-20 transition-transform duration-700 ease-out">
+					<div class="dg-shop-philosophy__card absolute -bottom-12 -left-12 hidden md:block w-64 aspect-[4/5] bg-surface-container-high p-4 luxury-shadow -rotate-6 hover:rotate-0 hover:z-20 transition-transform duration-700 ease-out">
 						<img alt="<?php esc_attr_e( 'Clinical Laboratory — Dragon Glow', 'dragon-glow' ); ?>"
 							 class="w-full h-full object-cover"
 							 src="<?php echo esc_url( $image_card ); ?>" />

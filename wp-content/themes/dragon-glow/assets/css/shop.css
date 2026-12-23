@@ -411,6 +411,16 @@ input[type="range"]::-moz-range-thumb {
 	color: var(--gold-dark);
 }
 
+/* WooCommerce pairs each price with a screen-reader label. Keep the current pair. */
+.dg-product-price > del,
+.dg-product-price > del + .screen-reader-text {
+	display: none;
+}
+
+.dg-product-price > ins {
+	text-decoration: none;
+}
+
 .luxury-shadow {
 	box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.04);
 }
@@ -1110,6 +1120,41 @@ a.dg-product-stretched-link {
 /* German mobile labels need tighter internal spacing to preserve page gutters.
    → moved to the `max-width: 639px` group in §RESPONSIVE (end of file). */
 
+/* Ingredient philosophy — story link. */
+.dg-shop-philosophy__cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--shop-story-gap);
+	max-width: 100%;
+	min-height: var(--shop-story-height);
+	padding: var(--shop-story-padding);
+	border-radius: var(--shop-story-radius);
+	background: var(--shop-story-gradient) 0% 50% / 200% 100%;
+	font: var(--shop-story-font);
+	text-align: center;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+	transition: var(--shop-story-transition);
+}
+
+.dg-shop-philosophy__cta,
+.dg-shop-philosophy__cta:hover {
+	color: var(--shop-story-ink);
+}
+
+.dg-shop-philosophy__arrow {
+	flex: none;
+	width: var(--shop-story-arrow-size);
+	height: var(--shop-story-arrow-size);
+	transition: var(--shop-story-arrow-transition);
+}
+
+.dg-shop-philosophy__cta:focus-visible {
+	outline: var(--shop-story-focus);
+	outline-offset: var(--shop-story-focus-offset);
+}
+
 /* ── Reduced motion ─────────────────────────────
    Every reduced-motion opt-out in this file → the final block at the end of
    the file, after every base rule and every breakpoint group it competes with. */
@@ -1273,12 +1318,51 @@ a.dg-product-stretched-link {
 	}
 }
 
+@media (max-width: 767px) {
+	.dg-shop-philosophy__cta {
+		gap: var(--shop-story-gap-mobile);
+	}
+}
+
+/* Laptop only: keep the rotated card clear of the copy and the serum bottle. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+	#dg-shop-philosophy .dg-shop-philosophy__grid {
+		column-gap: var(--shop-philosophy-laptop-gap);
+	}
+
+	#dg-shop-philosophy .dg-shop-philosophy__frame {
+		aspect-ratio: auto;
+		height: var(--shop-philosophy-laptop-frame-height);
+	}
+
+	#dg-shop-philosophy .dg-shop-philosophy__card {
+		left: var(--shop-philosophy-laptop-card-left);
+		width: var(--shop-philosophy-laptop-card-width);
+	}
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.dg-shop-philosophy__cta:hover {
+		background-position: 100% 50%;
+		box-shadow: var(--shop-story-shadow);
+	}
+
+	.dg-shop-philosophy__cta:hover .dg-shop-philosophy__arrow {
+		transform: translateX(var(--shop-story-arrow-shift));
+	}
+}
+
 /* ── prefers-reduced-motion: reduce — closes the file ────────────── */
 /* Declared last so every opt-out outranks the base rules and the breakpoint
    groups above. Filter panel and pagination touch disjoint selectors, so the
    order inside the block is irrelevant; what matters is that both keep their
    meaning: motion stops, state stays legible. */
 @media (prefers-reduced-motion: reduce) {
+	.dg-shop-philosophy__cta,
+	.dg-shop-philosophy__arrow {
+		transition: none;
+	}
+
 	/* Filter dropdown + glass controls. */
 	.dg-filter-dropdown,
 	.dg-filter-glass-card,

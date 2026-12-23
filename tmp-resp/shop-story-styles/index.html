@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragon Glow · 10 mẫu liên kết Our Story</title>
+<style>
+:root {
+  --gold: #735c00;
+  --foil: #d4af37;
+  --surface: #efeeea;
+  --ink: #29251e;
+  --line: #d9d2c3;
+  --paper: #fcfbf7;
+  --serif: Georgia, 'Times New Roman', serif;
+  font: 100% Geist, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body, h1, h2, p, figure { margin: 0; }
+main { width: min(72rem, 94%); margin: auto; padding-block: 2rem 4rem; }
+header, nav, .controls, .caption { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+header { margin-bottom: 1.5rem; }
+h1 { font: 400 clamp(1.7rem, 4vw, 2.75rem)/1.2 var(--serif); letter-spacing: -.035em; }
+.eyebrow { display: block; font: 600 .69rem/1.5 Arial, sans-serif; letter-spacing: .19em; text-transform: uppercase; color: var(--gold); margin-bottom: .65rem; }
+button, .jump { color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 2rem; font: 600 .82rem Arial, sans-serif; padding: .8rem 1rem; min-height: 2.75rem; cursor: pointer; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.preview { background: var(--surface); border-radius: 1rem; }
+nav { border-bottom: 1px solid var(--line); padding: .8rem 3%; }
+output { font: 1.25rem var(--serif); color: var(--gold); }
+.controls button { width: 2.75rem; padding: 0; font-size: 1.2rem; }
+.story { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: 6%; padding: clamp(2rem, 5vw, 4.5rem) 6% 7%; }
+h2 { color: var(--gold); font-size: clamp(1.6rem, 2.65vw, 2.2rem); margin-bottom: 1.5rem; }
+.story p { line-height: 1.65; color: #111; }
+ul { list-style: none; padding: 0; margin: 1.4rem 0 2rem; font: italic .9rem/1.6 Geist, Arial, sans-serif; }
+li { display: flex; align-items: baseline; gap: 1rem; margin-top: .8rem; }
+li::before { content: ''; flex: 0 0 .38rem; height: .38rem; background: var(--foil); border-radius: 50%; }
+figure { position: relative; }
+img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; transform: rotate(2deg); box-shadow: 0 1rem 2rem #49340b0e; }
+img + img { position: absolute; left: -9%; bottom: -9%; width: 46%; aspect-ratio: 4/5; border: .9rem solid #e9e7e4; transform: rotate(-6deg); }
+#gallery { padding-top: 2rem; scroll-margin-top: 1rem; }
+#gallery p { line-height: 1.6; color: #635f57; margin-bottom: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.sample { border: 1px solid var(--line); border-radius: .9rem; padding: 0; overflow: hidden; text-align: left; }
+.sample[aria-pressed=true] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.caption { padding: .85rem 1rem; }
+.caption::after { content: 'Xem thử'; font-weight: 400; color: var(--gold); }
+[aria-pressed=true] .caption::after { content: 'Đang xem'; font-weight: 700; }
+.stage { display: grid; place-items: center; min-height: 8rem; background: var(--surface); padding: 1rem .5rem; }
+.slot { min-height: 3.5rem; display: flex; align-items: center; }
+/* Shared label and directional glyph, identical in the gallery and the story. */
+.cta { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .8rem; min-height: 2.875rem; max-width: 100%; text-align: center; color: var(--gold); font: 600 .87rem/1.4 Geist, Arial, sans-serif; text-decoration: none; transition: color .28s, background-color .28s, box-shadow .28s; }
+.cta svg { width: 1.35rem; height: 1.35rem; flex: none; transition: transform .32s, background-color .32s, color .32s; }
+.cta::before, .cta::after { transition: transform .35s, background-color .35s; }
+.s1 { font-size: .76rem; text-transform: uppercase; letter-spacing: .1em; }
+.s1::after { content: ''; position: absolute; inset: auto 0 .35rem; height: 2px; background: var(--foil); transform-origin: left; }
+.s2 { border: 1px solid #9b822d; border-radius: 2rem; padding: .6rem 1.25rem; }
+.s3 { font: italic 1.27rem/1.2 var(--serif); color: #513d18; }
+.s3 svg { order: -1; border: 1px solid #b59b50; border-radius: 50%; width: 3rem; height: 3rem; padding: .7rem; color: var(--gold); }
+.s4 { background: linear-gradient(110deg,#dcb455,#fff0b6,#d6ad46) 0% 50% / 200% 100%; color: #392904; border-radius: .4rem; padding: .65rem 1.35rem; transition: background-position .55s, box-shadow .35s; }
+.s5 { font: 1.16rem var(--serif); color: #31483c; }
+.s5::before { content: ''; width: 2.4rem; height: 1px; background: currentColor; transform-origin: right; }
+.s5 svg { transform: rotate(-45deg); }
+.s6 { padding: .65rem 1.5rem; background: #30483e; color: #fffaf0; border-radius: 2rem .3rem; }
+.s6 svg { color: #f1d994; }
+.s7 { font: italic 1.3rem var(--serif); color: #673649; isolation: isolate; }
+.s7::before { content: ''; position: absolute; inset: 55% -.2rem 19%; background: #efd0d3; border-radius: 65% 25%; transform: rotate(-2deg); z-index: -1; }
+.s7 svg, .s9 svg { display: none; }
+.s8 { background: #ffffff85; border: 1px solid white; border-radius: 3rem; padding: .32rem .32rem .32rem 1.15rem; box-shadow: 0 .35rem 1rem #674b1312; }
+.s8 svg { background: var(--gold); color: white; width: 2.25rem; height: 2.25rem; border-radius: 50%; padding: .5rem; }
+.s9 { font: 600 .74rem/1.4 Geist, Arial, sans-serif; letter-spacing: .085em; text-transform: uppercase; }
+.s9::before, .s9::after { content: ''; width: .55rem; height: .55rem; border: 1px solid #a68422; transform: rotate(45deg); }
+.s10 { background: #30271e; color: #fff3d3; padding: .8rem 1.4rem; font: 1.08rem var(--serif); outline: 1px solid #bca26b; outline-offset: -5px; }
+.s10:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.s10 svg { color: #f0d08a; }
+@media (max-width: 767px) {
+  .story { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 5%; }
+  figure { width: 90%; margin: 0 auto 10%; }
+  nav { justify-content: center; }
+  .slot { padding-inline-end: .65rem; }
+  .cta { gap: .55rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .controls button:hover, .jump:hover { background: white; border-color: var(--gold); }
+  .sample:hover { border-color: var(--gold); }
+  :is(.sample:hover .cta, a.cta:hover) svg { transform: translateX(.25rem); }
+  :is(.sample:hover .s1, a.s1:hover)::after { transform: scaleX(.4); background: var(--gold); }
+  :is(.sample:hover .s2, a.s2:hover), :is(.sample:hover .s3, a.s3:hover) svg { background-color: var(--gold); color: white; }
+  :is(.sample:hover .s3, a.s3:hover) svg { transform: rotate(-35deg); }
+  :is(.sample:hover .s4, a.s4:hover) { background-position: 100% 50%; box-shadow: 0 .4rem .9rem #79560322; }
+  :is(.sample:hover .s5, a.s5:hover)::before { transform: scaleX(.5); }
+  :is(.sample:hover .s6, a.s6:hover) { background-color: #172e23; }
+  :is(.sample:hover .s7, a.s7:hover)::before { transform: scaleY(2.4); }
+  :is(.sample:hover .s8, a.s8:hover) svg { transform: rotate(-45deg); }
+  :is(.sample:hover .s9, a.s9:hover)::before, :is(.sample:hover .s9, a.s9:hover)::after { transform: rotate(135deg); background: var(--foil); }
+  :is(.sample:hover .s10, a.s10:hover) { background-color: #58442e; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta, .cta svg, .cta::before, .cta::after { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><span class="eyebrow">Dragon Glow / Shop</span><h1>The Dragon Glow Story</h1></div>
+    <a class="jump" href="#gallery">So sánh 10 mẫu ↓</a>
+  </header>
+  <section class="preview" aria-label="Xem thử trong trang Shop">
+    <nav aria-label="Chuyển mẫu">
+      <output id="current" aria-live="polite"></output>
+      <div class="controls">
+        <button id="prev" aria-label="Mẫu trước">←</button>
+        <button id="next" aria-label="Mẫu tiếp theo">→</button>
+      </div>
+    </nav>
+    <div class="story" lang="en">
+      <div>
+        <span class="eyebrow">The Essence</span>
+        <h2>Harnessing the Dragon Fruit</h2>
+        <p>Our signature Hylocereus enzyme complex is cold-pressed to preserve its vital nutrients. This “Luminous Bio-C” promotes cellular turnover without irritation, providing the foundation for a clinical-grade glow.</p>
+        <ul>
+          <li>Responsibly Sourced Micro-Farms</li>
+          <li>Cold-Distilled Molecular Integrity</li>
+          <li>Dermatologist-Approved Efficacy</li>
+        </ul>
+        <div class="slot">
+          <a id="story-link" class="cta s1" href="#gallery">The Dragon Glow Story
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+      <figure>
+        <img src="../../wp-content/themes/dragon-glow/assets/images/shop/philosophy-main.jpg" alt="Dragon fruit and serum">
+        <img src="../../wp-content/themes/dragon-glow/assets/images/shop/philosophy-card.webp" alt="Botanical laboratory">
+      </figure>
+    </div>
+  </section>
+  <section id="gallery" aria-label="10 mẫu liên kết">
+    <span class="eyebrow">Bảng so sánh / 10 mẫu</span>
+    <p>Rê chuột để thử hiệu ứng. Chọn một mẫu để xem trong bố cục Shop. Nhấn liên kết trong bản xem thử để quay lại đây.</p>
+    <div class="grid"></div>
+  </section>
+</main>
+<script>
+'use strict';
+const names = ['Gạch vàng tối giản', 'Viền champagne', 'Dấu tròn và chữ nghiêng', 'Ánh kim', 'Đường dẫn thực vật', 'Lá xanh đậm', 'Nét cọ thanh long', 'Ngọc trai mờ', 'Họa tiết kim cương', 'Khung đồng cổ'];
+const link = document.querySelector('#story-link');
+const current = document.querySelector('#current');
+const gallery = document.querySelector('.grid');
+let selected = 0;
+const samples = names.map((name, index) => {
+  const button = document.createElement('button');
+  button.className = 'sample';
+  const caption = document.createElement('span');
+  caption.className = 'caption';
+  caption.textContent = `${String(index + 1).padStart(2, '0')} · ${name}`;
+  const stage = document.createElement('span');
+  stage.className = 'stage';
+  const label = document.createElement('span');
+  label.lang = 'en';
+  label.className = `cta s${index + 1}`;
+  label.append(...Array.from(link.childNodes, node => node.cloneNode(true)));
+  stage.append(label);
+  button.append(stage, caption);
+  button.addEventListener('click', () => {
+    select(index);
+    link.focus({ preventScroll: true });
+    document.querySelector('.preview').scrollIntoView();
+  });
+  gallery.append(button);
+  return button;
+});
+function select(index) {
+  selected = (index + names.length) % names.length;
+  link.className = `cta s${selected + 1}`;
+  current.textContent = samples[selected].querySelector('.caption').textContent;
+  samples.forEach((sample, i) => sample.setAttribute('aria-pressed', String(i === selected)));
+}
+document.querySelector('#prev').addEventListener('click', () => select(selected - 1));
+document.querySelector('#next').addEventListener('click', () => select(selected + 1));
+select(0);
+</script>
+</body>
+</html>

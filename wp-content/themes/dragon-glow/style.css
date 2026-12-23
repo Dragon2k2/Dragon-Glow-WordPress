@@ -1353,6 +1353,30 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --shop-scrollbar-thumb: rgba(115, 92, 0, 0.2);
     --shop-scrollbar-thumb-hover: rgba(115, 92, 0, 0.4);
     
+    /* Shop — reserve space for the rotated photo on laptops. */
+    --shop-philosophy-laptop-gap: 4rem;
+    /* Taller portrait framing on laptops; desktop keeps the original square. */
+    --shop-philosophy-laptop-frame-height: calc(22rem + 25vw);
+    --shop-philosophy-laptop-card-left: -1.5rem;
+    --shop-philosophy-laptop-card-width: 48%;
+
+    /* Shop — ingredient philosophy story link. */
+    --shop-story-gradient: linear-gradient(110deg, #dcb455, #fff0b6, #d6ad46);
+    --shop-story-ink: #392904;
+    --shop-story-shadow: 0 0.4rem 0.9rem #79560322;
+    --shop-story-focus: 3px solid var(--gold-dark);
+    --shop-story-focus-offset: 4px;
+    --shop-story-font: 600 0.87rem/1.4 'Geist', Arial, sans-serif;
+    --shop-story-radius: 0.4rem;
+    --shop-story-height: 2.875rem;
+    --shop-story-padding: 0.65rem 1.35rem;
+    --shop-story-gap: 0.8rem;
+    --shop-story-gap-mobile: 0.55rem;
+    --shop-story-arrow-size: 1.35rem;
+    --shop-story-arrow-shift: 0.25rem;
+    --shop-story-transition: background-position 0.55s, box-shadow 0.35s;
+    --shop-story-arrow-transition: transform 0.32s;
+
     --shop-shadow-luxury: 0 20px 60px rgba(115, 92, 0, 0.13);
     --shop-shadow-card: 0 8px 30px -8px rgba(123, 84, 85, 0.08);
     --shop-shadow-card-hover: 0 1px 4px rgba(123, 84, 85, 0.08);
