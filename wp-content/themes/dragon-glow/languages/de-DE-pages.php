@@ -1403,6 +1403,7 @@ Falls Sie dies nicht angefordert haben, können Sie diese E-Mail ignorieren. Ihr
 	'Our collection is growing. New rituals arrive every season — check back soon for luminous additions.' => 'Unsere Kollektion wächst. Zu jeder Saison kommen neue Pflegerituale hinzu – schauen Sie bald wieder vorbei.',
 	'texture' => 'Textur',
 	'Sale %d%%' => '%d%% Rabatt',
+	'Sale %s%%' => '%s%% Rabatt',
 	'Complete Your Ritual' => 'Vervollständigen Sie Ihr Pflegeritual',
 	'Quick View' => 'Schnellansicht',
 	'%s quantity' => 'Menge für %s',

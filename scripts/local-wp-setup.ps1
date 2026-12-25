@@ -133,7 +133,14 @@ Write-Step "Database (WooCommerce = $WooCommerce)"
 $serverUp = [bool](Get-NetTCPConnection -LocalPort 3306 -State Listen -ErrorAction SilentlyContinue)
 if (-not $serverUp) {
     Write-Warn2 'starting mysqld ...'
-    Start-Process -FilePath $Mysqld -ArgumentList '--standalone' -WindowStyle Hidden
+    # Use an isolated local data directory when this installation provides one.
+    $localIni = Join-Path $XamppRoot 'mysql\dg-local.ini'
+    $serverArgs = @('--standalone')
+    if (Test-Path -LiteralPath $localIni -PathType Leaf) {
+        # MariaDB requires --defaults-file to be the first argument.
+        $serverArgs = @('--defaults-file=' + $localIni, '--standalone')
+    }
+    Start-Process -FilePath $Mysqld -ArgumentList $serverArgs -WorkingDirectory (Join-Path $XamppRoot 'mysql') -WindowStyle Hidden
     for ($i = 0; $i -lt 30; $i++) {
         Start-Sleep -Milliseconds 500
         if (Get-NetTCPConnection -LocalPort 3306 -State Listen -ErrorAction SilentlyContinue) { break }
@@ -200,8 +207,12 @@ if (-not (Get-NetTCPConnection -LocalPort 80 -State Listen -ErrorAction Silently
 $siteUrl = (& $Mysql @mysqlArgs -N -B -e "SELECT option_value FROM $DbName.wp_options WHERE option_name='home';" 2>&1)
 
 Write-Step 'Probe'
+$probeUri = [uri]$siteUrl
+if ($probeUri.Scheme -notin 'http','https' -or -not $probeUri.IsLoopback) {
+    throw 'Refusing to probe a non-local WordPress URL.'
+}
 try {
-    $r = Invoke-WebRequest -Uri $siteUrl -UseBasicParsing -TimeoutSec 90
+    $r = Invoke-WebRequest -Uri $siteUrl -UseBasicParsing -TimeoutSec 90 -MaximumRedirection 0
     Write-Ok "HTTP $($r.StatusCode) - $($r.Content.Length) bytes"
 } catch {
     $code = $_.Exception.Response.StatusCode.value__

@@ -482,7 +482,7 @@
         fd.append('nonce',          getNonce());
         fd.append('cart_item_keys', keys.join(','));
 
-        fetch(getAjaxUrl(), { method: 'POST', body: fd, credentials: 'same-origin' })
+        writeCart(fd)
             .then(function (r) { return r.json(); })
             .then(function (data) {
                 if (!data || !data.success) {
@@ -512,7 +512,7 @@
         fd.append('action', 'dg_ajax_clear_cart_selection');
         fd.append('nonce',  getNonce());
 
-        fetch(getAjaxUrl(), { method: 'POST', body: fd, credentials: 'same-origin' })
+        writeCart(fd)
             .then(function (r) { return r.json() })
             .then(function (data) {
                 btn.disabled = false;
@@ -555,7 +555,16 @@
        the state).
     */
     var syncSelectionTimer = null;
-    var syncSelectionInFlight = null;
+    // WooCommerce saves the entire session. Serialize selection and quantity
+    // writes: aborting a fetch does not stop PHP from saving an older cart.
+    var cartWrite = Promise.resolve();
+    function writeCart(fd) {
+        var request = cartWrite.then(function () {
+            return fetch(getAjaxUrl(), { method: 'POST', body: fd, credentials: 'same-origin' });
+        });
+        cartWrite = request.then(function () {}, function () {});
+        return request;
+    }
     var selectionSyncPaused = false;
 
     /**
@@ -577,10 +586,6 @@
             clearTimeout(syncSelectionTimer);
             syncSelectionTimer = null;
         }
-        if (syncSelectionInFlight) {
-            syncSelectionInFlight.abort();
-            syncSelectionInFlight = null;
-        }
     }
 
     function dispatchSelectionSync(keys) {
@@ -594,25 +599,9 @@
         fd.append('action',         'dg_ajax_apply_cart_selection');
         fd.append('nonce',          getNonce());
         fd.append('cart_item_keys', (keys || []).join(','));
-        // Abort any in-flight sync so out-of-order responses can't
-        // overwrite a newer state. Older requests reject with
-        // AbortError and are ignored.
-        if (syncSelectionInFlight) {
-            syncSelectionInFlight.abort();
-        }
-        var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
-        syncSelectionInFlight = ctrl;
-        var fetchOpts = { method: 'POST', body: fd, credentials: 'same-origin' };
-        if (ctrl) { fetchOpts.signal = ctrl.signal; }
-        fetch(getAjaxUrl(), fetchOpts)
+        writeCart(fd)
             .then(function (r) { return r.json(); })
             .catch(function (err) {
-                // AbortError from a newer sync call is expected and
-                // can be ignored — the newer request will be the
-                // source of truth.
-                if (err && err.name === 'AbortError') {
-                    return;
-                }
                 dgLog('warn', '[Dragon Glow] dispatchSelectionSync: fetch/parse failure. Inspect Network tab for the actual response.', err);
             });
     }
@@ -1007,7 +996,7 @@
         qtyStopped = true;
         clearTimeout(qtyTimer);
         setQtyPending(false);
-        return qtyRequest || Promise.resolve();
+        return Promise.all([cartWrite, qtyRequest]);
     }
 
     function readQtyPricing() {
@@ -1109,7 +1098,7 @@
         fd.append('nonce', getNonce());
         fd.append('cart_item_key', state.stepper.dataset.cartKey);
         fd.append('quantity', sent);
-        qtyRequest = fetch(getAjaxUrl(), { method: 'POST', body: fd, credentials: 'same-origin' })
+        qtyRequest = writeCart(fd)
             .then(function (response) {
                 if (!response.ok) throw new Error(i18n.network || 'Network error. Please try again.');
                 return response.json();

@@ -10,6 +10,38 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/** Supply the summary even when WooCommerce omits identical variation prices. */
+function dg_size_variation_price( array $data, WC_Product $parent, WC_Product_Variation $variation ): array {
+	if ( ! isset( $data['attributes']['attribute_pa_size'] ) || ! $data['variation_is_visible'] ) {
+		return $data;
+	}
+
+	if ( empty( $data['price_html'] ) ) {
+		$data['dg_price_html'] = wp_kses_post( $variation->get_price_html() );
+	}
+	$data['dg_discount'] = dg_product_gallery_discount( $variation );
+	return $data;
+}
+add_filter( 'woocommerce_available_variation', 'dg_size_variation_price', 10, 3 );
+
+/** Calculate the gallery discount from the same tax-adjusted amounts as WC_Product::get_price_html(). */
+function dg_product_gallery_discount( WC_Product $product ): string {
+	if ( ! $product->is_on_sale() || '' === $product->get_regular_price() || '' === $product->get_price() ) {
+		return '';
+	}
+
+	// Round both prices to the shopper's currency precision before comparing them.
+	$decimals = wc_get_price_decimals();
+	$regular  = round( wc_get_price_to_display( $product, array( 'price' => $product->get_regular_price() ) ), $decimals );
+	$current  = round( wc_get_price_to_display( $product ), $decimals );
+	if ( $regular <= 0 || $current < 0 || $current >= $regular ) {
+		return '';
+	}
+
+	$discount = round( ( $regular - $current ) / $regular * 100, 2 );
+	return $discount > 0 ? number_format( $discount, 2, 'de' === dg_language() ? ',' : '.', '' ) : '';
+}
+
 /**
  * Set product thumbnails columns.
  *

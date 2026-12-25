@@ -850,7 +850,12 @@ Chỉ khi không thể tái hiện lỗi trên local (bug do dữ liệu, do hos
 - Không chạy song song, không sweep.
 - Không bao giờ để một harness trong repo có target là host thật — chạy xong xoá file hoặc dùng `DG_BASE` dạng biến tạm.
 
-### F.6 Kiểm chứng nội dung (không liên quan hosting)
+### F.6 Kiểm chứng bắt buộc trên WordPress Local thật
+
+- Mọi thay đổi giao diện, PHP, JavaScript hoặc WooCommerce phải chạy qua WordPress Local thật với theme đang sửa. Kiểm tra đúng URL local, phiên bản asset, plugin và dữ liệu liên quan trước khi kết luận. HTML dựng riêng, mock, lint và kiểm tra tĩnh chỉ bổ trợ, không thay thế kiểm thử tích hợp.
+- Nếu Local lỗi hoặc thiếu dữ liệu để tái hiện: chẩn đoán và khắc phục an toàn hoặc báo rõ phần bị chặn, bằng chứng đã có và bước còn thiếu. Không báo đã kiểm chứng đầy đủ, không chuyển sang host thật. Ngoại lệ §F.5 không thay thế điều kiện này.
+- Đồng bộ một chiều từ bản xuất production được phép sang Local. Xác minh nguồn và ngày xuất, sao lưu Local trước, ưu tiên nhập vào DB mới, thay URL an toàn cho dữ liệu serialized. Không commit bản xuất hoặc thông tin bí mật. Ẩn danh dữ liệu khách hàng, chặn gửi mail, webhook và thanh toán thật trước khi chạy. Không coi bản dump cũ hoặc xuất từ localhost là dữ liệu production hiện tại.
+- Với frontend, dùng Playwright qua `target.cjs` trên trang WordPress thật, kiểm tra DOM, Console, Network và ngôn ngữ liên quan. Với luồng mua hàng, đối chiếu biến thể, giá và thuế từ trang sản phẩm đến Cart và Checkout theo phạm vi sửa, không tạo giao dịch thật. Ghi rõ các bước đã chạy và chưa chạy.
 
 Trước khi tuyên bố xong, hãy verify **trên local**:
 

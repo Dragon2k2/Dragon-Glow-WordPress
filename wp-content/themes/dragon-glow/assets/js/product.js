@@ -176,22 +176,91 @@
         var activeClasses   = ['is-active', 'border-primary', 'text-primary', 'font-bold'];
         var inactiveClasses = ['border-outline-variant/30', 'text-on-surface-variant', 'hover:border-primary'];
 
-        sizeButtons.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                if (btn.classList.contains('is-active')) return;
+        var select = document.querySelector('#product-info .variations_form select[name="attribute_pa_size"]');
+        var summary = document.querySelector('#product-info .dg-product-summary__price');
+        var sticky = document.querySelector('[data-dg-sticky-price]');
 
-                sizeButtons.forEach(function (other) {
-                    var isSelected = other === btn;
-                    activeClasses.forEach(function (cls) {
-                        other.classList.toggle(cls, isSelected);
-                    });
-                    inactiveClasses.forEach(function (cls) {
-                        other.classList.toggle(cls, !isSelected);
-                    });
-                    other.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        function markSelected(selected) {
+            sizeButtons.forEach(function (btn) {
+                var active = btn === selected;
+                activeClasses.forEach(function (cls) { btn.classList.toggle(cls, active); });
+                inactiveClasses.forEach(function (cls) { btn.classList.toggle(cls, !active); });
+                btn.setAttribute('aria-pressed', String(active));
+            });
+        }
+
+        // Match the rendered term name once; WooCommerce can rebuild its options.
+        sizeButtons.forEach(function (btn) {
+            if (select) {
+                var option = Array.from(select.options).find(function (item) {
+                    return item.value && item.textContent.trim() === btn.textContent.trim();
                 });
+                btn.dataset.size = option ? option.value : '';
+            }
+            btn.addEventListener('click', function () {
+                if (!select) return markSelected(btn);
+                if (select.value === btn.dataset.size) return;
+                select.value = btn.dataset.size;
+                select.dispatchEvent(new Event('change', { bubbles: true }));
             });
         });
+
+        if (!select || !summary || !window.jQuery) return;
+        var original = summary.innerHTML;
+        var originalSticky = sticky && sticky.innerHTML;
+
+        function syncSize() {
+            var selected = null;
+            sizeButtons.forEach(function (btn) {
+                var option = Array.from(select.options).find(function (item) {
+                    return item.value && item.value === btn.dataset.size;
+                });
+                btn.disabled = !option || option.disabled;
+                if (option && option.selected) selected = btn;
+            });
+            markSelected(selected);
+        }
+
+        // WooCommerce emits jQuery-only events for both inline and AJAX matches.
+        var form = window.jQuery(select.form);
+        var table = select.closest('table.variations');
+        // Keep WooCommerce's select for matching and submission. Never hide other attributes.
+        var sizes = new Set(Array.from(sizeButtons, function (btn) { return btn.dataset.size; }));
+        if (table && table.querySelectorAll('select').length === 1 &&
+            sizes.size > 1 && !sizes.has('') && Array.from(select.options).every(function (option) {
+                return !option.value || sizes.has(option.value);
+            })) {
+            // The buttons are bound now; do not wait for an asynchronous variation match.
+            table.classList.add('dg-size-options--replaced');
+        }
+        form.on('woocommerce_update_variation_values reset_data found_variation', syncSize);
+        form.on('reset_data', function () {
+            form.removeClass('dg-variation--price-synced');
+            summary.innerHTML = original;
+            if (sticky) sticky.innerHTML = originalSticky;
+        });
+        form.on('found_variation', function (event, variation) {
+            var price = document.createElement('template');
+            price.innerHTML = variation.dg_price_html || variation.price_html || '';
+            var wrapper = price.content.querySelector('.price');
+            var html = wrapper ? wrapper.innerHTML : price.innerHTML;
+            form.toggleClass('dg-variation--price-synced', Boolean(html));
+            summary.innerHTML = html || original;
+            if (sticky) sticky.innerHTML = html || originalSticky;
+            if (html && variation.dg_discount) {
+                var badge = document.createElement('span');
+                badge.className = 'dg-product-summary__discount';
+                badge.textContent = '-' + variation.dg_discount + '%';
+                summary.appendChild(badge);
+            }
+        });
+
+        // Respect a default or URL selection before falling back to the first size.
+        if (!select.value && sizeButtons[0].dataset.size) {
+            select.value = sizeButtons[0].dataset.size;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        syncSize();
     }());
 
     // ── Quantity +/- Buttons ──────────────────────────────────

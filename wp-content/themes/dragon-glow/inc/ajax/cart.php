@@ -134,9 +134,7 @@ function dg_ajax_update_cart(): void {
 	ob_start();
 	get_template_part( 'template-parts/cart/summary-totals' );
 	$summary = ob_get_clean();
-	ob_start();
-	wc_cart_totals_order_total_html();
-	$total = ob_get_clean();
+	$total = dg_cart_total_html();
 	$lines = array();
 	foreach ( WC()->cart->get_cart() as $key => $line ) {
 		$lines[ $key ] = dg_cart_line_subtotal_html( $line['data'], (int) $line['quantity'] );

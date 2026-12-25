@@ -198,9 +198,18 @@ function dg_clear_stale_selection_on_cart_load(): void {
 	if ( ! is_cart() || is_wc_endpoint_url( 'order-received' ) ) {
 		return;
 	}
+	if ( ! dg_has_active_selection() ) {
+		return;
+	}
+
 	dg_clear_session_selection();
+	// The session still holds zero line totals for items excluded at checkout.
+	if ( WC()->cart && ! WC()->cart->is_empty() ) {
+		WC()->cart->calculate_totals();
+	}
 }
-add_action( 'template_redirect', 'dg_clear_stale_selection_on_cart_load', 1 );
+// The custom cart renderer exits at priority 1, bypassing the core cart shortcode.
+add_action( 'template_redirect', 'dg_clear_stale_selection_on_cart_load', 0 );
 
 /**
  * Force WooCommerce to calculate totals BEFORE checkout page renders.

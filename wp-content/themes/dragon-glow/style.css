@@ -1343,6 +1343,18 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     
     --wl-fab-shadow: 0 16px 40px rgba(123, 84, 85, 0.18);
     
+    /* Single product — sale price, original price and percentage. */
+    --product-sale-color: #df4021;
+    --product-sale-original-color: var(--neutral-550);
+    --product-sale-size: clamp(1.625rem, 3vw, 2.25rem);
+    --product-sale-original-size: clamp(1rem, 1.6vw, 1.25rem);
+    --product-sale-gap: 0.375rem clamp(0.5rem, 1vw, 0.875rem);
+    --product-sale-badge-bg: #ffede8;
+    --product-sale-badge-color: #b73117;
+    --product-sale-badge-radius: 0.1875rem;
+    --product-sale-badge-padding: 0.1875rem 0.375rem;
+    --product-sale-badge-size: clamp(0.75rem, 1.1vw, 0.875rem);
+
     /* ========== Shop Component ========== */
     /* Shop page — filters, product grid, pagination */
     --shop-hero-de-title-mobile-size: clamp(3rem, calc(2rem + 5vw), 4rem);
@@ -1453,6 +1465,7 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --product-qty-btn-shadow-hover: 0 1px 3px rgba(123, 84, 85, 0.06);
     --product-qty-btn-shadow-active: 0 2px 8px rgba(123, 84, 85, 0.1);
     /* Cart page — item list, coupon, summary */
+    --cart-attribute-gap: 0.25rem;
     --cart-shadow-card: 0 4px 24px rgba(115, 92, 0, 0.06);
     --cart-shadow-lift: 0 12px 32px rgba(115, 92, 0, 0.18);
     

@@ -33,7 +33,7 @@ if ( 0.0 === $rating && 0 === $review_count ) {
 	$review_count = dg_get_mock_review_count( $product->get_id() );
 }
 $is_vegan       = (bool) $product->get_attribute( 'vegan' );
-$is_on_sale     = $product->is_on_sale();
+$sale_discount  = dg_product_gallery_discount( $product );
 $short_desc     = $product->get_short_description();
 $size_attribute = $product->get_attribute( 'pa_size' );
 
@@ -136,12 +136,12 @@ if ( 'project' === $use_source && ! empty( $detail_shots ) ) {
 					 data-dg-zoom-trigger
 					 aria-label="<?php esc_attr_e( 'Zoom image', 'dragon-glow' ); ?>" />
 
-				<?php if ( $is_on_sale && $product->get_regular_price() && $product->get_sale_price() ) : ?>
-					<?php
-					$percentage = round( ( ( $product->get_regular_price() - $product->get_sale_price() ) / $product->get_regular_price() ) * 100 );
-					?>
+				<?php if ( '' !== $sale_discount ) : ?>
 					<span class="absolute top-4 left-4 badge-new z-10">
-						<?php printf( esc_html__( 'Sale %d%%', 'dragon-glow' ), (int) $percentage ); ?>
+						<?php
+						/* translators: %s: localized discount percentage without the percent sign. */
+						printf( esc_html__( 'Sale %s%%', 'dragon-glow' ), esc_html( $sale_discount ) );
+						?>
 					</span>
 				<?php endif; ?>
 
@@ -184,8 +184,11 @@ if ( 'project' === $use_source && ! empty( $detail_shots ) ) {
 
 		<!-- Price -->
 		<div class="flex items-center gap-3">
-			<span class="font-body text-headline-md font-bold text-primary">
+			<span class="dg-product-summary__price font-body text-headline-md font-bold text-primary" aria-live="polite" aria-atomic="true">
 				<?php echo wp_kses_post( $product->get_price_html() ); ?>
+				<?php if ( '' !== $sale_discount ) : ?>
+					<span class="dg-product-summary__discount">-<?php echo esc_html( $sale_discount ); ?>%</span>
+				<?php endif; ?>
 			</span>
 		</div>
 
@@ -317,7 +320,7 @@ if ( $related_ids ) :
 				<p class="font-bold text-sm text-primary truncate">
 					<?php echo esc_html( $product->get_name() ); ?>
 				</p>
-				<p class="text-sm text-on-surface-variant">
+				<p class="text-sm text-on-surface-variant" data-dg-sticky-price>
 					<?php echo wp_kses_post( $product->get_price_html() ); ?>
 				</p>
 			</div>

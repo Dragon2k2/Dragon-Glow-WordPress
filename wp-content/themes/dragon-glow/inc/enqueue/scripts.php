@@ -239,6 +239,15 @@ function dg_enqueue_scripts_assets(): void {
     if ( dg_is_woocommerce_active() ) {
         if ( is_product() ) {
             wp_enqueue_script( 'dg-product', DG_URI . '/assets/js/product.js', array( 'dg-main', 'dg-zoom-lightbox', 'dg-cart-api', 'dg-cart-badge' ), DG_VERSION, true );
+            // Guard the first paint only. Restore native controls if the footer script fails.
+            wp_add_inline_script(
+                'tailwindcss',
+                "document.documentElement.classList.add('dg-size-pending');
+                document.addEventListener('DOMContentLoaded', function () {
+                    document.documentElement.classList.remove('dg-size-pending');
+                }, { once: true });",
+                'before'
+            );
             wp_localize_script( 'dg-product', 'dgProduct', array(
                 'i18n' => array(
                     'adding'   => __( 'Adding...', 'dragon-glow' ),

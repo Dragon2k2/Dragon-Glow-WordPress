@@ -141,7 +141,7 @@ $has_items  = ! empty( $cart_items );
                             data-product-name="<?php echo esc_attr( $product_name_plain ); ?>">
 
                             <!-- Bulk-select checkbox (used by select-all + bulk-remove) -->
-                            <td class="dg-cart-row__select-cell py-7 pr-2 align-top">
+                            <td class="dg-cart-row__select-cell py-7 pr-2 align-middle">
                                 <label class="dg-cart-row__select-label" aria-label="<?php
                                     /* translators: %s: product name */
                                     echo esc_attr( sprintf( __( 'Select %s', 'dragon-glow' ), $product_name_plain ) );
@@ -181,7 +181,7 @@ $has_items  = ! empty( $cart_items );
                                     <div class="dg-cart-row__details">
                                         <?php if ( $product_permalink ) : ?>
                                             <a href="<?php echo esc_url( $product_permalink ); ?>"
-                                               class="font-headline text-[18px] text-on-surface hover:text-primary transition-colors mb-1 block italic">
+                                               class="font-headline text-[18px] text-primary mb-1 block italic">
                                                 <?php echo wp_kses_post( apply_filters( 'woocommerce_cart_item_name', $_product->get_name(), $cart_item, $cart_item_key ) ); ?>
                                             </a>
                                         <?php else : ?>
@@ -195,10 +195,10 @@ $has_items  = ! empty( $cart_items );
                                         $item_data = wc_get_formatted_cart_item_data( $cart_item );
                                         if ( $item_data ) :
                                         ?>
-                                        <p class="font-body-md text-on-surface-variant text-sm flex items-center gap-2 mt-1">
-                                            <span class="w-2 h-2 rounded-full bg-tertiary-container inline-block flex-shrink-0"></span>
+                                        <div class="dg-cart-row__attributes font-body-md text-on-surface-variant text-sm flex items-center gap-2 mt-1">
+                                            <span class="w-2 h-2 rounded-full bg-tertiary-container inline-block flex-shrink-0" aria-hidden="true"></span>
                                             <?php echo wp_kses_post( $item_data ); ?>
-                                        </p>
+                                        </div>
                                         <?php endif; ?>
 
                                         <?php do_action( 'woocommerce_after_cart_item_name', $cart_item, $cart_item_key ); ?>
@@ -293,7 +293,10 @@ $has_items  = ! empty( $cart_items );
 
                 <!-- Subtotal + Shipping rows -->
                 <div class="space-y-3 border-b border-outline-variant/25 pb-5" id="dg-cart-summary-totals" aria-live="polite">
-                    <?php get_template_part( 'template-parts/cart/summary-totals' ); ?>
+                    <?php
+                    // All rows start unchecked. Render the empty selection before cart.js runs.
+                    get_template_part( 'template-parts/cart/summary-totals', null, array( 'subtotal' => 0 ) );
+                    ?>
                 </div>
 
                 <!-- Promo code (submits cart form via JS) -->
@@ -323,17 +326,14 @@ $has_items  = ! empty( $cart_items );
                 <?php endif; ?>
 
                 <!-- Total -->
-                <div class="flex justify-between items-end pt-1">
+                <div class="flex justify-between items-center gap-3 pt-1 text-left">
                     <div>
-                        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest block">
+                        <span class="font-label-md text-label-md text-on-surface-variant font-semibold uppercase tracking-widest block">
                             <?php esc_html_e( 'Total', 'dragon-glow' ); ?>
                         </span>
-                        <span class="text-[11px] text-on-surface-variant/60 font-body-md">
-                            <?php esc_html_e( 'Inclusive of all taxes', 'dragon-glow' ); ?>
-                        </span>
                     </div>
-                    <div class="font-body text-[28px] text-primary text-right" id="dg-cart-total">
-                        <?php wc_cart_totals_order_total_html(); ?>
+                    <div class="font-body text-[32px] text-primary text-center" id="dg-cart-total">
+                        <strong><?php echo wp_kses_post( wc_price( 0 ) ); ?></strong>
                     </div>
                 </div>
 

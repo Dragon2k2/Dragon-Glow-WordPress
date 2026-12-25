@@ -231,6 +231,21 @@
     transform-origin: left center;
 }
 
+/* WooCommerce cart/cart-item-data.php outputs alternating dt/dd pairs. */
+.dg-cart-row__attributes > dl.variation {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--cart-attribute-gap);
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.dg-cart-row__attributes > dl.variation :is(dt, dd, p) {
+    margin: 0;
+    padding: 0;
+}
+
 .dg-cart-row.is-removing {
     opacity: 0;
     transform: translateX(28px) scale(0.98);
@@ -560,6 +575,11 @@
    too much real estate from the product image. */
 .dg-cart-row__select-cell {
     width: 36px;
+}
+
+/* Avoid the inline baseline gap without changing the select-all label. */
+.dg-cart-row__select-label {
+    display: flex;
 }
 
 /* Narrower select column on phones (≤767px) → §RESPONSIVE (end of file). */
@@ -1419,6 +1439,13 @@ body.dg-has-selection .dg-cart-checkout-cta--all {
     .dg-cart-row > .dg-cart-row__price-cell {
         min-width: 0;
         padding: 0;
+    }
+
+    /* Center within the product grid row, excluding its divider spacing. */
+    .dg-cart-row > .dg-cart-row__select-cell {
+        display: flex;
+        align-items: center;
+        padding-bottom: var(--cart-row-mobile-gap);
     }
 
     /* Keep cell dividers clear of the product, stepper and line price. */

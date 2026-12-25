@@ -39,6 +39,7 @@ require_once DG_DIR . '/inc/woocommerce/account/loader.php';
 require_once DG_DIR . '/inc/woocommerce/shop.php';
 require_once DG_DIR . '/inc/woocommerce/single-product.php';
 require_once DG_DIR . '/inc/woocommerce/cart.php';
+require_once DG_DIR . '/inc/woocommerce/shipping.php';
 require_once DG_DIR . '/inc/woocommerce/checkout.php';
 require_once DG_DIR . '/inc/woocommerce/buy-now.php';
 require_once DG_DIR . '/inc/woocommerce/cart-selection.php';

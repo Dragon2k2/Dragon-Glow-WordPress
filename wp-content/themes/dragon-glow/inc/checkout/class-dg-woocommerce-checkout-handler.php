@@ -109,10 +109,15 @@ class DG_WooCommerce_Checkout_Handler {
 				}
 			}
 
-			// WooCommerce merges matching lines; Buy Now uses the requested amount.
-			WC()->cart->set_quantity( $added, $quantity, false );
+			// A merged line retains its original key but may have lost its Buy Now
+			// flag on a previous cart visit. Reapply it before recalculating totals.
+			WC()->cart->cart_contents[ $added ]['dg_is_buy_now'] = true;
 			dg_clear_session_selection();
-			WC()->cart->set_session();
+			if ( (int) WC()->cart->cart_contents[ $added ]['quantity'] !== $quantity ) {
+				WC()->cart->set_quantity( $added, $quantity );
+			} else {
+				WC()->cart->set_session();
+			}
 
 			return array(
 				'success'  => true,

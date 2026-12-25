@@ -13,6 +13,41 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Show the preselected variation on shop cards, not the cheapest variation.
+ * Keep the catalog price when the shopper still needs to choose an option.
+ */
+function dg_shop_card_price_html( WC_Product $product ): string {
+	if ( ! $product->is_type( 'variable' ) ) {
+		return $product->get_price_html();
+	}
+
+	$defaults = $product->get_default_attributes();
+	if ( ! $defaults ) {
+		return $product->get_price_html();
+	}
+
+	$match = array();
+	foreach ( $product->get_attributes() as $attribute ) {
+		if ( ! $attribute->get_variation() ) {
+			continue;
+		}
+		$key = sanitize_title( $attribute->get_name() );
+		if ( ! isset( $defaults[ $key ] ) || '' === $defaults[ $key ] ) {
+			return $product->get_price_html();
+		}
+		$match[ 'attribute_' . $key ] = $defaults[ $key ];
+	}
+
+	$variation_id = $match ? WC_Data_Store::load( 'product' )->find_matching_product_variation( $product, $match ) : 0;
+	$variation    = $variation_id ? wc_get_product( $variation_id ) : false;
+	if ( ! $variation || ! $variation->variation_is_visible() || ! $variation->is_in_stock() ) {
+		return $product->get_price_html();
+	}
+
+	return $variation->get_price_html();
+}
+
+/**
  * Set shop columns.
  *
  * @return int

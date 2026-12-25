@@ -18,7 +18,7 @@ if (!$_product) {
 $product_slug = $_product->get_slug();
 
 $product_name = $_product->get_name();
-$product_price = $_product->get_price_html();
+$product_price = dg_shop_card_price_html( $_product );
 $product_link = get_permalink($product_id);
 $image_id = $_product->get_image_id();
 $image_url = $image_id ? wp_get_attachment_image_url($image_id, 'large') : wc_placeholder_img_src('large');

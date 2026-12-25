@@ -573,10 +573,10 @@ function dg_restore_regular_items_on_thankyou_page( int $order_id ): void {
 add_action( 'woocommerce_before_thankyou', 'dg_restore_regular_items_on_thankyou_page', 10, 1 );
 
 /**
- * Clear preserved cart items session when user views cart page.
+ * End Buy Now isolation and clear preserved items when returning to the cart.
  *
- * This runs after user navigates to cart page (meaning restore was successful
- * and user can see their items). Safe cleanup point.
+ * Checkout restores product prices, but WooCommerce also persists the isolated
+ * line totals in the session. Rebuild them before rendering the cart snapshot.
  *
  * @return void
  */
@@ -595,5 +595,22 @@ function dg_clear_preserved_items_on_cart_page(): void {
 	if ( ! empty( $preserved_items ) ) {
 		WC()->session->set( 'dg_preserved_cart_items', null );
 	}
+
+	$cart = WC()->cart;
+	if ( ! $cart ) {
+		return;
+	}
+
+	$recalculate = false;
+	foreach ( $cart->get_cart() as $key => $item ) {
+		if ( ! empty( $item['dg_is_buy_now'] ) ) {
+			unset( $cart->cart_contents[ $key ]['dg_is_buy_now'] );
+			$recalculate = true;
+		}
+	}
+	if ( $recalculate ) {
+		$cart->calculate_totals();
+	}
 }
-add_action( 'template_redirect', 'dg_clear_preserved_items_on_cart_page', 10 );
+// dg_serve_wc_cart_template() renders and exits at priority 1.
+add_action( 'template_redirect', 'dg_clear_preserved_items_on_cart_page', 0 );

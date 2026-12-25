@@ -36,6 +36,44 @@
     font-size: 1.25rem;
 }
 
+/* Keep WooCommerce's accessible labels in DOM order; lead visually with the sale price. */
+#product-info .dg-product-summary__price:has(> ins) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--product-sale-gap);
+    line-height: 1.25;
+}
+
+#product-info .dg-product-summary__price > ins {
+    order: -1;
+    color: var(--product-sale-color);
+    font-size: var(--product-sale-size);
+    font-weight: 500;
+}
+
+#product-info .dg-product-summary__price > del {
+    color: var(--product-sale-original-color);
+    font-size: var(--product-sale-original-size);
+    font-weight: 400;
+}
+
+/* Keep each currency symbol with its amount; main.css provides the shared price font. */
+#product-info .dg-product-summary__price > :is(ins, del) .woocommerce-Price-amount {
+    white-space: nowrap;
+}
+
+#product-info .dg-product-summary__discount {
+    padding: var(--product-sale-badge-padding);
+    border-radius: var(--product-sale-badge-radius);
+    background: var(--product-sale-badge-bg);
+    color: var(--product-sale-badge-color);
+    font-size: var(--product-sale-badge-size);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#product-info .dg-product-summary__price ins,
 #product-info p.price ins {
     text-decoration: none;
 }
@@ -45,6 +83,14 @@
     color: #504444;
     line-height: 1.7;
     margin-bottom: 1.5rem;
+}
+
+/* WooCommerce's variation script needs the select and live region in the DOM.
+   Keep descriptions, stock notices and validation messages visible. */
+.dg-size-pending #product-info:has(.dg-size-btn) table.variations:has(select[name="attribute_pa_size"]):not(:has(select:not([name="attribute_pa_size"]))),
+#product-info .dg-size-options--replaced,
+#product-info .dg-variation--price-synced .woocommerce-variation-price {
+    display: none;
 }
 
 #product-info form.cart {
@@ -59,9 +105,10 @@
 	margin-bottom: 1.5rem;
 }
 
-/* Khi form.cart chứa cả .single_add_to_cart_button và .dg-buy-now-btn
-   → tạo horizontal layout */
-#product-info form.cart:has(.dg-buy-now-btn) {
+/* WooCommerce nests variable-product controls in .woocommerce-variation-add-to-cart.
+   Apply the same layout to the direct parent of the controls in both forms. */
+#product-info form.cart:has(> .dg-buy-now-btn),
+#product-info form.cart .woocommerce-variation-add-to-cart:has(> .dg-buy-now-btn) {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.75rem;

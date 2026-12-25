@@ -23,6 +23,13 @@ function dg_cart_line_subtotal_html( WC_Product $product, int $quantity ): strin
 }
 
 /**
+ * Show only the formatted total in the cart summary and its AJAX updates.
+ */
+function dg_cart_total_html(): string {
+    return '<strong>' . wp_kses_post( WC()->cart->get_total() ) . '</strong>';
+}
+
+/**
  * Whether every shipping package has a currently available chosen rate.
  *
  * @return bool
@@ -56,13 +63,16 @@ function dg_cart_quantity_pricing(): array {
     foreach ( $cart->get_cart() as $key => $item ) {
         $quantity = max( 1, (int) $item['quantity'] );
         $subtotal = (float) $item['line_subtotal'];
+        $total    = (float) $item['line_total'];
+        // Use the same tax display mode before and after discounts.
         if ( $cart->display_prices_including_tax() ) {
             $subtotal += (float) $item['line_subtotal_tax'];
+            $total    += (float) $item['line_tax'];
         }
         $lines[ $key ] = array(
             'quantity' => $quantity,
             'subtotal' => $subtotal,
-            'total'    => (float) $item['line_total'] + (float) $item['line_tax'],
+            'total'    => $total,
             'tax'      => (float) $item['line_tax'],
         );
     }
