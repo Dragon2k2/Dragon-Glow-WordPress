@@ -1498,6 +1498,11 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 		column-gap: var(--nav-compact-column-gap);
 	}
 
+	/* Keep the complete German auth group together when it needs a second row. */
+	html:lang(de) .header-nav:not(.header-nav--logged-in) .dg-nav-container {
+		flex-wrap: wrap;
+	}
+
 	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-name {
 		font-size: var(--nav-compact-brand-name-size);
 		letter-spacing: -0.005em;

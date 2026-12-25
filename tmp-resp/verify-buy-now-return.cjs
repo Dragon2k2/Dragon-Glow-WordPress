@@ -28,9 +28,12 @@ async function run(browser, lang) {
     const price = await checkout(buy);
     console.log(lang, price);
     await goto('/cart/');
+    const original = await page.evaluate(snapshot);
+    check('Buy Now leaves A x2 alone', original.length === 1 && original[0] > 0, true);
+    await page.goto(urlFor({ path: '/cart/', lang, query: { 'add-to-cart': 90 } }), { waitUntil: 'domcontentloaded' });
     const initial = await page.evaluate(snapshot);
     const [a,b] = initial;
-    check('Buy Now returns both positive lines', initial.length === 2 && a > 0 && b > 0, true);
+    check('Explicit Add to Cart adds B without changing A', initial.length === 2 && a === original[0] && b > 0, true);
     if (lang === 'en') {
         check('Checkout B only', price, '$46.00');
         check('A x2, B x1', initial, [84,46]);
@@ -63,7 +66,7 @@ async function run(browser, lang) {
     await goto(product);
     check('Buy one after B x2',await checkout(buy),price);
     await goto('/cart/');
-    check('Requested quantity restored',await page.evaluate(snapshot),initial);
+    check('Regular B x2 unchanged',await page.evaluate(snapshot),[a,Math.round(200*b)/100]);
     await done();
 }
 (async () => {

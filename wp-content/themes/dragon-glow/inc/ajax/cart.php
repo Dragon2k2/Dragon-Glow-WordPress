@@ -72,7 +72,18 @@ function dg_ajax_add_to_cart(): void {
 	}
 }
 add_action( 'wp_ajax_dg_ajax_add_to_cart', 'dg_ajax_add_to_cart' );
-add_action( 'wp_ajax_nopriv_dg_ajax_add_to_cart', 'dg_ajax_add_to_cart' );
+
+/** Guest requests must never reach a cart, checkout or wishlist mutation. */
+function dg_ajax_shop_login_required(): void {
+	wp_send_json_error(
+		array(
+			'message'  => __( 'Please sign in to continue.', 'dragon-glow' ),
+			'redirect' => dg_shop_login_url( wp_get_referer() ?: home_url( '/' ) ),
+		),
+		401
+	);
+}
+add_action( 'wp_ajax_nopriv_dg_ajax_add_to_cart', 'dg_ajax_shop_login_required' );
 
 /**
  * AJAX: Buy Now.
@@ -99,7 +110,7 @@ function dg_ajax_buy_now(): void {
 	}
 }
 add_action( 'wp_ajax_dg_ajax_buy_now', 'dg_ajax_buy_now' );
-add_action( 'wp_ajax_nopriv_dg_ajax_buy_now', 'dg_ajax_buy_now' );
+add_action( 'wp_ajax_nopriv_dg_ajax_buy_now', 'dg_ajax_shop_login_required' );
 
 /**
  * AJAX: Update cart quantity (WooCommerce).

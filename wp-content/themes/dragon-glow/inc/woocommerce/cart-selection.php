@@ -27,12 +27,8 @@
  *      record that lives outside the session and needs its own audit
  *      trail of which lines the customer paid for.
  *
- * This is intentionally a copy of the Buy Now flow rather than a
- * refactor: the two concerns have the same shape (mark-some /
- * hide-rest / restore-after), but different semantics (one is a
- * feature, one is a UX shortcut) — collapsing them would couple the
- * two and break one of the two happy paths the next time either
- * changes.
+ * Selection uses the regular cart only. A Buy Now request has a separate
+ * checkout cart and must ignore selections made in other tabs.
  *
  * @package Dragon_Glow
  */
@@ -98,7 +94,7 @@ function dg_is_cart_item_selected( string $cart_item_key ): bool {
  * @return bool
  */
 function dg_has_active_selection(): bool {
-	if ( ! ( dg_is_woocommerce_active() && WC()->session ) ) {
+	if ( apply_filters( 'dg_buy_now_checkout_token', '' ) || ! ( dg_is_woocommerce_active() && WC()->session ) ) {
 		return false;
 	}
 	$selection = WC()->session->get( 'dg_checkout_selection' );
@@ -247,8 +243,7 @@ add_action( 'template_redirect', 'dg_force_calculate_totals_on_checkout_selectio
 /**
  * Set the price of non-selected items to 0 during checkout totals.
  *
- * Mirrors `dg_exclude_non_buy_now_from_checkout_totals` exactly — the
- * static `$processing` guard avoids the infinite loop that occurs when
+ * The static `$processing` guard avoids the infinite loop that occurs when
  * `calculate_totals()` fires the same hook recursively.
  *
  * @param WC_Cart $cart Cart object.
@@ -372,7 +367,6 @@ add_filter( 'woocommerce_checkout_create_order_line_item', 'dg_store_selection_m
  * from the order so the customer is only charged for the items they
  * ticked in the cart page.
  *
- * Mirrors `dg_cleanup_buy_now_order_items` 1:1.
  *
  * @param int      $order_id Order ID.
  * @param WC_Order $order    Order object.
@@ -449,38 +443,9 @@ function dg_hide_non_selected_from_checkout_review( $visible, $cart_item, $cart_
 }
 add_filter( 'woocommerce_cart_item_visible', 'dg_hide_non_selected_from_checkout_review', 10, 3 );
 
-/**
- * Clear every `dg_selected_for_checkout` flag from the cart once the
- * order has been processed.
- *
- * Why a dedicated hook:
- *   - Without it, the flags would persist on the session and the next
- *     visit to /checkout/ would silently re-apply the same isolation.
- *   - We deliberately do NOT clear on thank-you render: that runs after
- *     the header cart count is read, and clearing earlier risks the
- *     header showing the wrong count for a beat.
- *   - We hook on `woocommerce_checkout_order_processed` (priority 60,
- *     after the preserve logic) so order persistence is complete before
- *     we mutate the cart.
- *
- * @return void
- */
-function dg_clear_selection_flags_after_order(): void {
-	if ( ! WC()->cart ) {
-		return;
-	}
-
-	if ( ! dg_has_active_selection() ) {
-		return;
-	}
-
-	foreach ( WC()->cart->get_cart() as $cart_item_key => $cart_item ) {
-		if ( ! dg_is_cart_item_selected( $cart_item_key ) ) {
-			WC()->cart->remove_cart_item( $cart_item_key );
-		}
-	}
-}
-add_action( 'woocommerce_checkout_order_processed', 'dg_clear_selection_flags_after_order', 60 );
+// Clear selection only when WooCommerce actually empties the cart. Order
+// creation alone does not mean the gateway accepted the payment.
+add_action( 'woocommerce_cart_emptied', 'dg_clear_session_selection', 15, 0 );
 
 /**
  * Inject `.dg-has-selection` body class so CSS can toggle the two CTAs.

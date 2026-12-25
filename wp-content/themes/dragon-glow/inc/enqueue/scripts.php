@@ -919,6 +919,7 @@ function dg_enqueue_scripts_assets(): void {
         'url'     => admin_url( 'admin-ajax.php' ),
         'nonce'   => wp_create_nonce( 'dg_nonce' ),
         'cartUrl' => function_exists('dg_get_cart_url') ? dg_get_cart_url() : home_url( '/cart/' ),
+        'shopLoginUrl' => is_user_logged_in() ? '' : wp_login_url(),
         'i18n'    => array(
             'Processing...'    => __( 'Processing...', 'dragon-glow' ),
             'Buy Now'         => __( 'Buy Now', 'dragon-glow' ),

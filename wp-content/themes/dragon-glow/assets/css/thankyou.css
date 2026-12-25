@@ -534,7 +534,8 @@ a.dg-thankyou-contact-value:focus-visible {
 	align-items: center;
 	justify-content: center;
 	width: 100%;
-	max-width: 12rem;
+	min-height: 0;
+	max-width: var(--thankyou-bacs-qr-frame-max);
 	margin: 0 auto;
 	aspect-ratio: 1;
 	padding: 0.75rem;
@@ -941,7 +942,9 @@ a.dg-thankyou-contact-value:focus-visible {
 	}
 
 	.dg-bacs-qr__canvas {
-		max-width: 11rem;
+		/* Keep the QR square even when the bank details expand. */
+		align-self: center;
+		max-width: min(44%, var(--thankyou-bacs-qr-frame-max));
 	}
 
 	.dg-bacs-qr__amount-value {

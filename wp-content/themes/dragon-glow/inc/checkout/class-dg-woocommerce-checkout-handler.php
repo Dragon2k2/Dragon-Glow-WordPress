@@ -48,7 +48,7 @@ class DG_WooCommerce_Checkout_Handler {
 	 * via dg_wc_find_variation_by_size().  When no size is selected for a variable
 	 * product the user is sent back to the product page.
 	 *
-	 * Buy Now behavior: marks the new item as "Buy Now" so checkout filters can hide other items.
+	 * Validate the line in a temporary cart and store it separately from the regular cart.
 	 *
 	 * @param WC_Product $product Product object (simple or variable).
 	 * @param int        $quantity
@@ -56,8 +56,9 @@ class DG_WooCommerce_Checkout_Handler {
 	 * @return array{success: bool, redirect?: string, message?: string}
 	 */
 	private function add_to_cart_and_redirect( WC_Product $product, int $quantity, string $size ): array {
-		$product_id   = $product->get_id();
-		$product_type = $product->get_type();
+		$product_id     = $product->get_id();
+		$product_type   = $product->get_type();
+		$cart_item_data = array( 'dg_is_buy_now' => true );
 
 		// Variable products require a size selection.
 		if ( 'variable' === $product_type ) {
@@ -79,49 +80,31 @@ class DG_WooCommerce_Checkout_Handler {
 				);
 			}
 
-			// Mark as Buy Now item — checkout will filter to show ONLY this item.
-			$added = WC()->cart->add_to_cart(
-				$product_id,
-				$quantity,
-				$variation_id,
-				array(),
-				array( 'dg_is_buy_now' => true )
-			);
 		} else {
-			// Mark as Buy Now item — checkout will filter to show ONLY this item.
+			$variation_id = 0;
 			// Simple products have no variation to carry the size, so store it as
 			// cart item data (displayed by dg_display_cart_item_size()).
-			$cart_item_data = array( 'dg_is_buy_now' => true );
 			$selected_size  = $this->resolve_selected_size( $product, $size );
 			if ( '' !== $selected_size ) {
 				$cart_item_data['dg_selected_size'] = $selected_size;
 			}
 
-			$added = WC()->cart->add_to_cart( $product_id, $quantity, 0, array(), $cart_item_data );
 		}
 
+		dg_begin_buy_now_cart();
+		$cart  = WC()->cart;
+		$added = $cart->add_to_cart( $product_id, $quantity, $variation_id, array(), $cart_item_data );
 		if ( $added ) {
-			// A new Buy Now replaces the previous checkout intent, not the cart.
-			// Keep other lines intact, but do not let their old flags select them.
-			foreach ( WC()->cart->get_cart() as $key => $item ) {
-				if ( $key !== $added && ! empty( $item['dg_is_buy_now'] ) ) {
-					unset( WC()->cart->cart_contents[ $key ]['dg_is_buy_now'] );
-				}
-			}
-
-			// A merged line retains its original key but may have lost its Buy Now
-			// flag on a previous cart visit. Reapply it before recalculating totals.
-			WC()->cart->cart_contents[ $added ]['dg_is_buy_now'] = true;
+			$token = wp_generate_uuid4();
+			$line  = $cart->get_cart()[ $added ];
+			unset( $line['data'] );
+			WC()->session->set( 'dg_buy_now', array( 'token' => $token, 'line' => $line ) );
+			WC()->session->set_customer_session_cookie( true );
 			dg_clear_session_selection();
-			if ( (int) WC()->cart->cart_contents[ $added ]['quantity'] !== $quantity ) {
-				WC()->cart->set_quantity( $added, $quantity );
-			} else {
-				WC()->cart->set_session();
-			}
 
 			return array(
 				'success'  => true,
-				'redirect' => wc_get_checkout_url(),
+				'redirect' => add_query_arg( 'dg_buy_now', $token, wc_get_checkout_url() ),
 			);
 		}
 

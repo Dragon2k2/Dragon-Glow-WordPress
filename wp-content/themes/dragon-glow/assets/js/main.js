@@ -12,6 +12,35 @@
 (function () {
     'use strict';
 
+    // Capture before quick-add and wishlist handlers update the UI optimistically.
+    if (window.dgAjax && window.dgAjax.shopLoginUrl) {
+        const actions = [
+            '.single_add_to_cart_button', '.dg-quick-add', '.wc-add-to-cart-btn',
+            '.ajax_add_to_cart', '[data-add-to-bag]', '[data-buy-now]',
+            '.dg-wishlist-toggle', '.dg-gift-submit'
+        ].join(',');
+
+        function requireSignIn(event) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const back = new URL(window.location.href);
+            // Returning from login must never replay a cart action.
+            ['add-to-cart', 'remove_item', 'undo_item', 'dg_buy_now', 'wc-ajax', '_wpnonce'].forEach(function (key) {
+                back.searchParams.delete(key);
+            });
+            const login = new URL(window.dgAjax.shopLoginUrl, window.location.href);
+            login.searchParams.set('redirect_to', back.href);
+            window.location.assign(login.href);
+        }
+
+        document.addEventListener('click', function (event) {
+            if (event.target.closest(actions)) requireSignIn(event);
+        }, true);
+        document.addEventListener('submit', function (event) {
+            if (event.target.matches('form.cart, form.dg-gift-config')) requireSignIn(event);
+        }, true);
+    }
+
     // ── Scroll Reveal ──────────────────────────────────────────
     function revealOnScroll() {
         const reveals = document.querySelectorAll('.reveal');

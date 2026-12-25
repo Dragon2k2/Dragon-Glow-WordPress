@@ -103,7 +103,7 @@
    `prefers-reduced-motion: reduce` block at the end of this file. */
 
 /* Keep specificity above Tailwind's runtime .py-12 utility. */
-main.dg-checkout {
+div.dg-checkout {
     padding-bottom: var(--checkout-page-padding-bottom);
 }
 

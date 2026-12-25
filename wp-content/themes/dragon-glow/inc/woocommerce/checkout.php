@@ -197,7 +197,7 @@ add_filter( 'woocommerce_has_block_template', 'dg_force_classic_checkout_templat
  */
 function dg_render_wc_checkout(): void {
 	?>
-	<main class="dg-checkout max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
+	<div class="dg-checkout max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
 		<h1 class="dg-checkout-title font-headline text-headline-lg text-primary mb-8">
 			<span class="dg-checkout-title__icon dg-checkout-title__icon--gold" aria-hidden="true">
 				<svg width="1em" height="1em" viewBox="0 0 32 32" fill="none" focusable="false">
@@ -216,6 +216,10 @@ function dg_render_wc_checkout(): void {
 		<form name="checkout" method="post" class="checkout woocommerce-checkout"
 			action="<?php echo esc_url( wc_get_checkout_url() ); ?>"
 			enctype="multipart/form-data">
+			<?php $dg_buy_now_token = apply_filters( 'dg_buy_now_checkout_token', '' ); ?>
+			<?php if ( $dg_buy_now_token ) : ?>
+				<input type="hidden" name="dg_buy_now" value="<?php echo esc_attr( $dg_buy_now_token ); ?>">
+			<?php endif; ?>
 
 			<div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
 
@@ -386,7 +390,7 @@ function dg_render_wc_checkout(): void {
 
 			</div>
 		</form>
-	</main>
+	</div>
 	<?php
 }
 

@@ -132,6 +132,7 @@ function dg_ajax_wishlist_toggle(): void {
 	}
 }
 add_action( 'wp_ajax_dg_wishlist_toggle', 'dg_ajax_wishlist_toggle' );
+add_action( 'wp_ajax_nopriv_dg_wishlist_toggle', 'dg_ajax_shop_login_required' );
 
 /**
  * AJAX: bulk-remove a list of product IDs.

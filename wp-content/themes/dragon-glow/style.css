@@ -1620,6 +1620,7 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --thankyou-btn-shadow-hover: 0 8px 24px rgba(115, 92, 0, 0.3);
     
     --thankyou-bacs-amount-font-family: var(--font-price); /* BACS QR amount value */
+    --thankyou-bacs-qr-frame-max: 15.125rem; /* Native QR plus frame padding and borders. */
     
     /* ========== Responsive Component ========== */
     /* Mobile-specific adjustments */

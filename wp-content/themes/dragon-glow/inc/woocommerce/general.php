@@ -57,6 +57,36 @@ function dg_dequeue_styles( array $enqueue_styles ): array {
 }
 add_filter( 'woocommerce_enqueue_styles', 'dg_dequeue_styles' );
 
+/** Return to a browsing page, never to a cart mutation or checkout intent. */
+function dg_shop_login_url( string $return_url ): string {
+    $return_url = remove_query_arg(
+        array( 'add-to-cart', 'remove_item', 'undo_item', 'dg_buy_now', 'wc-ajax', '_wpnonce' ),
+        wp_validate_redirect( $return_url, home_url( '/' ) )
+    );
+    return wp_login_url( $return_url );
+}
+
+/** Handle native form submissions and product links before WC_Form_Handler. */
+function dg_require_login_for_cart_form(): void {
+    if ( ! isset( $_REQUEST['add-to-cart'] ) || is_user_logged_in() || ! dg_is_woocommerce_active() || is_admin() || wp_doing_ajax() ) {
+        return;
+    }
+    $request = wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' );
+    wp_safe_redirect( dg_shop_login_url( $request ), 303 );
+    exit;
+}
+add_action( 'wp_loaded', 'dg_require_login_for_cart_form', 15 );
+
+/** Native WooCommerce AJAX and Store API also run this validation. */
+function dg_validate_cart_login( $passed ): bool {
+    if ( ! is_user_logged_in() ) {
+        wc_add_notice( __( 'Please sign in to continue.', 'dragon-glow' ), 'error' );
+        return false;
+    }
+    return (bool) $passed;
+}
+add_filter( 'woocommerce_add_to_cart_validation', 'dg_validate_cart_login', 10 );
+
 /**
  * Change "Add to Cart" text.
  *

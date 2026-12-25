@@ -47,7 +47,7 @@ function dg_wc_find_variation_by_size( WC_Product_Variable $product, string $siz
  */
 function dg_get_cart_item_count(): int {
 	if ( dg_is_woocommerce_active() && isset( WC()->cart ) ) {
-		return count( WC()->cart->get_cart() );
+		return (int) apply_filters( 'dg_regular_cart_count', count( WC()->cart->get_cart() ) );
 	}
 	return 0;
 }
