@@ -1481,6 +1481,24 @@
 		width: 1px;
 		background: linear-gradient(to bottom, transparent, var(--register-border-secondary), transparent);
 	}
+
+	/* The laptop showcase column is 260px wide at 1024px (vs 396px at ≥1280px):
+	   desktop sizing wraps the eyebrow/pill meta row and the EN/DE title. */
+	.dg-account-auth__showcase-meta .dg-account-auth__eyebrow {
+		font-size: var(--register-showcase-eyebrow-size-laptop);
+		letter-spacing: var(--register-showcase-eyebrow-tracking-laptop);
+	}
+
+	.dg-account-auth__member-badge {
+		padding: var(--register-member-badge-padding-laptop);
+		font-size: var(--register-member-badge-size-laptop);
+		letter-spacing: var(--register-member-badge-tracking-laptop);
+		gap: var(--register-member-badge-gap-laptop);
+	}
+
+	.dg-account-auth__showcase-title {
+		font-size: var(--register-showcase-title-size-laptop);
+	}
 }
 
 /* --- ≥ 1280px (desktop tier) --- */

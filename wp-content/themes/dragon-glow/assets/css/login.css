@@ -1777,6 +1777,27 @@ body.dg-hide-site-chrome {
 		line-height: var(--login-footnote-line-height);
 	}
 
+	/* The laptop panel's content box is 351px at 1024px (vs 459px at ≥1280px),
+	   so desktop's 11px/0.08em/10px row wraps EN at 1024px and DE through 1200px.
+	   Scoped trims keep the two items + dot on one centered row like desktop. */
+	.dg-login__footnote {
+		gap: var(--login-footnote-laptop-row-gap);
+	}
+
+	.dg-login__footnote-item {
+		font-size: var(--login-footnote-laptop-font-size);
+		letter-spacing: var(--login-footnote-laptop-tracking);
+		gap: var(--login-footnote-laptop-gap);
+	}
+
+	.dg-login__footnote-item .material-symbols-outlined {
+		font-size: var(--login-footnote-laptop-icon-size);
+	}
+
+	.dg-login__footnote .dg-login__dot {
+		line-height: 1.6;
+	}
+
 	/* Both columns' rules must share one horizontal axis. The offset is the
 	   residual between the two columns' vertical rhythm (panel padding-top
 	   64px vs showcase 40px + 38.19px header) once the eyebrow row is centred;
@@ -2151,6 +2172,24 @@ body.dg-hide-site-chrome {
 
 	.dg-login__trust-badge .material-symbols-outlined {
 		font-size: 13px;
+	}
+}
+
+/* --- 1024–1279px, German only (trust badges fit inside the frame) --- */
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+	html:lang(de) .dg-login__trust-badges {
+		gap: var(--register-trust-de-laptop-gap);
+		font-size: var(--register-trust-de-laptop-font-size);
+		letter-spacing: var(--register-trust-de-laptop-tracking);
+	}
+
+	html:lang(de) .dg-login__trust-badge {
+		gap: var(--register-trust-de-laptop-badge-gap);
+	}
+
+	html:lang(de) .dg-login__trust-badge .material-symbols-outlined {
+		font-size: var(--register-trust-de-laptop-icon-size);
 	}
 }
 

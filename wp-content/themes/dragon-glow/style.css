@@ -819,6 +819,15 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
        line box matches the words' and `align-self: baseline` centres it on the
        right row. 1.6 × 11px = 17.6px — the item's own computed line-height. */
     --login-footnote-line-height: 1.6;
+    /* Desktop footnote is a single centered row at ≥1280px (459px content box).
+       The laptop 1024–1279px panel is narrower (351px at 1024px), so German
+       labels wrap into three lines there. Scoped laptop trims reproduce the
+       desktop row: 9px / 0.015em / 6px gap / 13px icon / 8px row gap. */
+    --login-footnote-laptop-font-size: 9px;
+    --login-footnote-laptop-tracking: 0.015em;
+    --login-footnote-laptop-gap: 6px;
+    --login-footnote-laptop-row-gap: 8px;
+    --login-footnote-laptop-icon-size: 13px;
     /* Optical gap between the "Create Account" words and their underline rule.
        The rule is `text-decoration-line: underline`, so this is a
        `text-underline-offset` — measured from the text baseline, independent of
@@ -949,6 +958,17 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --register-member-badge-gap: 7px;
     --register-member-badge-weight: 600;
     --register-member-badge-tracking: 0.06em;
+    /* Laptop 1024–1279px two-column split: the showcase column's content box
+       is 260px at 1024px (vs 396px at ≥1280px), so desktop 11px/0.2em +
+       11px pill + 24px title wrap the meta row and both EN/DE titles. Scoped
+       trims restore the desktop single-row eyebrow/pill and single-line title. */
+    --register-showcase-eyebrow-size-laptop: 10px;
+    --register-showcase-eyebrow-tracking-laptop: 0.08em;
+    --register-member-badge-size-laptop: 9px;
+    --register-member-badge-padding-laptop: 4px 8px 4px 8px;
+    --register-member-badge-gap-laptop: 5px;
+    --register-member-badge-tracking-laptop: 0.02em;
+    --register-showcase-title-size-laptop: 19px;
 
     /* Register pulse-dot (status indicator): solid core + expanding halo ring */
     --register-pulse-dot-size: 6px;
@@ -1002,6 +1022,14 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --register-trust-tracking: 0.2em;
     --register-trust-gap: 1.5rem;                    /* 24px gap between badges */
     --register-trust-badge-gap: 0.375rem;            /* 6px gap between icon and text */
+    /* German labels at 1024–1279px: desktop 13px/0.2em/24px needs 986px
+       inside a 960px content box at 1024px (13px overflow each side).
+       Scoped trims keep the single row comfortably inside the panel frame. */
+    --register-trust-de-laptop-font-size: 11px;
+    --register-trust-de-laptop-tracking: 0.12em;
+    --register-trust-de-laptop-gap: 1rem;
+    --register-trust-de-laptop-badge-gap: 0.25rem;
+    --register-trust-de-laptop-icon-size: 14px;
 
     /* ========== Toast Notification Component (Neon / Cyberpunk) ========== */
     /* Site-wide toast system (window.DGToast) — glowing border + flicker,
