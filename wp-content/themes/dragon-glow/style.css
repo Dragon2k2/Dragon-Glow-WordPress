@@ -935,8 +935,12 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     
     /* Narrow screens (< 640px) — fluid values so single-line rows fit down to 320px */
     --register-crest-line-width-mobile: clamp(16px, 10vw - 8px, 48px);  /* Crest ornament rules: 24px @320 → 48px from 560 */
-    --register-eyebrow-tracking-mobile: clamp(0.1em, 1.5vw - 2.8px, 0.22em); /* "✦ New Member Registration ✦" stays on 1 line */
-    --register-divider-tracking-mobile: clamp(0.1em, 1.6vw - 3px, 0.24em);   /* "✦ Alternative Accession ✦" stays on 1 line */
+    --register-eyebrow-tracking-mobile: clamp(0.02em, 0.28vw - 0.7px, 0.22em); /* "✧ Registrierung neuer Mitglieder ✧" clears the frame down to 320px */
+    --register-divider-tracking-mobile: clamp(0px, 0.18vw - 0.6px, 0.24em);   /* "✦ Weitere Registrierungsmöglichkeiten ✦" clears the frame @320 */
+    --register-divider-padding-mobile: 2px;                   /* Horizontal breathing room for the absolute divider label */
+    --register-divider-font-size-mobile: 10px;                /* German label ~231px @320 vs 234px frame inset */
+    --register-divider-gap-mobile: 2px;
+    --register-privilege-card-height-tablet: 80.5px;          /* Matches card I height so cards II & III align at 768–1023px */
     --register-submit-font-size-mobile: clamp(11px, 3.3vw, 13px);      /* CTA label on 1 line: 11px @320 → 13px from ~394 */
     --register-submit-tracking-mobile: clamp(0px, 0.5vw - 1.6px, 0.52px); /* CTA tracking: 0 @320 → 0.04em from ~424 (0.14em on desktop) */
     --register-showcase-eyebrow-size-mobile: clamp(10px, 3.1vw, 11px); /* "IV • Registration": 10px @320 → 11px from ~355 */
@@ -969,6 +973,61 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --register-member-badge-gap-laptop: 5px;
     --register-member-badge-tracking-laptop: 0.02em;
     --register-showcase-title-size-laptop: 19px;
+    /* Register trust badges at 1024–1279px: German labels need ~1012px at
+       desktop 13px/0.2em/24px but the panel is only 920px wide at 1024px,
+       pushing the whole shrink-to-fit panel to 1052px (112px page overflow)
+       and clipping the right-hand form/buttons. Scoped trims keep one row. */
+    --register-trust-de-laptop-font-size: 11.5px;
+    --register-trust-de-laptop-tracking: 0.08em;
+    --register-trust-de-laptop-gap: 0.75rem;
+    --register-trust-de-laptop-badge-gap: 0.25rem;
+    --register-trust-de-laptop-icon-size: 13px;
+    /* German "Willkommensgeschenk" + "15% Off" badge in the 1024–1279px
+       showcase column needed ~191px vs ~152px available, forcing the
+       shrink-to-fit panel 11px past the viewport. Scoped trims give the
+       title full width plus a 12px flex gap without crowding the badge. */
+    --register-privilege-header-gap-laptop: 12px;
+    --register-privilege-title-size-laptop: 10px;
+    --register-privilege-title-tracking-laptop: 0.02em;
+    --register-privilege-badge-size-laptop: 13px;
+    --register-privilege-badge-padding-laptop: 2px 6px;
+	/* German "Kundennummer oder E-Mail-Adresse" + "Dragon Codex" hint wrap at
+       1024–1060px (351–369px panel content box). Both rows in the panel share
+       one font size across label + hint/link for visual consistency. */
+    --login-row-label-de-laptop-size: 12.5px;
+    --login-row-label-de-laptop-tracking: 0.04em;
+    --login-submit-de-laptop-size: 14px;
+    --login-submit-de-laptop-tracking: 0.16em;
+    /* German mobile (< 640px): longer words ("Kundennummer oder
+       E-Mail-Adresse", "Mitgliederzugang", "Weitere Anmeldemöglichkeiten")
+       overflow the 230px form row at 320px when forced onto one nowrap line. */
+    --login-title-de-mobile-size: clamp(19px, 5.8vw, 26px);
+    --login-sub-de-mobile-size: clamp(8px, 2.2vw, 9.5px);
+    --login-eyebrow-de-mobile-size: 8px;
+    --login-eyebrow-de-mobile-tracking: 0.04em;
+    --login-auth-eyebrow-mobile-tracking: 0.08em;
+    --login-auth-eyebrow-line-mobile-width: 16px;
+    --login-member-badge-de-mobile-size: 8px;
+    --login-member-badge-de-mobile-padding: 4px 8px;
+    --login-member-badge-de-mobile-gap: 5px;
+    --login-member-badge-de-mobile-tracking: 0.02em;
+    --login-step-de-mobile-size: 9px;
+    --login-step-de-mobile-tracking: 0.01em;
+    --login-step-de-mobile-padding: 8px 2px;
+    --login-steps-de-mobile-gap: 5px;
+    --login-step-sub-de-mobile-max-width: 56px;
+    --login-row-label-de-mobile-size: 9.5px;
+    --login-row-label-de-mobile-tracking: 0.01em;
+    --login-row-hint-de-mobile-size: 10px;
+    --login-submit-de-mobile-height: 68px;
+    --login-submit-de-mobile-padding: 8px 18px;
+    --login-submit-de-mobile-gap: 4px;
+    --login-submit-de-mobile-icon-size: 16px;
+    --login-submit-de-mobile-text-size: 13px;
+    --login-submit-de-mobile-text-tracking: 0.1em;
+    --login-submit-de-mobile-text-max-width: 195px;
+    --login-alt-access-de-mobile-size: clamp(9px, 2.2vw, 11px);
+    --login-alt-access-de-mobile-tracking: 0.08em;
 
     /* Register pulse-dot (status indicator): solid core + expanding halo ring */
     --register-pulse-dot-size: 6px;
@@ -1718,9 +1777,9 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     /* Global nav + mobile drawer (header-nav.css) */
     
     /* Logo & Brand Name — Mobile Sizing */
-    --nav-logo-size-mobile: 2rem;
-    --nav-brand-name-font-size-mobile: 16px;
-    --nav-logo-brand-gap-mobile: 0.375rem;
+    --nav-logo-size-mobile: 2.75rem;
+    --nav-brand-name-font-size-mobile: 15px;
+    --nav-logo-brand-gap-mobile: 0.5rem;
 
     /* Logged-in header (< 1024px) — brand name centered between logo and menu toggle */
     --nav-logged-in-column-gap: 0.5rem;
@@ -1752,24 +1811,32 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
        name clips to "Dragon…". Shrinking the type — not the touch targets —
        restores the gutter. Tablet (≥ 640px) keeps the sizes declared above. */
     --nav-compact-column-gap: 0.5rem;
-    --nav-compact-brand-name-size: 0.8125rem;
-    --nav-compact-brand-name-size-narrow: 0.75rem;
-    --nav-compact-auth-gap: 0.375rem;
-    --nav-compact-btn-padding: 0.5rem 0.5rem;
-    --nav-compact-btn-size: 0.6875rem;
-    --nav-compact-language-width: 3.25rem;
+    --nav-compact-brand-name-size: 1.25rem;
+    --nav-compact-brand-name-size-narrow: 0.9375rem;
+    --nav-compact-auth-gap: 0.25rem;
+    --nav-compact-btn-padding: 0.375rem 0.5rem;
+    --nav-compact-btn-size: 0.59375rem;
+    --nav-compact-language-width: 3.1875rem;
+    --nav-compact-language-padding-inline: 0.25rem;
     --nav-compact-language-gap: 0.25rem;
     --nav-compact-language-size: 0.625rem;
     --nav-compact-language-flag-width: 1.375rem;
     --nav-compact-language-flag-height: 0.9375rem;
     /* ≤ 359.98px — German auth labels ("Anmelden" / "Registrieren") are wider
        than the English pair, so the narrowest phones need one more step. */
-    --nav-compact-btn-padding-narrow: 0.4375rem 0.375rem;
-    --nav-compact-btn-size-narrow: 0.625rem;
-    --nav-compact-language-width-narrow: 2.875rem;
+    --nav-compact-btn-padding-narrow: 0.375rem 0.4375rem;
+    --nav-compact-btn-size-narrow: 0.59375rem;
+    --nav-compact-language-width-narrow: 3.0625rem;
     --nav-logo-brand-gap-narrow: 0.25rem;
+    /* German signed-out mobile header ("Anmelden" / "Registrieren"): keep the
+       same single row as English instead of wrapping auth onto line 2. */
+    --nav-de-mobile-auth-gap: 0.25rem;
+    --nav-de-mobile-btn-padding: 0.375rem 0.1875rem;
+    --nav-de-mobile-btn-size: 0.4375rem;
+    --nav-de-mobile-column-gap-narrow: 0.375rem;
     
     /* Container Padding — Responsive */
+    --nav-container-padding-x-mobile-narrow: 0.75rem;
     --nav-container-padding-x-mobile: 1rem;
     --nav-container-padding-x-tablet: 1.5rem;
     --nav-container-padding-x-desktop: 2rem;
@@ -1786,6 +1853,15 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --nav-de-laptop-actions-gap: 0.5rem;
     --nav-de-laptop-icon-size: 1.25rem;
     --nav-de-laptop-account-name-width: 3rem;
+
+    /* German signed-out laptop nav — keeps a real gap between brand, menu
+       and auth down to 1024px instead of the three groups touching. */
+    --nav-de-laptop-guest-column-gap: 24px;
+    --nav-de-laptop-guest-brand-gap: 6px;
+    --nav-de-laptop-guest-brand-size: 1.25rem;
+    --nav-de-laptop-guest-menu-gap: 10px;
+    --nav-de-laptop-guest-menu-size: 13px;
+    --nav-de-laptop-guest-auth-gap: 6px;
 
     /* Desktop action links — account, wishlist and cart */
     --nav-action-size: 2.75rem;
@@ -1882,6 +1958,7 @@ Tags:       e-commerce, woocommerce, luxury, skincare, custom-header, custom-men
     --nav-auth-btn-font-size-mobile: 0.75rem;
     --nav-auth-btn-font-weight: 600;
     --nav-auth-btn-radius: 999px;
+    --nav-auth-btn-radius-mobile: 0.625rem;
     --nav-auth-login-text: var(--color-primary);
     --nav-auth-login-bg: rgba(var(--primary-rgb), 0.08);
     --nav-auth-login-bg-hover: rgba(var(--primary-rgb), 0.14);

@@ -350,6 +350,7 @@
 	flex-direction: column;
 	gap: 24px;
 	position: relative;
+	min-width: 0;
 }
 
 /* ≤ 1023px showcase gutter → consolidated 1023px block at §RESPONSIVE. */
@@ -586,6 +587,8 @@
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
+	min-width: 0;
+	width: 100%;
 }
 
 .dg-account-auth__privilege-card {
@@ -598,6 +601,8 @@
 	border: 1px solid var(--register-card-border);
 	transition: background 0.2s ease;
 	text-align: left;
+	min-width: 0;
+	box-sizing: border-box;
 }
 
 .dg-account-auth__privilege-card:hover {
@@ -632,6 +637,9 @@
 	gap: 12px;
 	margin-bottom: 4px;
 	text-align: left;
+	min-width: 0;
+	flex-wrap: wrap;
+	row-gap: 4px;
 }
 
 .dg-account-auth__privilege-title {
@@ -645,6 +653,7 @@
 	flex: 1;
 	min-width: 0;
 	text-align: left;
+	overflow-wrap: anywhere;
 }
 
 .dg-account-auth__privilege-badge {
@@ -665,6 +674,7 @@
 	color: var(--register-text-secondary);
 	margin: 0;
 	text-align: left;
+	overflow-wrap: anywhere;
 }
 
 .dg-account-auth__privilege-code {
@@ -1499,6 +1509,36 @@
 	.dg-account-auth__showcase-title {
 		font-size: var(--register-showcase-title-size-laptop);
 	}
+
+	/* Trust badges share the panel's shrink-to-fit width: desktop sizing of
+	   the longer German labels forces the panel past the viewport at 1024px. */
+	html:lang(de) .dg-account-auth--register .dg-account-auth__trust-badges {
+		gap: var(--register-trust-de-laptop-gap);
+		font-size: var(--register-trust-de-laptop-font-size);
+		letter-spacing: var(--register-trust-de-laptop-tracking);
+	}
+
+	html:lang(de) .dg-account-auth--register .dg-account-auth__trust-badge {
+		gap: var(--register-trust-de-laptop-badge-gap);
+	}
+
+	html:lang(de) .dg-account-auth--register .dg-account-auth__trust-badge .material-symbols-outlined {
+		font-size: var(--register-trust-de-laptop-icon-size);
+	}
+
+	html:lang(de) .dg-account-auth__privilege-header {
+		gap: var(--register-privilege-header-gap-laptop);
+	}
+
+	html:lang(de) .dg-account-auth__privilege-title {
+		font-size: var(--register-privilege-title-size-laptop);
+		letter-spacing: var(--register-privilege-title-tracking-laptop);
+	}
+
+	html:lang(de) .dg-account-auth__privilege-badge {
+		font-size: var(--register-privilege-badge-size-laptop);
+		padding: var(--register-privilege-badge-padding-laptop);
+	}
 }
 
 /* --- ≥ 1280px (desktop tier) --- */
@@ -1733,7 +1773,9 @@
 
 	/* Divider label */
 	.dg-register-form__divider-text {
-		padding: 0 10px;
+		padding: 0 var(--register-divider-padding-mobile);
+		font-size: var(--register-divider-font-size-mobile);
+		gap: var(--register-divider-gap-mobile);
 		letter-spacing: var(--register-divider-tracking-mobile);
 	}
 
@@ -1846,7 +1888,7 @@
 	}
 }
 
-/* --- 768–1023px (trust badges tablet-lg trims) --- */
+/* --- 768–1023px (trust badges tablet-lg trims + equal-size privilege cards) --- */
 
 @media (min-width: 768px) and (max-width: 1023px) {
 	.dg-account-auth--register .dg-account-auth__trust-badges {
@@ -1858,6 +1900,26 @@
 
 	.dg-account-auth--register .dg-account-auth__trust-badge .material-symbols-outlined {
 		font-size: 13px;
+	}
+
+	/* Keep all three privilege cards identical in width and height: the base
+	   ≥768px row + align-self:center shrinks each card to its own max-content. */
+	.dg-account-auth__privileges {
+		flex-direction: column;
+		align-self: stretch;
+		flex-wrap: nowrap;
+	}
+
+	.dg-account-auth__privilege-card {
+		width: 100%;
+		align-items: stretch;
+		min-height: var(--register-privilege-card-height-tablet);
+	}
+
+	.dg-account-auth__privilege-content {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
 	}
 }
 

@@ -1330,6 +1330,33 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 	html[lang^="de"] .header-nav--logged-in .dg-nav-account__name {
 		max-width: var(--nav-de-laptop-account-name-width);
 	}
+
+	/* Signed-out German laptop header: `justify-between` alone collapses the
+	   brand→menu→auth gaps to 0px at 1024px. Trim the long German labels and
+	   guarantee a column gap so all three groups breathe. */
+	html[lang^="de"] .header-nav:not(.header-nav--logged-in) .dg-nav-container {
+		column-gap: var(--nav-de-laptop-guest-column-gap);
+	}
+
+	html[lang^="de"] .header-nav:not(.header-nav--logged-in) .dg-nav-brand-group {
+		gap: var(--nav-de-laptop-guest-brand-gap);
+	}
+
+	html[lang^="de"] .header-nav:not(.header-nav--logged-in) .dg-nav-brand-name {
+		font-size: var(--nav-de-laptop-guest-brand-size);
+	}
+
+	html[lang^="de"] .header-nav:not(.header-nav--logged-in) .dg-nav-primary > ul {
+		gap: var(--nav-de-laptop-guest-menu-gap);
+	}
+
+	html[lang^="de"] .header-nav:not(.header-nav--logged-in) .dg-nav-primary a span {
+		font-size: var(--nav-de-laptop-guest-menu-size);
+	}
+
+	html[lang^="de"] .header-nav:not(.header-nav--logged-in) .dg-nav-auth-group {
+		gap: var(--nav-de-laptop-guest-auth-gap);
+	}
 }
 
 /* ── 10c. Desktop nav reveal (≥ 1280px) ────────────────────────── */
@@ -1498,9 +1525,20 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 		column-gap: var(--nav-compact-column-gap);
 	}
 
-	/* Keep the complete German auth group together when it needs a second row. */
+	/* German auth labels are longer than English; keep the same single-row
+	   header at 320–639px by tightening the DE auth pills instead of wrapping
+	   the whole group onto a second line. */
 	html:lang(de) .header-nav:not(.header-nav--logged-in) .dg-nav-container {
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
+	}
+
+	html:lang(de) .header-nav:not(.header-nav--logged-in) .dg-nav-auth-group {
+		gap: var(--nav-de-mobile-auth-gap);
+	}
+
+	html:lang(de) .header-nav:not(.header-nav--logged-in) .dg-nav-auth-btn {
+		padding: var(--nav-de-mobile-btn-padding);
+		font-size: var(--nav-de-mobile-btn-size);
 	}
 
 	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-name {
@@ -1516,11 +1554,14 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 	.header-nav:not(.header-nav--logged-in) .dg-nav-auth-btn {
 		padding: var(--nav-compact-btn-padding);
 		font-size: var(--nav-compact-btn-size);
+		border-radius: var(--nav-auth-btn-radius-mobile);
 	}
 
 	.header-nav:not(.header-nav--logged-in) .dg-language-switch {
 		width: var(--nav-compact-language-width);
 		gap: var(--nav-compact-language-gap);
+		padding-inline: var(--nav-compact-language-padding-inline);
+		justify-content: space-between;
 		font-size: var(--nav-compact-language-size);
 	}
 
@@ -1572,6 +1613,19 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 
 	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-group {
 		gap: var(--nav-logo-brand-gap-narrow);
+	}
+
+	/* At 320–359px the longer German auth labels still need one last trim so
+	   the enlarged brand group and language switch share one row with a real
+	   right-hand gutter. */
+	html:lang(de) .header-nav:not(.header-nav--logged-in) .dg-nav-brand-name {
+		font-size: var(--nav-compact-brand-name-size-narrow);
+	}
+
+	.header-nav:not(.header-nav--logged-in) .dg-nav-container {
+		padding-left: var(--nav-container-padding-x-mobile-narrow);
+		padding-right: var(--nav-container-padding-x-mobile-narrow);
+		column-gap: var(--nav-de-mobile-column-gap-narrow);
 	}
 }
 
