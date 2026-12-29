@@ -450,6 +450,7 @@ Xem bảng mapping đầy đủ trong phiên bản cũ của `CLAUDE.md` (dòng 
 - Dùng **design token**, tránh hard-code: màu `--color-*`, spacing `--wp--custom--spacing--*`. Token định nghĩa ở `style.css` (`:root`) và Tailwind config (trong `enqueue.php`).
 - Breakpoints chuẩn của theme: **640 / 768 / 1024px**. Kích thước fluid dùng `clamp()`.
 - **Bắt buộc accessibility:** có khối `@media (prefers-reduced-motion: reduce)` để tắt animation, và `:focus-visible` cho phần tử tương tác.
+- **Language-Agnostic Adaptive Responsive (§8g):** bố cục thích nghi theo không gian và nội dung, không theo mã ngôn ngữ. Kiểm tra EN, DE và chuỗi dài trên Local.
 - **Gộp `@media` theo breakpoint:** mỗi prelude = **một** block duy nhất, đặt ở `§RESPONSIVE` cuối file; không bao giờ merge `639`/`640`, `767`/`768`, `1023`/`1024`. Chi tiết + 4 ngoại lệ cascade ở **§8d**. Hai tầng laptop/desktop + cấm `width: 1024px` ở **§8e**. Text selection — không blanket `user-select: none`, giới hạn UA của `<button>`/`<a href>` ở **§8f**.
 - Comment phân khu theo style sẵn có (dải `═══` cho SECTION lớn).
 
@@ -703,6 +704,28 @@ Mọi thứ khác — kể cả `…` phân trang, số đếm, `label` checkbox
 | Đo `getBoundingClientRect()` **một lần** rồi dùng cho nhiều gesture | Gesture 1 pass, các gesture sau chọn trúng **text khác** (reveal animation làm rect lệch) | Đo lại + assert `elementFromPoint(x, y)` trúng chính element **ngay trước mỗi** gesture |
 
 **Cross-drag không phải gesture vạn năng:** nó cần text selectable **bên trái** control để bắt đầu. Nút ở `x≈274` với padding trống bên cạnh → mousedown rơi vào khoảng trống, không selection nào bắt đầu. Với control đứng lẻ, dùng **double-click** (1 từ) hoặc **triple-click** (cả dòng) — cả hai đều là gesture người dùng thật.
+
+#### 8g. Language-Agnostic Adaptive Responsive — bố cục theo không gian và nội dung
+
+> Cùng một component dùng chung quy tắc bố cục cho mọi ngôn ngữ. Nếu nhãn tiếng Đức không vừa, hãy sửa cách component phân bổ chỗ, không thêm breakpoint cho tiếng Đức.
+
+**Phạm vi:** bắt buộc với UI mới và phần giao diện đang sửa. Không tự refactor phần ngoài phạm vi. Các ví dụ chỉnh riêng theo ngôn ngữ trong changelog là lịch sử, không phải mẫu cho code mới.
+
+**Thứ tự xử lý khi nội dung không vừa:**
+
+1. **Đo trên DOM thật (§5g).** Xác định phần tử gây tràn, chiều rộng khả dụng của container, kích thước chữ, `gap`, `padding` và phần không được co (icon, số thứ tự). Kiểm tra cả trường hợp cùng viewport nhưng component nằm trong cột hẹp hơn.
+2. **Cho bố cục tự thích nghi trước.** Dùng Grid `minmax(0, 1fr)` hoặc Flex với `min-inline-size: 0` trên phần cần co. Cho phép xuống dòng, đổi số cột hoặc xếp dọc khi thiếu chỗ. Ưu tiên `padding-inline`, `margin-inline` và `text-align: start` thay vì giả định chiều đọc.
+3. **Điều chỉnh theo container khi cần.** Đặt `container-type: inline-size` trên phần tử cha có chiều rộng do layout xác định. Dùng `cqi` trong `clamp()` có giới hạn `rem` cho khoảng cách hoặc cỡ chữ của phần tử con; dùng `@container` khi chính component cần đổi bố cục. Có giá trị dự phòng đọc được khi không hỗ trợ. Token đặt theo vai trò ở `style.css :root` (§8a, §8c), không theo locale. Giữ `@media` cho thay đổi theo viewport và tuân thủ §8d–§8e.
+4. **Giữ nội dung đầy đủ.** Cho văn bản xuống dòng tự nhiên; dùng `overflow-wrap: anywhere` có phạm vi cho chuỗi dài không có điểm ngắt. Chỉ dùng `white-space: nowrap` và `flex-shrink: 0` cho đơn vị cần nguyên vẹn, ví dụ số `01` ở Our Story. Nếu CTA cần một dòng, ưu tiên cho nút thêm chỗ hoặc chuyển hàng trước khi giảm cỡ chữ.
+
+**Không dùng để vá layout:** `:lang(de)`, `[lang]`, class theo locale, nhánh PHP/JS theo `dg_lang`, token kiểu `--title-size-de`, `<br>` theo bản dịch hoặc JS đếm ký tự để chọn font. Không che lỗi bằng `overflow-x: hidden`, cắt chữ, chiều cao cố định hay thu nhỏ chữ vô hạn. Vẫn giữ `lang`, `dir`, i18n và định dạng số/tiền tệ đúng ngôn ngữ; ngoại lệ về hệ chữ hoặc hướng đọc phải có lý do cụ thể và kiểm chứng riêng.
+
+**Checklist nghiệm thu trên WordPress Local (§F):**
+
+- [ ] Dùng `target.cjs`, `openPage()` và `sweepWidths()` trên đúng template; đo EN và DE sau `document.fonts.ready` tại 320 / 640 / 768 / 1024 / 1279 / 1280 / 1440px và hai phía ngưỡng chuyển bố cục liên quan.
+- [ ] Thử thêm nhãn dài hơn 30–50% và chuỗi không có khoảng trắng trong DOM kiểm thử, không sửa bản dịch thật. Với giá hoặc số lượng, thử cả giá trị dài có ký hiệu tiền tệ và dấu phân cách.
+- [ ] Kiểm tra cả trang **và** component: không tràn ngang ngoài vùng cuộn chủ đích, không chồng lấn, cắt chữ, mất nút hoặc vỡ đơn vị cần giữ liền. Đo số dòng nếu thiết kế yêu cầu; không ép mọi bản dịch có cùng số dòng.
+- [ ] Ghi rõ ngôn ngữ, kích thước đã thử, kết quả trước/sau và phần chưa kiểm chứng. Nếu Local trả 404 hoặc sai template, xử lý theo §F.6; bản xem trước không thay thế kiểm thử tích hợp.
 
 ### 9. Interactivity & Dynamic Behavior
 > *"Vanilla JS, không framework. Lựa chọn tool dựa trên use case."*
