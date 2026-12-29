@@ -6,6 +6,15 @@
    ============================================================ */
 
 /* Pending tax/shipping quotes share a readable, warm brand tone. */
+.material-symbols-outlined.dg-cart-trust__icon { font-size: var(--cart-trust-icon-size); }
+.material-symbols-outlined.dg-cart-action__icon { font-size: var(--cart-action-icon-size); }
+.dg-cart-action__icon--arrow { transition: var(--cart-arrow-transition); }
+.material-symbols-outlined.dg-cart-empty__basket {
+    font-size: var(--cart-empty-icon-size);
+    font-variation-settings: 'FILL' 0;
+}
+.material-symbols-outlined.dg-cart-empty__basket--compact { font-size: var(--cart-empty-inline-icon-size); }
+
 .dg-cart-summary__estimate {
     color: var(--cart-summary-estimate-color);
 }

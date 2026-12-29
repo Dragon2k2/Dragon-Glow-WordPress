@@ -555,7 +555,7 @@
 			'<div class="dg-account-loading__body">' +
 			'<div class="dg-skeleton dg-skeleton--line"></div>' +
 			'<div class="dg-skeleton dg-skeleton--line"></div>' +
-			'<div class="dg-skeleton dg-skeleton--line" style="width: 60%;"></div>' +
+			'<div class="dg-skeleton dg-skeleton--line dg-skeleton--short"></div>' +
 			'</div>' +
 			'</div>';
 		container.setAttribute('aria-busy', 'true');

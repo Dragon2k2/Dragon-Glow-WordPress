@@ -11,6 +11,7 @@
 }
 
 .dg-privacy {
+	overflow-wrap: anywhere;
 
 	/* ========== MIGRATED TO GLOBAL TOKENS ========== */
 	/* OLD tokens removed: --priv-bg, --priv-surface, --priv-surface-low, */
@@ -49,13 +50,15 @@
    HEADER
    ═══════════════════════════════════════════ */
 .dg-privacy-header {
+	container-type: inline-size;
 	max-width: var(--priv-content-width);
 	margin-bottom: clamp(3rem, 7vw, 5rem);
 	padding-left: 0;
 }
 
 .dg-privacy-title {
-	font-size: clamp(2.5rem, 8vw, 4rem);
+	font-size: var(--priv-title-fit);
+	text-wrap: balance;
 	font-weight: 300;
 	letter-spacing: -0.04em;
 	line-height: 1.05;
@@ -146,6 +149,7 @@ html:not(.dg-js) .dg-privacy-toc-list {
 
 /* Hide the sidebar scrollbar while retaining wheel, touch and keyboard scrolling. */
 .dg-privacy-sidebar {
+	display: none;
 	scrollbar-width: none;
 }
 
@@ -413,7 +417,8 @@ html:not(.dg-js) .dg-privacy-toc-list {
 		margin: 0 0 1.5rem;
 	}
 	.dg-privacy-toc-select {
-		height: 44px;
+		height: auto;
+		min-height: var(--priv-toc-min-height);
 		border-radius: 9999px;
 		border-color: var(--color-outline-variant);
 		background: var(--neutral-warm-100-alpha-95);
@@ -421,10 +426,8 @@ html:not(.dg-js) .dg-privacy-toc-list {
 		font-size: 0.875rem;
 		font-weight: 500;
 		letter-spacing: 0.01em;
-		padding: 0 2.75rem 0 1.125rem;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
+		padding: var(--priv-toc-pad-block) 2.75rem var(--priv-toc-pad-block) 1.125rem;
+		overflow-wrap: anywhere;
 		transition: border-color 0.2s ease, box-shadow 0.2s ease;
 	}
 	.dg-privacy-toc-select:hover {
@@ -461,9 +464,7 @@ html:not(.dg-js) .dg-privacy-toc-list {
 	.dg-privacy-toc-btn-label {
 		flex: 1 1 auto;
 		min-width: 0;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
+		overflow-wrap: anywhere;
 	}
 	.dg-privacy-toc-btn[aria-expanded="true"] {
 		border-color: var(--color-primary);
@@ -520,9 +521,7 @@ html:not(.dg-js) .dg-privacy-toc-list {
 		padding: 0.625rem 0.875rem 0.625rem 1rem;
 		border-left: 2px solid transparent;
 		border-radius: inherit;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
+		overflow-wrap: anywhere;
 		transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 	}
 	.dg-privacy-toc-link:hover {
@@ -555,12 +554,9 @@ html:not(.dg-js) .dg-privacy-toc-list {
 /* Mobile: thu gọn thêm cho vừa màn hẹp. */
 @media (max-width: 640px) {
 	.dg-privacy-toc-select {
-		height: 40px;
+		min-height: var(--priv-toc-min-height-compact);
 		font-size: 0.8125rem;
-		padding: 0 2.5rem 0 1rem;
-	}
-	.dg-privacy-toc-mobile .dg-privacy-toc-icon {
-		height: 40px;
+		padding-inline: 1rem 2.5rem;
 	}
 	.dg-privacy-toc-link {
 		font-size: 0.8125rem;

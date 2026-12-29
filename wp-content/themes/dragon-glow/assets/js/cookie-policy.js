@@ -114,6 +114,17 @@ import { animate, inView } from "https://cdn.jsdelivr.net/npm/motion@11/+esm";
 			return;
 		}
 
+		// Keep the sticky listbox and anchor targets clear of wrapped navigation labels.
+		const nav = document.querySelector( '.glass-nav' );
+		if ( nav && 'ResizeObserver' in window ) {
+			const offsets = new ResizeObserver( function () {
+				root.style.setProperty( '--cookie-nav-offset', nav.offsetHeight + 'px' );
+				root.style.setProperty( '--cookie-toc-offset', toc.offsetHeight + 'px' );
+			} );
+			offsets.observe( nav );
+			offsets.observe( toc );
+		}
+
 		btn.addEventListener( 'click', function () {
 			if ( isTocOpen() ) {
 				closeToc( true );

@@ -114,6 +114,17 @@ import { animate, inView } from "https://cdn.jsdelivr.net/npm/motion@11/+esm";
 			return;
 		}
 
+		// Keep the listbox and anchor targets below both sticky controls as labels wrap.
+		const nav = document.querySelector( '.glass-nav' );
+		if ( nav && 'ResizeObserver' in window ) {
+			const offsets = new ResizeObserver( function () {
+				root.style.setProperty( '--a11y-nav-offset', nav.offsetHeight + 'px' );
+				root.style.setProperty( '--a11y-toc-offset', toc.offsetHeight + 'px' );
+			} );
+			offsets.observe( nav );
+			offsets.observe( toc );
+		}
+
 		btn.addEventListener( 'click', function () {
 			if ( isTocOpen() ) {
 				closeToc( true );

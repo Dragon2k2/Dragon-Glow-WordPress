@@ -3,7 +3,7 @@
  * Template Name: Our Ingredients — Dragon Glow
  * Description: Our Ingredients — editorial luxury minimalism layout mirroring
  * stitch_dragon_glow_ingredients_page. Geist font, cream/charcoal palette,
- * 5 ingredient tiles, full-bleed image, scroll reveal animations.
+ * Ingredient grid, full-bleed image, scroll reveal animations.
  *
  * @package Dragon_Glow
  */

@@ -57,7 +57,7 @@ $categories = array(
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         <?php foreach ( $categories as $index => $cat ) : ?>
-        <div class="group relative aspect-[4/5] overflow-hidden rounded-3xl cursor-pointer reveal" style="transition-delay: <?php echo esc_attr( ( $index % 3 ) * 100 ); ?>ms;">
+        <div class="group relative aspect-[4/5] overflow-hidden rounded-3xl cursor-pointer reveal dg-home-reveal--staggered" style="--dg-reveal-delay: <?php echo esc_attr( ( $index % 3 ) * 100 ); ?>ms;">
             <a href="<?php echo esc_url( $cat['link'] ); ?>">
                 <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                      src="<?php echo esc_url( $cat['image'] ); ?>"

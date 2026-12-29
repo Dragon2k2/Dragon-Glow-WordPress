@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 $hero = dg_our_story_hero_data();
 ?>
-<section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<section class="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
 	<div class="absolute inset-0">
 		<img alt="<?php echo esc_attr( $hero['image_alt'] ); ?>"
 			 class="w-full h-full object-cover"

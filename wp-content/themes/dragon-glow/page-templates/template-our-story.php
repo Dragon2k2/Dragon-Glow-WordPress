@@ -24,7 +24,7 @@ $sections = array(
 );
 ?>
 
-<main id="main-content">
+<main id="main-content" class="dg-story">
 	<?php
 	foreach ( $sections as $part ) {
 		$path = locate_template( 'template-parts/our-story/' . $part );

@@ -95,6 +95,12 @@
 }
 
 /* Inner container (max-width + centered layout) */
+.reveal.dg-home-reveal--staggered {
+    transition-delay: var(--dg-reveal-delay, 0s);
+}
+.dg-home-hero__info-text { margin-inline-start: var(--info-card-gap); }
+.animate-float.dg-home-story__orb--delayed { animation-delay: var(--home-story-orb-delay); }
+
 .dg-home-hero {
     position: relative;
     z-index: 1;
@@ -236,13 +242,39 @@
     color: var(--hero-sticker-2-text);
 }
 
-/* German copy needs smaller labels to keep the opposing stickers separated.
-   Target the label class so the pulse dot and movie icon retain their sizes.
-   The narrow-laptop (1024–1279px) and mobile (< 640px) variants live in their
-   own consolidated breakpoint blocks at §RESPONSIVE. */
-html:lang(de) .dg-home-hero .dg-home-hero__sticker .font-label-sm {
-    font-size: var(--hero-sticker-de-font-size);
+/* Each rotated sticker owns less than half the frame, including its inset. */
+.dg-home-hero__product-frame,
+.dg-home-hero__orb,
+.dg-home-hero__copy {
+    container-type: inline-size;
 }
+
+.dg-home-hero .dg-home-hero__sticker {
+    max-inline-size: var(--hero-sticker-limit);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.dg-home-hero .dg-home-hero__sticker .font-label-sm {
+    font-size: var(--hero-sticker-fit);
+}
+
+.dg-home-hero__copy,
+.dg-home-hero__stat,
+.dg-trust-badges__text,
+.dg-home-instagram-header__description {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.dg-home-hero .dg-home-hero__cta-primary,
+.dg-home-hero .dg-home-hero__cta-secondary {
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Hero action layout and proof typography → §RESPONSIVE. */
 
 /* Hover state for stickers (only on devices with hover).
    Triggered by the whole visual column, so hovering the product frame, a
@@ -303,10 +335,7 @@ html:lang(de) .dg-home-hero .dg-home-hero__sticker .font-label-sm {
     align-items: baseline;
 }
 
-/* Proof figures: 21px for every language. `text-headline-sm` (22px, applied in
-   the template) is one step too wide for "72 Std." in the German copy column,
-   and German used to override it — English now uses the same size, so this one
-   rule covers both instead of a `html:lang(de)` exception. */
+/* Keep figures on a shared baseline regardless of the translated unit. */
 .dg-home-hero .dg-home-hero__stat-value {
     font-size: var(--hero-stat-value-size);
 }
@@ -341,13 +370,7 @@ html:lang(de) .dg-home-hero .dg-home-hero__sticker .font-label-sm {
     letter-spacing: var(--hero-rating-caption-tracking);
 }
 
-/* German proof figures and labels reserve room for the longer translations in
-   the desktop copy column → consolidated `min-width: 1024px` block at
-   §RESPONSIVE; the narrow-laptop (1024–1279px) variant → its own block at
-   §RESPONSIVE. */
-
-/* Laptop preset only (exact 1024px) → consolidated `width: 1024px` block at
-   §RESPONSIVE. Other viewport widths retain their existing alignment. */
+/* Proof labels and captions scale together in the copy column → §RESPONSIVE. */
 
 /* Gradient headline text */
 .dg-home-hero h1 {
@@ -681,9 +704,11 @@ html:lang(de) .dg-home-hero .dg-home-hero__sticker .font-label-sm {
     color: var(--info-card-restock-text);
 }
 
-/* Keep wrapped German restock lines aligned with the price above. */
-html:lang(de) .dg-home-hero .dg-info-card-restock {
-    text-align: right;
+/* Keep wrapped restock lines aligned with the price. */
+.dg-home-hero .dg-info-card-restock {
+    text-align: end;
+    /* Unlike anywhere, break-word preserves whole words in mobile min-content sizing. */
+    overflow-wrap: break-word;
 }
 
 /* Compact info card title styling */
@@ -709,15 +734,11 @@ html:lang(de) .dg-home-hero .dg-info-card-restock {
     color: var(--orb-text-color);
 }
 
-/* German translation is longer than the English seal label.
-   Match each orb size without changing the English typography or badge geometry. */
-html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
-    font-size: var(--orb-de-font-size);
-    letter-spacing: var(--orb-de-letter-spacing);
+.dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
+    font-size: var(--hero-orb-label-fit);
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
 }
-
-/* German orb label size tweaks (exact 1024px laptop + mobile) → consolidated
-   `width: 1024px` and `max-width: 639px` blocks at §RESPONSIVE. */
 
 /* ========== Hero Headline Gradient Text Wrapper ========== */
 .dg-home-hero__gradient-text-wrapper {
@@ -1052,7 +1073,26 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
 }
 
 /* ── Small tablets (≥ 640px) ───────────────────────────────────── */
+@container (min-width: 24rem) {
+    .dg-home-hero .dg-home-hero__stat-label,
+    .dg-home-hero .dg-home-hero__stat-caption {
+        font-size: var(--hero-stat-label-fit);
+    }
+}
+
 @media (min-width: 640px) {
+    .dg-home-hero .dg-home-hero__actions {
+        max-inline-size: 100%;
+        align-items: stretch;
+        flex-wrap: nowrap;
+    }
+
+    .dg-home-hero__actions [data-dg-loading-text] {
+        min-inline-size: 0;
+        white-space: normal;
+        text-wrap: balance;
+    }
+
     .dg-home-carousel > .dg-home-product {
         flex-basis: calc((100% - var(--home-carousel-gap)) / 2);
     }
@@ -1159,27 +1199,8 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         max-width: none;
     }
 
-    html:lang(de) .dg-home-hero .dg-home-hero__stats {
-        display: grid;
-        grid-template-columns: var(--hero-stats-de-columns);
-        column-gap: var(--hero-stats-de-gap);
-    }
-
-    html:lang(de) .dg-home-hero .dg-home-hero__stat {
-        min-width: 0;
-    }
-
-    html:lang(de) .dg-home-hero .dg-home-hero__stat-label {
-        font-size: var(--hero-stat-label-size-de);
-    }
-
-    /* German only: the DE label above is stepped down to 14px so the longer
-       translations fit the copy column, but the caption kept the EN token
-       (16px) — which made the rating caption LARGER than the label it must
-       match. Tie the caption to the same DE token. English is untouched: its
-       label and caption are both 16px. */
-    html:lang(de) .dg-home-hero .dg-home-hero__stat-caption {
-        font-size: var(--hero-stat-label-size-de);
+    .dg-home-hero .dg-home-hero__stats {
+        column-gap: var(--hero-stats-gap-fit);
     }
 }
 
@@ -1287,7 +1308,7 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
 
     .dg-trust-badges__inner .dg-trust-badges__title,
     .dg-trust-badges__inner .dg-trust-badges__desc {
-        white-space: nowrap;
+        white-space: normal;
         line-height: inherit;
     }
 
@@ -1299,39 +1320,9 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         font-size: var(--trust-badges-desc-size-mobile);
     }
 
-    /* German text wrapping: allow description to wrap when longer. */
-    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__title,
-    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__desc {
-        white-space: normal;
-        overflow-wrap: break-word;
-    }
-
-    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__desc {
-        line-height: var(--trust-badges-desc-leading-mobile-de);
-    }
-
-    /* German sticker label: one more size step down. */
-    html:lang(de) .dg-home-hero .dg-home-hero__sticker .font-label-sm {
-        font-size: var(--hero-sticker-de-font-size-mobile);
-    }
-
-    /* German orb seal label: one more size step down. */
-    html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
-        font-size: var(--orb-de-font-size-mobile);
-    }
-
-    /* German hero CTA "Unsere Geschichte entdecken" is ~80px longer than
-       "Discover Our Story" and broke onto two lines inside the full-width pill
-       at 320px. Keep it on one line: trim the side padding (the label is
-       centred, so the pill looks unchanged) and tighten the 0.1em uppercaps
-       tracking just enough to fit. English is untouched — it already fits. */
-    html:lang(de) .dg-home-hero .dg-home-hero__cta-secondary {
-        padding-inline: var(--hero-cta-padding-inline-de-mobile);
-    }
-
-    html:lang(de) .dg-home-hero .dg-home-hero__cta-secondary [data-dg-loading-text] {
-        white-space: nowrap;
-        letter-spacing: var(--hero-cta-tracking-de-mobile);
+    .dg-home-hero .dg-home-hero__cta-secondary {
+        padding-inline: var(--hero-cta-padding-mobile);
+        letter-spacing: var(--hero-cta-tracking-mobile);
     }
 
     /* Mobile carousel nav buttons: full 44px tap target. */
@@ -1341,13 +1332,13 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         padding: 10px;
     }
 
-    /* Keep the longer German shop link and its arrow together. */
-    html:lang(de) .dg-home-favorites__view-all {
+    .dg-home-favorites__view-all {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        white-space: nowrap;
-        padding-inline: var(--home-view-all-padding-inline-de-mobile);
+        max-inline-size: 100%;
+        overflow-wrap: anywhere;
+        padding-inline: var(--home-view-all-padding-mobile);
     }
 
     /* ── Stacked order: badge → product frame → copy body ──────────
@@ -1418,10 +1409,10 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         opacity: 0.6;
     }
 
-    /* Badge text: never wraps, inherits the compact font-size. */
+    /* Keep short labels inline and let longer translations use the available width. */
     .dg-home-hero .dg-home-hero__badge > span {
-        white-space: nowrap;
-        flex-shrink: 0;
+        min-inline-size: 0;
+        overflow-wrap: anywhere;
         font-size: inherit;
     }
 
@@ -1484,7 +1475,7 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
     .dg-home-hero .dg-home-hero__sticker {
         padding: var(--hero-sticker-padding-mobile);
         gap: var(--hero-sticker-gap-mobile);
-        white-space: nowrap;
+        max-inline-size: var(--hero-sticker-limit-mobile);
     }
 
     .dg-home-hero .dg-home-hero__sticker span:not(.material-symbols-outlined) {
@@ -1654,7 +1645,7 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
 
     .dg-trust-badges__inner .dg-trust-badges__title,
     .dg-trust-badges__inner .dg-trust-badges__desc {
-        white-space: nowrap;
+        white-space: normal;
         line-height: inherit;
     }
 
@@ -1666,45 +1657,6 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         font-size: var(--trust-badges-desc-size-tablet);
     }
 
-    /* German tablet variant — the translated titles/descriptions are 40–70%
-       longer than English ("Kostenloser Versand" / "Ab einem Bestellwert von
-       69,32 €") and overflow their 164–223px column even after the tablet
-       type step-down, painting into the neighbouring badge. Instead of
-       squeezing the type below a readable size, let the text wrap (same
-       contract as the German mobile block) and shrink the icon, icon→text and
-       column gaps one step so the wrapped lines stay inside their column.
-       Scoped to html:lang(de) + this tablet range: English (section above)
-       and desktop (flex row, ≥ 1024px) keep their current rendering. */
-    html:lang(de) .dg-trust-badges__inner {
-        column-gap: var(--trust-badges-col-gap-tablet-de);
-    }
-
-    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__item {
-        gap: var(--trust-badges-item-gap-tablet-de);
-    }
-
-    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__icon {
-        font-size: var(--trust-badges-icon-size-tablet-de);
-    }
-
-    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__text {
-        line-height: var(--trust-badges-text-leading-tablet-de);
-    }
-
-    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__title,
-    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__desc {
-        white-space: normal;
-        overflow-wrap: break-word;
-        line-height: inherit;
-    }
-
-    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__title {
-        font-size: var(--trust-badges-title-size-tablet-de);
-    }
-
-    html:lang(de) .dg-trust-badges__inner .dg-trust-badges__desc {
-        font-size: var(--trust-badges-desc-size-tablet-de);
-    }
 }
 
 /* ── Tablet range (640px – 1023px) ─────────────────────────────── */
@@ -1767,12 +1719,7 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
 }
 
 /* ── Narrow laptop (1024px – 1279px) ───────────────────────────── */
-/* Single laptop-tier block for the whole file (§8d). It holds, in source
-   order: (1) the desktop layout rules, (2) the German narrow-laptop tuning,
-   (3) the narrow-frame hero preset that used to live in a separate
-   `@media (width: 1024px)` block — a single-pixel query that only fired at
-   exactly 1024px. Order is preserved so later rules keep outranking earlier
-   ones exactly as they did before the merge. */
+/* Keep the shared layout in sync with the desktop tier above. */
 @media (min-width: 1024px) and (max-width: 1279px) {
     /* ── Desktop layout under the laptop tier ── */
     .dg-trust-badges__inner {
@@ -1814,56 +1761,6 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
     .dg-home-testimonials__grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         max-width: none;
-    }
-
-    /* Reserve room for the longer German proof labels in the desktop copy column. */
-    html:lang(de) .dg-home-hero .dg-home-hero__stats {
-        display: grid;
-        grid-template-columns: var(--hero-stats-de-columns);
-        column-gap: var(--hero-stats-de-gap);
-    }
-
-    html:lang(de) .dg-home-hero .dg-home-hero__stat {
-        min-width: 0;
-    }
-
-    html:lang(de) .dg-home-hero .dg-home-hero__stat-label {
-        font-size: var(--hero-stat-label-size-de);
-    }
-
-    /* German caption follows the DE label size, exactly as it does at the
-       desktop tier. Typography is otherwise NOT tuned at this tier: every
-       other `font-size` / `line-height` on the proof stats now comes from the
-       `>=1280px` block + the component base rules, so both tiers read alike. */
-    html:lang(de) .dg-home-hero .dg-home-hero__stat-caption {
-        font-size: var(--hero-stat-label-size-de);
-    }
-
-    /* German narrow-laptop tuning.
-       German sticker label: one size step down. The `span` in the selector is
-       load-bearing — the generic label rule later in this block is
-       `.dg-home-hero .dg-home-hero__sticker span:not(…):not(…)` (0,4,1), and
-       the DE selector below used to tie with it at (0,4,1); the generic rule
-       comes second, so it won and German rendered at the English 10px. The two
-       translations are ~70% longer ("Über 280 Mio. Reels-Aufrufe" vs
-       "280M+ Reels Views"), which made the two pills overlap by 73px at
-       1024px. Adding the type selector lifts this rule to (0,4,2) so it wins
-       by specificity instead of by source order. English is untouched. */
-    html:lang(de) .dg-home-hero .dg-home-hero__sticker span.font-label-sm {
-        font-size: var(--hero-sticker-de-font-size-narrow);
-    }
-
-    html:lang(de) .dg-home-hero .dg-home-hero__stats {
-        column-gap: var(--hero-stats-de-gap-narrow);
-    }
-
-    /* ── Narrow-frame hero tuning (formerly `width: 1024px`) ─────────
-       The taller copy must not vertically centre the image below the hero
-       badge; the narrow copy column also needs compact CTAs and stats. */
-
-    /* German orb seal label */
-    html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
-        font-size: var(--orb-de-font-size-laptop);
     }
 
     .dg-home-hero .dg-home-hero__title {
@@ -1937,21 +1834,7 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         font-size: var(--hero-orb-font-size-laptop);
     }
 
-    /* Hero actions at this tier are compacted by the CTA-row block below, so
-       both pills stay on one row inside the narrow copy column. */
-
-    /* ── Hero CTA row: both pills on ONE row at the laptop tier ──────
-       The copy column at this tier is only 424–551px wide, while the
-       desktop pill metrics (12px label, px-6/px-5, 18px icon, 16px gap)
-       need ~480px — so the row wrapped onto two stacked rows at 1024–1100px
-       (measured) and the German pair also had to be stacked by hand. Compact
-       the shared metrics instead: `nowrap` + a 10px gap + an 11px label with
-       trimmed padding brings the English row to ~406px and the German row to
-       ~470px, which fits the narrowest column (424px / 462px respectively)
-       without touching the desktop tier. */
-    .dg-home-hero .flex.flex-wrap.items-center.gap-4.pt-2.w-full {
-        flex-wrap: nowrap;
-        flex-direction: row;
+    .dg-home-hero .dg-home-hero__actions {
         gap: var(--hero-cta-row-gap-laptop);
     }
 
@@ -1960,7 +1843,7 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
         gap: var(--hero-cta-label-icon-gap-laptop);
         min-width: 0;
         font-size: var(--hero-cta-font-size-laptop);
-        white-space: nowrap;
+        letter-spacing: var(--hero-cta-tracking-fit);
     }
 
     .dg-home-hero .dg-home-hero__cta-primary {
@@ -1974,19 +1857,6 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
     .dg-home-hero .dg-home-hero__cta-primary .material-symbols-outlined,
     .dg-home-hero .dg-home-hero__cta-secondary .material-symbols-outlined {
         font-size: var(--hero-cta-icon-size-laptop);
-    }
-
-    /* German fallback: "Glaze Ritual entdecken" + "Unsere Geschichte
-       entdecken" still need ~490px even after the compaction above, and the
-       narrowest copy column in this tier is 424px (1024px viewport). One row
-       is physically impossible at a readable label size, so German keeps the
-       stacked layout it had before. Higher specificity than the row rule
-       above (three classes + `:lang()`), so order is not load-bearing. */
-    html:lang(de) .dg-home-hero .flex.flex-wrap.items-center.gap-4.pt-2.w-full {
-        flex-direction: column;
-        flex-wrap: nowrap;
-        align-items: flex-start;
-        row-gap: var(--hero-cta-row-gap-laptop);
     }
 
     /* Compact proof stats inside the narrow copy column.
@@ -2056,7 +1926,7 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
     /* Laptop preset: keep the Instagram description and CTA on single lines. */
     .dg-home-instagram .dg-home-instagram-header__description {
         font-size: var(--instagram-header-description-size-laptop);
-        white-space: nowrap;
+        text-wrap: balance;
     }
 
     .dg-home-instagram .dg-home-instagram-header__cta-link {
@@ -2079,20 +1949,16 @@ html:lang(de) .dg-home-hero .dg-home-hero__orb .dg-glaze-orb-text {
 }
 
 /* ── Tablet range, Instagram header (768px – 1023.98px) ────────── */
-/* Tighten spacing between text and arrow icon. */
+/* Reserve space for both icons; only the label wraps beside the heading. */
 @media (min-width: 768px) and (max-width: 1023.98px) {
     .dg-home-instagram-header__cta-link {
-        gap: 0;
-    }
-
-    /* Preserve spacing after the play icon */
-    .dg-home-instagram-header__cta-link .cta-icon-primary {
-        margin-right: 0.5rem; /* 8px gap after play icon */
-    }
-
-    /* Preserve spacing after the text, before the arrow icon */
-    .dg-home-instagram-header__cta-link > span:nth-child(2) {
-        margin-right: -4.75rem; /* 4px gap — tighter spacing */
+        flex: 0 0 auto;
+        max-inline-size: 52%;
+        gap: var(--instagram-header-cta-gap-tablet);
+        letter-spacing: var(--instagram-header-cta-tracking-tablet);
+        overflow-wrap: anywhere;
+        text-align: end;
+        text-wrap: balance;
     }
 }
 

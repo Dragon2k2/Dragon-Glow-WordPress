@@ -11,7 +11,25 @@
    padding that scales from mobile → tablet → desktop.
    ========================================= */
 
+.dg-nav-brand-group,
+.dg-nav-brand-name,
+.dg-nav-primary,
+.dg-nav-primary > ul,
+.dg-nav-primary li,
+.dg-mobile-menu__label {
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+	text-wrap: balance;
+}
+
+.dg-nav-logo,
+.dg-nav-auth-group > .dg-language {
+	flex: none;
+}
+
 .header-nav .dg-nav-container {
+	container-type: inline-size;
+	column-gap: var(--nav-fit-group-gap);
 	/* Mobile: use narrow margin from theme */
 	padding-left: var(--nav-container-padding-x-mobile);
 	padding-right: var(--nav-container-padding-x-mobile);
@@ -118,9 +136,9 @@
 	font-weight: 700;
 	letter-spacing: -0.01em;
 	color: var(--color-primary);
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+	text-wrap: balance;
 }
 
 .dg-mobile-menu__close {
@@ -636,7 +654,7 @@
 	outline-offset: var(--nav-action-focus-offset);
 }
 
-/* German 1024px laptop overrides — moved to §10 (exact-width block). */
+/* Fluid laptop sizing lives in §10b. */
 
 /* =========================================
    4b–4d. RESPONSIVE HEADER GEOMETRY — moved to §10
@@ -909,7 +927,7 @@
 	font-weight: 600;
 	line-height: 1.5;
 	text-decoration: none;
-	white-space: nowrap;
+	overflow-wrap: anywhere;
 	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -989,8 +1007,8 @@
    and do NOT expand to fill space (flex: none). */
 .dg-mobile-menu__auth-btn span:not(.material-symbols-outlined) {
 	font-weight: 600;
-	flex: none;
-	text-align: left;
+	min-inline-size: 0;
+	text-align: start;
 }
 
 /* =========================================
@@ -1010,7 +1028,7 @@
 	display: flex;
 	align-items: center;
 	gap: var(--nav-auth-gap);
-	flex-shrink: 0;
+	min-inline-size: min-content;
 }
 
 /* Responsive gap — mobile/tablet use consistent spacing.
@@ -1049,7 +1067,9 @@
 	font-size: var(--nav-auth-btn-font-size);
 	font-weight: var(--nav-auth-btn-font-weight);
 	text-decoration: none;
-	white-space: nowrap;
+	overflow-wrap: anywhere;
+	text-wrap: balance;
+	text-align: center;
 	cursor: pointer;
 	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
@@ -1210,8 +1230,8 @@ body.dg-hide-site-chrome .dg-announcement-bar {
    One block per breakpoint prelude, ordered widest-descending, so every
    media override is declared after the base rules it competes with.
    Preludes are never mixed: 359.98px, 639.98px, 767.98px, the
-   768–1023.98px tablet range, 1024px min-width, the exact-1024px German
-   tier and reduced-motion each keep their own block.
+   768–1023.98px tablet range, laptop, desktop and reduced motion
+   each keep their own block.
    ════════════════════════════════════════════════════════════════ */
 
 /* ── 10a. Pointer devices only (hover + fine pointer) ──────────── */
@@ -1263,10 +1283,7 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 }
 
 /* ── 10b. Laptop + desktop nav reveal (≥ 1024px) ────────────────── */
-/* Merged 10b + 10c: the former single-pixel `@media (width: 1024px)` German
-   block now spans the whole laptop tier. Desktop (≥1280px) re-declares the
-   reveal rules — but NOT the German laptop sizing, which was always
-   laptop-only — so wider viewports behave exactly as before. */
+/* Keep reveal rules in sync with desktop; only laptop sizing is fluid. */
 @media (min-width: 1024px) and (max-width: 1279px) {
 	.dg-nav-actions__link {
 		display: inline-flex;
@@ -1283,80 +1300,11 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 		display: none !important;
 	}
 
-	/* German labels need extra room across the laptop tier.
-	   English navigation is unchanged. */
-	html[lang^="de"] .header-nav--logged-in .dg-nav-container {
-		min-height: var(--nav-de-laptop-min-height);
-		gap: var(--nav-de-laptop-group-gap);
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-brand-group,
-	html[lang^="de"] .header-nav--logged-in .dg-nav-primary {
-		flex-shrink: 0;
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-brand-group {
-		gap: var(--nav-de-laptop-brand-gap);
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-brand__mark {
-		width: var(--nav-de-laptop-logo-size);
-		height: var(--nav-de-laptop-logo-size);
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-brand-name {
-		font-size: var(--nav-de-laptop-brand-size);
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-primary > ul {
-		gap: var(--nav-de-laptop-menu-gap);
-		white-space: nowrap;
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-primary a span {
-		font-size: var(--nav-de-laptop-menu-size);
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-actions {
-		gap: var(--nav-de-laptop-actions-gap);
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-actions__link .material-symbols-outlined,
-	html[lang^="de"] .header-nav--logged-in .dg-language-switch .material-symbols-outlined,
-	html[lang^="de"] .header-nav--logged-in .dg-nav-account__chevron {
-		font-size: var(--nav-de-laptop-icon-size);
-	}
-
-	html[lang^="de"] .header-nav--logged-in .dg-nav-account__name {
-		max-width: var(--nav-de-laptop-account-name-width);
-	}
-
-	/* Signed-out German laptop header: `justify-between` alone collapses the
-	   brand→menu→auth gaps to 0px at 1024px. Trim the long German labels and
-	   guarantee a column gap so all three groups breathe. */
-	html[lang^="de"] .header-nav:not(.header-nav--logged-in) .dg-nav-container {
-		column-gap: var(--nav-de-laptop-guest-column-gap);
-	}
-
-	html[lang^="de"] .header-nav:not(.header-nav--logged-in) .dg-nav-brand-group {
-		gap: var(--nav-de-laptop-guest-brand-gap);
-	}
-
-	html[lang^="de"] .header-nav:not(.header-nav--logged-in) .dg-nav-brand-name {
-		font-size: var(--nav-de-laptop-guest-brand-size);
-	}
-
-	html[lang^="de"] .header-nav:not(.header-nav--logged-in) .dg-nav-primary > ul {
-		gap: var(--nav-de-laptop-guest-menu-gap);
-	}
-
-	html[lang^="de"] .header-nav:not(.header-nav--logged-in) .dg-nav-primary a span {
-		font-size: var(--nav-de-laptop-guest-menu-size);
-	}
-
-	html[lang^="de"] .header-nav:not(.header-nav--logged-in) .dg-nav-auth-group {
-		gap: var(--nav-de-laptop-guest-auth-gap);
-	}
+	.header-nav .dg-nav-brand-name { font-size: var(--nav-fit-brand-size); }
+	.dg-nav-primary > ul { gap: var(--nav-fit-menu-gap); }
+	.dg-nav-primary a span { font-size: var(--nav-fit-menu-size); }
+	.header-nav .dg-nav-actions { gap: var(--nav-fit-actions-gap); }
+	.dg-nav-account__name { max-width: var(--nav-fit-account-width); }
 }
 
 /* ── 10c. Desktop nav reveal (≥ 1280px) ────────────────────────── */
@@ -1463,9 +1411,6 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 		flex: 0 1 auto;
 		min-width: 0;
 		font-size: var(--nav-brand-name-font-size-mobile);
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
 		margin: 0;
 	}
 
@@ -1500,10 +1445,9 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 
 /* ── 10h. Small phones (< 640px) ───────────────────────────────── */
 @media (max-width: 639.98px) {
-	/* Let the auth pills wrap instead of overflowing the row. */
-	.dg-nav-auth-group {
-		flex-wrap: wrap;
-		justify-content: flex-end;
+	/* On phones the trigger sits between brand and actions, not at the edge. */
+	.dg-nav-auth-group .dg-language__panel {
+		inset-inline-end: calc(50% - var(--nav-language-panel-width) / 2);
 	}
 
 	/* 4b-1. LOGGED-OUT HEADER — compact row.
@@ -1525,20 +1469,9 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 		column-gap: var(--nav-compact-column-gap);
 	}
 
-	/* German auth labels are longer than English; keep the same single-row
-	   header at 320–639px by tightening the DE auth pills instead of wrapping
-	   the whole group onto a second line. */
-	html:lang(de) .header-nav:not(.header-nav--logged-in) .dg-nav-container {
-		flex-wrap: nowrap;
-	}
-
-	html:lang(de) .header-nav:not(.header-nav--logged-in) .dg-nav-auth-group {
-		gap: var(--nav-de-mobile-auth-gap);
-	}
-
-	html:lang(de) .header-nav:not(.header-nav--logged-in) .dg-nav-auth-btn {
-		padding: var(--nav-de-mobile-btn-padding);
-		font-size: var(--nav-de-mobile-btn-size);
+	.header-nav:not(.header-nav--logged-in) .dg-nav-brand__mark {
+		width: var(--nav-compact-logo-size);
+		height: var(--nav-compact-logo-size);
 	}
 
 	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-name {
@@ -1593,19 +1526,7 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 }
 
 /* ── 10j. Narrowest phones (< 360px) ───────────────────────────── */
-/* One more step down. The German labels ("Anmelden" / "Registrieren") are
-   markedly wider than "Log in" / "Sign up", so the English-tuned sizes in
-   10h still overflow there. */
 @media (max-width: 359.98px) {
-	.header-nav:not(.header-nav--logged-in) .dg-nav-brand-name {
-		font-size: var(--nav-compact-brand-name-size-narrow);
-	}
-
-	.header-nav:not(.header-nav--logged-in) .dg-nav-auth-btn {
-		padding: var(--nav-compact-btn-padding-narrow);
-		font-size: var(--nav-compact-btn-size-narrow);
-		letter-spacing: -0.01em;
-	}
 
 	.header-nav:not(.header-nav--logged-in) .dg-language-switch {
 		width: var(--nav-compact-language-width-narrow);
@@ -1615,17 +1536,10 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 		gap: var(--nav-logo-brand-gap-narrow);
 	}
 
-	/* At 320–359px the longer German auth labels still need one last trim so
-	   the enlarged brand group and language switch share one row with a real
-	   right-hand gutter. */
-	html:lang(de) .header-nav:not(.header-nav--logged-in) .dg-nav-brand-name {
-		font-size: var(--nav-compact-brand-name-size-narrow);
-	}
-
 	.header-nav:not(.header-nav--logged-in) .dg-nav-container {
 		padding-left: var(--nav-container-padding-x-mobile-narrow);
 		padding-right: var(--nav-container-padding-x-mobile-narrow);
-		column-gap: var(--nav-de-mobile-column-gap-narrow);
+		column-gap: var(--nav-compact-column-gap-narrow);
 	}
 }
 

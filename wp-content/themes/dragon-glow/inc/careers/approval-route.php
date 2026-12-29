@@ -62,6 +62,7 @@ function dg_approval_route(): void {
 		$dg_processed         = dg_approval_process_decision( $action, $dg_payload, $dg_post_data );
 	}
 
+	add_action( 'wp_enqueue_scripts', 'dg_enqueue_approval_styles', 20 );
 	get_header();
 	include $template_path;
 	get_footer();

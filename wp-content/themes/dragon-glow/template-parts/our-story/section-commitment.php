@@ -36,7 +36,7 @@ $variant_class = array(
 			$span_class = 2 === $span_int ? 'md:col-span-2' : 'md:col-span-1';
 			$body_class = 'dark' === $tile['variant'] ? 'text-white/80' : 'text-on-surface-variant';
 			$title_class = 'dark' === $tile['variant'] ? 'text-white' : 'text-primary';
-			$pad_class   = 'p-12 flex flex-col justify-center reveal-on-scroll';
+			$pad_class   = 'dg-story-commitment__tile p-12 flex flex-col justify-center reveal-on-scroll';
 			$variant_bg  = isset( $variant_class[ $tile['variant'] ] ) ? $variant_class[ $tile['variant'] ] : $variant_class['light'];
 			if ( 'light' === $tile['variant'] && 1 === $span_int ) {
 				$pad_class .= ' dg-story-commitment__tile--compact';

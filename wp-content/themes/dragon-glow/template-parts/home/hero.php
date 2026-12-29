@@ -96,7 +96,7 @@ $sticker2_text = get_theme_mod( 'dg_hero_sticker2_text', __( '280M+ Reels Views'
             </p>
 
             <!-- CTAs -->
-            <div class="flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto">
+            <div class="dg-home-hero__actions flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto">
                 <a href="<?php echo esc_url( $cta1_url ); ?>"
                    data-dg-loading-link
                    data-dg-loading-label="<?php echo esc_attr__( 'Loading…', 'dragon-glow' ); ?>"
@@ -184,7 +184,7 @@ $sticker2_text = get_theme_mod( 'dg_hero_sticker2_text', __( '280M+ Reels Views'
                         <div class="dg-badge-vibrant rounded-xl p-0.5 flex items-center justify-center">
                             <span class="material-symbols-outlined text-[20px]">water_drop</span>
                         </div>
-                        <div class="dg-home-hero__info-text" style="margin-left: var(--info-card-gap);">
+                        <div class="dg-home-hero__info-text">
                             <h4 class="font-semibold">
                                 <?php echo esc_html( $product_title ); ?>
                             </h4>

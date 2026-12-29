@@ -13,13 +13,50 @@
    Tokens live in style.css :root (single source of truth).
    ========================================= */
 
+/* The existing responsive column widths supply the inline-size context. */
+.dg-footer-column {
+	container-type: inline-size;
+}
+
+.dg-footer-brand,
+.dg-footer-column,
+.dg-footer-bottom > p,
+.dg-footer-meta,
+.dg-footer-meta__lang,
+.dg-footer-meta__payment {
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	overflow-wrap: anywhere;
+}
+
+.dg-footer-column > h5 {
+	text-wrap: balance;
+}
+
+.dg-footer-bottom {
+	column-gap: var(--footer-bottom-gap);
+}
+
+.footer-main .dg-footer-meta,
+.dg-footer-socials {
+	flex-wrap: wrap;
+}
+
+.dg-footer-meta__payment .material-symbols-outlined,
+.dg-footer-social-link {
+	flex: none;
+}
+
 /* Footer links — base state */
 .dg-footer-link {
 	position: relative;
 	display: inline-flex;
 	align-items: center;
 	color: var(--footer-link-color);
-	white-space: nowrap;
+	max-inline-size: calc(100% - var(--footer-link-nudge-x));
+	font-size: var(--footer-link-size);
+	overflow-wrap: anywhere;
+	text-wrap: balance;
 	transition: var(--footer-link-transition);
 }
 
@@ -151,33 +188,11 @@
 
 	.footer-main .dg-footer-meta {
 		justify-content: center;
-		flex-wrap: wrap;
 	}
-}
 
-/* ── 768–1023px — DE long labels shrink to fit a 768px column ────── */
-@media (min-width: 768px) and (max-width: 1023px) {
-	/* Only DE needs this: EN's longest label (Shipping & Returns at 600)
-	   fits the 160px column with room to spare. */
-	html:lang(de) .footer-main .dg-footer-link {
-		font-size: var(--footer-link-font-size-de-tablet);
-	}
-}
-
-/* ── 1024–1279px — laptop columns shrink as the 4-column row gets 1/6 each */
-@media (min-width: 1024px) and (max-width: 1099px) {
-	/* At 1024px the DE column is 149.3px: 14px bold "Nutzungsbedingungen"
-	   is 154.1px, 4.8px over. Shrink DE only; EN at 600 is 125px, inside. */
-	html:lang(de) .footer-main .dg-footer-link {
-		font-size: var(--footer-link-font-size-de-narrow);
-	}
-}
-
-@media (min-width: 1100px) and (max-width: 1279px) {
-	/* DE 1100–1279px: column widens to 162–191.8px; 12.5px bold = 129.9px
-	   → fits from 1100px up with room to spare. */
-	html:lang(de) .footer-main .dg-footer-link {
-		font-size: var(--footer-link-font-size-de-mid);
+	/* A centred link needs room for the nudge on both sides. */
+	.dg-footer-link {
+		max-inline-size: calc(100% - 2 * var(--footer-link-nudge-x));
 	}
 }
 

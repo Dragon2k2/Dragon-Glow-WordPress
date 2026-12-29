@@ -12,7 +12,12 @@
 /* ═══════════════════════════════════════════
    PANEL — glow blobs behind the glass card
    ═══════════════════════════════════════════ */
+.dg-contact {
+	overflow-wrap: anywhere;
+}
+
 .dg-contact-panel {
+	min-inline-size: 0;
 	position: relative;
 	isolation: isolate;
 	padding: clamp(0.75rem, 3vw, 2rem);
@@ -60,17 +65,17 @@
 }
 
 .dg-contact-form {
+	container: contact-form / inline-size;
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 2rem;
 }
 
 .dg-contact-form__row {
 	display: grid;
-	grid-template-columns: 1fr;
-	gap: 2rem;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--contact-form-gap);
 }
-
-/* Two-up form row at ≥768px → §RESPONSIVE (end of file). */
 
 /* ═══════════════════════════════════════════
    FIELD — floating label inside the control
@@ -78,6 +83,18 @@
    ═══════════════════════════════════════════ */
 .dg-contact-field {
 	position: relative;
+	min-inline-size: 0;
+}
+
+/* Reserve one line inside the control. Additional label lines grow the field. */
+.dg-contact-field:not(.dg-contact-field--select) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.dg-contact-field:not(.dg-contact-field--select) .dg-contact-field__control {
+	grid-row: 2;
+	margin-block-start: calc(-1 * var(--contact-label-space));
 }
 
 .dg-contact-field__control {
@@ -113,9 +130,10 @@
 }
 
 .dg-contact-field__label {
-	position: absolute;
-	top: 0;
-	left: 1rem;
+	grid-row: 1;
+	align-self: start;
+	margin-inline: var(--contact-field-inset);
+	line-height: var(--contact-label-space);
 	font-size: 0.75rem;
 	font-weight: 600;
 	letter-spacing: 0.15em;
@@ -254,6 +272,8 @@
 		align-items: center;
 		gap: 0.75rem;
 		padding: var(--contact-option-padding);
+		white-space: normal;
+		overflow-wrap: anywhere;
 		color: var(--contact-option-text);
 		background: transparent;
 		border-radius: var(--contact-option-radius);
@@ -280,13 +300,6 @@
 		cursor: default;
 	}
 
-	/* German labels must wrap inside the narrow mobile picker, preserving row padding. */
-	@media (max-width: 639px) {
-		html:lang(de) .dg-contact-field--select option {
-			white-space: normal;
-			overflow-wrap: anywhere;
-		}
-	}
 
 	/* Checkmark sits at the end of the row */
 	.dg-contact-field--select option::checkmark {
@@ -314,7 +327,8 @@
 .dg-contact-form__submit {
 	width: 100%;
 	margin-top: 0.75rem;
-	padding: 1.25rem 2rem;
+	padding: 1.25rem var(--contact-submit-inset);
+	overflow-wrap: anywhere;
 	font: inherit;
 	font-size: 0.8125rem;
 	font-weight: 600;
@@ -383,19 +397,12 @@
 	}
 }
 
-/* =========================================
-   RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
-   =========================================
-   The two-up form row used to sit right after its single-column base rule.
-   It is gathered here, after every base rule, so the override still wins on
-   source order exactly as before. The German option-wrap rule stays nested
-   inside its `@supports` block above: it targets `::picker(select)`, which
-   only exists when that feature query matches, so lifting it out would drop
-   the guard. */
-
-/* ── min-width: 768px ───────────────────────────────────────────── */
+/* Preserve the stacked mobile layout. Wider screens still need enough form space. */
 @media (min-width: 768px) {
-	.dg-contact-form__row {
-		grid-template-columns: 1fr 1fr;
+	@container contact-form (min-width: 20rem) {
+		.dg-contact-form__row {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: end;
+		}
 	}
 }

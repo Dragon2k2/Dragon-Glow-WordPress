@@ -366,10 +366,14 @@ body.dg-hide-site-chrome {
 	font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
-/* One-line row: "IV • Luxury Skincare" never wraps under the badge.
-   `min-width: 0` lets the row shrink so the subtitle truncates with an
-   ellipsis on very narrow screens (≤ 320px) instead of pushing the
-   "Member Access" badge out of line. */
+/* Both columns have a definite grid width, including in split view. */
+.dg-login__showcase,
+.dg-login__panel-col {
+	container-type: inline-size;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
 /* Eyebrow metadata (IV • Luxury Skincare) — semantically matches register eyebrow */
 .dg-login__eyebrow {
 	display: block;
@@ -445,7 +449,8 @@ body.dg-hide-site-chrome {
 	line-height: 1.2;
 	letter-spacing: var(--login-member-badge-tracking);
 	color: var(--login-member-badge-text);
-	white-space: nowrap;
+	max-inline-size: 50%;
+	text-align: center;
 }
 
 /* Member badge compact at ≤ 639px → consolidated 639px block at §RESPONSIVE. */
@@ -718,18 +723,14 @@ body.dg-hide-site-chrome {
 .dg-login__title {
 	font-family: 'Playfair Display', Georgia, serif;
 	font-weight: 400;
-	font-size: clamp(28px, 3.5vw, 36px);
+	font-size: var(--login-title-fit);
+	text-wrap: balance;
 	letter-spacing: 0.02em;
 	color: var(--auth-heading);
 	margin: 0;
 }
 
-/* Mobile: ensure "Sign In to Your Account" (25 chars) stays on 1 line
-   at all mobile viewports (320px-767px). Font scales 22px → 28px and
-   letter-spacing tightens from 0.02em to 0.01em to prevent wrapping.
-   At 320px: 22px font + 0.01em tracking fits ~25 chars in ~236px content
-   box (320px - 64px padding). White-space: nowrap as final safety guard.
-   → consolidated 767px block at §RESPONSIVE. */
+/* The mobile heading cap is in §RESPONSIVE; longer translations may wrap. */
 
 /* .dg-account-auth__title-rule stays shared — also used by register.php */
 .dg-account-auth__title-rule {
@@ -751,16 +752,7 @@ body.dg-hide-site-chrome {
 	margin-right: auto;
 }
 
-/* Narrow screens: the full sub sentence (~143 chars) wraps to ~5-6 lines
-   at desktop 13px inside the 435px content box (max-width above), pushing
-   the form below the fold on the heritage panel. Shrink the font fluidly
-   (--auth-sub-font-size-mobile: 8.5px → 9.5px) so the same text fits
-   EXACTLY 3 lines at 320-767px — no clip, no ellipsis, full copy stays
-   in the DOM and reachable for screen readers. At 375px (iPhone SE) = 9px,
-   3 lines × line-height 1.5 ≈ 40.5px total; at 320px = 8.5px × 1.5 × 3
-   ≈ 38.25px; at 767px = 9.5px × 1.5 × 3 ≈ 42.75px, preserving the
-   eyebrow / title / sub visual hierarchy.
-   → consolidated 767px block at §RESPONSIVE. */
+/* Let descriptions grow vertically rather than shrinking them to a line count. */
 
 /* --- Form --- */
 
@@ -799,12 +791,16 @@ body.dg-hide-site-chrome {
 	color: var(--auth-gold-900);
 }
 
-/* Label row (label + "Lost credentials?" / hint) on narrow screens:
-   always ONE line — label left, link right. Both sides are nowrap and
-   font sizes scale fluidly (--auth-row-label-*-size-mobile) so the pair
-   still fits the ~236px content box at 320px. Link hit area is enlarged
-   via an invisible ::after layer (--auth-touch-hit-inset), layout unchanged.
-   → consolidated 639px block at §RESPONSIVE. */
+/* Keep the hint alongside the label. Excess copy wraps inside its own
+   column rather than pushing the other control outside the frame. */
+.dg-login__panel-col .dg-account-field__row-label > * {
+	min-inline-size: 0;
+	white-space: normal;
+}
+
+.dg-login__panel-col .dg-account-field__row-label > :last-child:not(label) {
+	text-align: end;
+}
 
 .dg-login__panel-col .dg-account-field__wrap {
 	position: relative;
@@ -1071,7 +1067,10 @@ body.dg-hide-site-chrome {
 .dg-login__submit {
 	position: relative;
 	width: 100%;
-	height: 48px;
+	min-block-size: var(--login-submit-min-height);
+	padding: var(--login-submit-padding);
+	white-space: normal;
+	overflow-wrap: anywhere;
 	margin-top: 4px;
 	display: inline-flex;
 	align-items: center;
@@ -1102,6 +1101,7 @@ body.dg-hide-site-chrome {
 }
 
 .dg-login__submit .material-symbols-outlined {
+	flex: none;
 	font-size: 17px;
 }
 
@@ -1198,14 +1198,14 @@ body.dg-hide-site-chrome {
 	display: flex;
 	align-items: center;
 	gap: 6px;
-	flex-shrink: 0;
+	min-inline-size: 0;
+	text-align: center;
 	font-family: 'Cormorant Garamond', Georgia, serif;
 	font-size: clamp(11px, 2.75vw, 12px);
 	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 0.18em;
 	color: #7D6638;
-	white-space: nowrap;
 }
 
 .dg-login__social-buttons {
@@ -1307,10 +1307,8 @@ body.dg-hide-site-chrome {
 	border-radius: 2px;
 }
 
-/* Narrow screens: keep "Don't have an account? Create Account" on ONE
-   centred line at every phone width. Flex row + nowrap stops the wrap;
-   font sizes scale fluidly (--auth-register-prompt-*-size-mobile) so the
-   line still fits 320px. Baseline alignment keeps the 2 font families
+/* Narrow screens: prefer a centred row but allow longer translations to
+   wrap. Baseline alignment keeps the 2 font families
    (Plus Jakarta Sans / Cormorant Garamond) on the same text line. The CTA
    gains a larger tap area via the shared invisible ::after hit layer.
    → consolidated 639px block at §RESPONSIVE. */
@@ -1808,39 +1806,18 @@ body.dg-hide-site-chrome {
 		transform: translateY(calc(-1 * var(--login-eyebrow-row-offset-desktop)));
 	}
 
-	/* German only — trust badges fit inside the frame and both label rows
-	   share one font size at 1024–1279px. */
-	html:lang(de) .dg-login__trust-badges {
-		gap: var(--register-trust-de-laptop-gap);
-		font-size: var(--register-trust-de-laptop-font-size);
-		letter-spacing: var(--register-trust-de-laptop-tracking);
+	.dg-login__trust-badges {
+		gap: var(--login-trust-compact-gap);
+		font-size: var(--login-trust-compact-size);
+		letter-spacing: normal;
 	}
 
-	html:lang(de) .dg-login__trust-badge {
-		gap: var(--register-trust-de-laptop-badge-gap);
+	.dg-login__trust-badge {
+		gap: var(--login-compact-gap);
 	}
 
-	html:lang(de) .dg-login__trust-badge .material-symbols-outlined {
-		font-size: var(--register-trust-de-laptop-icon-size);
-	}
-
-	html:lang(de) .dg-login__panel-col .dg-account-field__row-label > label {
-		font-size: var(--login-row-label-de-laptop-size);
-		letter-spacing: var(--login-row-label-de-laptop-tracking);
-	}
-
-	html:lang(de) .dg-login__panel-col .dg-account-field__hint,
-	html:lang(de) .dg-login__panel-col .dg-account-form__link {
-		font-size: var(--login-row-label-de-laptop-size);
-	}
-
-	/* "Link zum Zurücksetzen senden" needs ~378px at 16px/0.2em (text +
-	   icon + gap), while the button is only 351px wide at 1024px → 2 lines
-	   inside its 48px height. Compact DE-only sizing keeps it on one line
-	   inside the inner gold frame across the whole 1024–1279px tier. */
-	html:lang(de) button.dg-login__submit {
-		font-size: var(--login-submit-de-laptop-size);
-		letter-spacing: var(--login-submit-de-laptop-tracking);
+	.dg-login__trust-badge .material-symbols-outlined {
+		font-size: var(--login-trust-compact-icon);
 	}
 }
 
@@ -1924,13 +1901,12 @@ body.dg-hide-site-chrome {
 
 @media (max-width: 767px) {
 	.dg-login__title {
-		font-size: var(--auth-title-size-mobile);
+		font-size: min(var(--auth-title-size-mobile), var(--login-title-fit));
 		letter-spacing: var(--auth-title-tracking-mobile);
-		white-space: nowrap;
 	}
 
 	.dg-login__sub {
-		font-size: var(--auth-sub-font-size-mobile);
+		font-size: var(--login-sub-fit);
 		line-height: 1.5;
 		max-width: 100%;
 		text-align: center;
@@ -1978,13 +1954,12 @@ body.dg-hide-site-chrome {
 	}
 
 	.dg-login__showcase-top {
-		gap: 12px;
+		gap: var(--login-compact-gap);
 	}
 
 	.dg-login__eyebrow {
-		font-size: var(--login-eyebrow-size-mobile);
-		letter-spacing: var(--login-eyebrow-tracking-mobile);
-		white-space: nowrap;
+		font-size: var(--login-meta-fit);
+		letter-spacing: var(--login-meta-tracking);
 	}
 
 	.dg-login__pulse-dot {
@@ -2005,45 +1980,24 @@ body.dg-hide-site-chrome {
 	}
 
 	.dg-login__member-badge {
-		gap: var(--login-member-badge-gap-mobile);
-		padding: var(--login-member-badge-padding-mobile);
+		gap: var(--login-compact-gap);
+		padding: var(--login-badge-compact-padding);
 		font-size: var(--login-member-badge-size-mobile);
-		letter-spacing: var(--login-member-badge-tracking-mobile);
+		letter-spacing: normal;
 	}
 
 	.dg-login__steps {
-		gap: 6px;
+		gap: var(--login-compact-gap);
 	}
 
 	.dg-login__step {
 		justify-content: center;
-		padding: 8px 4px;
+		padding: var(--login-step-compact-padding);
 	}
 
 	.dg-login__step-label {
-		font-size: 11px;
-		letter-spacing: 0.04em;
-		white-space: nowrap;
-	}
-
-	.dg-login__panel-col .dg-account-field__row-label {
-		flex-wrap: nowrap;
-	}
-
-	.dg-login__panel-col .dg-account-field__row-label > label,
-	.dg-login__panel-col .dg-account-field__hint,
-	.dg-login__panel-col .dg-account-form__link {
-		white-space: nowrap;
-	}
-
-	.dg-login__panel-col .dg-account-field__row-label > label {
-		font-size: var(--auth-row-label-size-mobile);
-	}
-
-	.dg-login__panel-col .dg-account-field__hint,
-	.dg-login__panel-col .dg-account-form__link {
-		flex-shrink: 0;
-		font-size: var(--auth-row-link-size-mobile);
+		font-size: var(--login-meta-fit);
+		letter-spacing: normal;
 	}
 
 	.dg-login__panel-col .dg-account-form__link {
@@ -2076,11 +2030,10 @@ body.dg-hide-site-chrome {
 
 	.dg-login__register-prompt {
 		display: flex;
-		flex-wrap: nowrap;
+		flex-wrap: wrap;
 		justify-content: center;
 		align-items: baseline;
 		gap: 0.35em;
-		white-space: nowrap;
 		font-size: var(--auth-register-prompt-size-mobile);
 	}
 
@@ -2097,9 +2050,6 @@ body.dg-hide-site-chrome {
 		inset: var(--auth-touch-hit-inset);
 	}
 
-	/* German only — longer words ("Kundennummer oder E-Mail-Adresse",
-	   "Mitgliederzugang", "Weitere Anmeldemöglichkeiten") overflow the frame
-	   at 320px when forced onto one nowrap line. */
 	/* Keep the "— ACCOUNT RECOVERY —" / "— WILLKOMMEN ZURÜCK —" eyebrow row
 	   on ONE horizontal line at mobile widths. At 12px/0.24em with two 24px
 	   hairlines + 8px gaps the row is 233px, pushing "Account Recovery" onto
@@ -2117,118 +2067,74 @@ body.dg-hide-site-chrome {
 		width: var(--login-auth-eyebrow-line-mobile-width);
 	}
 
-	/* "IV • Luxuriöse Hautpflege" + "Mitgliederzugang" share the 230px row
-	   at 320px. Compact sizing keeps the badge on its own right-aligned row
-	   with ≥ 8px clearance to the inner filigree border. */
-	html:lang(de) .dg-login__eyebrow {
-		font-size: var(--login-eyebrow-de-mobile-size);
-		letter-spacing: var(--login-eyebrow-de-mobile-tracking);
+	.dg-login__panel-col {
+		padding-inline: var(--login-compact-inset);
+	}
+}
+
+/* Fit short captions inside the original frame without moving its borders. */
+@container (max-width: 17rem) {
+	.dg-login__panel-col .dg-account-field__row-label {
+		--login-row-fit: var(--login-row-narrow);
 	}
 
-	html:lang(de) .dg-login__title {
-		font-size: var(--login-title-de-mobile-size);
+	.dg-recovery__form .dg-login__submit {
+		padding-inline: var(--login-submit-inset-narrow);
 	}
 
-	html:lang(de) .dg-login__sub {
-		font-size: var(--login-sub-de-mobile-size);
+	.dg-login__eyebrow {
+		font-size: var(--login-caption-fit);
 	}
 
-	html:lang(de) .dg-login__member-badge {
-		padding: var(--login-member-badge-de-mobile-padding);
-		gap: var(--login-member-badge-de-mobile-gap);
-		font-size: var(--login-member-badge-de-mobile-size);
-		letter-spacing: var(--login-member-badge-de-mobile-tracking);
-		white-space: nowrap;
+	.dg-login__step-label {
+		font-size: var(--login-step-fit);
 	}
+}
 
-	/* German only (< 640px): keep label + Dragon Codex on ONE horizontal row,
-	   matching EN and ≥640px. "Kundennummer oder E-Mail-Adresse" is ~245px
-	   at 12px/0.02em + 67.7px hint + 4px gap, so the DE mobile sizes are
-	   trimmed just enough to fit the 230px row at 320px without clipping. */
-	html:lang(de) .dg-login__panel-col .dg-account-field__row-label {
-		flex-direction: row;
+/* The split-screen panel can be narrower than a phone in landscape. */
+@container (max-width: 26rem) {
+	.dg-login__panel-col .dg-account-field__row-label {
+		gap: var(--login-compact-gap);
 		align-items: baseline;
-		justify-content: space-between;
-		gap: 4px;
 	}
 
-	html:lang(de) .dg-login__panel-col .dg-account-field__row-label > label {
-		max-width: none;
-		white-space: nowrap;
-		font-size: var(--login-row-label-de-mobile-size);
-		letter-spacing: var(--login-row-label-de-mobile-tracking);
+	.dg-login__panel-col .dg-account-field__row-label > label,
+	.dg-login__panel-col .dg-account-field__hint,
+	.dg-login__panel-col .dg-account-form__link {
+		font-size: var(--login-row-fit);
+		letter-spacing: normal;
 	}
 
-	html:lang(de) .dg-login__panel-col .dg-account-field__hint,
-	html:lang(de) .dg-login__panel-col .dg-account-form__link {
-		align-self: auto;
-		white-space: nowrap;
-		font-size: var(--login-row-hint-de-mobile-size);
+	.dg-login__alt-access-header,
+	.dg-login__alt-access-text {
+		gap: var(--login-compact-gap);
 	}
 
-	/* German only (< 640px): "Link zum Zurücksetzen senden" needs ~378px at
-	   16px/0.2em, while the button is only 230px at 320px. Stack the icon
-	   above a centered 2-line label inside a taller pill so the text stays
-	   readable and never overflows the inner gold frame. Keep the sign-in and
-	   resend buttons on a single row at the default height. */
-	html:lang(de) button.dg-login__submit:not([name="login"], .dg-recovery__resend-button) {
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: var(--login-submit-de-mobile-gap);
-		height: var(--login-submit-de-mobile-height);
-		padding: var(--login-submit-de-mobile-padding);
+	.dg-login__alt-access-text {
+		font-size: var(--login-meta-fit);
+		letter-spacing: var(--login-meta-tracking);
 	}
 
-	html:lang(de) button.dg-login__submit:not([name="login"], .dg-recovery__resend-button) .material-symbols-outlined {
-		font-size: var(--login-submit-de-mobile-icon-size);
-		flex: none;
+	.dg-login__alt-access-line {
+		min-width: var(--login-compact-gap);
 	}
 
-	html:lang(de) button.dg-login__submit:not([name="login"], .dg-recovery__resend-button) [data-dg-loading-text] {
-		max-width: var(--login-submit-de-mobile-text-max-width);
-		text-align: center;
-		font-size: var(--login-submit-de-mobile-text-size);
-		letter-spacing: var(--login-submit-de-mobile-text-tracking);
-		line-height: 1.25;
+	.dg-recovery .dg-login__submit {
+		font-size: var(--login-submit-fit);
+		letter-spacing: var(--login-submit-tracking);
+		gap: var(--login-compact-gap);
 	}
 
-	html:lang(de) .dg-login__alt-access-header {
-		gap: 6px;
+	.dg-login__footnote-item {
+		font-size: var(--login-meta-fit);
+		letter-spacing: normal;
 	}
+}
 
-	html:lang(de) .dg-login__alt-access-text {
-		font-size: var(--login-alt-access-de-mobile-size);
-		letter-spacing: var(--login-alt-access-de-mobile-tracking);
-		gap: 4px;
-	}
-
-	html:lang(de) .dg-login__alt-access-line {
-		min-width: 8px;
-	}
-
-	/* "III. VERSIEGELN" is 24px wider than "III. SEAL" at 320px; with
-	   white-space: nowrap it clips inside its 62.7px cell. Compact sizing
-	   plus tighter cell padding/gap keeps all three labels on one line. */
-	html:lang(de) .dg-login__steps {
-		gap: var(--login-steps-de-mobile-gap);
-	}
-
-	html:lang(de) .dg-login__step {
-		padding: var(--login-step-de-mobile-padding);
-	}
-
-	html:lang(de) .dg-login__step-label {
-		font-size: var(--login-step-de-mobile-size);
-		letter-spacing: var(--login-step-de-mobile-tracking);
-	}
-
-	/* "Silk Veil Balm" (66.8px) fits on one line in the 67.3px cell @320px,
-	   while "Golden Drops" (73.1px) wraps to two. Cap the sub measure so all
-	   three German subs wrap into two balanced lines from 320 to 639px. */
-	html:lang(de) .dg-login__step-sub {
-		max-width: var(--login-step-sub-de-mobile-max-width);
-		margin-inline: auto;
+@container (max-width: 21rem) {
+	/* Preserve the translator's casing when uppercase would crowd the hint. */
+	.dg-login__panel-col .dg-account-field__row-label > label {
+		text-transform: none;
 	}
 }
 
@@ -2279,10 +2185,9 @@ body.dg-hide-site-chrome {
 	}
 
 	.dg-login__footnote-item {
-		flex-shrink: 0;
-		font-size: 11px;
-		letter-spacing: 0.04em;
-		gap: 4px;
+		font-size: var(--login-footnote-fit);
+		letter-spacing: normal;
+		gap: var(--login-compact-gap);
 	}
 
 	.dg-login__footnote-item .material-symbols-outlined {
@@ -2299,12 +2204,11 @@ body.dg-hide-site-chrome {
 @media (min-width: 639px) {
 	.dg-login__trust-badges {
 		flex-wrap: nowrap;
-		white-space: nowrap;
 	}
 
 	.dg-login__trust-badge {
-		flex-shrink: 0;
-		white-space: nowrap;
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
 	}
 
 	.dg-login__trust-separator {
@@ -2316,9 +2220,9 @@ body.dg-hide-site-chrome {
 
 @media (min-width: 639px) and (max-width: 767px) {
 	.dg-login__trust-badges {
-		gap: 1rem;
+		gap: var(--login-compact-gap);
 		font-size: 10px;
-		letter-spacing: 0.012em;
+		letter-spacing: normal;
 		margin-top: 32px; /* Reduce from desktop 48px → 32px on tablet */
 	}
 

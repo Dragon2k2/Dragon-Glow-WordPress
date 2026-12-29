@@ -8,6 +8,37 @@
    1. MODAL OVERLAY & BASE
    ========================================= */
 
+.dg-order-modal__fallback,
+.dg-order-modal__method-label,
+.dg-order-modal__error-message { color: var(--color-muted-slate); }
+.dg-order-modal__fallback--timeline { font-size: var(--order-modal-note-size); }
+.dg-order-modal__method {
+    margin-top: var(--order-modal-space);
+    padding-top: var(--order-modal-space);
+    border-top: var(--order-modal-divider);
+}
+.dg-order-modal__method-label { font-size: var(--order-modal-label-size); }
+.dg-order-modal__method-value {
+    font-weight: 600;
+    margin-top: calc(var(--order-modal-space) / 4);
+}
+.dg-order-modal__error {
+    padding: calc(3 * var(--order-modal-space)) calc(2 * var(--order-modal-space));
+    text-align: center;
+    color: var(--color-soft-pearl);
+}
+.material-symbols-outlined.dg-order-modal__error-icon {
+    font-size: var(--order-modal-error-size);
+    color: var(--order-modal-error-color);
+    margin-bottom: var(--order-modal-space);
+}
+.dg-order-modal__error-title {
+    font-family: var(--order-modal-error-font);
+    font-size: var(--order-modal-heading-size);
+    margin-bottom: calc(var(--order-modal-space) / 2);
+}
+.dg-order-modal__error-message { margin-bottom: calc(1.5 * var(--order-modal-space)); }
+
 .dg-order-modal {
 	position: fixed;
 	inset: 0;

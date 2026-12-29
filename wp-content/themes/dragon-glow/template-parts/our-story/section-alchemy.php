@@ -26,7 +26,7 @@ $alc = dg_our_story_alchemy_data();
 				<div class="space-y-10">
 					<?php foreach ( $alc['items'] as $item ) : ?>
 						<div class="flex gap-6 group">
-							<span class="font-serif text-primary-container/30 text-5xl transition-colors group-hover:text-primary-container leading-none">
+							<span class="dg-story-alchemy__number font-serif text-primary-container/30 text-5xl transition-colors group-hover:text-primary-container leading-none">
 								<?php echo esc_html( $item['num'] ); ?>
 							</span>
 							<div>

@@ -223,7 +223,7 @@ endif;
 
 			<div class="text-center py-24">
 				<div class="w-32 h-32 mx-auto bg-surface-container rounded-full flex items-center justify-center mb-6">
-					<span class="material-symbols-outlined text-primary" style="font-size: 64px;">search</span>
+					<span class="material-symbols-outlined text-primary dg-shop-search__icon">search</span>
 				</div>
 				<h2 class="font-headline text-headline-md text-primary mb-4">
 					<?php esc_html_e( 'No products found', 'dragon-glow' ); ?>

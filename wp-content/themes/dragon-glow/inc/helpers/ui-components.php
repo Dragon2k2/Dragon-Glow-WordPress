@@ -32,14 +32,14 @@ function dg_wc_stars( float $rating = 5.0, int $count = 0 ): void {
 	<div class="dg-stars-card">
 		<?php for ( $s = 1; $s <= 5; $s++ ) : ?>
 			<?php if ( $s <= $floor ) : ?>
-				<span class="material-symbols-outlined dg-star" style="--dg-star-fill:1;">star</span>
+				<span class="material-symbols-outlined dg-star dg-star--filled">star</span>
 			<?php elseif ( $s === $floor + 1 && $use_half ) : ?>
-				<span class="dg-star-half" style="--dg-star-size:20px;font-size:20px;">
-					<span class="material-symbols-outlined dg-star-half__fill" style="--dg-star-fill:1;">star</span>
-					<span class="material-symbols-outlined dg-star-half__base" style="--dg-star-fill:0;">star</span>
+				<span class="dg-star-half">
+					<span class="material-symbols-outlined dg-star-half__fill">star</span>
+					<span class="material-symbols-outlined dg-star-half__base">star</span>
 				</span>
 			<?php else : ?>
-				<span class="material-symbols-outlined dg-star" style="--dg-star-fill:0;">star</span>
+				<span class="material-symbols-outlined dg-star">star</span>
 			<?php endif; ?>
 		<?php endfor; ?>
 		<?php if ( $count ) : ?>
@@ -66,14 +66,14 @@ function dg_star_rating( float $rating = 5.0, int $count = 0, string $extra_clas
 	<div class="flex items-center gap-0.5 dg-stars<?php echo $extra_class ? ' ' . esc_attr( $extra_class ) : ''; ?>">
 		<?php for ( $s = 1; $s <= 5; $s++ ) : ?>
 			<?php if ( $s <= $floor ) : ?>
-				<span class="material-symbols-outlined" style="--dg-star-fill:1;">star</span>
+				<span class="material-symbols-outlined dg-star--filled">star</span>
 			<?php elseif ( $s === $floor + 1 && $use_half ) : ?>
-				<span class="dg-star-half" style="--dg-star-size:16px;">
-					<span class="material-symbols-outlined dg-star-half__fill" style="--dg-star-fill:1;">star</span>
-					<span class="material-symbols-outlined dg-star-half__base" style="--dg-star-fill:0;">star</span>
+				<span class="dg-star-half dg-star-half--small">
+					<span class="material-symbols-outlined dg-star-half__fill">star</span>
+					<span class="material-symbols-outlined dg-star-half__base">star</span>
 				</span>
 			<?php else : ?>
-				<span class="material-symbols-outlined" style="--dg-star-fill:0;">star</span>
+				<span class="material-symbols-outlined">star</span>
 			<?php endif; ?>
 		<?php endfor; ?>
 		<?php if ( $count ) : ?>
@@ -239,16 +239,16 @@ function dg_mock_stars( float $rating, string $icon_size = '16px' ): string {
 	for ( $s = 1; $s <= 5; $s++ ) {
 		if ( $s <= $floor ) {
 			// Full star — filled
-			$html .= '<span class="material-symbols-outlined" style="--dg-star-fill:1;" aria-hidden="true">star</span>';
+			$html .= '<span class="material-symbols-outlined dg-star--filled" aria-hidden="true">star</span>';
 		} elseif ( $s === $floor + 1 && $use_half ) {
 			// Half star — overlay pattern
 			$html .= '<span class="dg-star-half" style="--dg-star-size:' . esc_attr( $icon_size ) . ';">';
-			$html .= '<span class="material-symbols-outlined dg-star-half__fill" style="--dg-star-fill:1;">star</span>';
-			$html .= '<span class="material-symbols-outlined dg-star-half__base" style="--dg-star-fill:0;">star</span>';
+			$html .= '<span class="material-symbols-outlined dg-star-half__fill">star</span>';
+			$html .= '<span class="material-symbols-outlined dg-star-half__base">star</span>';
 			$html .= '</span>';
 		} else {
 			// Empty star — outline
-			$html .= '<span class="material-symbols-outlined" style="--dg-star-fill:0;" aria-hidden="true">star</span>';
+			$html .= '<span class="material-symbols-outlined" aria-hidden="true">star</span>';
 		}
 	}
 

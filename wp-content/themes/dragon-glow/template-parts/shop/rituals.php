@@ -27,17 +27,17 @@ $pm_url       = get_theme_mod( 'dg_shop_rituals_pm_url', home_url( '/shop/?ritua
 ?>
 <section class="py-section-gap bg-surface" id="dg-shop-rituals">
 	<div class="text-center mb-20 px-margin-mobile reveal-on-scroll active">
-		<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4" style="font-family: 'Geist', sans-serif; color: #735C00;">
+		<h2 class="dg-shop-section__heading text-headline-lg mb-4">
 			<?php echo esc_html( $section_title ); ?>
 		</h2>
-		<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto" style="font-family: 'Geist', sans-serif; color: #000000;">
+		<p class="dg-shop-section__copy text-body-md max-w-xl mx-auto">
 			<?php echo esc_html( $section_text ); ?>
 		</p>
 	</div>
 	<div class="px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto flex flex-col md:flex-row gap-gutter">
 
 		<a class="flex-1 group cursor-pointer product-card-hover reveal-on-scroll active" href="<?php echo esc_url( $am_url ); ?>">
-			<div class="relative h-[600px] overflow-hidden mb-8">
+			<div class="dg-shop-ritual relative h-[600px] overflow-hidden mb-8">
 				<?php if ( $am_image ) : ?>
 					<img alt="<?php echo esc_attr( $am_title ); ?>"
 						 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 ease-out"
@@ -45,20 +45,19 @@ $pm_url       = get_theme_mod( 'dg_shop_rituals_pm_url', home_url( '/shop/?ritua
 				<?php endif; ?>
 				<div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-700"></div>
 				<div class="absolute bottom-10 left-10 text-white transform group-hover:-translate-y-2 transition-transform duration-500">
-					<span class="font-label-sm text-label-sm uppercase tracking-[0.3em] mb-2 block" style="font-family: 'Geist', sans-serif">
+					<span class="dg-shop-section__label text-label-sm uppercase tracking-[0.3em] mb-2 block">
 						<?php echo esc_html( $am_eyebrow ); ?>
 					</span>
-					<h3 class="font-headline-md text-headline-md text-[#f1ca50]" style="font-family: 'Geist', sans-serif; text-shadow: 0 2px 12px rgba(0,0,0,0.7)">
+					<h3 class="dg-shop-ritual__title text-headline-md">
 						<?php echo esc_html( $am_title ); ?>
 					</h3>
 				</div>
 			</div>
 		</a>
 
-		<a class="flex-1 group cursor-pointer product-card-hover reveal-on-scroll active"
-		   style="transition-delay: 200ms;"
+		<a class="flex-1 group cursor-pointer product-card-hover reveal-on-scroll active dg-shop-section--delayed"
 		   href="<?php echo esc_url( $pm_url ); ?>">
-			<div class="relative h-[600px] overflow-hidden mb-8">
+			<div class="dg-shop-ritual relative h-[600px] overflow-hidden mb-8">
 				<?php if ( $pm_image ) : ?>
 					<img alt="<?php echo esc_attr( $pm_title ); ?>"
 						 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 ease-out"
@@ -66,10 +65,10 @@ $pm_url       = get_theme_mod( 'dg_shop_rituals_pm_url', home_url( '/shop/?ritua
 				<?php endif; ?>
 				<div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-700"></div>
 				<div class="absolute bottom-10 left-10 text-white transform group-hover:-translate-y-2 transition-transform duration-500">
-					<span class="font-label-sm text-label-sm uppercase tracking-[0.3em] mb-2 block" style="font-family: 'Geist', sans-serif">
+					<span class="dg-shop-section__label text-label-sm uppercase tracking-[0.3em] mb-2 block">
 						<?php echo esc_html( $pm_eyebrow ); ?>
 					</span>
-					<h3 class="font-headline-md text-headline-md text-[#f1ca50]" style="font-family: 'Geist', sans-serif; text-shadow: 0 2px 12px rgba(0,0,0,0.7)">
+					<h3 class="dg-shop-ritual__title text-headline-md">
 						<?php echo esc_html( $pm_title ); ?>
 					</h3>
 				</div>

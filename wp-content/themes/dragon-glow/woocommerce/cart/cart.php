@@ -268,15 +268,15 @@ $has_items  = ! empty( $cart_items );
             <!-- Trust badge pills -->
             <div class="flex flex-wrap gap-3 pt-1 dg-cart-trust-badges">
                 <span class="dg-trust-badge">
-                    <span class="material-symbols-outlined" style="font-size:18px;">verified</span>
+                    <span class="material-symbols-outlined dg-cart-trust__icon">verified</span>
                     <?php esc_html_e( 'Vegan Formula', 'dragon-glow' ); ?>
                 </span>
                 <span class="dg-trust-badge">
-                    <span class="material-symbols-outlined" style="font-size:18px;">eco</span>
+                    <span class="material-symbols-outlined dg-cart-trust__icon">eco</span>
                     <?php esc_html_e( 'Cruelty-Free', 'dragon-glow' ); ?>
                 </span>
                 <span class="dg-trust-badge">
-                    <span class="material-symbols-outlined" style="font-size:18px;">auto_fix_high</span>
+                    <span class="material-symbols-outlined dg-cart-trust__icon">auto_fix_high</span>
                     <?php esc_html_e( 'Organic Ingredients', 'dragon-glow' ); ?>
                 </span>
             </div>
@@ -361,16 +361,16 @@ $has_items  = ! empty( $cart_items );
                        hidden
                        class="dg-shimmer-btn dg-cart-checkout-cta dg-cart-checkout-cta--all w-full py-5 rounded-2xl font-label-sm text-label-sm uppercase tracking-[0.18em] font-bold flex items-center justify-center gap-2 no-underline shadow-lg">
                         <?php esc_html_e( 'Proceed to Checkout', 'dragon-glow' ); ?>
-                        <span class="material-symbols-outlined" style="font-size:20px; transition: transform 0.2s ease;">arrow_forward</span>
+                        <span class="material-symbols-outlined dg-cart-action__icon dg-cart-action__icon--arrow">arrow_forward</span>
                     </a>
 
                     <div class="dg-cart-checkout-cta dg-cart-checkout-cta--selected" hidden>
                         <button type="button"
                                 class="dg-shimmer-btn w-full py-5 rounded-2xl font-label-sm text-label-sm uppercase tracking-[0.18em] font-bold flex items-center justify-center gap-2 shadow-lg"
                                 data-dg-cart-checkout-with-selected>
-                            <span class="material-symbols-outlined" style="font-size:20px;">verified</span>
+                            <span class="material-symbols-outlined dg-cart-action__icon">verified</span>
                             <?php esc_html_e( 'Checkout with selected', 'dragon-glow' ); ?>
-                            <span class="material-symbols-outlined" style="font-size:20px; transition: transform 0.2s ease;">arrow_forward</span>
+                            <span class="material-symbols-outlined dg-cart-action__icon dg-cart-action__icon--arrow">arrow_forward</span>
                         </button>
                         <button type="button"
                                 class="dg-cart-checkout-cta__clear"
@@ -386,9 +386,9 @@ $has_items  = ! empty( $cart_items );
                         <?php esc_html_e( 'Secure Checkout with SSL encryption. We accept Visa, Mastercard, and Apple Pay.', 'dragon-glow' ); ?>
                     </p>
                     <div class="flex gap-3 opacity-35">
-                        <span class="material-symbols-outlined" style="font-size:20px;">credit_card</span>
-                        <span class="material-symbols-outlined" style="font-size:20px;">account_balance_wallet</span>
-                        <span class="material-symbols-outlined" style="font-size:20px;">payments</span>
+                        <span class="material-symbols-outlined dg-cart-action__icon">credit_card</span>
+                        <span class="material-symbols-outlined dg-cart-action__icon">account_balance_wallet</span>
+                        <span class="material-symbols-outlined dg-cart-action__icon">payments</span>
                     </div>
                 </div>
 
@@ -563,7 +563,7 @@ $has_items  = ! empty( $cart_items );
     <div id="dg-empty-cart-view"
          class="text-center py-20<?php echo $has_items ? '' : ' is-visible'; ?>">
         <div class="w-32 h-32 mx-auto mb-8 bg-primary-container/10 rounded-full flex items-center justify-center">
-            <span class="material-symbols-outlined text-primary" style="font-size:64px; font-variation-settings:'FILL' 0;">shopping_basket</span>
+            <span class="material-symbols-outlined text-primary dg-cart-empty__basket dg-cart-empty__basket--compact">shopping_basket</span>
         </div>
         <h2 class="font-headline text-headline-lg text-primary mb-4">
             <?php esc_html_e( 'Your cart is empty', 'dragon-glow' ); ?>

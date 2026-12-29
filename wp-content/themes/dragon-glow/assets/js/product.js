@@ -356,7 +356,7 @@
                 var icon = btn.querySelector('.material-symbols-outlined');
 
                 if (icon) {
-                    icon.style.setProperty('--dg-star-fill', filled ? '1' : '0');
+                    icon.classList.toggle('dg-star--filled', filled);
                 }
 
                 btn.setAttribute('aria-checked', filled ? 'true' : 'false');

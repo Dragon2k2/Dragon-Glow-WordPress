@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 ?>
 
-<main class="pt-32 pb-24" id="main-content">
+<main class="dg-contact pt-32 pb-24" id="main-content">
     <!-- Hero Section -->
     <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 text-center">
         <h1 class="font-display-lg text-display-lg mb-6 text-glow">

@@ -117,5 +117,15 @@ function dg_our_ingredients_data(): array {
 		),
 	);
 
+	// Photo: Any Lane, Pexels License — https://www.pexels.com/photo/5945762/
+	$data['ingredients'][] = array(
+		'name'         => $data['signature']['title'],
+		'source'       => $data['signature']['subtitle'],
+		'description'  => 'The fruit at the heart of Dragon Glow.',
+		'offset_class' => 'dg-oi-offsets--mt24 dg-oi-tile--paired',
+		'image_url'    => get_template_directory_uri() . '/assets/images/our-ingredients/ingredient-dragon-fruit.webp',
+		'image_alt'    => 'Fresh dragon fruit slices on a wooden tray.',
+	);
+
 	return apply_filters( 'dg_our_ingredients_data', $data );
 }

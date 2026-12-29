@@ -232,7 +232,7 @@ $review_counts = dg_get_review_count_variants( (int) $review_count );
                                                 ?>"
                                                 tabindex="<?php echo 5 === $i ? '0' : '-1'; ?>"
                                                 data-rating="<?php echo esc_attr( $i ); ?>">
-                                            <span class="material-symbols-outlined" style="--dg-star-fill:<?php echo 5 === $i ? '1' : '0'; ?>" aria-hidden="true">star</span>
+                                            <span class="material-symbols-outlined<?php echo 5 === $i ? ' dg-star--filled' : ''; ?>" aria-hidden="true">star</span>
                                         </button>
                                     <?php endfor; ?>
                                 </div>

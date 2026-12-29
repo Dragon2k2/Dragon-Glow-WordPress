@@ -55,6 +55,16 @@
    PAYMENT CARD (Glassmorphism Container)
    ═══════════════════════════════════════════════════════════════════════ */
 
+.dg-payment-card__ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--payment-ripple-bg);
+    width: var(--payment-ripple-size);
+    height: var(--payment-ripple-size);
+    pointer-events: none;
+    z-index: 1;
+}
+
 .dg-payment-card {
 	position: relative;
 	background: linear-gradient(

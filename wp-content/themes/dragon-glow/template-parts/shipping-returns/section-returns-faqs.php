@@ -48,7 +48,9 @@ $faqs    = $data['faqs'];
 					role="region"
 					aria-labelledby="<?php echo esc_attr( $uid ); ?>"
 				>
-					<p class="dg-sr-faq-answer"><?php echo esc_html( $faq['answer'] ); ?></p>
+					<div class="dg-sr-faq-content">
+						<p class="dg-sr-faq-answer"><?php echo esc_html( $faq['answer'] ); ?></p>
+					</div>
 				</div>
 			</div>
 			<?php endforeach; ?>

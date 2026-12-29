@@ -1,0 +1,112 @@
+/* ==== DRAGON GLOW — CAREERS APPROVAL ==== */
+.dg-approval {
+    font-family: var(--approval-font);
+    max-width: 40rem;
+    margin: var(--approval-gutter) auto;
+    padding: 0 var(--approval-gap);
+    color: var(--approval-ink);
+}
+.dg-approval-title {
+    font-size: var(--approval-title-size);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 0 0 calc(var(--approval-space) / 2);
+}
+.dg-approval-title--expired,
+.dg-approval-title--action { color: var(--approval-heading); }
+.dg-approval-title--action { font-family: var(--approval-font); font-weight: 600; }
+.dg-approval-eyebrow,
+.dg-approval-label,
+.dg-approval-btn {
+    font-size: var(--approval-label-size);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.dg-approval-eyebrow { color: var(--approval-accent); margin: 0 0 var(--approval-space); }
+.dg-approval-card {
+    background: var(--approval-surface);
+    border: var(--approval-border);
+    padding: var(--approval-card-padding);
+    margin-bottom: var(--approval-gap);
+}
+.dg-approval-summary {
+    margin-bottom: var(--approval-gap);
+    padding: var(--approval-space) 0;
+    border-block: var(--approval-border);
+    font-size: var(--approval-body-size);
+    line-height: 1.7;
+}
+.dg-approval-summary dt {
+    font-weight: 600;
+    color: var(--approval-label);
+    display: inline-block;
+    min-width: 5.5rem;
+}
+.dg-approval-summary dd { display: inline; margin: 0 0 0 calc(var(--approval-space) / 2); }
+.dg-approval-summary dd::after { content: ' '; display: block; }
+.dg-approval__email { color: var(--approval-ink); }
+.dg-approval__note { color: var(--approval-muted); font-size: var(--approval-note-size); }
+.dg-approval-form-field { margin-bottom: calc(1.25 * var(--approval-space)); }
+.dg-approval-label { display: block; letter-spacing: 0.05em; margin-bottom: calc(var(--approval-space) / 2); }
+.dg-approval-input,
+.dg-approval-textarea {
+    width: 100%;
+    padding: calc(.75 * var(--approval-space)) calc(.875 * var(--approval-space));
+    font-family: inherit;
+    font-size: var(--approval-space);
+    color: var(--approval-ink);
+    background: var(--approval-surface);
+    border: var(--approval-border);
+    box-sizing: border-box;
+}
+.dg-approval-input:focus,
+.dg-approval-textarea:focus {
+    outline: 2px solid var(--approval-accent);
+    outline-offset: 1px;
+    border-color: var(--approval-accent);
+}
+.dg-approval-textarea { min-height: 6rem; resize: vertical; }
+.dg-approval-actions {
+    margin-top: var(--approval-gap);
+    display: flex;
+    gap: calc(.75 * var(--approval-space));
+    flex-wrap: wrap;
+}
+.dg-approval-btn {
+    font-family: inherit;
+    padding: var(--approval-space) calc(2 * var(--approval-space));
+    border: 1px solid var(--approval-ink);
+    background: transparent;
+    color: var(--approval-ink);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+.dg-approval-btn.is-primary { background: var(--approval-ink); color: var(--approval-surface); }
+.dg-approval-btn:focus-visible,
+.dg-approval__email:focus-visible { outline: 2px solid var(--approval-accent); outline-offset: 3px; }
+.dg-approval-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--approval-space); }
+.dg-approval-banner {
+    margin-bottom: var(--approval-space);
+    padding: calc(.875 * var(--approval-space)) calc(1.125 * var(--approval-space));
+    border: var(--approval-border);
+    background: var(--approval-banner);
+    font-size: var(--approval-body-size);
+    line-height: 1.5;
+}
+.dg-approval-banner--ok {
+    border-color: var(--approval-success-border);
+    background: var(--approval-success-bg);
+    color: var(--approval-success-text);
+}
+.dg-approval-banner--err {
+    border-color: var(--approval-error-border);
+    background: var(--approval-error-bg);
+    color: var(--approval-error-text);
+}
+
+@media (max-width: 480px) {
+    .dg-approval-grid { grid-template-columns: 1fr; }
+}

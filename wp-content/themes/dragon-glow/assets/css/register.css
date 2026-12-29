@@ -27,6 +27,19 @@
 	-moz-osx-font-smoothing: grayscale;
 }
 
+/* Keep the frame independent of translated strings in the centred flex item. */
+.dg-account-auth--register {
+	inline-size: 100%;
+	min-inline-size: 0;
+}
+
+.dg-account-auth__showcase-col,
+.dg-account-auth__form-col {
+	container-type: inline-size;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
 /* ≥ 640px page padding → consolidated 640px block at §RESPONSIVE. */
 
 /* Selection highlight */
@@ -156,7 +169,8 @@
 	display: flex;
 	align-items: center;
 	gap: 6px;
-	flex-shrink: 0;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
 }
 
 .dg-account-auth__crest-badge .material-symbols-outlined {
@@ -175,6 +189,8 @@
 
 /* Brand link — wraps title + meta (no longer an <a>) */
 .dg-account-auth__brand-link {
+	max-inline-size: 100%;
+	overflow-wrap: anywhere;
 	display: inline-flex;
 	flex-direction: column;
 	align-items: center;
@@ -409,7 +425,7 @@
 	line-height: 1.2;
 	letter-spacing: var(--register-member-badge-tracking);
 	color: var(--register-member-badge-text);
-	white-space: nowrap;
+	max-inline-size: 100%;
 }
 
 /* Pulse dot — status indicator (active member): solid core + expanding halo */
@@ -650,13 +666,14 @@
 	letter-spacing: 0.08em;
 	color: #3B2D05;
 	margin: 0;
-	flex: 1;
+	flex: 1 1 auto;
 	min-width: 0;
 	text-align: left;
 	overflow-wrap: anywhere;
 }
 
 .dg-account-auth__privilege-badge {
+	max-inline-size: 100%;
 	flex-shrink: 0;
 	padding: 2px 8px;
 	border-radius: 4px;
@@ -704,6 +721,7 @@
 .dg-account-auth__form-eyebrow {
 	display: flex;
 	align-items: center;
+	justify-content: center;
 	gap: 8px;
 	font-family: 'Plus Jakarta Sans', sans-serif;
 	font-size: 11px;
@@ -1129,7 +1147,8 @@
 	font-size: 12.5px;
 	line-height: 1.5;
 	color: var(--register-text-secondary);
-	white-space: nowrap;
+	min-inline-size: 0;
+	white-space: normal;
 }
 
 .dg-register-form__checkbox-text a {
@@ -1148,6 +1167,8 @@
    ========================================= */
 
 .dg-register-form__submit {
+	overflow-wrap: anywhere;
+	white-space: normal;
 	width: 100%;
 	display: flex;
 	align-items: center;
@@ -1187,32 +1208,30 @@
    ========================================= */
 
 .dg-register-form__divider {
-	position: relative;
 	display: flex;
 	align-items: center;
-	justify-content: center;
 	margin: 4px 0;
 }
 
+/* Split only the space left by the translated label between the two rules. */
 .dg-register-form__divider-line {
-	flex: 1;
+	flex: 1 1 0;
 	height: 1px;
 	background: var(--register-border-secondary);
 }
 
 .dg-register-form__divider-text {
-	position: absolute;
+	min-inline-size: 0;
+	text-align: center;
 	display: flex;
 	align-items: center;
 	gap: 6px;
 	padding: 0 16px;
-	background: rgba(252, 250, 246, 0.9);
 	font-family: 'Cormorant Garamond', Georgia, serif;
 	font-size: 12px;
 	text-transform: uppercase;
 	letter-spacing: 0.24em;
 	color: #7A6432;
-	white-space: nowrap;
 }
 
 /* =========================================
@@ -1375,6 +1394,8 @@
 }
 
 .dg-account-auth--register .dg-account-auth__trust-badge {
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
 	display: flex;
 	align-items: center;
 	gap: var(--register-trust-badge-gap);
@@ -1510,34 +1531,22 @@
 		font-size: var(--register-showcase-title-size-laptop);
 	}
 
-	/* Trust badges share the panel's shrink-to-fit width: desktop sizing of
-	   the longer German labels forces the panel past the viewport at 1024px. */
-	html:lang(de) .dg-account-auth--register .dg-account-auth__trust-badges {
-		gap: var(--register-trust-de-laptop-gap);
-		font-size: var(--register-trust-de-laptop-font-size);
-		letter-spacing: var(--register-trust-de-laptop-tracking);
+	.dg-register-form__checkbox-text {
+		font-size: var(--register-checkbox-text-size-laptop);
 	}
 
-	html:lang(de) .dg-account-auth--register .dg-account-auth__trust-badge {
-		gap: var(--register-trust-de-laptop-badge-gap);
+	.dg-account-auth--register .dg-account-auth__trust-badges {
+		gap: var(--register-trust-laptop-gap);
+		font-size: var(--register-trust-laptop-font-size);
+		letter-spacing: var(--register-trust-laptop-tracking);
 	}
 
-	html:lang(de) .dg-account-auth--register .dg-account-auth__trust-badge .material-symbols-outlined {
-		font-size: var(--register-trust-de-laptop-icon-size);
+	.dg-account-auth--register .dg-account-auth__trust-badge {
+		gap: var(--register-compact-gap);
 	}
 
-	html:lang(de) .dg-account-auth__privilege-header {
-		gap: var(--register-privilege-header-gap-laptop);
-	}
-
-	html:lang(de) .dg-account-auth__privilege-title {
-		font-size: var(--register-privilege-title-size-laptop);
-		letter-spacing: var(--register-privilege-title-tracking-laptop);
-	}
-
-	html:lang(de) .dg-account-auth__privilege-badge {
-		font-size: var(--register-privilege-badge-size-laptop);
-		padding: var(--register-privilege-badge-padding-laptop);
+	.dg-account-auth--register .dg-account-auth__trust-badge .material-symbols-outlined {
+		font-size: var(--register-trust-laptop-icon-size);
 	}
 }
 
@@ -1584,27 +1593,19 @@
 /* --- ≤ 639px (narrow screens: crest, showcase, form, footer) --- */
 
 @media (max-width: 639px) {
-	/* Wrapper: fill the column instead of sizing to content; drop the
-	   20px side padding from login.css — <main> already pads 20px. */
+	/* The page already supplies the mobile gutter. */
 	.dg-account-auth--register {
-		width: 100%;
-		min-width: 0;
-		padding-left: 0;
-		padding-right: 0;
+		padding-inline: 0;
 	}
 
 	/* Crest header */
 	.dg-account-auth__crest-ornaments {
-		gap: 12px;
+		gap: var(--register-crest-gap-mobile);
 	}
 
 	.dg-account-auth__crest-line {
 		flex-shrink: 0;
 		width: var(--register-crest-line-width-mobile);
-	}
-
-	.dg-account-auth__crest-text {
-		white-space: nowrap;
 	}
 
 	.dg-account-auth__brand-title {
@@ -1624,7 +1625,6 @@
 	.dg-account-auth__brand-tagline {
 		font-size: var(--auth-brand-tagline-size-mobile);
 		letter-spacing: var(--auth-brand-tagline-tracking-mobile);
-		white-space: nowrap;
 	}
 
 	/* Panel — tighter filigree frame so the form gets ~230px at 320px */
@@ -1640,14 +1640,12 @@
 	/* Showcase meta row — eyebrow + "Member Benefits" pill stay on ONE row
 	   (they need ~268px at desktop sizing vs ~232px available at 320px). */
 	.dg-account-auth__showcase-meta {
-		flex-wrap: nowrap;
 		gap: 6px;
 	}
 
 	.dg-account-auth__eyebrow {
 		font-size: var(--register-showcase-eyebrow-size-mobile);
 		letter-spacing: var(--register-showcase-eyebrow-tracking-mobile);
-		white-space: nowrap;
 	}
 
 	.dg-account-auth__member-badge {
@@ -1669,23 +1667,29 @@
 	}
 
 	.dg-account-auth__privilege-card {
-		gap: 8px;
-		padding: 12px 10px;
+		gap: min(0.5rem, var(--register-privilege-inset-mobile));
+		padding: 12px var(--register-privilege-inset-mobile);
+	}
+
+	.dg-account-auth__privilege-num {
+		width: var(--register-privilege-num-mobile);
+		height: var(--register-privilege-num-mobile);
 	}
 
 	.dg-account-auth__privilege-header {
 		gap: 8px;
 	}
 
-	.dg-account-auth__privilege-title {
+	/* Keep headings above body size even when compact column rules apply. */
+	.dg-account-auth__privileges .dg-account-auth__privilege-title {
 		font-size: var(--register-privilege-title-size-mobile);
-		letter-spacing: var(--register-privilege-title-tracking-mobile);
+		text-transform: none;
+		letter-spacing: normal;
 	}
 
 	.dg-account-auth__privilege-badge {
 		padding: 2px 6px;
 		font-size: 12px;
-		white-space: nowrap;
 	}
 
 	/* Form header */
@@ -1695,10 +1699,8 @@
 	}
 
 	.dg-account-auth__form-eyebrow {
-		justify-content: center;
 		gap: 6px;
 		letter-spacing: var(--register-eyebrow-tracking-mobile);
-		white-space: nowrap;
 	}
 
 	/* "Create Your Account" needs ~247px at 26px vs ~232px at 320px:
@@ -1748,17 +1750,13 @@
 	/* Fluid size keeps the newsletter label to 2 lines (it ran to 3 at
 	   320-359px); shared class, so the terms label scales with it. */
 	.dg-register-form__checkbox-text {
-		white-space: normal;
-		min-width: 0;
 		font-size: var(--register-checkbox-text-size-mobile);
 	}
 
-	/* Primary CTA — label on ONE line: fluid size + eased tracking, tighter
-	   padding. Not `nowrap`: if a fallback font is wider it still wraps
-	   instead of overflowing the pill. */
+	/* Leave room for the icon before wrapping the translated action. */
 	.dg-register-form__submit {
 		min-height: var(--auth-touch-target);
-		padding: 12px 10px;
+		padding: 12px var(--register-submit-compact-inset);
 		gap: 6px;
 		font-size: var(--register-submit-font-size-mobile);
 		letter-spacing: var(--register-submit-tracking-mobile);
@@ -1826,6 +1824,29 @@
 	}
 }
 
+/* Phones and split layouts can have the same narrow showcase column. */
+@container (max-width: 22rem) {
+	.dg-account-auth__privilege-header {
+		gap: var(--register-compact-gap);
+	}
+
+	.dg-account-auth__privilege-title {
+		font-size: var(--register-privilege-title-fit);
+		letter-spacing: normal;
+	}
+
+	.dg-account-auth__privilege-badge {
+		font-size: var(--register-privilege-badge-fit);
+		padding: var(--register-privilege-badge-compact-padding);
+	}
+}
+
+@container (max-width: 17rem) {
+	.dg-account-auth__privilege-title {
+		text-transform: none;
+	}
+}
+
 /* --- ≤ 638px (trust badges wrap) --- */
 
 @media (max-width: 638px) {
@@ -1856,12 +1877,6 @@
 @media (min-width: 639px) {
 	.dg-account-auth--register .dg-account-auth__trust-badges {
 		flex-wrap: nowrap;
-		white-space: nowrap;
-	}
-
-	.dg-account-auth--register .dg-account-auth__trust-badge {
-		flex-shrink: 0;
-		white-space: nowrap;
 	}
 
 	.dg-account-auth--register .dg-account-auth__trust-separator {
@@ -1873,9 +1888,10 @@
 
 @media (min-width: 639px) and (max-width: 767px) {
 	.dg-account-auth--register .dg-account-auth__trust-badges {
-		gap: 1rem;
+		padding-inline: var(--register-compact-gap);
+		gap: var(--register-trust-tablet-gap);
 		font-size: 10px;
-		letter-spacing: 0.012em;
+		letter-spacing: normal;
 		margin-top: 18px;
 	}
 
@@ -1912,14 +1928,7 @@
 
 	.dg-account-auth__privilege-card {
 		width: 100%;
-		align-items: stretch;
 		min-height: var(--register-privilege-card-height-tablet);
-	}
-
-	.dg-account-auth__privilege-content {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
 	}
 }
 

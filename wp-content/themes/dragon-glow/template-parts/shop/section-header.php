@@ -21,10 +21,10 @@ $section_text  = get_theme_mod(
 ?>
 <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6 reveal-on-scroll active" id="dg-curated-header">
 	<div class="max-w-xl">
-		<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4" style="font-family: 'Geist', sans-serif; color: #735C00;">
+		<h2 class="dg-shop-section__heading text-headline-lg mb-4">
 			<?php echo esc_html( $section_title ); ?>
 		</h2>
-		<p class="font-body-md text-body-md text-on-surface-variant" style="font-family: 'Geist', sans-serif; color: #000000;">
+		<p class="dg-shop-section__copy text-body-md">
 			<?php echo esc_html( $section_text ); ?>
 		</p>
 	</div>
@@ -37,7 +37,7 @@ $section_text  = get_theme_mod(
 				aria-haspopup="dialog"
 				aria-expanded="false"
 				aria-controls="dg-filter-dropdown">
-			<span class="dg-filter-trigger-text font-label-sm text-label-sm text-outline border-b border-outline pb-1 filter-transition" style="font-family: 'Geist', sans-serif">
+			<span class="dg-filter-trigger-text text-label-sm text-outline border-b border-outline pb-1 filter-transition">
 				<?php esc_html_e( 'Filter by Skin Concern', 'dragon-glow' ); ?>
 			</span>
 			<span class="dg-filter-trigger-icon material-symbols-outlined text-outline transition-transform duration-300 group-hover:translate-y-1">

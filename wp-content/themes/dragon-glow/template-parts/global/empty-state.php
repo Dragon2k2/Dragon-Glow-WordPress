@@ -46,7 +46,7 @@ $secondary_cta = is_array( $args['secondary_cta'] )
 ?>
 <div class="mb-12">
 	<div class="<?php echo esc_attr( $args['circle_size'] ); ?> mx-auto bg-surface-container rounded-full flex items-center justify-center mb-8">
-		<span class="material-symbols-outlined text-primary" aria-hidden="true" style="font-size: <?php echo (int) $args['icon_size']; ?>px;">
+		<span class="material-symbols-outlined text-primary dg-empty-state__icon" aria-hidden="true" style="--dg-empty-icon-size: <?php echo (int) $args['icon_size']; ?>px;">
 			<?php echo esc_html( $args['icon'] ); ?>
 		</span>
 	</div>

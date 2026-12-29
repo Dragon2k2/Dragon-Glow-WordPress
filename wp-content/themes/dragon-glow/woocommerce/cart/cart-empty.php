@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 
     <!-- Illustration -->
     <div class="w-36 h-36 mx-auto mb-8 bg-primary-container/10 rounded-full flex items-center justify-center">
-        <span class="material-symbols-outlined text-primary" style="font-size:80px; font-variation-settings:'FILL' 0;">shopping_basket</span>
+        <span class="material-symbols-outlined text-primary dg-cart-empty__basket">shopping_basket</span>
     </div>
 
     <h1 class="font-headline text-headline-lg text-primary mb-4">

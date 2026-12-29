@@ -175,15 +175,7 @@ import { animate } from 'https://cdn.jsdelivr.net/npm/motion@11/+esm';
 
 				// Create ripple element
 				const ripple = document.createElement('span');
-				ripple.style.cssText = `
-					position: absolute;
-					border-radius: 50%;
-					background: rgba(255, 193, 7, 0.4);
-					width: 20px;
-					height: 20px;
-					pointer-events: none;
-					z-index: 1;
-				`;
+				ripple.className = 'dg-payment-card__ripple';
 
 				const rect = card.getBoundingClientRect();
 				const x = e.clientX - rect.left;

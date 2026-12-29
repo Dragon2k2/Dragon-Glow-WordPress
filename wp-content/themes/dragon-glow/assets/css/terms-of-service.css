@@ -11,6 +11,7 @@
 }
 
 .dg-terms {
+	overflow-wrap: anywhere;
 
 	/* ========== MIGRATED TO GLOBAL TOKENS ========== */
 	/* OLD tokens removed: --terms-bg, --terms-surface, --terms-surface-low, */
@@ -40,6 +41,7 @@
    HEADER
    ═══════════════════════════════════════════ */
 .dg-terms-header {
+	container-type: inline-size;
 	max-width: var(--terms-content-width);
 	margin-bottom: clamp(3rem, 7vw, 5rem);
 	padding-left: 0;
@@ -55,7 +57,8 @@
 }
 
 .dg-terms-title {
-	font-size: clamp(2.5rem, 8vw, 4rem);
+	font-size: var(--terms-title-fit);
+	text-wrap: balance;
 	font-weight: 300;
 	letter-spacing: -0.04em;
 	line-height: 1.05;
@@ -143,6 +146,10 @@ html:not(.dg-js) .dg-terms-toc-list {
 
 /* ── Layout: Grid for desktop ──────────────── */
 /* Sidebar+content grid and sticky sidebar → §RESPONSIVE (end of file). */
+
+.dg-terms-sidebar {
+	display: none;
+}
 
 /* Custom scrollbar for sidebar */
 .dg-terms-sidebar::-webkit-scrollbar {
@@ -418,7 +425,9 @@ html:not(.dg-js) .dg-terms-toc-list {
 		margin: 0 0 1.5rem;
 	}
 	.dg-terms-toc-select {
-		height: 44px;
+		height: auto;
+		min-height: var(--terms-toc-min-height);
+		overflow-wrap: anywhere;
 		border-radius: 9999px;
 		border-color: var(--color-outline-variant);
 		background: var(--neutral-warm-100-alpha-95);
@@ -426,10 +435,7 @@ html:not(.dg-js) .dg-terms-toc-list {
 		font-size: 0.875rem;
 		font-weight: 500;
 		letter-spacing: 0.01em;
-		padding: 0 2.75rem 0 1.125rem;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
+		padding: var(--terms-toc-pad-block) 2.75rem var(--terms-toc-pad-block) 1.125rem;
 		transition: border-color 0.2s ease, box-shadow 0.2s ease;
 	}
 	.dg-terms-toc-select:hover {
@@ -466,9 +472,6 @@ html:not(.dg-js) .dg-terms-toc-list {
 	.dg-terms-toc-btn-label {
 		flex: 1 1 auto;
 		min-width: 0;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
 	}
 	.dg-terms-toc-btn[aria-expanded="true"] {
 		border-color: var(--color-primary);
@@ -525,9 +528,6 @@ html:not(.dg-js) .dg-terms-toc-list {
 		padding: 0.625rem 0.875rem 0.625rem 1rem;
 		border-left: 2px solid transparent;
 		border-radius: inherit;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
 		transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 	}
 	.dg-terms-toc-link:hover {
@@ -560,12 +560,9 @@ html:not(.dg-js) .dg-terms-toc-list {
 /* Mobile: thu gọn thêm cho vừa màn hẹp. */
 @media (max-width: 640px) {
 	.dg-terms-toc-select {
-		height: 40px;
+		min-height: var(--terms-toc-min-height-compact);
 		font-size: 0.8125rem;
-		padding: 0 2.5rem 0 1rem;
-	}
-	.dg-terms-toc-mobile .dg-terms-toc-icon {
-		height: 40px;
+		padding-inline: 1rem 2.5rem;
 	}
 	.dg-terms-toc-link {
 		font-size: 0.8125rem;

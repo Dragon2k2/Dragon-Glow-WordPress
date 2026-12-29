@@ -41,11 +41,11 @@ $testimonials = array(
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <?php foreach ( $testimonials as $index => $testimonial ) : ?>
-            <div class="glass-card p-10 rounded-[2rem] reveal" style="transition-delay: <?php echo esc_attr( $index * 100 ); ?>ms;">
+            <div class="glass-card p-10 rounded-[2rem] reveal dg-home-reveal--staggered" style="--dg-reveal-delay: <?php echo esc_attr( $index * 100 ); ?>ms;">
                 <!-- Star Rating -->
                 <div class="dg-stars dg-home-testimonial__stars mb-6">
                     <?php for ( $i = 1; $i <= 5; $i++ ) : ?>
-                        <span class="material-symbols-outlined" style="--dg-star-fill:1;">star</span>
+                        <span class="material-symbols-outlined dg-star--filled">star</span>
                     <?php endfor; ?>
                 </div>
 

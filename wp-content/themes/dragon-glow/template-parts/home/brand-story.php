@@ -22,7 +22,7 @@ $brand_image = get_theme_file_uri( 'assets/images/home/brand-image.webp' );
                      alt="<?php esc_attr_e( 'Dragon Glow Philosophy', 'dragon-glow' ); ?>"
                      loading="lazy" />
             </div>
-            <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-secondary-container/20 rounded-full blur-3xl animate-float" style="animation-delay: -2s;"></div>
+            <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-secondary-container/20 rounded-full blur-3xl animate-float dg-home-story__orb--delayed"></div>
         </div>
 
         <!-- Content -->

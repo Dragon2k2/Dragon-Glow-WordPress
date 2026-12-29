@@ -59,10 +59,9 @@ if ($is_on_sale) {
 	}
 }
 $delay_ms = (int) get_query_var('dg_product_delay', 0);
-$delay_style = $delay_ms > 0 ? sprintf('transition-delay: %dms;', $delay_ms) : '';
 ?>
 <div class="stagger-item group product-card-hover reveal-on-scroll active dg-product-card"
-	style="<?php echo esc_attr($delay_style); ?>">
+	style="--dg-reveal-delay: <?php echo esc_attr( max( 0, $delay_ms ) ); ?>ms;">
 	<a href="<?php echo esc_url($product_link); ?>" aria-label="<?php echo esc_attr($product_name); ?>"
 		class="dg-product-stretched-link">
 	</a>
@@ -121,7 +120,7 @@ $delay_style = $delay_ms > 0 ? sprintf('transition-delay: %dms;', $delay_ms) : '
 			data-original-label="<?php esc_attr_e('Add to Cart', 'dragon-glow'); ?>"
 			data-in-cart="<?php echo $dg_in_cart ? '1' : '0'; ?>"
 			type="button">
-		<span class="material-symbols-outlined" style="font-size:16px;line-height:1;"><?php echo $dg_in_cart ? 'check' : 'shopping_bag'; ?></span>
+		<span class="material-symbols-outlined dg-product-card__bag-icon"><?php echo $dg_in_cart ? 'check' : 'shopping_bag'; ?></span>
 		<span class="dg-quick-add__label"><?php echo esc_html($dg_qa_label); ?></span>
 		</button>
 	</div>

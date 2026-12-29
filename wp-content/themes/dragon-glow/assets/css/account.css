@@ -37,7 +37,9 @@
 /* ≥ 1024px 2-col layout → consolidated 1024px block at §RESPONSIVE. */
 
 .dg-account__content {
+	container-type: inline-size;
 	min-width: 0;
+	overflow-wrap: anywhere;
 	display: flex;
 	flex-direction: column;
 	gap: 24px;
@@ -45,6 +47,32 @@
 
 .dg-account__sidebar {
 	align-self: start;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.dg-account-nav__toggle-label,
+.dg-account-nav__label,
+.dg-account-order__id > div,
+.dg-account-form__field,
+.dg-account-form__section {
+	min-inline-size: 0;
+}
+
+.dg-account__content .dg-btn,
+.dg-account-panel__link {
+	max-inline-size: 100%;
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+}
+
+.dg-account__content .dg-btn {
+	padding-inline: var(--account-action-inset);
+}
+
+.dg-account__content .material-symbols-outlined {
+	flex-shrink: 0;
+	overflow-wrap: normal;
 }
 
 /* Sticky only on desktop (>=1024px), where the sidebar is a separate column.
@@ -613,12 +641,13 @@
    ========================================= */
 
 .dg-account-panel {
+	container-type: inline-size;
 	background: rgba(255, 255, 255, 0.55);
 	backdrop-filter: blur(24px);
 	-webkit-backdrop-filter: blur(24px);
 	border: 1px solid var(--account-border);
 	border-radius: var(--account-radius);
-	padding: clamp(1.25rem, 3vw, 2rem);
+	padding: var(--account-panel-inset);
 	box-shadow: var(--account-shadow);
 }
 
@@ -642,7 +671,8 @@
 .dg-account-panel__title {
 	font-family: 'Playfair Display', serif;
 	font-weight: 600;
-	font-size: clamp(20px, 2.5vw, 26px);
+	font-size: var(--account-panel-title-fit);
+	text-wrap: balance;
 	line-height: 1.25;
 	color: var(--color-primary);
 	margin: 0;
@@ -654,7 +684,7 @@
 	gap: 4px;
 	color: var(--color-primary);
 	font-family: 'Montserrat', sans-serif;
-	font-size: 13px;
+	font-size: var(--account-panel-link-fit);
 	font-weight: 600;
 	text-decoration: none;
 	letter-spacing: 0.04em;
@@ -680,13 +710,12 @@
 	gap: 16px;
 }
 
-/* ≥ 640px stats 3-up → consolidated 640px block at §RESPONSIVE. */
-
+/* The dashboard renders two stats; share the row at ≥640px. */
 .dg-account-stat {
 	display: flex;
 	align-items: center;
-	gap: 16px;
-	padding: 20px;
+	gap: var(--account-tile-gap);
+	padding: var(--account-tile-inset);
 	border-radius: 20px;
 	background: rgba(255, 255, 255, 0.45);
 	border: 1px solid var(--account-border);
@@ -736,7 +765,7 @@
 .dg-account-stat__value {
 	font-family: 'Plus Jakarta Sans', sans-serif;
 	font-weight: 600;
-	font-size: 26px;
+	font-size: var(--account-stat-value-fit);
 	line-height: 1.1;
 	color: var(--color-on-surface);
 	margin: 0 0 4px;
@@ -931,7 +960,8 @@
 	font-size: 13px;
 	font-weight: 600;
 	text-decoration: none;
-	white-space: nowrap;
+	max-inline-size: 100%;
+	text-wrap: balance;
 	transition: gap 0.2s ease;
 }
 
@@ -953,7 +983,8 @@
 	font-size: 12px;
 	font-weight: 600;
 	letter-spacing: 0.04em;
-	white-space: nowrap;
+	max-inline-size: 100%;
+	text-wrap: balance;
 }
 
 .dg-account-status::before {
@@ -1564,7 +1595,9 @@
 	position: relative !important;
 	z-index: 10 !important;
 	transition: all 0.25s ease;
-	white-space: nowrap;
+	max-inline-size: 100%;
+	white-space: normal;
+	text-wrap: balance;
 }
 
 .dg-account-panel .woocommerce-orders-table .woocommerce-button:hover,
@@ -2332,6 +2365,9 @@ html.dg-signout-open {
 	position: relative;
 	z-index: 1;
 	width: min(440px, 100%);
+	max-block-size: 100%;
+	overflow-y: auto;
+	overflow-wrap: anywhere;
 	padding: 32px 26px 26px;
 	text-align: center;
 	background: var(--signout-dialog-bg);
@@ -2467,17 +2503,11 @@ html.dg-signout-open {
 	font-size: 14px;
 	font-weight: 600;
 	color: var(--color-on-surface);
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
 }
 
 .dg-signout__user-email {
 	font-size: 12px;
 	color: var(--color-on-surface-variant);
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
 }
 
 .dg-signout__actions {
@@ -3311,6 +3341,10 @@ html.dg-signout-open {
 	width: 80%;
 }
 
+.dg-skeleton--line.dg-skeleton--short {
+	width: var(--account-skeleton-short-width);
+}
+
 @keyframes dg-skeleton-shimmer {
 	0% {
 		background-position: -200% 0;
@@ -3400,12 +3434,14 @@ html.dg-signout-open {
 }
 
 /* Section title with icon */
+/* Keep the icon beside its heading even when the optional hint needs a row. */
 .dg-account-form__section-title {
-	display: flex;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
 	align-items: center;
-	gap: 12px;
+	gap: var(--account-tile-gap);
 	font-family: 'Playfair Display', serif;
-	font-size: 20px;
+	font-size: var(--account-section-title-fit);
 	font-weight: 600;
 	color: var(--color-on-surface);
 	margin: 0 0 24px;
@@ -3425,7 +3461,17 @@ html.dg-signout-open {
 	color: var(--color-on-surface-variant);
 	text-transform: none;
 	letter-spacing: 0.02em;
-	margin-left: 8px;
+	grid-column: 2;
+}
+
+@container (min-width: 30rem) {
+	.dg-account-form__section-title:has(.dg-account-form__section-subtitle) {
+		grid-template-columns: auto fit-content(60%) minmax(0, 1fr);
+	}
+
+	.dg-account-form__section-subtitle {
+		grid-column: 3;
+	}
 }
 
 /* Password section styling */
@@ -3756,7 +3802,7 @@ html.dg-signout-open {
 
 @media (min-width: 640px) {
 	.dg-account-stats {
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	.dg-account-detail-grid {
@@ -3832,17 +3878,6 @@ html.dg-signout-open {
 		border-radius: 12px;
 		background: var(--account-order-row-icon-bg);
 		font-size: 22px;
-	}
-
-	/* Text wrapper inside __id — must be shrinkable for the ellipsis to apply. */
-	.dg-account-order__id > div {
-		min-width: 0;
-	}
-
-	.dg-account-order__num {
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
 	}
 
 	.dg-account-order__action {
@@ -4128,7 +4163,8 @@ html.dg-signout-open {
 	/* Label shown on the left of every value row. */
 	.dg-account-panel .woocommerce-orders-table tbody td::before {
 		content: attr(data-title);
-		flex: 0 0 auto;
+		flex: 0 1 auto;
+		max-inline-size: 45%;
 		font-weight: 600;
 		font-size: 11px;
 		letter-spacing: 0.12em;
@@ -4155,6 +4191,7 @@ html.dg-signout-open {
 
 	/* Actions row: the button fills the card width. */
 	.dg-account-panel .woocommerce-orders-table tbody td.woocommerce-orders-table__cell-order-actions {
+		flex-wrap: wrap;
 		padding: 14px 16px !important;
 	}
 
@@ -4248,8 +4285,8 @@ html.dg-signout-open {
 	.dg-account-order {
 		grid-template-columns: minmax(0, 1fr) auto;
 		grid-template-rows: auto auto auto;
-		gap: var(--account-order-row-gap) 12px;
-		padding: var(--account-order-row-padding);
+		gap: var(--account-order-row-gap) var(--account-order-compact-gap);
+		padding: var(--account-order-compact-inset);
 		background: var(--account-order-row-bg);
 		border-color: var(--account-order-row-border);
 		border-radius: var(--account-order-row-radius);
@@ -4275,7 +4312,7 @@ html.dg-signout-open {
 		grid-column: 1;
 		grid-row: 1;
 		align-items: center;
-		gap: 12px;
+		gap: var(--account-order-compact-gap);
 	}
 
 	.dg-account-order__id .material-symbols-outlined {
@@ -4283,8 +4320,8 @@ html.dg-signout-open {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		width: var(--account-order-row-icon-size);
-		height: var(--account-order-row-icon-size);
+		width: var(--account-order-compact-icon);
+		height: var(--account-order-compact-icon);
 		border-radius: 12px;
 		background: var(--account-order-row-icon-bg);
 		font-size: 22px;
@@ -4293,9 +4330,6 @@ html.dg-signout-open {
 	.dg-account-order__num {
 		font-size: 15px;
 		line-height: 1.3;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
 	}
 
 	.dg-account-order__date {
@@ -4308,7 +4342,7 @@ html.dg-signout-open {
 		grid-column: 2;
 		grid-row: 1;
 		align-self: center;
-		font-size: var(--account-order-row-total-size);
+		font-size: var(--account-order-compact-total);
 	}
 
 	.dg-account-order__status {
@@ -4448,10 +4482,6 @@ html.dg-signout-open {
 	.dg-account-form__section {
 		margin-bottom: 32px;
 		padding-bottom: 32px;
-	}
-
-	.dg-account-form__section-title {
-		font-size: 18px;
 	}
 
 	.dg-account-form__section-title .material-symbols-outlined {

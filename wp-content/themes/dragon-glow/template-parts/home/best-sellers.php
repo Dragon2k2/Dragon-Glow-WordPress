@@ -137,8 +137,8 @@ $fallback_products = array(
                     // Full short description: no word limit, no CSS clamp, so no ellipsis on any viewport.
                     $desc = trim( wp_strip_all_tags( (string) $product->get_short_description() ) );
             ?>
-            <article <?php wc_product_class( 'w-[320px] max-w-[320px] glass-card p-4 rounded-3xl group flex-shrink-0 snap-start reveal', $product ); ?>
-                     style="transition-delay: <?php echo esc_attr( $delay ); ?>ms">
+            <article <?php wc_product_class( 'w-[320px] max-w-[320px] glass-card p-4 rounded-3xl group flex-shrink-0 snap-start reveal dg-home-reveal--staggered', $product ); ?>
+                     style="--dg-reveal-delay: <?php echo esc_attr( $delay ); ?>ms">
 
                 <div class="relative overflow-hidden rounded-2xl aspect-square mb-6">
                     <a href="<?php the_permalink(); ?>">
@@ -203,7 +203,7 @@ $fallback_products = array(
                 // Use fallback products if no WooCommerce products
                 foreach ( $fallback_products as $index => $fp ) :
             ?>
-            <article class="w-[320px] max-w-[320px] glass-card p-4 rounded-3xl group flex-shrink-0 snap-start reveal" style="transition-delay: <?php echo esc_attr( $index * 100 ); ?>ms;">
+            <article class="w-[320px] max-w-[320px] glass-card p-4 rounded-3xl group flex-shrink-0 snap-start reveal dg-home-reveal--staggered" style="--dg-reveal-delay: <?php echo esc_attr( $index * 100 ); ?>ms;">
                 <div class="relative overflow-hidden rounded-2xl aspect-square mb-6">
                     <img src="<?php echo esc_url( $fp['image'] ); ?>"
                          alt="<?php echo esc_attr( $fp['name'] ); ?>"

@@ -1,7 +1,7 @@
 <?php
 /**
  * Dragon Glow — Our Ingredients: Ingredients Grid
- * 5 ingredient tiles in editorial asymmetric grid (3 cols with offsets).
+ * Ingredient tiles in an editorial grid with responsive offsets.
  * Mirrors stitch: "What we work with."
  *
  * @package Dragon_Glow

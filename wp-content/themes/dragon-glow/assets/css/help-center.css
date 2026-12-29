@@ -13,6 +13,7 @@
    SCOPED GEIST + TOKENS
    ══════════════════════════════════════════════ */
 [data-page="help-center"] {
+	overflow-wrap: anywhere;
 	font-family: 'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 	font-size: 16px;
 	line-height: 1.6;
@@ -29,7 +30,8 @@
    HERO
    ══════════════════════════════════════════════ */
 [data-page="help-center"] .dg-hc-hero {
-	max-width: 720px;
+	container: hc-hero / inline-size;
+	max-width: var(--hc-hero-width);
 	margin: 0 auto;
 	padding: 120px var(--wp--custom--spacing--margin-mobile, 20px) 32px;
 	text-align: center;
@@ -37,7 +39,8 @@
 
 [data-page="help-center"] .dg-hc-hero-title {
 	font-family: inherit;
-	font-size: clamp(40px, 8vw, 64px);
+	font-size: var(--hc-title-fit);
+	text-wrap: balance;
 	font-weight: 500;
 	line-height: 1.1;
 	letter-spacing: -0.04em;
@@ -145,9 +148,11 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 24px;
+	/* Keep the rotated icon inside the button without narrowing the question. */
+	gap: var(--hc-faq-trigger-gap);
 	width: 100%;
 	padding: 24px 0;
+	padding-inline-end: var(--hc-faq-icon-clearance);
 	background: transparent;
 	border: 0;
 	cursor: pointer;
@@ -217,7 +222,10 @@
 	align-items: center;
 	justify-content: center;
 	margin-top: 24px;
-	padding: 14px 28px;
+	max-inline-size: 100%;
+	padding: 14px var(--hc-faq-cta-inset);
+	text-align: center;
+	text-wrap: balance;
 	background: var(--hc-faq-cta-bg);
 	color: var(--hc-faq-cta-text);
 	font-family: inherit;
@@ -263,6 +271,13 @@
 /* ══════════════════════════════════════════════
    RESPONSIVE
    ══════════════════════════════════════════════ */
+
+/* Below a readable single-line measure, prefer a balanced two-line heading. */
+@container hc-hero (width < 21.5rem) {
+	[data-page="help-center"] .dg-hc-hero-title {
+		font-size: var(--hc-title-compact);
+	}
+}
 
 /* Tablet and up (>=768px): wider gutters and looser vertical rhythm.
    Kept together with the mobile block below so both halves of the

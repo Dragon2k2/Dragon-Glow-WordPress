@@ -32,8 +32,21 @@
     color: var(--color-tertiary-container);
 }
 
-/* Preserve room for long German headings in the narrow tablet bento tile.
-   → The block lives in §RESPONSIVE at the end of the file. */
+/* Give translated words a fallback without changing normal line breaks. */
+.dg-story {
+    overflow-wrap: anywhere;
+}
+
+/* Percentage padding resolves against each tile's grid area. */
+.dg-story .dg-story-commitment__tile {
+    padding-inline: var(--story-commitment-inset);
+}
+
+/* Keep each two-digit label intact while the adjacent copy wraps. */
+.dg-story-alchemy__number {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
 
 /* Alchemy section white background */
 .dg-story-section-white {
@@ -100,9 +113,8 @@
    RESPONSIVE — CONSOLIDATED BREAKPOINT GROUPS
    ========================================= */
 
-/* ── min-width: 768px and max-width: 1023px — tablet bento ────── */
-@media (min-width: 768px) and (max-width: 1023px) {
-    html:lang(de) .dg-story-commitment__tile--compact {
-        padding-inline: var(--story-commitment-padding-inline-de-tablet);
+@media (prefers-reduced-motion: reduce) {
+    .dg-story-img-ingredients {
+        transition: none;
     }
 }

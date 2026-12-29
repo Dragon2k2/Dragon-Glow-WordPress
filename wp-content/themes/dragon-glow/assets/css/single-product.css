@@ -14,7 +14,26 @@
    để tránh trùng ID — xem product.js và product.css).
    Scope theo #product-info để tránh rò rỉ style ra toàn trang (form.cart, p.price
    có thể xuất hiện ở nơi khác nếu không scope). */
-/* Trust-badge sizing per breakpoint → §RESPONSIVE (end of file). */
+#product-info,
+#product-tabs {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+/* The summary narrows when the gallery moves alongside it. */
+#product-info {
+    container-type: inline-size;
+}
+
+#product-info .dg-product-trust__item {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+#product-info .dg-product-trust__item .material-symbols-outlined {
+    flex: none;
+}
+
 #product-info .product_title {
     font-family: 'Playfair Display', serif;
     font-size: 2.5rem;
@@ -127,7 +146,9 @@
 	flex: 1 1 0; /* Force equal width distribution */
 	min-width: 0; /* Allow flex shrink */
 	min-height: 56px; /* Ensure equal height */
-	white-space: nowrap; /* Prevent text wrapping */
+	white-space: normal;
+	overflow-wrap: anywhere;
+	text-wrap: balance;
 }
 
 /* Mobile: stack buttons vertically → §RESPONSIVE (end of file). */
@@ -693,78 +714,17 @@
 /* The stacked tablet layout leaves more room for the badges. */
 @media (640px <= width < 1024px) {
     #product-info .dg-product-trust {
-        --product-trust-label-size: var(--product-trust-label-size-tablet);
-        --product-trust-column-gap: var(--product-trust-column-gap-tablet);
         justify-content: center;
     }
 }
 
-/* ── 1024px <= width < 1100px ────────────────────────────── */
-/* The summary becomes narrower when the gallery moves beside it at 1024px. */
-@media (1024px <= width < 1100px) {
-    #product-info .dg-product-trust__item {
-        font-size: var(--product-trust-label-size-narrow);
-    }
-
-    /* German labels are ~25% longer and no longer fit the narrow summary at
-       the sizes above — the third badge used to drop onto its own row. Shrink
-       the label, the column gap, the icon and the icon gap together so all
-       three stay on one line with room to spare (measured: 12.8px free at
-       worst). English is untouched. */
-    html:lang(de) #product-info .dg-product-trust {
-        column-gap: var(--product-trust-column-gap-de-narrow);
-    }
-
-    html:lang(de) #product-info .dg-product-trust__item {
-        gap: var(--product-trust-icon-gap-de-narrow);
-        font-size: var(--product-trust-label-size-de-narrow);
-    }
-
-    html:lang(de) #product-info .dg-product-trust__item .material-symbols-outlined {
-        font-size: var(--product-trust-icon-size-de-narrow);
-    }
-}
-
-/* ── 1100px <= width < 1280px ────────────────────────────── */
-/* The summary widens past 1100px, but German still needs slightly smaller
-   metrics than English to keep one row. 1100-1199px was broken before this
-   rule existed; 1200-1279px was fine and simply keeps more breathing room. */
-@media (1100px <= width < 1280px) {
-    html:lang(de) #product-info .dg-product-trust {
-        column-gap: var(--product-trust-column-gap-de-mid);
-    }
-
-    html:lang(de) #product-info .dg-product-trust__item {
-        gap: var(--product-trust-icon-gap-de-mid);
-        font-size: var(--product-trust-label-size-de-mid);
-    }
-
-    html:lang(de) #product-info .dg-product-trust__item .material-symbols-outlined {
-        font-size: var(--product-trust-icon-size-de-mid);
-    }
-}
-
-/* ── min-width: 1280px ───────────────────────────────────── */
-/* Use the extra summary width on large desktop screens. */
-@media (min-width: 1280px) {
-    #product-info .dg-product-trust {
-        --product-trust-label-size: var(--product-trust-label-size-wide);
-        --product-trust-icon-size: var(--product-trust-icon-size-wide);
-        --product-trust-column-gap: var(--product-trust-column-gap-wide);
-    }
-
-    /* At 14px the German row needs 554px of the 544px available, so the third
-       badge wrapped. 13px with an 8px column gap leaves 20.6px free. */
-    html:lang(de) #product-info .dg-product-trust {
-        column-gap: var(--product-trust-column-gap-de-wide);
-    }
-
-    html:lang(de) #product-info .dg-product-trust__item {
-        font-size: var(--product-trust-label-size-de-wide);
-    }
-
-    html:lang(de) #product-info .dg-product-trust__item .material-symbols-outlined {
-        font-size: var(--product-trust-icon-size-de-wide);
+/* The two actions share the summary width above the stacked mobile layout. */
+@media (width > 640px) {
+    #product-info form.cart .single_add_to_cart_button,
+    #product-info form.cart .dg-buy-now-btn {
+        padding-inline: var(--product-action-inset);
+        font-size: var(--product-action-size);
+        letter-spacing: var(--product-action-tracking);
     }
 }
 

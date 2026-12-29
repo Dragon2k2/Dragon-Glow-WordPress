@@ -15,6 +15,7 @@
    SCOPED GEIST + TOKENS
    ══════════════════════════════════════════════ */
 [data-page="sustainability"] {
+	overflow-wrap: anywhere;
 	font-family: 'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
 	font-size: 16px;
 	line-height: 1.6;
@@ -60,11 +61,22 @@
 	margin: 0 0 1.5rem;
 }
 
+/* Measure copy against its own column, including the narrower tablet splits. */
+.dg-sus-hero-content,
+.dg-sus-intro-inner,
+.dg-sus-sourcing-content,
+.dg-sus-refill-content,
+.dg-sus-accountability-content,
+.dg-sus-closing-inner {
+	container-type: inline-size;
+}
+
 [data-page="sustainability"] .dg-sus-hero-headline,
 [data-page="sustainability"] .dg-sus-sourcing-headline,
 [data-page="sustainability"] .dg-sus-refill-headline,
 [data-page="sustainability"] .dg-sus-accountability-headline {
-	font-size: clamp(48px, 7vw, 80px);
+	font-size: var(--sus-headline-fit);
+	text-wrap: balance;
 	font-weight: 600;
 	line-height: 1.0;
 	letter-spacing: -0.04em;
@@ -82,6 +94,10 @@
 	letter-spacing: -0.03em;
 	color: var(--color-on-surface);  /* was --sus-on-surface: #1b1c1a */
 	margin: 0;
+}
+
+[data-page="sustainability"] .dg-sus-intro-text {
+	font-size: var(--sus-intro-fit);
 }
 
 [data-page="sustainability"] .dg-sus-hero-body,
@@ -141,7 +157,8 @@
 }
 
 [data-page="sustainability"] .dg-sus-closing-headline {
-	font-size: clamp(48px, 7vw, 80px);
+	font-size: var(--sus-headline-fit);
+	text-wrap: balance;
 	font-weight: 600;
 	line-height: 1.0;
 	letter-spacing: -0.04em;
@@ -161,7 +178,10 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	padding: 1rem 2rem;
+	max-inline-size: 100%;
+	padding: 1rem var(--sus-cta-inset);
+	text-align: center;
+	text-wrap: balance;
 	border: 1px solid var(--cta-gold-border);
 	border-radius: var(--cta-gold-radius);
 	color: var(--cta-gold-ink);
@@ -171,7 +191,7 @@
 	font-size: 12px;
 	font-weight: 600;
 	line-height: 1;
-	letter-spacing: var(--cta-gold-tracking);
+	letter-spacing: var(--sus-cta-tracking);
 	text-transform: uppercase;
 	text-decoration: none;
 	cursor: pointer;
@@ -348,7 +368,7 @@
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	padding: 2rem;
+	padding: 2rem var(--sus-commit-inset);
 	border: 1px solid transparent;
 	transition: background 400ms cubic-bezier(0.2, 0, 0, 1),
 		border-color 400ms cubic-bezier(0.2, 0, 0, 1);
@@ -824,28 +844,6 @@
 	[data-page="sustainability"] .dg-sus-numbers-item:nth-child(7),
 	[data-page="sustainability"] .dg-sus-numbers-dot:nth-child(6) {
 		display: none;
-	}
-
-	/* Keep the long German intro word inside the existing content gutters. */
-	[data-page="sustainability"] .dg-sus-intro-text:lang(de) {
-		font-size: var(--sus-intro-font-size-de-mobile);
-	}
-
-	/* Reserve room for the longer German hero CTA without wrapping its label. */
-	[data-page="sustainability"] .dg-sus-hero-content .dg-sus-btn:lang(de) {
-		padding-inline: var(--sus-hero-cta-padding-inline-de-mobile);
-		letter-spacing: var(--sus-hero-cta-tracking-de-mobile);
-		white-space: nowrap;
-	}
-
-	/* Keep the long German word within the mobile content gutter. */
-	[data-page="sustainability"] .dg-sus-sourcing-headline:lang(de) {
-		font-size: var(--sus-sourcing-headline-size-de-mobile);
-	}
-
-	/* Fit the German refill heading without breaking words on mobile. */
-	[data-page="sustainability"] .dg-sus-refill-headline:lang(de) {
-		font-size: var(--sus-refill-headline-size-de-mobile);
 	}
 
 	.dg-sus-intro-inner,

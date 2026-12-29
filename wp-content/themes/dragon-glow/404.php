@@ -18,9 +18,9 @@ get_header();
 
         <!-- Icon -->
         <div class="w-48 h-48 mx-auto mb-8 relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-primary-container to-secondary-container rounded-full opacity-20 animate-pulse"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-primary-container to-secondary-container rounded-full opacity-20 dg-not-found__pulse"></div>
             <div class="relative w-full h-full rounded-full bg-surface-container flex items-center justify-center">
-                <span class="material-symbols-outlined text-primary" style="font-size: 96px;">search_off</span>
+                <span class="material-symbols-outlined text-primary dg-not-found__icon">search_off</span>
             </div>
         </div>
 
@@ -49,15 +49,5 @@ get_header();
             </a>
         </div>
 </main>
-
-<style>
-@keyframes pulse {
-    0%, 100% { opacity: 0.2; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(1.05); }
-}
-.animate-pulse {
-    animation: pulse 3s ease-in-out infinite;
-}
-</style>
 
 <?php get_footer(); ?>

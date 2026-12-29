@@ -36,14 +36,14 @@ $hero_btn2_url  = get_theme_mod( 'dg_shop_hero_btn2_url', home_url( '/our-story/
 	</div>
 	<div class="dg-shop-hero__content relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto w-full">
 		<div class="dg-shop-hero__copy max-w-2xl reveal-on-scroll active">
-			<span class="font-label-sm text-label-sm text-primary tracking-[0.2em] mb-4 block" style="font-family: 'Geist', sans-serif">
+			<span class="dg-shop-section__label text-label-sm text-primary tracking-[0.2em] mb-4 block">
 				<?php echo esc_html( $hero_eyebrow ); ?>
 			</span>
 			<h1 class="font-display-lg text-display-lg text-primary-container mb-8 leading-tight">
 				<?php echo esc_html( $hero_title_a ); ?><br/>
 				<i class="italic font-normal"><?php echo esc_html( $hero_title_b ); ?></i> <?php echo esc_html( $hero_title_c ); ?>
 			</h1>
-			<p class="font-body-lg text-body-lg text-on-surface mb-10 max-w-lg" style="font-family: 'Geist', sans-serif">
+			<p class="dg-shop-section__intro text-body-lg text-on-surface mb-10 max-w-lg">
 				<?php echo esc_html( $hero_text ); ?>
 			</p>
 			<div class="flex flex-wrap gap-6">

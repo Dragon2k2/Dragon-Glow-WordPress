@@ -108,11 +108,16 @@
 /* ══════════════════════════════════════════════
    HERO — macro-texture background
    ══════════════════════════════════════════════ */
+/* The return dialog is rendered outside the page root. */
+.dg-sr,
+.dg-rm-dialog {
+	overflow-wrap: anywhere;
+}
+
 .dg-sr-hero {
 	position: relative;
 	width: 100%;
-	height: 60vh;
-	min-height: 420px;
+	min-height: var(--sr-hero-min-height);
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -140,7 +145,7 @@
 	position: relative;
 	z-index: 1;
 	text-align: center;
-	padding: 0 20px;
+	padding: var(--sr-hero-inset);
 	max-width: 800px;
 }
 
@@ -428,13 +433,22 @@
 }
 
 .dg-sr-faq-panel {
-	max-height: 0;
+	display: grid;
+	grid-template-rows: 0fr;
 	overflow: hidden;
-	transition: max-height 450ms cubic-bezier(0.2, 0, 0, 1);
+	visibility: hidden;
+	transition: grid-template-rows var(--sr-faq-panel-duration) var(--sr-faq-icon-ease),
+		visibility var(--sr-faq-panel-duration);
 }
 
 .dg-sr-faq-item.is-open .dg-sr-faq-panel {
-	max-height: 400px;
+	grid-template-rows: 1fr;
+	visibility: visible;
+}
+
+/* Keep the answer's padding inside the collapsible track. */
+.dg-sr-faq-content {
+	min-block-size: 0;
 }
 
 .dg-sr-faq-answer {
@@ -1001,16 +1015,6 @@ textarea.dg-rm-input {
 		transform: none !important;
 	}
 
-	/* Accordion panels open instantly instead of animating max-height. */
-	.dg-sr-faq-panel {
-		max-height: none !important;
-		overflow: visible !important;
-	}
-
-	.dg-sr-faq-item.is-open .dg-sr-faq-panel {
-		max-height: none !important;
-	}
-
 	/* Returns modal: no transitions, and the dialog is fully shown with no
 	   transform offset the moment it opens. */
 	.dg-rm-overlay,
@@ -1038,10 +1042,6 @@ textarea.dg-rm-input {
 
 /* ── min-width: 768px — tablet and up ──────────────────────────── */
 @media (min-width: 768px) {
-	.dg-sr-hero {
-		height: 70vh;
-	}
-
 	.dg-sr-wrap {
 		padding-left: var(--wp--custom--spacing--margin-desktop, 64px);
 		padding-right: var(--wp--custom--spacing--margin-desktop, 64px);
@@ -1091,7 +1091,7 @@ textarea.dg-rm-input {
 /* ── max-width: 1023px — hero shortens, card leaves sticky ─────── */
 @media (max-width: 1023px) {
 	.dg-sr-hero {
-		height: 60vh;
+		min-height: var(--sr-hero-min-height-tablet);
 	}
 
 	.dg-sr-returns-card {
@@ -1107,8 +1107,7 @@ textarea.dg-rm-input {
 	}
 
 	.dg-sr-hero {
-		height: 50vh;
-		min-height: 360px;
+		min-height: var(--sr-hero-min-height-mobile);
 	}
 
 	.dg-sr-methods {

@@ -51,6 +51,10 @@ function dg_enqueue_styles(): void {
 		DG_VERSION
 	);
 
+    if ( is_404() ) {
+        wp_enqueue_style( 'dg-not-found', DG_URI . '/assets/css/404.css', array( 'dg-main' ), DG_VERSION );
+    }
+
     // Shared gold scrollbars — the document root uses the component on every page.
     wp_enqueue_style(
         'dg-scrollbar',
@@ -339,4 +343,9 @@ function dg_enqueue_styles(): void {
             DG_VERSION
         );
     }
+}
+
+/** Load only when the careers route renders its standalone template. */
+function dg_enqueue_approval_styles(): void {
+    wp_enqueue_style( 'dg-approval', DG_URI . '/assets/css/approval-page.css', array( 'dg-main' ), DG_VERSION );
 }

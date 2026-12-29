@@ -11,6 +11,7 @@
 }
 
 .dg-faq {
+	overflow-wrap: anywhere;
 	color: var(--faq-ink);
 	background: var(--faq-surface);
 	padding-bottom: clamp(4rem, 10vw, 7rem);
@@ -270,7 +271,8 @@
 	margin-top: clamp(4rem, 9vw, 6rem);
 	border-radius: var(--faq-radius);
 	overflow: hidden;
-	height: clamp(15rem, 30vw, 18rem);
+	container: faq-cta / inline-size;
+	min-height: var(--faq-cta-min-height);
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -295,8 +297,8 @@
 	backdrop-filter: blur(20px);
 	border: 1px solid rgba(255, 255, 255, 0.2);
 	border-radius: var(--faq-radius);
-	padding: clamp(1.75rem, 4vw, 2.75rem) clamp(2rem, 5vw, 3.5rem);
-	max-width: 32rem;
+	padding: clamp(1.75rem, 4vw, 2.75rem) var(--faq-cta-panel-inset);
+	max-width: min(100%, 32rem);
 }
 
 .dg-faq-cta-title {
@@ -317,6 +319,8 @@
 
 .dg-faq-cta-button {
 	display: inline-flex;
+	max-inline-size: 100%;
+	text-wrap: balance;
 	align-items: center;
 	gap: 0.6rem;
 	background: var(--faq-gold-bright);
@@ -484,15 +488,10 @@
 	}
 }
 
-/* ── max-width: 639px ───────────────────────────────────────────── */
-@media (max-width: 639px) {
-	/* Keep "Contact Concierge →" on one row. Desktop and tablet are untouched —
-	   the query caps at 639px so the 768/1024 layouts keep their padding and
-	   tracking. */
+/* Tighten spacing before wrapping long labels, based on the banner width. */
+@container faq-cta (max-width: 32rem) {
 	.dg-faq-cta-button {
-		white-space: nowrap;
-		padding-left: var(--faq-cta-btn-pad-x-mobile);
-		padding-right: var(--faq-cta-btn-pad-x-mobile);
+		padding-inline: var(--faq-cta-btn-pad-x-mobile);
 		letter-spacing: var(--faq-cta-btn-tracking-mobile);
 	}
 }

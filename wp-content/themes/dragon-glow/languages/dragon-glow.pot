@@ -449,6 +449,11 @@ msgstr ""
 msgid "All rights reserved."
 msgstr ""
 
+#. translators: %s: currency code. Use the native name of the current language.
+#, php-format
+msgid "English (%s)"
+msgstr ""
+
 msgid "Privacy Policy"
 msgstr ""
 

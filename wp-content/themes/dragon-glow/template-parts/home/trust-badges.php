@@ -34,7 +34,7 @@ $badges = array(
 <section class="dg-trust-badges">
     <div class="dg-trust-badges__inner">
         <?php foreach ( $badges as $index => $badge ) : ?>
-        <div class="dg-trust-badges__item flex items-center gap-4 reveal" style="transition-delay: <?php echo esc_attr( $index * 100 ); ?>ms;">
+        <div class="dg-trust-badges__item flex items-center gap-4 reveal dg-home-reveal--staggered" style="--dg-reveal-delay: <?php echo esc_attr( $index * 100 ); ?>ms;">
             <span class="dg-trust-badges__icon material-symbols-outlined text-primary text-3xl"><?php echo esc_html( $badge['icon'] ); ?></span>
             <div class="dg-trust-badges__text">
                 <p class="dg-trust-badges__title font-bold text-on-surface"><?php echo esc_html( $badge['title'] ); ?></p>

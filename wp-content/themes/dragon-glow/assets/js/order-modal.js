@@ -432,7 +432,7 @@
 	 */
 	function renderTimeline(timeline) {
 		if (!timeline || timeline.length === 0) {
-			return '<p style="color: var(--color-muted-slate); font-size: 0.9rem;">No timeline available</p>';
+			return '<p class="dg-order-modal__fallback dg-order-modal__fallback--timeline">No timeline available</p>';
 		}
 
 		return timeline.map(function (item) {
@@ -472,7 +472,7 @@
 	 */
 	function renderAddress(shipping) {
 		if (!shipping || !shipping.address_1) {
-			return '<p style="color: var(--color-muted-slate);">No shipping address available</p>';
+			return '<p class="dg-order-modal__fallback">No shipping address available</p>';
 		}
 
 		return `
@@ -491,7 +491,7 @@
 	 */
 	function renderPaymentSummary(payment) {
 		if (!payment) {
-			return '<p style="color: var(--color-muted-slate);">Payment information unavailable</p>';
+			return '<p class="dg-order-modal__fallback">Payment information unavailable</p>';
 		}
 
 		return `
@@ -515,9 +515,9 @@
 					<span class="dg-order-summary__value">${escapeHTML(payment.total || '$0.00')}</span>
 				</div>
 				${payment.method ? `
-					<div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
-						<p style="font-size: 0.85rem; color: var(--color-muted-slate);">Payment Method</p>
-						<p style="font-weight: 600; margin-top: 0.25rem;">${escapeHTML(payment.method)}</p>
+					<div class="dg-order-modal__method">
+						<p class="dg-order-modal__method-label">Payment Method</p>
+						<p class="dg-order-modal__method-value">${escapeHTML(payment.method)}</p>
 					</div>
 				` : ''}
 			</div>
@@ -532,10 +532,10 @@
 	function renderErrorState(modal, message) {
 		const inner = modal.querySelector('.dg-order-modal__inner');
 		inner.innerHTML = `
-			<div style="padding: 3rem 2rem; text-align: center; color: var(--color-soft-pearl);">
-				<span class="material-symbols-outlined" style="font-size: 64px; color: #f44336; margin-bottom: 1rem;">error</span>
-				<h2 style="font-family: 'Playfair Display', serif; font-size: 1.75rem; margin-bottom: 0.5rem;">Unable to load order</h2>
-				<p style="color: var(--color-muted-slate); margin-bottom: 1.5rem;">${escapeHTML(message)}</p>
+			<div class="dg-order-modal__error">
+				<span class="material-symbols-outlined dg-order-modal__error-icon">error</span>
+				<h2 class="dg-order-modal__error-title">Unable to load order</h2>
+				<p class="dg-order-modal__error-message">${escapeHTML(message)}</p>
 				<button type="button" class="dg-btn dg-btn--primary" data-modal-close>Close</button>
 			</div>
 		`;

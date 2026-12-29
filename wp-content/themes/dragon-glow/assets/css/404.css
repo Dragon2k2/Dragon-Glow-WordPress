@@ -1,0 +1,17 @@
+/* ==== DRAGON GLOW — 404 STYLES ==== */
+.material-symbols-outlined.dg-not-found__icon {
+    font-size: var(--not-found-icon-size);
+}
+
+@keyframes dg-not-found-pulse {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.05); }
+}
+
+.dg-not-found__pulse {
+    animation: dg-not-found-pulse 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dg-not-found__pulse { animation: none; }
+}

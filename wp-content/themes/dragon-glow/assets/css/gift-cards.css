@@ -28,6 +28,7 @@
 }
 
 .dg-gift {
+	overflow-wrap: anywhere;
 	color: var(--gift-ink);
 	background: var(--gift-bg);
 	padding-bottom: clamp(4rem, 10vw, 7rem);
@@ -188,7 +189,10 @@
 	transform: scale(1.04);
 }
 
+/* Let translated copy grow the tile vertically without widening its grid track. */
 .dg-gift-card-digital-tile {
+	inline-size: 100%;
+	min-inline-size: 0;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -234,6 +238,8 @@
    CONFIGURATION PANEL
    ═══════════════════════════════════════════════════════════════════════════ */
 .dg-gift-config {
+	container: gift-form / inline-size;
+	min-inline-size: 0;
 	display: flex;
 	flex-direction: column;
 	gap: 1.75rem;
@@ -268,6 +274,7 @@
 
 /* ── Field block ─────────────────────────────────────────────────────────── */
 .dg-gift-field {
+	min-inline-size: 0;
 	border: 0;
 	padding: 0;
 	margin: 0;
@@ -361,20 +368,20 @@
 
 /* ── Value row (chips $50/$100/$250/$500) ────────────────────────────────── */
 .dg-gift-value-row {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--gift-value-gap);
 }
 
 .dg-gift-value {
-	padding: 0.625rem 1.25rem;
+	padding: 0.625rem var(--gift-value-inset);
 	border: 1px solid var(--gift-line);
 	border-radius: var(--gift-radius-full);
 	background: transparent;
 	color: var(--gift-muted);
 	font: inherit;
 	font-family: var(--font-price);
-	font-size: 1rem;
+	font-size: var(--gift-value-fit);
 	font-weight: 400;
 	cursor: pointer;
 	transition: border-color var(--gift-duration) var(--gift-easing),
@@ -392,7 +399,7 @@
 	background: var(--gift-pink-soft);
 	color: var(--gift-ink);
 	font-weight: 500;
-	padding: calc(0.625rem - 1px) calc(1.25rem - 1px);
+	padding: calc(0.625rem - 1px) calc(var(--gift-value-inset) - 1px);
 }
 
 .dg-gift-value:focus-visible {
@@ -592,14 +599,14 @@
 	align-items: center;
 	justify-content: center;
 	flex-wrap: wrap;
-	gap: 0.25rem 0.5rem;
-	padding: 1rem 1.5rem;
+	gap: var(--gift-submit-gap);
+	padding: 1rem var(--gift-submit-inset);
 	background: #b90760;
 	color: var(--color-on-secondary, #ffffff);
 	border: 0;
 	border-radius: var(--gift-radius-md);
 	font: inherit;
-	font-size: 1rem;
+	font-size: var(--gift-submit-fit);
 	font-weight: 500;
 	line-height: 1.2;
 	cursor: pointer;
@@ -800,32 +807,12 @@
 		padding: 1rem 0.5rem;
 	}
 
-	/* Value chips — 4 mức giá phải nằm trên MỘT hàng ở mọi độ rộng phone.
-	   Dùng grid `repeat(4, minmax(0, 1fr))` thay cho flex-wrap: grid không bao giờ
-	   wrap, nên "1 hàng" là bảo đảm chứ không phải may mắn. `minmax(0, 1fr)` cho
-	   phép cột co lại dưới min-content (nếu dùng `1fr` mặc định, min-width:auto sẽ
-	   chặn cột và đẩy nội dung tràn ra ngoài). Font fluid + padding ngang nhỏ lại
-	   để "$500" không bị vỡ dòng trong chip trên máy hẹp (320px). */
+}
+
+/* Narrow laptop columns need the same two-by-two arrangement as phones. */
+@container gift-form (max-width: 21rem) {
 	.dg-gift-value-row {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 0.375rem;
-	}
-
-	.dg-gift-value {
-		min-width: 0;
-		padding: 0.625rem 0.25rem;
-		font-size: clamp(0.875rem, 3.2vw, 1rem);
-		white-space: nowrap;
-		/* Graceful degradation: nếu locale sinh nhãn dài hơn (vd "500.000 ₫"),
-		   cắt bằng ellipsis thay vì để text tràn đè lên chip kế bên. */
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-
-	/* Giữ bù 1px border cho trạng thái active (như rule desktop). */
-	.dg-gift-value.is-active {
-		padding: calc(0.625rem - 1px) calc(0.25rem - 1px);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
@@ -838,33 +825,6 @@
 
 	.dg-gift-value {
 		min-height: var(--gift-value-mobile-min-height);
-		overflow: visible;
-		text-overflow: clip;
-	}
-
-	/* Keep the German action label and localized price together on phones. */
-	:lang(de) .dg-gift-submit {
-		flex-wrap: nowrap;
-		gap: var(--gift-submit-de-mobile-gap);
-		padding-inline: var(--gift-submit-de-mobile-padding-inline);
-		font-size: var(--gift-submit-de-mobile-font-size);
-		min-height: var(--gift-submit-de-mobile-min-height);
-	}
-
-	:lang(de) .dg-gift-submit-label,
-	:lang(de) .dg-gift-submit-amount {
-		white-space: nowrap;
-		flex-shrink: 0;
-	}
-
-	:lang(de) .dg-gift-value-row {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-	:lang(de) .dg-gift-value {
-		font-size: var(--gift-value-de-mobile-font-size);
-		min-height: var(--gift-value-de-mobile-min-height);
-		overflow: visible;
-		text-overflow: clip;
 	}
 }
 

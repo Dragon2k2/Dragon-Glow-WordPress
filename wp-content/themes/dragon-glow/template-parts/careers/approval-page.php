@@ -12,153 +12,6 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<style>
-.dg-approval {
-	font-family: "Geist Variable", "Geist", system-ui, -apple-system, sans-serif;
-	max-width: 640px;
-	margin: clamp(40px, 8vw, 96px) auto;
-	padding: 0 24px;
-	color: #1c1b1b;
-}
-.dg-approval-title {
-	font-size: clamp(1.75rem, 4vw, 2.25rem);
-	font-weight: 300;
-	letter-spacing: -0.02em;
-	line-height: 1.2;
-	margin: 0 0 0.5rem;
-}
-.dg-approval-title--expired {
-	color: #735C00;
-}
-.dg-approval-title--action {
-	color: #735C00;
-	font-family: "Geist Variable", "Geist", system-ui, -apple-system, sans-serif;
-	font-weight: 600;
-}
-.dg-approval-eyebrow {
-	font-size: 0.75rem;
-	font-weight: 600;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: #c5a059;
-	margin: 0 0 1rem;
-}
-.dg-approval-card {
-	background: #fcf9f8;
-	border: 1px solid #c7c7bf;
-	padding: clamp(24px, 5vw, 40px);
-	margin-bottom: 1.5rem;
-}
-.dg-approval-summary {
-	margin-bottom: 1.5rem;
-	padding: 16px 0;
-	border-top: 1px solid #c7c7bf;
-	border-bottom: 1px solid #c7c7bf;
-	font-size: 0.9375rem;
-	line-height: 1.7;
-}
-.dg-approval-summary dt {
-	font-weight: 600;
-	color: #464742;
-	display: inline-block;
-	min-width: 88px;
-}
-.dg-approval-summary dd {
-	display: inline;
-	margin: 0 0 0 0.5rem;
-}
-.dg-approval-summary dd::after {
-	content: " ";
-	display: block;
-}
-.dg-approval-form-field {
-	margin-bottom: 1.25rem;
-}
-.dg-approval-label {
-	display: block;
-	font-size: 0.75rem;
-	font-weight: 600;
-	letter-spacing: 0.05em;
-	text-transform: uppercase;
-	margin-bottom: 0.5rem;
-}
-.dg-approval-input,
-.dg-approval-textarea {
-	width: 100%;
-	padding: 0.75rem 0.875rem;
-	font-family: inherit;
-	font-size: 1rem;
-	color: #1c1b1b;
-	background: #fcf9f8;
-	border: 1px solid #c7c7bf;
-	box-sizing: border-box;
-}
-.dg-approval-input:focus,
-.dg-approval-textarea:focus {
-	outline: 2px solid #c5a059;
-	outline-offset: 1px;
-	border-color: #c5a059;
-}
-.dg-approval-textarea {
-	min-height: 96px;
-	resize: vertical;
-}
-.dg-approval-actions {
-	margin-top: 1.5rem;
-	display: flex;
-	gap: 0.75rem;
-	flex-wrap: wrap;
-}
-.dg-approval-btn {
-	font-family: inherit;
-	font-size: 0.75rem;
-	font-weight: 600;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	padding: 1rem 2rem;
-	border: 1px solid #1c1b1b;
-	background: transparent;
-	color: #1c1b1b;
-	cursor: pointer;
-	text-decoration: none;
-	display: inline-block;
-}
-.dg-approval-btn.is-primary {
-	background: #1c1b1b;
-	color: #fcf9f8;
-}
-.dg-approval-btn:focus-visible {
-	outline: 2px solid #c5a059;
-	outline-offset: 3px;
-}
-.dg-approval-grid {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 1rem;
-}
-@media (max-width: 480px) {
-	.dg-approval-grid { grid-template-columns: 1fr; }
-}
-.dg-approval-banner {
-	margin-bottom: 1rem;
-	padding: 14px 18px;
-	border: 1px solid #c7c7bf;
-	background: #f6f3f2;
-	font-size: 0.9375rem;
-	line-height: 1.5;
-}
-.dg-approval-banner--ok {
-	border-color: #2d6a30;
-	background: #f1f6f1;
-	color: #1f4421;
-}
-.dg-approval-banner--err {
-	border-color: #ba1a1a;
-	background: #fbe9e9;
-	color: #600a0a;
-}
-</style>
-
 <main class="dg-approval" id="main-content">
 
 <?php if ( ! $dg_payload ) : ?>
@@ -180,7 +33,7 @@ defined( 'ABSPATH' ) || exit;
 		<dl class="dg-approval-summary">
 			<dt><?php esc_html_e( 'Role', 'dragon-glow' ); ?></dt><dd><?php echo esc_html( $dg_payload['role'] ); ?></dd>
 			<dt><?php esc_html_e( 'Name', 'dragon-glow' ); ?></dt><dd><?php echo esc_html( $dg_payload['name'] ); ?></dd>
-			<dt><?php esc_html_e( 'Email', 'dragon-glow' ); ?></dt><dd><a href="mailto:<?php echo esc_attr( $dg_payload['email'] ); ?>" style="color:#1c1b1b;"><?php echo esc_html( $dg_payload['email'] ); ?></a></dd>
+			<dt><?php esc_html_e( 'Email', 'dragon-glow' ); ?></dt><dd><a href="mailto:<?php echo esc_attr( $dg_payload['email'] ); ?>" class="dg-approval__email"><?php echo esc_html( $dg_payload['email'] ); ?></a></dd>
 			<?php if ( ! empty( $dg_payload['phone'] ) ) : ?>
 				<dt><?php esc_html_e( 'Phone', 'dragon-glow' ); ?></dt><dd><?php echo esc_html( $dg_payload['phone'] ); ?></dd>
 			<?php endif; ?>
@@ -264,7 +117,7 @@ defined( 'ABSPATH' ) || exit;
 		endif; ?>
 	</div>
 
-	<p style="color:#888;font-size:0.875rem;">
+	<p class="dg-approval__note">
 		<?php esc_html_e( 'Reply directly to the candidate email is not required — the system sends the message for you once you submit.', 'dragon-glow' ); ?>
 	</p>
 

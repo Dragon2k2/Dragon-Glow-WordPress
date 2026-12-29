@@ -31,13 +31,13 @@ $image_card = get_theme_mod( 'dg_shop_philosophy_image_card', get_template_direc
 		<div class="dg-shop-philosophy__grid grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
 
 			<div class="reveal-on-scroll active">
-				<span class="font-label-sm text-label-sm text-primary tracking-[0.2em] mb-4 block" style="font-family: 'Geist', sans-serif">
+				<span class="dg-shop-section__label text-label-sm text-primary tracking-[0.2em] mb-4 block">
 					<?php echo esc_html( $eyebrow ); ?>
 				</span>
-				<h2 class="font-headline-lg text-headline-lg text-on-surface mb-8" style="font-family: 'Geist', sans-serif; color: #735C00;">
+				<h2 class="dg-shop-section__heading text-headline-lg mb-8">
 					<?php echo esc_html( $title ); ?>
 				</h2>
-				<p class="font-body-lg text-body-lg text-on-surface-variant mb-6 leading-relaxed" style="font-family: 'Geist', sans-serif; color: #000000;">
+				<p class="dg-shop-section__copy text-body-lg mb-6 leading-relaxed">
 					<?php echo esc_html( $paragraph ); ?>
 				</p>
 				<ul class="space-y-4 mb-10">
@@ -45,7 +45,7 @@ $image_card = get_theme_mod( 'dg_shop_philosophy_image_card', get_template_direc
 						<?php if ( $bullet ) : ?>
 						<li class="flex items-center gap-4 group cursor-default">
 							<span class="w-1.5 h-1.5 bg-primary-container rounded-full group-hover:scale-150 transition-transform duration-300"></span>
-							<span class="font-body-md text-body-md italic text-on-surface group-hover:text-[#D4AF37] transition-colors duration-300 text-[#000000]" style="font-family: 'Geist', sans-serif;">
+							<span class="dg-shop-section__feature text-body-md italic group-hover:text-[#D4AF37] transition-colors duration-300">
 								<?php echo esc_html( $bullet ); ?>
 							</span>
 						</li>
@@ -60,7 +60,7 @@ $image_card = get_theme_mod( 'dg_shop_philosophy_image_card', get_template_direc
 				</a>
 			</div>
 
-			<div class="relative reveal-on-scroll active" style="transition-delay: 200ms;">
+			<div class="relative reveal-on-scroll active dg-shop-section--delayed">
 				<div class="dg-shop-philosophy__frame aspect-square bg-surface overflow-hidden luxury-shadow rotate-2 group hover:rotate-0 transition-transform duration-1000 ease-out">
 					<?php if ( $image_main ) : ?>
 						<img alt="<?php esc_attr_e( 'Dragon Fruit — The Essence of Glow', 'dragon-glow' ); ?>"

@@ -235,6 +235,8 @@ body.dg-hide-site-chrome #dg-mobile-menu-backdrop {
    5. SCROLL REVEAL ANIMATION
    ========================================= */
 
+.material-symbols-outlined.dg-empty-state__icon { font-size: var(--dg-empty-icon-size); }
+
 .reveal {
     opacity: 0;
     transform: translateY(30px);
@@ -521,35 +523,11 @@ body.dg-hide-site-chrome #dg-mobile-menu-backdrop {
     vertical-align: middle;
 }
 
-/* ── Star rating — golden (shared, used by both mock & WooCommerce product pages) ──
-   All stars (full / half / empty) share the same color #f1ca50.
-   Three visual states rendered in PHP (dg_star_rating in ui-components.php):
-     Full star  — single "star" glyph, --dg-star-fill:1 inline.
-     Half star  — .dg-star-half wrapper with two overlaid "star" glyphs:
-                   dg-star-half__fill  : --dg-star-fill:1 inline, clipped to left half
-                                         via clip-path; z-index:1 so it sits on top
-                                         of __base; the shared rule below applies
-                                         font-variation-settings 'FILL' 1 and color
-                                         #f1ca50 automatically from the var.
-                   dg-star-half__base  : --dg-star-fill:0 inline; the shared rule
-                                         below applies 'FILL' 0 and color #f1ca50.
-                                         Only layout (position/clip) is set here.
-     Empty star — single "star" glyph, --dg-star-fill:0 inline.
-   FILL axis is controlled exclusively via inline --dg-star-fill on each span.
-   The single rule below reads that var; no per-state font-variation-settings
-   override is needed, which avoids CSS specificity battles. */
-/* ── Star Rating Component (Unified) ──
-   Uses Material Symbols icons with CSS variable --dg-star-fill to control FILL axis.
-   Works everywhere: product cards, single product page, hero section, cart, wishlist.
-   Color: var(--star-color) — canonical gold (#f1ca50).
-   Size: var(--star-size) — defaults to 16px, overridable via inline style.
-   Gap: var(--star-gap) — 2px gap between stars.
-   
-   States (rendered in PHP via inline --dg-star-fill style):
-   - Full star:   --dg-star-fill:1  (FILL axis = 1, glyph filled)
-   - Empty star:  --dg-star-fill:0  (FILL axis = 0, glyph outlined)
-   - Half star:   .dg-star-half wrapper with two overlaid glyphs (see below)
-*/
+/* Shared rating glyphs default to outlines. Half stars overlay a clipped fill. */
+.dg-star--filled,
+.dg-star-half__fill { --dg-star-fill: 1; }
+.dg-star-half--small { --dg-star-size: var(--star-size); }
+
 .dg-stars {
     display: flex;
     align-items: center;
@@ -579,7 +557,7 @@ body.dg-hide-site-chrome #dg-mobile-menu-backdrop {
    Right half is clipped away by inset(0 50% 0 0), leaving only the filled
    left half visible over the base outline star underneath. The shared
    ".dg-stars .material-symbols-outlined" rule applies 'FILL' 1 from the
-   inline --dg-star-fill:1 set on this span. */
+   fill modifier on this span. */
 .dg-star-half__fill {
     position: absolute;
     inset-inline-start: 0;
@@ -588,7 +566,7 @@ body.dg-hide-site-chrome #dg-mobile-menu-backdrop {
     clip-path: inset(0 50% 0 0);
 }
 
-/* dg-star-half__base relies entirely on inline --dg-star-fill:0; the shared
+/* dg-star-half__base uses the default --dg-star-fill fallback; the shared
    ".dg-stars .material-symbols-outlined" rule picks up that var and applies
    'FILL' 0 (outline) + color #f1ca50 automatically. No additional CSS needed. */
 
