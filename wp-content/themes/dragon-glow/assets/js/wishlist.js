@@ -789,7 +789,7 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 			const current = parseInt(el.textContent, 10) || 0;
 			const next = current + delta;
 			el.textContent = String(next);
-			el.classList.toggle('hidden', next <= 0);
+			el.classList.toggle('is-concealed', next <= 0);
 		});
 	}
 
@@ -813,11 +813,7 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 
 	   Why this handler stops propagation:
 	     The same `.wc-add-to-cart-btn` selector is also handled by the
-	     global `cart-feedback.js` lib. That lib paints a transient "Added!"
-	     pulse with bg-green-500. On wishlist cards the lib's utility loses
-	     to the page-specific `.dg-wishlist-card__cta { background: var(--wl-primary) }`
-	     rule (same specificity, wishlist.css loads after Tailwind), so the
-	     green background would never actually paint.
+	     global `cart-feedback.js` lib. Wishlist cards have their own CTA states.
 
 	   By running in CAPTURE phase and stopping immediate propagation, the
 	   wishlist visuals win and we own the AJAX call too — no double
@@ -1541,7 +1537,7 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
 		}
 		document.querySelectorAll('.dg-wishlist-count').forEach(function (el) {
 			el.textContent = String(count);
-			el.classList.toggle('hidden', count === 0);
+			el.classList.toggle('is-concealed', count === 0);
 		});
 		syncWishlistAriaLabel(count);
 	}

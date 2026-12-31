@@ -26,7 +26,7 @@ function dg_cart_line_subtotal_html( WC_Product $product, int $quantity ): strin
  * Show only the formatted total in the cart summary and its AJAX updates.
  */
 function dg_cart_total_html(): string {
-    return '<strong>' . wp_kses_post( WC()->cart->get_total() ) . '</strong>';
+    return '<strong>' . wp_kses_post( wc_price( WC()->cart->get_displayed_subtotal() ) ) . '</strong>';
 }
 
 /**
@@ -63,17 +63,12 @@ function dg_cart_quantity_pricing(): array {
     foreach ( $cart->get_cart() as $key => $item ) {
         $quantity = max( 1, (int) $item['quantity'] );
         $subtotal = (float) $item['line_subtotal'];
-        $total    = (float) $item['line_total'];
-        // Use the same tax display mode before and after discounts.
         if ( $cart->display_prices_including_tax() ) {
             $subtotal += (float) $item['line_subtotal_tax'];
-            $total    += (float) $item['line_tax'];
         }
         $lines[ $key ] = array(
             'quantity' => $quantity,
             'subtotal' => $subtotal,
-            'total'    => $total,
-            'tax'      => (float) $item['line_tax'],
         );
     }
     $price_args = apply_filters( 'wc_price_args', array(
@@ -82,7 +77,6 @@ function dg_cart_quantity_pricing(): array {
     ) );
     return array(
         'subtotal' => (float) $cart->get_displayed_subtotal(),
-        'total'    => (float) $cart->get_total( 'edit' ),
         'decimals' => wc_get_price_decimals(),
         'decimal'  => $price_args['decimal_separator'],
         'thousand' => $price_args['thousand_separator'],

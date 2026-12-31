@@ -642,7 +642,7 @@
 		} else {
 			const div = document.createElement('div');
 			div.id = 'dg-sr-announcer';
-			div.className = 'sr-only';
+			div.className = 'dg-visually-hidden';
 			div.setAttribute('role', 'status');
 			div.setAttribute('aria-live', 'polite');
 			div.textContent = message;

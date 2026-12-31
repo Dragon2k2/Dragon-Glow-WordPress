@@ -87,7 +87,7 @@
 		if (globalBaseline === null) {
 			const badges = document.querySelectorAll('.dg-wishlist-count');
 			globalBaseline = badges.length > 0
-				? (badges[0].classList.contains('hidden') ? 0 : parseInt(badges[0].textContent || '0', 10) || 0)
+				? (badges[0].classList.contains('is-concealed') ? 0 : parseInt(badges[0].textContent || '0', 10) || 0)
 				: 0;
 		}
 
@@ -436,12 +436,12 @@
 		}
 
 		document.querySelectorAll('.dg-wishlist-count').forEach(function (el) {
-			const wasHidden = el.classList.contains('hidden');
+			const wasHidden = el.classList.contains('is-concealed');
 			const prevCount = el.textContent;
 
 			el.textContent = String(n);
 			const willShow = n > 0;
-			el.classList.toggle('hidden', !willShow);
+			el.classList.toggle('is-concealed', !willShow);
 
 			const valueChanged = prevCount !== String(n);
 			if (!willShow || !valueChanged) {
@@ -498,7 +498,7 @@
 
 		document.querySelectorAll('.dg-wishlist-count').forEach(function (el) {
 			el.textContent = String(n);
-			el.classList.toggle('hidden', n === 0);
+			el.classList.toggle('is-concealed', n === 0);
 		});
 
 		syncWishlistAriaLabel(n);

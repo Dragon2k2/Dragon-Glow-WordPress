@@ -22,9 +22,9 @@ function dg_register_widgets(): void {
         'name'          => __( 'Blog Sidebar', 'dragon-glow' ),
         'id'            => 'sidebar-blog',
         'description'   => __( 'Widgets for blog posts sidebar.', 'dragon-glow' ),
-        'before_widget' => '<div id="%1$s" class="widget %2$s glass-card rounded-2xl p-6 mb-6">',
+        'before_widget' => '<div id="%1$s" class="widget %2$s glass-card dg-widget__card">',
         'after_widget'  => '</div>',
-        'before_title'  => '<h3 class="font-headline text-lg text-primary mb-4 border-b border-outline-variant pb-2">',
+        'before_title'  => '<h3 class="dg-widget__title">',
         'after_title'   => '</h3>',
     ) );
 
@@ -35,7 +35,7 @@ function dg_register_widgets(): void {
         'description'   => __( 'Brand info and social links in footer.', 'dragon-glow' ),
         'before_widget' => '<div id="%1$s" class="widget %2$s">',
         'after_widget'  => '</div>',
-        'before_title'  => '<h4 class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-4">',
+        'before_title'  => '<h4 class="dg-widget__heading">',
         'after_title'   => '</h4>',
     ) );
 
@@ -46,7 +46,7 @@ function dg_register_widgets(): void {
         'description'   => __( 'Shop links in footer.', 'dragon-glow' ),
         'before_widget' => '<div id="%1$s" class="widget %2$s">',
         'after_widget'  => '</div>',
-        'before_title'  => '<h4 class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-4">',
+        'before_title'  => '<h4 class="dg-widget__heading">',
         'after_title'   => '</h4>',
     ) );
 
@@ -57,7 +57,7 @@ function dg_register_widgets(): void {
         'description'   => __( 'Company links in footer.', 'dragon-glow' ),
         'before_widget' => '<div id="%1$s" class="widget %2$s">',
         'after_widget'  => '</div>',
-        'before_title'  => '<h4 class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-4">',
+        'before_title'  => '<h4 class="dg-widget__heading">',
         'after_title'   => '</h4>',
     ) );
 
@@ -68,7 +68,7 @@ function dg_register_widgets(): void {
         'description'   => __( 'Help and newsletter in footer.', 'dragon-glow' ),
         'before_widget' => '<div id="%1$s" class="widget %2$s">',
         'after_widget'  => '</div>',
-        'before_title'  => '<h4 class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-4">',
+        'before_title'  => '<h4 class="dg-widget__heading">',
         'after_title'   => '</h4>',
     ) );
 }

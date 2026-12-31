@@ -117,7 +117,7 @@
 
     if (filterToggle && filterPanel) {
         filterToggle.addEventListener('click', function () {
-            filterPanel.classList.remove('hidden');
+            filterPanel.classList.remove('is-concealed');
             document.body.style.overflow = 'hidden';
         });
 
@@ -126,14 +126,14 @@
 
         if (overlay) {
             overlay.addEventListener('click', function () {
-                filterPanel.classList.add('hidden');
+                filterPanel.classList.add('is-concealed');
                 document.body.style.overflow = '';
             });
         }
 
         if (closeBtn) {
             closeBtn.addEventListener('click', function () {
-                filterPanel.classList.add('hidden');
+                filterPanel.classList.add('is-concealed');
                 document.body.style.overflow = '';
             });
         }

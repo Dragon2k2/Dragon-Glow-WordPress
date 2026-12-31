@@ -11,7 +11,8 @@
 		style: 'currency',
 		currency: config.currency,
 		minimumFractionDigits: config.decimals,
-		maximumFractionDigits: config.decimals
+		maximumFractionDigits: config.decimals,
+		trailingZeroDisplay: 'stripIfInteger'
 	});
 	window.DGMoney = {
 		format: function (amount, fromBase) {

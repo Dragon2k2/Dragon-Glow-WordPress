@@ -7,7 +7,6 @@
  *
  *   - styles.php           All CSS enqueues (global + conditional).
  *   - scripts.php          All JS enqueues + localization (global + conditional).
- *   - tailwind-config.php  Inline Tailwind CDN config (design tokens).
  *
  * @package Dragon_Glow
  */
@@ -15,7 +14,6 @@
 defined( 'ABSPATH' ) || exit;
 
 // Load enqueue modules.
-require_once DG_DIR . '/inc/enqueue/tailwind-config.php';
 require_once DG_DIR . '/inc/enqueue/styles.php';
 require_once DG_DIR . '/inc/enqueue/scripts.php';
 

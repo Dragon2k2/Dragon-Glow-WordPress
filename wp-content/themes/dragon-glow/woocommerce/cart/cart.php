@@ -25,12 +25,12 @@ $has_items  = ! empty( $cart_items );
     <div class="dg-cart-blob-2"></div>
 </div>
 
-<div class="dg-cart-page min-h-screen relative pb-section-gap">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
+<div class="dg-cart-page dg-basket__page">
+<div class="dg-basket__inner">
 
     <!-- Page heading -->
-    <div class="mb-10">
-        <h1 class="dg-cart-title font-headline text-headline-lg text-primary leading-tight">
+    <div class="dg-basket__header">
+        <h1 class="dg-cart-title dg-basket__title">
             <span class="dg-cart-title__icon dg-cart-title__icon--gold" aria-hidden="true">
                 <svg viewBox="0 0 32 32" fill="none" focusable="false">
                     <path d="M5 7h3l2 11h14l2-8H10"
@@ -46,20 +46,20 @@ $has_items  = ! empty( $cart_items );
             </span>
             <?php esc_html_e( 'Your Cart', 'dragon-glow' ); ?>
         </h1>
-        <p class="text-on-surface-variant font-body-md mt-2 opacity-80">
+        <p class="dg-basket__subtitle">
             <?php esc_html_e( 'Review your items and quantities before proceeding to secure checkout.', 'dragon-glow' ); ?>
         </p>
     </div>
 
     <!-- ── Cart layout ──────────────────────────────────────── -->
     <?php if ( $has_items ) : ?>
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start" id="dg-cart-view">
+    <div class="dg-basket__grid" id="dg-cart-view">
 
         <!-- LEFT COL: Product table + trust badges (8 / 12) -->
-        <div class="dg-cart-products lg:col-span-8 space-y-6">
+        <div class="dg-cart-products dg-basket__items">
 
             <!-- Glass product panel -->
-            <div class="dg-glass-panel rounded-3xl p-6 md:p-8 overflow-hidden">
+            <div class="dg-glass-panel dg-basket__panel">
 
                 <form class="woocommerce-cart-form"
                       action="<?php echo esc_url( wc_get_cart_url() ); ?>"
@@ -68,11 +68,11 @@ $has_items  = ! empty( $cart_items );
 
                     <?php do_action( 'woocommerce_before_cart_table' ); ?>
 
-                    <table class="w-full border-collapse" id="dg-cart-table">
+                    <table class="dg-basket__table" id="dg-cart-table">
 
-                        <thead class="hidden md:table-header-group">
-                            <tr class="text-left dg-gold-border">
-                                <th class="pb-5 w-12" scope="col">
+                        <thead class="dg-basket__head">
+                            <tr class="dg-gold-border dg-basket__headings">
+                                <th class="dg-basket__select-column" scope="col">
                                     <label class="dg-cart-select-all-label">
                                         <input type="checkbox"
                                                class="dg-cart-select-all"
@@ -84,13 +84,13 @@ $has_items  = ! empty( $cart_items );
                                         <span class="dg-cart-select-all-text"><?php esc_html_e( 'Select all items', 'dragon-glow' ); ?></span>
                                     </label>
                                 </th>
-                                <th class="pb-5 font-label-sm text-label-sm text-on-surface-variant uppercase">
+                                <th class="dg-basket__product-column">
                                     <?php esc_html_e( 'Product', 'dragon-glow' ); ?>
                                 </th>
-                                <th class="pb-5 font-label-sm text-label-sm text-on-surface-variant uppercase text-center">
+                                <th class="dg-basket__quantity-column">
                                     <?php esc_html_e( 'Quantity', 'dragon-glow' ); ?>
                                 </th>
-                                <th class="pb-5 font-label-sm text-label-sm text-on-surface-variant uppercase text-right">
+                                <th class="dg-basket__price-column">
                                     <?php esc_html_e( 'Price', 'dragon-glow' ); ?>
                                 </th>
                             </tr>
@@ -131,7 +131,7 @@ $has_items  = ! empty( $cart_items );
                             $product_name_plain = wp_strip_all_tags( (string) $product_name );
                         ?>
 
-                        <tr class="dg-cart-row group border-b border-outline-variant/20 last:border-0"
+                        <tr class="dg-cart-row dg-basket__row"
                             id="dg-row-<?php echo esc_attr( $cart_item_key ); ?>"
                             data-cart-key="<?php echo esc_attr( $cart_item_key ); ?>"
                             data-product-id="<?php echo esc_attr( (string) $product_id ); ?>"
@@ -141,7 +141,7 @@ $has_items  = ! empty( $cart_items );
                             data-product-name="<?php echo esc_attr( $product_name_plain ); ?>">
 
                             <!-- Bulk-select checkbox (used by select-all + bulk-remove) -->
-                            <td class="dg-cart-row__select-cell py-7 pr-2 align-middle">
+                            <td class="dg-cart-row__select-cell dg-basket__select">
                                 <label class="dg-cart-row__select-label" aria-label="<?php
                                     /* translators: %s: product name */
                                     echo esc_attr( sprintf( __( 'Select %s', 'dragon-glow' ), $product_name_plain ) );
@@ -157,8 +157,8 @@ $has_items  = ! empty( $cart_items );
                             </td>
 
                             <!-- Product: image + name/variant -->
-                            <td class="dg-cart-row__product-cell py-7 pr-4">
-                                <div class="dg-cart-row__product flex items-center gap-5">
+                            <td class="dg-cart-row__product-cell dg-basket__product">
+                                <div class="dg-cart-row__product dg-basket__details">
 
                                     <!-- Thumbnail -->
                                     <div class="dg-cart-img-wrap">
@@ -181,11 +181,11 @@ $has_items  = ! empty( $cart_items );
                                     <div class="dg-cart-row__details">
                                         <?php if ( $product_permalink ) : ?>
                                             <a href="<?php echo esc_url( $product_permalink ); ?>"
-                                               class="font-headline text-[18px] text-primary mb-1 block italic">
+                                               class="dg-basket__link">
                                                 <?php echo wp_kses_post( apply_filters( 'woocommerce_cart_item_name', $_product->get_name(), $cart_item, $cart_item_key ) ); ?>
                                             </a>
                                         <?php else : ?>
-                                            <span class="font-headline text-[18px] text-on-surface mb-1 block italic">
+                                            <span class="dg-basket__name">
                                                 <?php echo wp_kses_post( apply_filters( 'woocommerce_cart_item_name', $_product->get_name(), $cart_item, $cart_item_key ) ); ?>
                                             </span>
                                         <?php endif; ?>
@@ -195,8 +195,8 @@ $has_items  = ! empty( $cart_items );
                                         $item_data = wc_get_formatted_cart_item_data( $cart_item );
                                         if ( $item_data ) :
                                         ?>
-                                        <div class="dg-cart-row__attributes font-body-md text-on-surface-variant text-sm flex items-center gap-2 mt-1">
-                                            <span class="w-2 h-2 rounded-full bg-tertiary-container inline-block flex-shrink-0" aria-hidden="true"></span>
+                                        <div class="dg-cart-row__attributes dg-basket__attributes">
+                                            <span class="dg-basket__swatch" aria-hidden="true"></span>
                                             <?php echo wp_kses_post( $item_data ); ?>
                                         </div>
                                         <?php endif; ?>
@@ -204,7 +204,7 @@ $has_items  = ! empty( $cart_items );
                                         <?php do_action( 'woocommerce_after_cart_item_name', $cart_item, $cart_item_key ); ?>
 
                                         <?php if ( $_product->backorders_require_notification() && $_product->is_on_backorder( $cart_item['quantity'] ) ) : ?>
-                                            <p class="text-xs text-on-surface-variant/60 mt-1">
+                                            <p class="dg-basket__note">
                                                 <?php esc_html_e( 'Available on backorder', 'dragon-glow' ); ?>
                                             </p>
                                         <?php endif; ?>
@@ -213,17 +213,26 @@ $has_items  = ! empty( $cart_items );
                             </td>
 
                             <!-- Quantity stepper (AJAX, no page reload) -->
-                            <td class="dg-cart-row__quantity-cell py-7 text-center" data-label="<?php esc_attr_e( 'Quantity', 'dragon-glow' ); ?>">
-                                <div class="dg-qty-stepper mx-auto w-fit"
+                            <td class="dg-cart-row__quantity-cell dg-basket__quantity" data-label="<?php esc_attr_e( 'Quantity', 'dragon-glow' ); ?>">
+                                <?php
+                                // Client-side hint only; the AJAX endpoint still
+                                // enforces stock and woocommerce_update_cart_validation.
+                                $max_purchase_qty = (int) $_product->get_max_purchase_quantity();
+                                ?>
+                                <div class="dg-qty-stepper dg-basket__stepper"
                                      data-cart-key="<?php echo esc_attr( $cart_item_key ); ?>"
-                                     data-qty="<?php echo esc_attr( $current_qty ); ?>">
+                                     data-qty="<?php echo esc_attr( $current_qty ); ?>"
+                                     data-max-qty="<?php echo esc_attr( (string) $max_purchase_qty ); ?>">
                                     <button type="button"
                                             class="dg-qty-stepper-btn dg-qty-decrease"
                                             aria-label="<?php esc_attr_e( 'Decrease quantity', 'dragon-glow' ); ?>"
                                             <?php echo $current_qty <= 1 ? 'disabled' : ''; ?>>
                                         &minus;
                                     </button>
-                                    <span class="dg-qty-value"><?php echo esc_html( $current_qty ); ?></span>
+                                    <span class="dg-qty-value"
+                                          role="button"
+                                          tabindex="0"
+                                          aria-label="<?php esc_attr_e( 'Edit quantity', 'dragon-glow' ); ?>"><?php echo esc_html( $current_qty ); ?></span>
                                     <button type="button"
                                             class="dg-qty-stepper-btn dg-qty-increase"
                                             aria-label="<?php esc_attr_e( 'Increase quantity', 'dragon-glow' ); ?>">
@@ -233,8 +242,8 @@ $has_items  = ! empty( $cart_items );
                             </td>
 
                             <!-- Price (subtotal for this line) -->
-                            <td class="dg-cart-row__price-cell py-7 text-right" data-label="<?php esc_attr_e( 'Price', 'dragon-glow' ); ?>">
-                                <span class="font-body text-[18px] text-primary">
+                            <td class="dg-cart-row__price-cell dg-basket__price" data-label="<?php esc_attr_e( 'Price', 'dragon-glow' ); ?>">
+                                <span class="dg-basket__amount">
                                     <?php echo apply_filters( 'woocommerce_cart_item_subtotal', dg_cart_line_subtotal_html( $_product, (int) $cart_item['quantity'] ), $cart_item, $cart_item_key ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
                                 </span>
                             </td>
@@ -245,8 +254,8 @@ $has_items  = ! empty( $cart_items );
 
                         <?php do_action( 'woocommerce_cart_contents' ); ?>
 
-                        <!-- Hidden WooCommerce form requirements (coupon, nonce, update) -->
-                        <tr class="hidden">
+                        <!-- Hidden WooCommerce form requirements (nonce, update) -->
+                        <tr class="dg-basket__spacer">
                             <td colspan="4">
                                 <?php wp_nonce_field( 'woocommerce-cart', 'woocommerce-cart-nonce' ); ?>
                                 <?php do_action( 'woocommerce_cart_actions' ); ?>
@@ -266,7 +275,7 @@ $has_items  = ! empty( $cart_items );
             </div><!-- .dg-glass-panel -->
 
             <!-- Trust badge pills -->
-            <div class="flex flex-wrap gap-3 pt-1 dg-cart-trust-badges">
+            <div class="dg-cart-trust-badges dg-basket__trust">
                 <span class="dg-trust-badge">
                     <span class="material-symbols-outlined dg-cart-trust__icon">verified</span>
                     <?php esc_html_e( 'Vegan Formula', 'dragon-glow' ); ?>
@@ -284,55 +293,29 @@ $has_items  = ! empty( $cart_items );
         </div><!-- end col-span-8 -->
 
         <!-- RIGHT COL: Order summary sidebar (4 / 12) -->
-        <aside class="dg-cart-summary lg:col-span-4 lg:sticky lg:top-28">
-            <div class="dg-glass-panel rounded-3xl p-6 md:p-8 flex flex-col gap-6">
+        <aside class="dg-cart-summary dg-basket__aside">
+            <div class="dg-glass-panel dg-basket__summary">
 
-                <h2 class="font-headline text-headline-md text-primary">
+                <h2 class="dg-basket__heading">
                     <?php esc_html_e( 'Order Summary', 'dragon-glow' ); ?>
                 </h2>
 
                 <!-- Subtotal + Shipping rows -->
-                <div class="space-y-3 border-b border-outline-variant/25 pb-5" id="dg-cart-summary-totals" aria-live="polite">
+                <div class="dg-basket__totals" id="dg-cart-summary-totals" aria-live="polite">
                     <?php
                     // All rows start unchecked. Render the empty selection before cart.js runs.
                     get_template_part( 'template-parts/cart/summary-totals', null, array( 'subtotal' => 0 ) );
                     ?>
                 </div>
 
-                <!-- Promo code (submits cart form via JS) -->
-                <?php if ( wc_coupons_enabled() ) : ?>
-                <div class="space-y-2">
-                    <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest block">
-                        <?php esc_html_e( 'Promo Code', 'dragon-glow' ); ?>
-                    </label>
-                    <div class="flex gap-2">
-                        <input type="text"
-                               name="coupon_code"
-                               id="dg-coupon-code"
-                               form="dg-cart-form"
-                               class="dg-promo-input"
-                               placeholder="GLOW20"
-                               value="" />
-                        <button type="submit"
-                                name="apply_coupon"
-                                form="dg-cart-form"
-                                class="dg-promo-apply-btn"
-                                value="<?php esc_attr_e( 'Apply coupon', 'dragon-glow' ); ?>">
-                            <?php esc_html_e( 'Apply', 'dragon-glow' ); ?>
-                        </button>
-                    </div>
-                    <?php do_action( 'woocommerce_cart_coupon' ); ?>
-                </div>
-                <?php endif; ?>
-
                 <!-- Total -->
-                <div class="flex justify-between items-center gap-3 pt-1 text-left">
+                <div class="dg-basket__total">
                     <div>
-                        <span class="font-label-md text-label-md text-on-surface-variant font-semibold uppercase tracking-widest block">
-                            <?php esc_html_e( 'Total', 'dragon-glow' ); ?>
+                        <span class="dg-basket__total-label">
+                            <?php esc_html_e( 'Total', 'dragon-glow' ); ?>:
                         </span>
                     </div>
-                    <div class="font-body text-[32px] text-primary text-center" id="dg-cart-total">
+                    <div class="dg-basket__value" id="dg-cart-total">
                         <strong><?php echo wp_kses_post( wc_price( 0 ) ); ?></strong>
                     </div>
                 </div>
@@ -359,14 +342,14 @@ $has_items  = ! empty( $cart_items );
 
                     <a href="<?php echo esc_url( wc_get_checkout_url() ); ?>"
                        hidden
-                       class="dg-shimmer-btn dg-cart-checkout-cta dg-cart-checkout-cta--all w-full py-5 rounded-2xl font-label-sm text-label-sm uppercase tracking-[0.18em] font-bold flex items-center justify-center gap-2 no-underline shadow-lg">
+                       class="dg-shimmer-btn dg-cart-checkout-cta dg-cart-checkout-cta--all dg-basket__proceed">
                         <?php esc_html_e( 'Proceed to Checkout', 'dragon-glow' ); ?>
                         <span class="material-symbols-outlined dg-cart-action__icon dg-cart-action__icon--arrow">arrow_forward</span>
                     </a>
 
                     <div class="dg-cart-checkout-cta dg-cart-checkout-cta--selected" hidden>
                         <button type="button"
-                                class="dg-shimmer-btn w-full py-5 rounded-2xl font-label-sm text-label-sm uppercase tracking-[0.18em] font-bold flex items-center justify-center gap-2 shadow-lg"
+                                class="dg-shimmer-btn dg-basket__checkout"
                                 data-dg-cart-checkout-with-selected>
                             <span class="material-symbols-outlined dg-cart-action__icon">verified</span>
                             <?php esc_html_e( 'Checkout with selected', 'dragon-glow' ); ?>
@@ -381,11 +364,11 @@ $has_items  = ! empty( $cart_items );
                 </div>
 
                 <!-- SSL trust notice -->
-                <div class="flex flex-col items-center gap-3 text-center mt-1">
-                    <p class="dg-cart-secure-notice text-[11px] text-on-surface-variant/60 leading-relaxed max-w-[220px]">
+                <div class="dg-basket__payment">
+                    <p class="dg-cart-secure-notice dg-basket__security">
                         <?php esc_html_e( 'Secure Checkout with SSL encryption. We accept Visa, Mastercard, and Apple Pay.', 'dragon-glow' ); ?>
                     </p>
-                    <div class="flex gap-3 opacity-35">
+                    <div class="dg-basket__methods">
                         <span class="material-symbols-outlined dg-cart-action__icon">credit_card</span>
                         <span class="material-symbols-outlined dg-cart-action__icon">account_balance_wallet</span>
                         <span class="material-symbols-outlined dg-cart-action__icon">payments</span>
@@ -561,18 +544,18 @@ $has_items  = ! empty( $cart_items );
          without a page reload. The initial server-side render adds the
          `is-visible` class when the cart is already empty. -->
     <div id="dg-empty-cart-view"
-         class="text-center py-20<?php echo $has_items ? '' : ' is-visible'; ?>">
-        <div class="w-32 h-32 mx-auto mb-8 bg-primary-container/10 rounded-full flex items-center justify-center">
-            <span class="material-symbols-outlined text-primary dg-cart-empty__basket dg-cart-empty__basket--compact">shopping_basket</span>
+         class="<?php echo $has_items ? '' : ' is-visible'; ?> dg-basket__empty">
+        <div class="dg-basket__circle">
+            <span class="material-symbols-outlined dg-cart-empty__basket dg-cart-empty__basket--compact dg-basket__icon">shopping_basket</span>
         </div>
-        <h2 class="font-headline text-headline-lg text-primary mb-4">
+        <h2 class="dg-basket__empty-title">
             <?php esc_html_e( 'Your cart is empty', 'dragon-glow' ); ?>
         </h2>
-        <p class="text-on-surface-variant font-body-lg max-w-md mx-auto mb-10 opacity-70">
+        <p class="dg-basket__empty-copy">
             <?php esc_html_e( 'Browse our collection to find the right products for your skin.', 'dragon-glow' ); ?>
         </p>
         <a href="<?php echo esc_url( apply_filters( 'woocommerce_return_to_shop_redirect', wc_get_page_permalink( 'shop' ) ) ); ?>"
-           class="dg-shimmer-btn dg-cart-empty__shop inline-flex items-center gap-4 px-10 py-5 rounded-full font-label-sm text-label-sm uppercase tracking-widest font-bold no-underline shadow-xl" data-dg-loading-link data-dg-loading-label="<?php echo esc_attr__( 'Loading…', 'dragon-glow' ); ?>">
+           class="dg-shimmer-btn dg-cart-empty__shop dg-basket__shop" data-dg-loading-link data-dg-loading-label="<?php echo esc_attr__( 'Loading…', 'dragon-glow' ); ?>">
             <span class="material-symbols-outlined dg-loading-icon--pending" aria-hidden="true" data-dg-loading-icon>progress_activity</span>
             <span data-dg-loading-text><?php esc_html_e( 'Shop New Arrivals', 'dragon-glow' ); ?></span>
         </a>

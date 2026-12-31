@@ -870,6 +870,12 @@
         document.querySelectorAll('.dg-qty-stepper-btn').forEach(function (b) {
             b.disabled = busy || (parseInt(b.closest('.dg-qty-stepper').dataset.qty, 10) <= 1 && b.classList.contains('dg-qty-decrease'));
         });
+        document.querySelectorAll('.dg-qty-value[role="button"]').forEach(function (v) {
+            v.setAttribute('aria-disabled', busy ? 'true' : 'false');
+        });
+        document.querySelectorAll('.dg-qty-input').forEach(function (input) {
+            input.disabled = busy;
+        });
     }
 
     /**
@@ -1012,6 +1018,7 @@
     function paintMoney(container, value) {
         if (!container || !qtyPricing) return;
         var parts = Math.max(0, value).toFixed(qtyPricing.decimals).split('.');
+        if (/^0+$/.test(parts[1])) parts.pop();
         parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, qtyPricing.thousand);
         var formatted = parts.join(qtyPricing.decimal);
         var amount = container.querySelector('.woocommerce-Price-amount');
@@ -1038,7 +1045,6 @@
     function paintQtyPricing() {
         if (!qtyPricing) return;
         var subtotal = 0;
-        var total = 0;
         var selected = new Set(getSelectedKeys());
         Object.keys(qtyPricing.lines).forEach(function (key) {
             var line = qtyPricing.lines[key];
@@ -1050,17 +1056,19 @@
             paintMoney(row && row.querySelector('.dg-cart-row__price-cell > span'), lineSubtotal);
             if (selected.has(key)) {
                 subtotal += lineSubtotal;
-                total += line.total / line.quantity * quantity;
             }
         });
-        // Shipping is quoted at checkout; cart selection totals cover products only.
+        // Cart shows selected products before coupons; Checkout applies discounts.
         paintMoney(document.getElementById('dg-cart-subtotal'), subtotal);
-        paintMoney(document.getElementById('dg-cart-total'), total);
+        paintMoney(document.getElementById('dg-cart-total'), subtotal);
     }
 
     function paintQty(state, quantity) {
         state.stepper.dataset.qty = quantity;
-        state.stepper.querySelector('.dg-qty-value').textContent = quantity;
+        var valueEl = state.stepper.querySelector('.dg-qty-value');
+        if (valueEl) valueEl.textContent = quantity;
+        var input = state.stepper.querySelector('.dg-qty-input');
+        if (input && document.activeElement !== input) input.value = quantity;
         var row = state.stepper.closest('.dg-cart-row');
         if (row) row.dataset.quantity = quantity;
         var decrease = state.stepper.querySelector('.dg-qty-decrease');
@@ -1069,7 +1077,7 @@
 
     function setQtyPending(pending) {
         if (pending && !qtyLockedControls.length) {
-            document.querySelectorAll('[data-dg-cart-checkout-with-selected], [data-dg-cart-clear-selection], .dg-promo-apply-btn').forEach(function (button) {
+            document.querySelectorAll('[data-dg-cart-checkout-with-selected], [data-dg-cart-clear-selection]').forEach(function (button) {
                 qtyLockedControls.push({ button: button, disabled: button.disabled });
                 button.disabled = true;
             });
@@ -1158,15 +1166,28 @@
             }
 
             var btn = e.target.closest('.dg-qty-stepper-btn');
-            if (!btn || btn.disabled) return;
+            if (btn && btn.disabled) return;
 
-            var cartKey = stepper.dataset.cartKey;
-            var current = parseInt(stepper.dataset.qty, 10) || 1;
-            var newQty  = btn.classList.contains('dg-qty-decrease') ? current - 1 : current + 1;
+            if (btn) {
+                var cartKey = stepper.dataset.cartKey;
+                var current = parseInt(stepper.dataset.qty, 10) || 1;
+                var newQty  = btn.classList.contains('dg-qty-decrease') ? current - 1 : current + 1;
 
-            if (newQty < 1) { return; }  // Decrement to 0 disabled — manage removal server-side.
+                if (newQty < 1) { return; }  // Decrement to 0 disabled - manage removal server-side.
 
-            updateQty(stepper, cartKey, newQty);
+                updateQty(stepper, cartKey, newQty);
+            } else if (e.target.closest('.dg-qty-value')) {
+                openQtyInput(stepper);
+            }
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            var value = e.target.closest('.dg-qty-value[role="button"]');
+            if (!value) return;
+            var stepper = value.closest('.dg-qty-stepper');
+            if (!stepper || value.getAttribute('aria-disabled') === 'true') return;
+            e.preventDefault();
+            openQtyInput(stepper);
         });
     }
 
@@ -1187,6 +1208,90 @@
         setQtyPending(true);
         clearTimeout(qtyTimer);
         qtyTimer = setTimeout(sendQty, 180);
+    }
+
+    /** Inline quantity editing: swap the value span for a compact numeric input. */
+    function parseQuantity(raw, stepper) {
+        var text = String(raw == null ? '' : raw).trim();
+        if (!/^\d+$/.test(text)) return null;
+        var qty = parseInt(text, 10);
+        if (!isFinite(qty) || qty < 1) return null;
+        var max = parseInt(stepper.dataset.maxQty, 10);
+        if (max > 0 && qty > max) qty = max;
+        return qty;
+    }
+
+    function selectStepperRow(stepper) {
+        var row = stepper.closest('.dg-cart-row');
+        var checkbox = row && row.querySelector('[data-dg-cart-select]');
+        if (checkbox && !checkbox.checked && !checkbox.disabled) {
+            checkbox.checked = true;
+            checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    }
+
+    function closeQtyInput(stepper) {
+        var input = stepper.querySelector('.dg-qty-input');
+        var value = stepper.querySelector('.dg-qty-value');
+        if (!input || !value) return;
+        value.hidden = false;
+        input.remove();
+    }
+
+    function commitQtyInput(stepper) {
+        var input = stepper.querySelector('.dg-qty-input');
+        if (!input || input.dataset.closing === 'true') return;
+        input.dataset.closing = 'true';
+        var current = parseInt(stepper.dataset.qty, 10) || 1;
+        var qty = parseQuantity(input.value, stepper);
+        closeQtyInput(stepper);
+        if (qty === null) {
+            showToast(i18n.invalidQuantity || 'Please enter a valid quantity.', 'error');
+            return;
+        }
+        if (qty === current) return;
+        selectStepperRow(stepper);
+        updateQty(stepper, stepper.dataset.cartKey, qty);
+    }
+
+    function openQtyInput(stepper) {
+        if (qtySending || qtyLockedControls.length) return;
+        var value = stepper.querySelector('.dg-qty-value');
+        if (!value || stepper.querySelector('.dg-qty-input')) return;
+
+        selectStepperRow(stepper);
+        var current = parseInt(stepper.dataset.qty, 10) || 1;
+        var max = parseInt(stepper.dataset.maxQty, 10);
+        var input = document.createElement('input');
+        input.type = 'number';
+        input.className = 'dg-qty-input';
+        input.min = '1';
+        input.step = '1';
+        if (max > 0) input.max = String(max);
+        input.inputMode = 'numeric';
+        input.autocomplete = 'off';
+        input.value = String(current);
+        input.setAttribute('aria-label', value.getAttribute('aria-label') || 'Edit quantity');
+
+        value.hidden = true;
+        value.insertAdjacentElement('afterend', input);
+        input.focus();
+        input.select();
+
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                commitQtyInput(stepper);
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                input.dataset.closing = 'true';
+                closeQtyInput(stepper);
+                value.focus();
+            }
+        });
+        input.addEventListener('blur', function () {
+            commitQtyInput(stepper);
+        });
     }
 
     // ── Toasts (shared layer, mirrors wishlist + signup patterns) ─────────
@@ -1252,9 +1357,9 @@
         badges.forEach(function (badge) {
             badge.textContent = String(newCount);
             if (newCount === 0) {
-                badge.classList.add('hidden');
+                badge.classList.add('is-concealed');
             } else {
-                badge.classList.remove('hidden');
+                badge.classList.remove('is-concealed');
             }
         });
     }

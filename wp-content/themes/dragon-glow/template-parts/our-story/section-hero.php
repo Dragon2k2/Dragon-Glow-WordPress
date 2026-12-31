@@ -12,27 +12,27 @@ defined( 'ABSPATH' ) || exit;
 
 $hero = dg_our_story_hero_data();
 ?>
-<section class="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
-	<div class="absolute inset-0">
+<section class="dg-story-intro__section">
+	<div class="dg-story-intro__media">
 		<img alt="<?php echo esc_attr( $hero['image_alt'] ); ?>"
-			 class="w-full h-full object-cover"
+			 class="dg-story-intro__image"
 			 src="<?php echo esc_url( $hero['image_url'] ); ?>" />
-		<div class="absolute inset-0 bg-black/20"></div>
+		<div class="dg-story-intro__shade"></div>
 	</div>
-	<div class="relative z-10 text-center px-margin-mobile reveal-on-scroll">
-		<p class="text-primary-container dg-story-eyebrow-hero mb-6">
+	<div class="reveal-on-scroll dg-story-intro__content">
+		<p class="dg-story-eyebrow-hero dg-story-intro__eyebrow">
 			<?php echo esc_html( $hero['eyebrow'] ); ?>
 		</p>
-		<h1 class="font-serif text-white text-4xl md:text-6xl lg:text-7xl mb-8 max-w-4xl mx-auto leading-tight font-semibold tracking-tight">
+		<h1 class="dg-story-intro__title">
 			<?php echo esc_html( $hero['headline'] ); ?>
 		</h1>
-		<p class="text-white/90 max-w-2xl mx-auto mb-10 text-lg leading-relaxed">
+		<p class="dg-story-intro__copy">
 			<?php echo esc_html( $hero['body'] ); ?>
 		</p>
-		<a href="<?php echo esc_url( $hero['cta_href'] ); ?>" class="inline-block bg-primary-container hover:bg-primary text-on-primary-container hover:text-white px-10 py-4 uppercase dg-story-eyebrow text-sm transition-all duration-500 leading-none">
+		<a href="<?php echo esc_url( $hero['cta_href'] ); ?>" class="dg-story-eyebrow dg-story-intro__link">
 			<?php echo esc_html( $hero['cta_label'] ); ?>
 		</a>
 	</div>
-	<div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+	<div class="dg-story-intro__scroll">
 	</div>
 </section>

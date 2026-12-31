@@ -4,8 +4,7 @@
  * gift cards). Controller: assets/js/lib/zoom-lightbox.js.
  * Markup: template-parts/global/zoom-modal.php.
  *
- * Không phụ thuộc Tailwind runtime cho trạng thái mở/đóng (`display:none` +
- * `.is-open`) — nếu Tailwind CDN bị chặn, lightbox vẫn hoạt động.
+ * The controller toggles `.is-open` to reveal the hidden lightbox.
  * ===================================================== */
 
 .dg-zoom-modal {

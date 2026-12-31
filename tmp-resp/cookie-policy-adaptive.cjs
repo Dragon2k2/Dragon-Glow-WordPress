@@ -7,7 +7,10 @@ const widths = [320,360,375,390,430,480,540,600,639,640,641,767,768,820,1023,102
 function measure() {
     const root = document.querySelector('.dg-cookie');
     const issues = new Set();
-    for (const el of root.querySelectorAll('h1,h2,h3,p,li,nav,a,button,.dg-cookie-toc-btn-label,.dg-cookie-layout,.dg-cookie-content,.dg-cookie-meta,.dg-cookie-sidebar,.dg-cookie-toc-list,.dg-cookie-table-scroll,tbody,tbody tr,tbody th,td,.dg-cookie-table-type,.dg-cookie-categories-grid')) {
+    // A transparent header still occupies space and passes layout checks.
+    const header = root.querySelector('.dg-cookie-header');
+    if (!header?.offsetHeight || getComputedStyle(header).opacity !== '1') issues.add('invisible policy header');
+    for (const el of root.querySelectorAll('h1,h2,h3,p,li,nav,a,button,.dg-document-toc__label,.dg-cookie-layout,.dg-cookie-content,.dg-cookie-meta,.dg-document-toc--desktop,.dg-document-toc__list,.dg-cookie-table-scroll,tbody,tbody tr,tbody th,td,.dg-cookie-table-type,.dg-cookie-categories-grid')) {
         if (el.clientWidth && el.scrollWidth > el.clientWidth+1) issues.add(el.classList[0] || el.tagName);
     }
     if (innerWidth>640) for(const th of root.querySelectorAll('thead th')) {
@@ -16,7 +19,7 @@ function measure() {
     const row=root.querySelector('.dg-cookie-table tbody tr');
     if (!row.offsetWidth || row.cells.length!==5 || (getComputedStyle(row).display==='table-row') !== (innerWidth>640)) issues.add('table mode');
     if (innerWidth<=640 && getComputedStyle(row.cells[1],'::before').content==='none') issues.add('mobile labels');
-    if (!!root.querySelector('.dg-cookie-sidebar').offsetWidth !== (innerWidth>=1024) || !!root.querySelector('.dg-cookie-toc-mobile').offsetWidth !== (innerWidth<1024)) issues.add('navigation');
+    if (!!root.querySelector('.dg-document-toc--desktop').offsetWidth !== (innerWidth>=1024) || !!root.querySelector('.dg-document-toc--mobile').offsetWidth !== (innerWidth<1024)) issues.add('navigation');
     const title = root.querySelector('h1');
     return {issues:[...issues],lines:Math.round(title.offsetHeight/parseFloat(getComputedStyle(title).lineHeight))};
 }
@@ -42,15 +45,16 @@ setTimeout(()=>process.exit(2),120000).unref();
             await list.locator('a').nth(longest.index).click();
             await list.waitFor({state:'hidden'});
             await page.waitForTimeout(900);
-            const geometry=await btn.evaluate(el=>[document.querySelector('.glass-nav').getBoundingClientRect().bottom,el.getBoundingClientRect().top]);
-            console.log('nav bottom, button top',geometry);
-            if(geometry[0]>geometry[1]) {process.exitCode=1;await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));}
+            const geometry=await page.evaluate(()=>[document.querySelector('.glass-nav').getBoundingClientRect().bottom,document.getElementById(location.hash.slice(1)).querySelector('h2').getBoundingClientRect().top]);
+            console.log('nav bottom, heading top',geometry);
+            assert(geometry[0]<=geometry[1]+1);
+            await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
             await btn.click();
             await list.waitFor();
             for(const stress of [false,true]) {
                 if(stress) await page.evaluate(()=>{
                     const word='LongTranslatedCookieIdentifierWithoutBreaks'.repeat(2);
-                    for(const el of document.querySelectorAll('.dg-cookie-title,.dg-cookie-intro,.dg-cookie-nav-link,.dg-cookie-toc-link,.dg-cookie-toc-btn-label,.dg-cookie-section-title,.dg-cookie-section p,.dg-cookie-manage-btn,.dg-cookie-table-name,.dg-cookie-table-type,.dg-cookie-table thead th,.dg-cookie-table td:not(.dg-cookie-table-col-type)')) el.append(' '+word);
+                    for(const el of document.querySelectorAll('.dg-cookie-title,.dg-cookie-intro,.dg-document-toc__nav-link,.dg-document-toc__link,.dg-document-toc__label,.dg-cookie-section-title,.dg-cookie-section p,.dg-cookie-manage-btn,.dg-cookie-table-name,.dg-cookie-table-type,.dg-cookie-table thead th,.dg-cookie-table td:not(.dg-cookie-table-col-type)')) el.append(' '+word);
                     for(const td of document.querySelectorAll('.dg-cookie-table td')) td.dataset.label=word;
                 });
                 const rows=await sweepWidths(page,stress?[320,390,640,641,768,1024,1280,1440]:widths,measure);

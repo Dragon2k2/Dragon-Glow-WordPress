@@ -44,7 +44,7 @@ class DG_About_Widget extends WP_Widget {
         }
 
         if ( ! empty( $instance['description'] ) ) {
-            echo '<p class="text-on-surface-variant text-sm mb-4">' . esc_html( $instance['description'] ) . '</p>';
+            echo '<p class="dg-widget__about">' . esc_html( $instance['description'] ) . '</p>';
         }
 
         echo $args['after_widget'];

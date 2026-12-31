@@ -16,43 +16,43 @@ $commit = dg_our_story_commitment_data();
 
 // Variant → class mapping. Theo style cũ trong template inline.
 $variant_class = array(
-	'light'   => 'bg-white text-on-surface border dg-story-card-border shadow-sm hover:shadow-md transition-shadow',
-	'dark'    => 'dg-story-bento-dark text-white',
-	'lightest'=> 'dg-story-bento-lightest border dg-story-card-border',
+	'light'   => 'dg-story-card-border dg-commitment__tile--light',
+	'dark'    => 'dg-story-bento-dark dg-commitment__tile--dark',
+	'lightest'=> 'dg-story-bento-lightest dg-story-card-border dg-commitment__tile--soft',
 );
 ?>
-<section class="py-section-gap px-5 md:px-16 max-w-container-max mx-auto">
-	<div class="text-center mb-16 reveal-on-scroll">
-		<p class="text-primary dg-story-eyebrow mb-4">
+<section class="dg-commitment__section">
+	<div class="reveal-on-scroll dg-commitment__header">
+		<p class="dg-story-eyebrow dg-commitment__eyebrow">
 			<?php echo esc_html( $commit['eyebrow'] ); ?>
 		</p>
-		<h2 class="font-serif text-primary text-3xl md:text-4xl leading-tight">
+		<h2 class="dg-commitment__title">
 			<?php echo esc_html( $commit['headline'] ); ?>
 		</h2>
 	</div>
-	<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+	<div class="dg-commitment__grid">
 		<?php foreach ( $commit['tiles'] as $tile ) :
 			$span_int   = max( 1, (int) $tile['span'] );
-			$span_class = 2 === $span_int ? 'md:col-span-2' : 'md:col-span-1';
-			$body_class = 'dark' === $tile['variant'] ? 'text-white/80' : 'text-on-surface-variant';
-			$title_class = 'dark' === $tile['variant'] ? 'text-white' : 'text-primary';
-			$pad_class   = 'dg-story-commitment__tile p-12 flex flex-col justify-center reveal-on-scroll';
+			$span_class = 2 === $span_int ? 'dg-commitment__tile--wide' : 'dg-commitment__tile--single';
+			$body_class = 'dark' === $tile['variant'] ? 'dg-commitment__copy--inverse' : 'dg-commitment__copy--default';
+			$title_class = 'dark' === $tile['variant'] ? 'dg-commitment__heading--inverse' : 'dg-commitment__heading--default';
+			$pad_class   = 'dg-story-commitment__tile reveal-on-scroll dg-commitment__tile';
 			$variant_bg  = isset( $variant_class[ $tile['variant'] ] ) ? $variant_class[ $tile['variant'] ] : $variant_class['light'];
 			if ( 'light' === $tile['variant'] && 1 === $span_int ) {
 				$pad_class .= ' dg-story-commitment__tile--compact';
 			}
 			?>
 			<div class="<?php echo esc_attr( $span_class . ' ' . $variant_bg . ' ' . $pad_class ); ?>">
-				<h3 class="font-serif text-xl mb-6 leading-tight <?php echo esc_attr( $title_class ); ?>">
+				<h3 class="<?php echo esc_attr( $title_class ); ?> dg-commitment__heading">
 					<?php echo esc_html( $tile['title'] ); ?>
 				</h3>
-				<p class="<?php echo esc_attr( $body_class ); ?> text-base leading-relaxed<?php echo ! empty( $tile['icons'] ) ? ' mb-8 max-w-lg' : ''; ?>">
+				<p class="<?php echo esc_attr( $body_class ); ?> <?php echo ! empty( $tile['icons'] ) ? ' dg-commitment__copy--featured' : ''; ?> dg-commitment__copy">
 					<?php echo esc_html( $tile['body'] ); ?>
 				</p>
 				<?php if ( ! empty( $tile['icons'] ) ) : ?>
-					<div class="flex gap-4">
+					<div class="dg-commitment__icons">
 						<?php foreach ( $tile['icons'] as $icon_name ) : ?>
-							<span class="material-symbols-outlined text-primary-container"><?php echo esc_html( $icon_name ); ?></span>
+							<span class="material-symbols-outlined dg-commitment__icon"><?php echo esc_html( $icon_name ); ?></span>
 						<?php endforeach; ?>
 					</div>
 				<?php endif; ?>

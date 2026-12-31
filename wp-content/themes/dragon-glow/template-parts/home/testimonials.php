@@ -33,38 +33,38 @@ $testimonials = array(
     ),
 );
 ?>
-<section class="py-section-gap bg-gradient-to-br from-primary-container/20 to-secondary-container/20">
-    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-        <div class="text-center mb-16 reveal">
-            <h2 class="font-headline text-headline-lg text-primary"><?php esc_html_e( 'Voices of the Glow', 'dragon-glow' ); ?></h2>
+<section class="dg-testimonials__section">
+    <div class="dg-testimonials__inner">
+        <div class="reveal dg-testimonials__header">
+            <h2 class="dg-testimonials__title"><?php esc_html_e( 'Voices of the Glow', 'dragon-glow' ); ?></h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="dg-testimonials__grid">
             <?php foreach ( $testimonials as $index => $testimonial ) : ?>
-            <div class="glass-card p-10 rounded-[2rem] reveal dg-home-reveal--staggered" style="--dg-reveal-delay: <?php echo esc_attr( $index * 100 ); ?>ms;">
+            <div class="glass-card reveal dg-home-reveal--staggered dg-testimonials__card" style="--dg-reveal-delay: <?php echo esc_attr( $index * 100 ); ?>ms;">
                 <!-- Star Rating -->
-                <div class="dg-stars dg-home-testimonial__stars mb-6">
+                <div class="dg-stars dg-home-testimonial__stars dg-testimonials__stars">
                     <?php for ( $i = 1; $i <= 5; $i++ ) : ?>
                         <span class="material-symbols-outlined dg-star--filled">star</span>
                     <?php endfor; ?>
                 </div>
 
                 <!-- Quote -->
-                <p class="font-body text-body-lg text-on-surface-variant italic mb-8 leading-relaxed">
+                <p class="dg-testimonials__quote">
                     "<?php echo esc_html( $testimonial['content'] ); ?>"
                 </p>
 
                 <!-- Author -->
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0">
-                        <img class="w-full h-full object-cover"
+                <div class="dg-testimonials__author">
+                    <div class="dg-testimonials__avatar">
+                        <img class="dg-testimonials__image"
                              src="<?php echo esc_url( $testimonial['avatar'] ); ?>"
                              alt="<?php echo esc_attr( $testimonial['name'] ); ?>"
                              loading="lazy" />
                     </div>
                     <div>
-                        <p class="font-bold text-primary"><?php echo esc_html( $testimonial['name'] ); ?></p>
-                        <p class="text-xs text-on-surface-variant"><?php echo esc_html( $testimonial['role'] ); ?></p>
+                        <p class="dg-testimonials__name"><?php echo esc_html( $testimonial['name'] ); ?></p>
+                        <p class="dg-testimonials__role"><?php echo esc_html( $testimonial['role'] ); ?></p>
                     </div>
                 </div>
             </div>

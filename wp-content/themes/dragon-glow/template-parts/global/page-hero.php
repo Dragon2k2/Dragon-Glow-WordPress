@@ -16,14 +16,14 @@ defined( 'ABSPATH' ) || exit;
 $hero_title    = (string) get_query_var( 'dg_hero_title', '' );
 $hero_subtitle = (string) get_query_var( 'dg_hero_subtitle', '' );
 ?>
-<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-16 md:mb-24 text-center page-hero-section">
+<section class="page-hero-section dg-page-hero__container">
     <?php if ( $hero_title ) : ?>
-        <h1 class="font-display-lg text-display-lg mb-6 text-glow">
+        <h1 class="text-glow dg-page-hero__title">
             <?php echo esc_html( $hero_title ); ?>
         </h1>
     <?php endif; ?>
     <?php if ( $hero_subtitle ) : ?>
-        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+        <p class="dg-page-hero__copy">
             <?php echo esc_html( $hero_subtitle ); ?>
         </p>
     <?php endif; ?>

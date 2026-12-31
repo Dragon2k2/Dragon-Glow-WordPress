@@ -17,7 +17,7 @@ get_header();
 <?php get_template_part( 'template-parts/shop/hero' ); ?>
 
 <!-- 2. Curated Glow section: header + product grid + pagination -->
-<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="products">
+<section class="dg-catalog__section" id="products">
 
 	<?php get_template_part( 'template-parts/shop/section-header' ); ?>
 
@@ -35,7 +35,7 @@ get_header();
 	<?php if ( $has_products ) : ?>
 
 		<!-- Magazine staggered grid: 1/2/3 columns -->
-		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-gutter gap-y-32 dg-shop-grid" id="dg-product-grid">
+		<div class="dg-shop-grid dg-catalog__products" id="dg-product-grid">
 			<?php
 			$delay = 0;
 			while ( have_posts() ) :
@@ -54,17 +54,17 @@ get_header();
 
 	<?php elseif ( $is_filtered_out ) : ?>
 		<!-- Filtered out: products exist but nothing matched -->
-		<div class="text-center py-24">
-			<div class="w-32 h-32 mx-auto bg-surface-container rounded-full flex items-center justify-center mb-6">
-				<span class="material-symbols-outlined text-primary dg-shop-search__icon">search_off</span>
+		<div class="dg-catalog__empty">
+			<div class="dg-catalog__emblem">
+				<span class="material-symbols-outlined dg-shop-search__icon dg-catalog__search">search_off</span>
 			</div>
-			<h2 class="font-headline text-headline-md text-primary mb-4">
+			<h2 class="dg-catalog__title">
 				<?php esc_html_e( 'No products found', 'dragon-glow' ); ?>
 			</h2>
-			<p class="text-on-surface-variant text-body-lg max-w-md mx-auto mb-8">
+			<p class="dg-catalog__description">
 				<?php esc_html_e( 'We could not find any products matching your current filters. Try adjusting your selection.', 'dragon-glow' ); ?>
 			</p>
-			<a class="btn-luxury bg-primary text-on-primary px-10 py-4 font-label-sm text-label-sm uppercase tracking-widest inline-block"
+			<a class="btn-luxury dg-catalog__action"
 			   href="<?php echo esc_url( get_permalink( wc_get_page_id( 'shop' ) ) ); ?>">
 				<?php esc_html_e( 'Clear Filters', 'dragon-glow' ); ?>
 			</a>
@@ -72,17 +72,17 @@ get_header();
 
 	<?php else : ?>
 		<!-- Database is empty -->
-		<div class="text-center py-24">
-			<div class="w-32 h-32 mx-auto bg-surface-container rounded-full flex items-center justify-center mb-6">
-				<span class="material-symbols-outlined text-primary dg-shop-search__icon">search</span>
+		<div class="dg-catalog__empty">
+			<div class="dg-catalog__emblem">
+				<span class="material-symbols-outlined dg-shop-search__icon dg-catalog__search">search</span>
 			</div>
-			<h2 class="font-headline text-headline-md text-primary mb-4">
+			<h2 class="dg-catalog__title">
 				<?php esc_html_e( 'No products yet', 'dragon-glow' ); ?>
 			</h2>
-			<p class="text-on-surface-variant text-body-lg max-w-md mx-auto mb-8">
+			<p class="dg-catalog__description">
 				<?php esc_html_e( 'Our collection is growing. New rituals arrive every season — check back soon for luminous additions.', 'dragon-glow' ); ?>
 			</p>
-			<a class="btn-luxury bg-primary text-on-primary px-10 py-4 font-label-sm text-label-sm uppercase tracking-widest inline-block"
+			<a class="btn-luxury dg-catalog__action"
 			   href="<?php echo esc_url( home_url( '/' ) ); ?>">
 				<?php esc_html_e( 'Back to Home', 'dragon-glow' ); ?>
 			</a>
@@ -92,12 +92,12 @@ get_header();
 </section>
 
 <!-- 3. Mobile filter sheet -->
-<div id="dg-mobile-filter-panel" class="fixed inset-0 z-[200] hidden">
-	<div class="absolute inset-0 bg-inverse-surface/50" id="dg-filter-overlay"></div>
-	<div class="absolute right-0 top-0 bottom-0 w-80 bg-surface overflow-y-auto p-6">
-		<div class="flex justify-between items-center mb-6">
-			<h3 class="font-headline text-xl text-primary"><?php esc_html_e( 'Filters', 'dragon-glow' ); ?></h3>
-			<button type="button" id="dg-close-filter" class="p-2 hover:bg-surface-container rounded-full transition-colors">
+<div id="dg-mobile-filter-panel" class="dg-catalog__filters is-concealed">
+	<div class="dg-catalog__backdrop" id="dg-filter-overlay"></div>
+	<div class="dg-catalog__panel">
+		<div class="dg-catalog__header">
+			<h3 class="dg-catalog__heading"><?php esc_html_e( 'Filters', 'dragon-glow' ); ?></h3>
+			<button type="button" id="dg-close-filter" class="dg-catalog__close">
 				<span class="material-symbols-outlined">close</span>
 			</button>
 		</div>

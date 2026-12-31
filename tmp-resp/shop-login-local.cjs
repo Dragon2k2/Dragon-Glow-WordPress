@@ -14,7 +14,7 @@ const product = '/product/radiant-sun-shield/';
             const r = route.request();
             if (r.resourceType()==='image') return route.abort();
             if (new URL(r.url()).origin !== new URL(baseURL).origin) {
-                return ['cdn.tailwindcss.com','cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'].includes(new URL(r.url()).hostname) && r.method()==='GET' ? route.continue() : route.abort();
+                return ['cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'].includes(new URL(r.url()).hostname) && r.method()==='GET' ? route.continue() : route.abort();
             }
             if (/dg_ajax_add_to_cart|dg_ajax_buy_now|dg_wishlist_toggle/.test(r.postData() || '')) writes.push(r.url());
             return route.continue();

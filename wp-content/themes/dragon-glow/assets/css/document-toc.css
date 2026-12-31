@@ -1,0 +1,233 @@
+/* ==== DRAGON GLOW — DOCUMENT NAVIGATION ==== */
+.dg-document-toc {
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+/* Without JavaScript the sidebar links remain in normal flow on small screens. */
+.dg-document-toc--mobile,
+:where(.dg-document-toc--mobile.is-ready) + .dg-document-toc--desktop {
+	display: none;
+}
+
+.dg-document-toc--mobile.is-ready:not([hidden]) {
+	display: block;
+	position: relative;
+	z-index: 40;
+	padding-block: 0.75rem 0.25rem;
+	margin-block-end: 1.5rem;
+}
+
+.dg-document-toc__button {
+	position: relative;
+	display: flex;
+	align-items: center;
+	inline-size: 100%;
+	min-block-size: var(--document-toc-button-height);
+	padding: var(--document-toc-button-padding);
+	border: 1px solid var(--document-toc-border);
+	border-radius: 9999px;
+	background: var(--document-toc-panel-bg);
+	box-shadow: var(--document-toc-button-shadow);
+	color: var(--document-toc-text);
+	font-family: inherit;
+	font-size: var(--document-toc-size);
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	text-align: start;
+	cursor: pointer;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dg-document-toc__label {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.dg-document-toc__button:hover,
+.dg-document-toc__button:focus-visible,
+.dg-document-toc__button[aria-expanded="true"] {
+	border-color: var(--document-toc-active);
+}
+
+.dg-document-toc__button:focus-visible,
+.dg-document-toc__button[aria-expanded="true"] {
+	box-shadow: var(--document-toc-focus);
+}
+
+.dg-document-toc .dg-document-toc__icon {
+	position: absolute;
+	inset-inline-end: 0.875rem;
+	top: 50%;
+	transform: translateY(-50%);
+	font-family: 'Material Symbols Outlined', sans-serif;
+	font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+	font-size: 1.125rem;
+	line-height: 1;
+	color: var(--document-toc-active);
+	transition: transform 0.2s ease;
+}
+
+.dg-document-toc__button[aria-expanded="true"] .dg-document-toc__icon {
+	transform: translateY(-50%) rotate(180deg);
+}
+
+.dg-document-toc__panel {
+	position: absolute;
+	inset-inline: 0;
+	top: calc(100% - 0.25rem);
+	padding: var(--document-toc-inset);
+	background: var(--document-toc-panel-bg);
+	backdrop-filter: blur(10px);
+	border: 1px solid var(--document-toc-border);
+	border-radius: var(--document-toc-radius);
+	box-shadow: var(--document-toc-panel-shadow);
+	overflow: hidden;
+}
+
+.dg-document-toc__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	max-block-size: calc(60vh - 2 * var(--document-toc-inset));
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.dg-document-toc__link,
+.dg-document-toc__nav-link {
+	display: block;
+	color: var(--document-toc-muted);
+	font-weight: 400;
+	text-decoration: none;
+	transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.dg-document-toc__link {
+	font-size: var(--document-toc-size);
+	padding: var(--document-toc-link-padding);
+	border-inline-start: 2px solid transparent;
+	border-radius: calc(var(--document-toc-radius) - var(--document-toc-inset));
+}
+
+.dg-document-toc__link:hover,
+.dg-document-toc__nav-link:hover {
+	color: var(--document-toc-text);
+}
+
+.dg-document-toc__link:hover,
+.dg-document-toc__item[aria-selected="true"] .dg-document-toc__link {
+	background: var(--document-toc-active-bg);
+}
+
+.dg-document-toc__nav {
+	border-inline-end: 1px solid var(--document-toc-border);
+	padding: 0.5rem 1.25rem 0.5rem 0;
+}
+
+.dg-document-toc__heading {
+	font-size: var(--document-toc-heading-size);
+	font-weight: 600;
+	letter-spacing: var(--document-toc-heading-spacing);
+	text-transform: uppercase;
+	color: var(--document-toc-heading-color);
+	margin: var(--document-toc-heading-margin);
+	padding: var(--document-toc-heading-padding);
+	border-left: var(--document-toc-heading-bar);
+	border-radius: var(--document-toc-heading-radius);
+	background: var(--document-toc-heading-bg);
+}
+
+.dg-document-toc__nav-link {
+	font-size: var(--document-toc-sidebar-size);
+	padding: var(--document-toc-nav-padding);
+	border-inline-end: 2px solid transparent;
+	margin-inline-end: -1px;
+}
+
+.dg-document-toc__nav-link.is-active,
+.dg-document-toc__item[aria-selected="true"] .dg-document-toc__link {
+	color: var(--document-toc-active);
+	font-weight: 500;
+	border-color: var(--document-toc-active);
+}
+
+/* Shared section title across the 4 document pages. Page CSS only selects the
+   number variant (--primary / --secondary) for visual parity with the original. */
+[class$="-section-title"] {
+	display: flex;
+	align-items: baseline;
+	gap: var(--document-section-title-gap);
+	min-inline-size: 0;
+	font-size: var(--document-section-title-size);
+	font-weight: var(--document-section-title-weight);
+	letter-spacing: var(--document-section-title-spacing);
+	line-height: var(--document-section-title-line-height);
+	color: var(--document-section-title-color);
+	margin: var(--document-section-title-margin);
+}
+
+[class$="-section-num"] {
+	/* Two-digit labels are atomic units: never split e.g. "04" across lines
+	   when the inherited `overflow-wrap: anywhere` meets a narrow flex item.
+	   The title text beside them wraps naturally instead (§8g). */
+	flex: 0 0 auto;
+	white-space: nowrap;
+	font-family: inherit;
+	color: var(--document-section-num-color);
+}
+
+.dg-document-toc__link:focus-visible,
+.dg-document-toc__nav-link:focus-visible {
+	outline: 2px solid var(--document-toc-active);
+	outline-offset: -2px;
+}
+
+/* RESPONSIVE — keep both desktop tiers in sync. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+	.dg-document-toc--mobile.is-ready:not([hidden]) { display: none; }
+	.dg-document-toc--mobile + .dg-document-toc--desktop:not([hidden]) {
+		display: block;
+		position: sticky;
+		top: var(--document-toc-sidebar-top);
+		max-height: calc(100vh - 8rem);
+		overflow-y: auto;
+		padding-inline-end: var(--document-toc-sidebar-gap);
+		scrollbar-width: none;
+	}
+	.dg-document-toc--desktop:not([hidden])::-webkit-scrollbar { display: none; }
+}
+
+@media (min-width: 1280px) {
+	.dg-document-toc--mobile.is-ready:not([hidden]) { display: none; }
+	.dg-document-toc--mobile + .dg-document-toc--desktop:not([hidden]) {
+		display: block;
+		position: sticky;
+		top: var(--document-toc-sidebar-top);
+		max-height: calc(100vh - 8rem);
+		overflow-y: auto;
+		padding-inline-end: var(--document-toc-sidebar-gap);
+		scrollbar-width: none;
+	}
+	.dg-document-toc--desktop:not([hidden])::-webkit-scrollbar { display: none; }
+}
+
+@media (max-width: 640px) {
+	.dg-document-toc__button {
+		min-block-size: var(--document-toc-compact-height);
+		font-size: var(--document-toc-compact-size);
+		padding-inline: 1rem 2.5rem;
+	}
+	.dg-document-toc__link {
+		font-size: var(--document-toc-compact-size);
+		padding: var(--document-toc-compact-padding);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dg-document-toc__button,
+	.dg-document-toc .dg-document-toc__icon,
+	.dg-document-toc__link,
+	.dg-document-toc__nav-link { transition: none; }
+}

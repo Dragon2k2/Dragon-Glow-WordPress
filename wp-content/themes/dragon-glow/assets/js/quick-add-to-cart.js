@@ -452,7 +452,7 @@
 	 */
 	function syncAriaLabel(btn, isAdded) {
 		var label = btn.querySelector('.dg-quick-add__label');
-		if (!label || !label.classList.contains('sr-only')) {
+		if (!label || !label.classList.contains('dg-visually-hidden')) {
 			// The visible label IS the accessible name â€” nothing to sync.
 			return;
 		}
@@ -505,10 +505,10 @@
 
 		if (notice) {
 			notice.textContent = message;
-			notice.classList.remove('hidden');
+			notice.classList.remove('is-concealed');
 
 			setTimeout(function () {
-				notice.classList.add('hidden');
+				notice.classList.add('is-concealed');
 			}, 3000);
 			return;
 		}

@@ -102,7 +102,6 @@
 /* Reduced-motion opt-out for the saving spinner lives in the consolidated
    `prefers-reduced-motion: reduce` block at the end of this file. */
 
-/* Keep specificity above Tailwind's runtime .py-12 utility. */
 div.dg-checkout {
     padding-bottom: var(--checkout-page-padding-bottom);
 }
@@ -643,49 +642,150 @@ div.dg-checkout {
     border: 1.5px solid var(--gold-dark);
 }
 
-/* ── Coupon form ── */
-.woocommerce-checkout .woocommerce-form-coupon {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(208, 197, 175, 0.4);
+/* ── Checkout promo ticket ── */
+.dg-basket__coupon {
+    overflow-wrap: anywhere;
 }
 
-.woocommerce-checkout .woocommerce-form-coupon input.input-text {
-    flex: 1;
-    min-width: 140px;
-    padding: 0.625rem 1rem;
-    border: 1px solid #d0c5af;
-    border-radius: 0.75rem;
-    font-size: 0.9375rem;
-    color: #1c1b1b;
-    background: #ffffff;
-    transition: border-color 0.2s;
-}
-
-.woocommerce-checkout .woocommerce-form-coupon input.input-text:focus {
-	outline: none;
-	border-color: #FFC107;
-	box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.15);
-}
-
-.woocommerce-checkout .woocommerce-form-coupon button {
-    background: transparent;
-    border: 1px solid var(--gold-dark);
-    color: var(--gold-dark);
-    padding: 0.625rem 1.25rem;
-    border-radius: 0.75rem;
+.dg-basket__label {
+    display: block;
+    font-family: var(--dg-font-body);
+    font-size: var(--dg-type-12px);
+    line-height: 1;
+    letter-spacing: var(--dg-tracking-0-1em);
     font-weight: 600;
-    font-size: 0.875rem;
-    transition: all 0.2s;
+    text-transform: uppercase;
+    color: var(--dg-palette-on-surface-variant);
+}
+
+.dg-basket__fields {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--dg-space-0-5rem);
+    margin-block-start: var(--dg-space-0-5rem);
+}
+
+.dg-promo-input {
+    flex: 1;
+    min-inline-size: min(100%, var(--promo-input-min-width));
+    box-sizing: border-box;
+    min-height: var(--promo-input-min-height);
+    padding: var(--promo-input-padding);
+    appearance: none;
+    -webkit-appearance: none;
+    --promo-edge: var(--promo-input-border);
+    background-color: var(--promo-input-bg);
+    border: 1px solid var(--promo-edge);
+    border-radius: var(--promo-input-radius);
+    color: var(--promo-input-text);
+    caret-color: var(--promo-input-border-focus);
+    font-family: 'Montserrat', sans-serif;
+    font-size: var(--promo-input-font-size);
+    font-weight: var(--promo-input-font-weight);
+    letter-spacing: var(--promo-input-letter-spacing);
+    text-transform: uppercase;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    transition:
+        background-color var(--promo-input-transition),
+        border-color var(--promo-input-transition),
+        box-shadow var(--promo-input-transition);
+}
+
+/* Trace the two cutouts without clipping the caret or adding a wrapper. */
+@supports (mask: radial-gradient(black, transparent)) {
+    .dg-promo-input {
+        mask: var(--promo-ticket-mask);
+        background-origin: border-box;
+        background-image:
+            radial-gradient(circle at left, var(--promo-edge) calc(var(--promo-ticket-notch) + 1px), transparent calc(var(--promo-ticket-notch) + 1.5px)),
+            radial-gradient(circle at right, var(--promo-edge) calc(var(--promo-ticket-notch) + 1px), transparent calc(var(--promo-ticket-notch) + 1.5px));
+    }
+}
+
+.dg-promo-input:hover {
+    --promo-edge: var(--promo-input-border-hover);
+    background-color: var(--promo-input-bg-hover);
+}
+
+.dg-promo-input:focus {
+    --promo-edge: var(--promo-input-border-focus);
+    background-color: var(--promo-input-bg-focus);
+    box-shadow: var(--promo-input-focus-ring);
+}
+
+.dg-promo-input:-webkit-autofill,
+.dg-promo-input:-webkit-autofill:hover,
+.dg-promo-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--promo-input-text);
+    caret-color: var(--promo-input-border-focus);
+    transition: background-color 600000s 0s, color 600000s 0s;
+}
+
+.dg-promo-input::placeholder {
+    color: var(--promo-input-placeholder);
+    font-weight: 500;
+    opacity: 1;
+}
+
+.dg-promo-apply-btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--promo-apply-gap);
+    min-block-size: var(--promo-input-min-height);
+    max-inline-size: 100%;
+    padding: var(--dg-space-0-5rem) var(--dg-space-1rem);
+    border: none;
+    border-radius: var(--promo-apply-radius);
+    background: transparent;
+    color: var(--promo-apply-text);
+    font-family: 'Montserrat', sans-serif;
+    font-size: var(--dg-type-0-75rem);
+    font-weight: 600;
+    letter-spacing: var(--promo-apply-tracking);
+    text-transform: uppercase;
+    white-space: normal;
+    overflow-wrap: anywhere;
     cursor: pointer;
 }
 
-.woocommerce-checkout .woocommerce-form-coupon button:hover {
-    background: var(--gold-dark);
-    color: #ffffff;
+/* Mask only the backing so the focus ring and hit target stay intact. */
+.dg-promo-apply-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: var(--promo-apply-bg);
+    mask: var(--promo-ticket-mask);
+    transition: background-color var(--promo-apply-transition);
+}
+
+.dg-promo-apply-btn__icon {
+    flex: none;
+    box-sizing: content-box;
+    inline-size: var(--promo-apply-icon);
+    block-size: var(--promo-apply-icon);
+    padding-inline-end: var(--promo-apply-gap);
+    border-inline-end: 1px dashed var(--promo-apply-divider);
+}
+
+.dg-promo-apply-btn:focus-visible {
+    outline: 2px solid var(--promo-apply-focus);
+    outline-offset: 3px;
+}
+
+.dg-promo-apply-btn:enabled:active::before {
+    background-color: var(--promo-apply-bg-hover);
+}
+
+.dg-promo-apply-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 /* ── Custom Place Order button (mock parity) ── */
@@ -820,7 +920,346 @@ div.dg-checkout {
    colour). The selectors are disjoint, so their order here is irrelevant —
    what matters is that all of them apply after the base rules defining the
    animations they cancel. */
+
+/* Component layouts and interaction states. */
+.dg-checkout-layout__container {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: var(--dg-size-1280px);
+    padding-left: var(--dg-space-20px);
+    padding-right: var(--dg-space-20px);
+    padding-top: var(--dg-space-3rem);
+    padding-bottom: var(--dg-space-3rem);
+}
+
+.dg-checkout-layout__title {
+    margin-bottom: var(--dg-space-2rem);
+    font-family: var(--dg-font-heading);
+    font-size: var(--dg-type-40px);
+    line-height: 1.2;
+    font-weight: 600;
+    color: var(--dg-palette-primary);
+}
+
+.dg-checkout-layout__grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: var(--dg-space-3rem);
+}
+
+.dg-checkout-layout__form > :not([hidden]) ~ :not([hidden]) {
+    margin-top: var(--dg-space-2rem);
+    margin-bottom: 0;
+}
+
+.dg-checkout-layout__section {
+    border-radius: var(--dg-radius-1-5rem);
+    background-color: var(--dg-palette-paper);
+    padding: var(--dg-space-2rem);
+    box-shadow: 0 1px 2px 0 color-mix(in srgb, var(--dg-palette-ink) 5%, transparent);
+}
+
+.dg-checkout-layout__heading {
+    margin-bottom: var(--dg-space-1-5rem);
+    display: flex;
+    align-items: center;
+    gap: var(--dg-space-0-5rem);
+    font-family: var(--dg-font-heading);
+    font-size: var(--dg-type-1-25rem);
+    line-height: var(--dg-size-1-75rem);
+    color: var(--dg-palette-primary);
+}
+
+.dg-checkout-layout__summary {
+    position: sticky;
+    top: var(--dg-space-6rem);
+    border-radius: var(--dg-radius-1-5rem);
+    background-color: var(--dg-palette-paper);
+    padding: var(--dg-space-2rem);
+    box-shadow: 0 1px 2px 0 color-mix(in srgb, var(--dg-palette-ink) 5%, transparent);
+}
+
+.dg-checkout-layout__summary-title {
+    margin-bottom: var(--dg-space-1-5rem);
+    font-family: var(--dg-font-heading);
+    font-size: var(--dg-type-1-25rem);
+    line-height: var(--dg-size-1-75rem);
+    color: var(--dg-palette-primary);
+}
+
+.dg-checkout-layout__submit {
+    margin-top: var(--dg-space-1-5rem);
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: var(--dg-space-0-5rem);
+    border-radius: var(--dg-radius-1rem);
+    background-color: var(--dg-palette-primary);
+    padding-top: var(--dg-space-1rem);
+    padding-bottom: var(--dg-space-1rem);
+    font-size: var(--dg-type-0-875rem);
+    line-height: var(--dg-size-1-25rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: var(--dg-tracking-0-1em);
+    color: var(--dg-palette-paper);
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+.dg-checkout-layout__submit:hover {
+    opacity: 0.9;
+}
+
+.dg-checkout-layout__privacy {
+    margin-top: var(--dg-space-1rem);
+    font-size: var(--dg-type-0-75rem);
+    line-height: var(--dg-size-1rem);
+    color: var(--dg-palette-on-surface-variant);
+}
+
+.dg-checkout-layout__badges {
+    margin-top: var(--dg-space-1-5rem);
+    border-top-width: var(--dg-size-1px);
+    border-color: color-mix(in srgb, var(--dg-palette-outline-variant) 20%, transparent);
+    padding-top: var(--dg-space-1rem);
+}
+
+.dg-checkout-layout__badges > :not([hidden]) ~ :not([hidden]) {
+    margin-top: var(--dg-space-0-75rem);
+    margin-bottom: 0;
+}
+
+.dg-checkout-layout__badge {
+    display: flex;
+    align-items: center;
+    gap: var(--dg-space-0-75rem);
+    font-size: var(--dg-type-0-875rem);
+    line-height: var(--dg-size-1-25rem);
+    color: var(--dg-palette-on-surface-variant);
+}
+
+.dg-checkout-layout__icon {
+    font-size: var(--dg-type-1-125rem);
+    line-height: var(--dg-size-1-75rem);
+    color: var(--dg-palette-primary);
+}
+
+.dg-review__item {
+    margin-bottom: var(--dg-space-1rem);
+    display: flex;
+    gap: var(--dg-space-1rem);
+    border-bottom-width: var(--dg-size-1px);
+    border-color: color-mix(in srgb, var(--dg-palette-outline-variant) 20%, transparent);
+    padding-bottom: var(--dg-space-1rem);
+}
+
+.dg-review__item:last-child {
+    margin-bottom: var(--dg-space-0px);
+    border-bottom-width: var(--dg-size-0px);
+    padding-bottom: var(--dg-space-0px);
+}
+
+.dg-review__thumbnail {
+    height: var(--dg-size-5rem);
+    width: var(--dg-size-4rem);
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: var(--dg-radius-0-5rem);
+    background-color: var(--dg-palette-surface-container);
+}
+
+.dg-review__content {
+    min-width: var(--dg-size-0px);
+    flex: 1 1 0%;
+}
+
+.dg-review__name {
+    overflow-wrap: anywhere;
+    font-weight: 700;
+    color: var(--dg-palette-ink-strong);
+}
+
+.dg-review__meta {
+    margin-top: var(--dg-space-0-25rem);
+    font-size: var(--dg-type-0-875rem);
+    line-height: var(--dg-size-1-25rem);
+    color: var(--dg-palette-on-surface-variant);
+}
+
+.dg-review__quantity {
+    font-size: var(--dg-type-0-875rem);
+    line-height: var(--dg-size-1-25rem);
+    color: var(--dg-palette-on-surface-variant);
+}
+
+.dg-review__amount {
+    margin-top: var(--dg-space-0-25rem);
+    overflow-wrap: anywhere;
+    font-weight: 700;
+    color: var(--dg-palette-primary);
+}
+
+.dg-review__totals > :not([hidden]) ~ :not([hidden]) {
+    margin-top: var(--dg-space-0-75rem);
+    margin-bottom: 0;
+}
+
+.dg-review__subtotal,
+.dg-review-tax {
+    display: flex;
+    justify-content: space-between;
+    color: var(--dg-palette-on-surface-variant);
+}
+
+.dg-review__discount {
+    display: flex;
+    justify-content: space-between;
+    color: var(--dg-palette-on-surface-variant);
+}
+
+.dg-review__saving {
+    overflow-wrap: anywhere;
+    font-weight: 500;
+    color: var(--dg-palette-primary);
+}
+
+.dg-review__shipping {
+    display: flex;
+    /* The inline remove button makes the discount line taller than the label. */
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--dg-space-0-25rem);
+    color: var(--dg-palette-on-surface-variant);
+}
+
+/* Let long coupon codes wrap before splitting the discount and its action. */
+.dg-review__shipping > span:first-child {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.dg-review__shipping > span:last-child {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* WooCommerce's Bodoni Moda digits sit higher than the Plus Jakarta Sans label. */
+.dg-review__shipping .woocommerce-Price-amount {
+    vertical-align: var(--promo-amount-optical-align);
+}
+
+.dg-review__shipping[hidden] {
+    display: none;
+}
+
+/* wc_cart_totals_coupon_html() supplies the accessible name and AJAX link. */
+.dg-review__totals .woocommerce-remove-coupon {
+    display: inline-grid;
+    grid-template: 100% / 100%;
+    place-items: center;
+    vertical-align: middle;
+    margin-inline-start: var(--promo-remove-gap);
+    inline-size: var(--promo-remove-size);
+    block-size: var(--promo-remove-size);
+    border-radius: 50%;
+    background-color: var(--promo-remove-bg);
+    color: var(--promo-remove-ink);
+    font-size: 0;
+    line-height: 0;
+    text-decoration: none;
+    /* Invert both colors together instead of inheriting the link color fade. */
+    transition: none;
+}
+
+.dg-review__totals .woocommerce-remove-coupon::before,
+.dg-review__totals .woocommerce-remove-coupon::after {
+    content: "";
+    grid-area: 1 / 1;
+    inline-size: 50%;
+    border-top: var(--promo-remove-stroke) solid currentColor;
+    border-radius: var(--promo-remove-stroke);
+    transform: rotate(45deg);
+}
+
+.dg-review__totals .woocommerce-remove-coupon::after {
+    transform: rotate(-45deg);
+}
+
+.dg-review__totals .woocommerce-remove-coupon:focus-visible {
+    outline: var(--dg-size-2px) solid var(--promo-remove-ink);
+    outline-offset: var(--dg-size-2px);
+}
+
+.dg-review__tax {
+    display: flex;
+    justify-content: space-between;
+    color: var(--dg-palette-on-surface-variant);
+}
+
+.dg-review__total {
+    display: flex;
+    justify-content: space-between;
+    border-top-width: var(--dg-size-1px);
+    border-color: color-mix(in srgb, var(--dg-palette-outline-variant) 20%, transparent);
+    padding-top: var(--dg-space-0-75rem);
+    font-size: var(--dg-type-1-125rem);
+    line-height: var(--dg-size-1-75rem);
+    font-weight: 700;
+    color: var(--dg-palette-primary);
+}
+
+
+@media (min-width: 768px) {
+    .dg-checkout-layout__container {
+        padding-left: var(--dg-space-64px);
+        padding-right: var(--dg-space-64px);
+    }
+}
+
+@media (min-width: 1280px) {
+    /* Keep laptop and desktop layout in sync. */
+    .dg-checkout-layout__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .dg-checkout-layout__form {
+        grid-column: span 2 / span 2;
+    }
+
+    .dg-checkout-layout__sidebar {
+        grid-column: span 1 / span 1;
+    }
+}
+@media (hover: hover) and (pointer: fine) {
+    .dg-review__totals .woocommerce-remove-coupon:hover {
+        background-color: var(--promo-remove-ink);
+        color: var(--promo-remove-bg);
+    }
+
+    .dg-promo-apply-btn:enabled:hover::before {
+        background-color: var(--promo-apply-bg-hover);
+    }
+}
+
+@media (forced-colors: active) {
+    .dg-promo-input {
+        mask: none;
+        background-image: none;
+    }
+    .dg-promo-input:focus-visible {
+        outline-color: Highlight;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .dg-promo-apply-btn::before,
+    .dg-promo-input {
+        transition: none;
+    }
+
     /* Order-summary saving spinner (billing autosave). */
     .dg-checkout-summary.is-saving-billing::before {
         animation: none;
@@ -864,6 +1303,11 @@ div.dg-checkout {
     .dg-checkout-title__icon {
         animation: none;
     }
+
+    .dg-checkout-layout__submit {
+        animation: none !important;
+        transition: none !important;
+    }
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -888,8 +1332,41 @@ div.dg-checkout {
     }
 }
 
-/* ── 1024px–1279px — narrow laptop summary column ──────────────── */
 @media (min-width: 1024px) and (max-width: 1279px) {
+    /* Reserve space for the ticket and total in the single-track sidebar. */
+    .dg-checkout-layout__summary {
+        padding-inline: var(--dg-space-1rem);
+    }
+
+    .dg-basket__fields {
+        flex-wrap: nowrap;
+        gap: var(--dg-space-0-375rem);
+    }
+
+    .dg-promo-input {
+        min-inline-size: var(--dg-space-6rem);
+        padding-inline: var(--dg-space-0-5rem);
+    }
+
+    .dg-promo-apply-btn {
+        min-inline-size: 0;
+        padding-inline: var(--dg-space-0-5rem);
+        --promo-apply-gap: var(--dg-space-0-25rem);
+    }
+
+    .dg-review__total {
+        align-items: baseline;
+        gap: var(--dg-space-0-5rem);
+        font-size: var(--dg-type-0-875rem);
+        overflow-wrap: anywhere;
+    }
+
+    .dg-review__total > span:last-child {
+        flex-shrink: 0;
+        max-inline-size: 100%;
+        text-align: end;
+    }
+
     .woocommerce-checkout .dg-review-shipping {
         column-gap: var(--checkout-shipping-laptop-gap);
     }
@@ -902,22 +1379,58 @@ div.dg-checkout {
         min-width: 0;
         text-align: right;
     }
+
+    /* Keep the desktop spans in sync; only laptop needs a minimum review track. */
+    .dg-checkout-layout__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(var(--checkout-summary-laptop-min), 1fr);
+    }
+
+    .dg-checkout-layout__form {
+        grid-column: span 2 / span 2;
+    }
+
+    .dg-checkout-layout__sidebar {
+        grid-column: span 1 / span 1;
+    }
 }
 
-/* ── max-width: 640px — Shipping/Tax rows compact ──────────────── */
+/* ── max-width: 640px — Allow the shipping prompt to wrap ────── */
 @media (max-width: 640px) {
-    .woocommerce-checkout .dg-review-shipping,
-    .woocommerce-checkout .dg-review-tax {
-        gap: 12px;
-        font-size: 0.8125rem;
+    /* Keep the totals aligned at full text size on narrow screens. */
+    .dg-checkout-layout__summary {
+        padding-inline: var(--checkout-summary-padding-inline);
     }
-    .woocommerce-checkout .dg-review-shipping > span:last-child,
-    .woocommerce-checkout .dg-review-tax > span:last-child {
-        text-align: right;
-        flex-shrink: 0;
-        max-width: 55%;
-        font-size: 10px;
-        white-space: nowrap;
+
+    /* Let the code field absorb the remaining space beside the action. */
+    .dg-basket__fields {
+        flex-wrap: nowrap;
+        gap: var(--dg-space-0-375rem);
+    }
+
+    .dg-promo-input {
+        min-inline-size: 0;
+        padding-inline: var(--dg-space-0-5rem);
+    }
+
+    .dg-promo-apply-btn {
+        --promo-apply-gap: var(--dg-space-0-25rem);
+        flex: none;
+        padding-inline: var(--dg-space-0-5rem);
+    }
+
+    .dg-review__total {
+        flex-direction: column;
+        gap: var(--dg-space-0-25rem);
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .dg-review-shipping {
+        column-gap: var(--dg-space-0-75rem);
+    }
+
+    .dg-review__saving {
+        text-align: end;
     }
 }
 

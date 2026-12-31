@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 ?>
 
-<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-16" id="main-content">
+<main class="dg-detail__shell" id="main-content">
 
 	<?php get_template_part( 'template-parts/global/breadcrumb' ); ?>
 

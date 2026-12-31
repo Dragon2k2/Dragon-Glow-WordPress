@@ -9,8 +9,8 @@
  * $args supports the following keys (all optional with sensible defaults):
  *   - icon             (string) Material Symbol name. Default: 'shopping_bag'.
  *   - icon_size        (int)    Icon font-size in pixels. Default: 96.
- *   - circle_size      (string) Tailwind classes for the icon-circle wrapper.
- *                         Default: 'w-48 h-48' (48 units = 192 px at 4× scale).
+ *   - circle_size      (string) Size modifier for the icon-circle wrapper.
+ *                         Default: 'dg-empty-state__circle--large' (48 units = 192 px at 4× scale).
  *   - title            (string) Heading text. Default: 'Your bag is empty'.
  *   - description      (string) Body text. Default: empty.
  *   - primary_cta      (array)  ['label' => string, 'url' => string].
@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 $defaults = array(
 	'icon'          => 'shopping_bag',
 	'icon_size'     => 96,
-	'circle_size'   => 'w-48 h-48',
+	'circle_size'   => 'dg-empty-state__circle--large',
 	'title'         => __( 'Your bag is empty', 'dragon-glow' ),
 	'description'   => '',
 	'primary_cta'  => null,
@@ -44,28 +44,28 @@ $secondary_cta = is_array( $args['secondary_cta'] )
 	? wp_parse_args( $args['secondary_cta'], array( 'label' => '', 'url' => '#' ) )
 	: null;
 ?>
-<div class="mb-12">
-	<div class="<?php echo esc_attr( $args['circle_size'] ); ?> mx-auto bg-surface-container rounded-full flex items-center justify-center mb-8">
-		<span class="material-symbols-outlined text-primary dg-empty-state__icon" aria-hidden="true" style="--dg-empty-icon-size: <?php echo (int) $args['icon_size']; ?>px;">
+<div class="dg-empty-state__inset">
+	<div class="<?php echo esc_attr( $args['circle_size'] ); ?> dg-empty-state__circle">
+		<span class="material-symbols-outlined dg-empty-state__icon dg-empty-state__symbol" aria-hidden="true" style="--dg-empty-icon-size: <?php echo (int) $args['icon_size']; ?>px;">
 			<?php echo esc_html( $args['icon'] ); ?>
 		</span>
 	</div>
 
 	<?php if ( ! empty( $args['title'] ) ) : ?>
-		<h1 class="font-headline text-headline-lg text-primary mb-4">
+		<h1 class="dg-empty-state__title">
 			<?php echo esc_html( $args['title'] ); ?>
 		</h1>
 	<?php endif; ?>
 
 	<?php if ( ! empty( $args['description'] ) ) : ?>
-		<p class="text-on-surface-variant text-body-lg max-w-md mx-auto mb-8">
+		<p class="dg-empty-state__copy">
 			<?php echo esc_html( $args['description'] ); ?>
 		</p>
 	<?php endif; ?>
 </div>
 
 <?php if ( $primary_cta || $secondary_cta ) : ?>
-	<div class="flex flex-col sm:flex-row gap-4 justify-center">
+	<div class="dg-empty-state__actions">
 		<?php if ( $primary_cta && ! empty( $primary_cta['label'] ) ) : ?>
 			<a href="<?php echo esc_url( $primary_cta['url'] ); ?>"
 			   class="btn-primary">

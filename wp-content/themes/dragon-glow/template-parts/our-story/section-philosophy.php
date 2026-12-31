@@ -12,29 +12,29 @@ defined( 'ABSPATH' ) || exit;
 
 $philo = dg_our_story_philosophy_data();
 ?>
-<section id="philosophy" class="py-section-gap px-5 md:px-16 max-w-container-max mx-auto">
-	<div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+<section id="philosophy" class="dg-story-values__section">
+	<div class="dg-story-values__grid">
 		<div class="reveal-on-scroll">
-			<p class="text-primary dg-story-eyebrow mb-6">
+			<p class="dg-story-eyebrow dg-story-values__eyebrow">
 				<?php echo esc_html( $philo['eyebrow'] ); ?>
 			</p>
-			<h2 class="font-serif text-primary text-3xl md:text-4xl mb-8 leading-tight">
+			<h2 class="dg-story-values__title">
 				<?php echo esc_html( $philo['headline'] ); ?>
 			</h2>
-			<div class="space-y-6 text-on-surface-variant text-base leading-relaxed">
+			<div class="dg-story-values__copy">
 				<?php foreach ( $philo['paragraphs'] as $p ) : ?>
 					<p><?php echo esc_html( $p ); ?></p>
 				<?php endforeach; ?>
 			</div>
 		</div>
-		<div class="relative reveal-on-scroll">
-			<div class="dg-story-card-bg aspect-[4/5] flex items-center justify-center p-12 text-center dg-story-card-shadow">
+		<div class="reveal-on-scroll dg-story-values__media">
+			<div class="dg-story-card-bg dg-story-card-shadow dg-story-values__card">
 				<div>
-					<span class="material-symbols-outlined text-primary-container text-5xl mb-6">auto_awesome</span>
-					<h3 class="font-serif text-primary text-2xl mb-4 leading-tight">
+					<span class="material-symbols-outlined dg-story-values__icon">auto_awesome</span>
+					<h3 class="dg-story-values__heading">
 						<?php echo esc_html( $philo['card_title'] ); ?>
 					</h3>
-					<p class="text-on-surface-variant text-base italic leading-relaxed">
+					<p class="dg-story-values__description">
 						&ldquo;<?php echo esc_html( $philo['card_quote'] ); ?>&rdquo;
 					</p>
 				</div>

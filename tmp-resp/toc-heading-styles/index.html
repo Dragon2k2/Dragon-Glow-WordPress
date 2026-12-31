@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Dragon Glow — 10 Table of Contents heading styles</title>
+	<style>
+		/* ============================================================
+		   Standalone visual companion — 10 heading treatments for
+		   <p class="dg-document-toc__heading">Table of Contents</p>
+		   inside the real document TOC sidebar (240px nav column).
+		   Tokens mirror wp-content/themes/dragon-glow/style.css :root
+		   so this file opens by double-click with no server/CDN.
+		   ============================================================ */
+
+		:root {
+			--gold-400: #d4af37;
+			--gold-500: #c9a24b;
+			--gold-600: #a67c1e;
+			--gold-dark: #735c00;
+			--gold-rgb: 201, 162, 75;
+			--neutral-600: #504444;
+			--neutral-700: #1b1c1a;
+			--neutral-50: #fbf9f5;
+			--toc-bg: #faf9f6;
+			--toc-border: #d4c2c2;
+			--toc-muted: #504444;
+			--toc-active: #735c00;
+			--ease-out: cubic-bezier(.22, 1, .36, 1);
+		}
+
+		*, *::before, *::after { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+			color: var(--neutral-700);
+			background:
+				radial-gradient(60rem 30rem at 10% -10%, rgba(var(--gold-rgb), .10), transparent 60%),
+				var(--neutral-50);
+		}
+
+		.demo-head {
+			max-width: 82rem;
+			margin: 0 auto;
+			padding: 3rem 1.5rem 1rem;
+		}
+
+		.demo-eyebrow {
+			margin: 0 0 .55rem;
+			font-size: .72rem;
+			font-weight: 700;
+			letter-spacing: .22em;
+			text-transform: uppercase;
+			color: var(--gold-dark);
+		}
+
+		.demo-title {
+			margin: 0 0 .7rem;
+			font-family: "Playfair Display", Georgia, serif;
+			font-size: clamp(1.9rem, 4vw, 2.9rem);
+			line-height: 1.1;
+			color: var(--gold-dark);
+		}
+
+		.demo-lead {
+			margin: 0;
+			max-width: 62rem;
+			font-size: .93rem;
+			line-height: 1.6;
+			color: var(--neutral-600);
+		}
+
+		.demo-grid {
+			max-width: 82rem;
+			margin: 0 auto;
+			padding: .75rem 1.5rem 4rem;
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(23rem, 1fr));
+			gap: 1.25rem;
+		}
+
+		.demo-card {
+			padding: 1.15rem 1.35rem 1.5rem;
+			border: 1px solid rgba(var(--gold-rgb), .26);
+			border-radius: 1.1rem;
+			background: var(--toc-bg);
+			box-shadow: 0 14px 34px -24px rgba(115, 92, 0, .32);
+		}
+
+		.demo-card__head {
+			display: flex;
+			align-items: baseline;
+			gap: .6rem;
+			margin-bottom: 1rem;
+		}
+
+		.demo-card__num {
+			flex: 0 0 auto;
+			font-size: .72rem;
+			font-weight: 700;
+			letter-spacing: .12em;
+			color: var(--gold-600);
+		}
+
+		.demo-card__name {
+			margin: 0;
+			font-family: "Playfair Display", Georgia, serif;
+			font-size: 1.1rem;
+			color: var(--gold-dark);
+		}
+
+		.demo-card__desc {
+			margin: .3rem 0 0;
+			font-size: .78rem;
+			line-height: 1.5;
+			color: var(--neutral-600);
+		}
+
+		/* Real sidebar geometry: nav width 240px, 1px right border,
+		   0.5rem 1.25rem 0.5rem 0 padding, 15px link text. */
+		.toc-frame {
+			width: 240px;
+			background: var(--toc-bg);
+			border: 1px solid rgba(var(--gold-rgb), .22);
+			border-radius: .75rem;
+			padding: 1rem 1.25rem;
+			overflow: hidden;
+		}
+
+		.toc-nav {
+			border-inline-end: 1px solid var(--toc-border);
+			padding: .5rem 1.25rem .5rem 0;
+		}
+
+		.toc-link {
+			display: block;
+			font-size: .9375rem;
+			padding: .65rem 0 .65rem 1.25rem;
+			border-inline-end: 2px solid transparent;
+			margin-inline-end: -1px;
+			color: var(--toc-muted);
+			text-decoration: none;
+			line-height: 1.35;
+		}
+
+		.toc-link.is-active {
+			color: var(--toc-active);
+			font-weight: 500;
+			border-color: var(--toc-active);
+		}
+
+		.toc-head {
+			font-size: .75rem;
+			font-weight: 600;
+			letter-spacing: .14em;
+			text-transform: uppercase;
+			color: var(--toc-muted);
+			margin: 0 0 1rem;
+			padding-bottom: .75rem;
+		}
+
+		/* ── 10 distinct heading styles ───────────────────────────── */
+
+		/* 1 — Current: quiet uppercase with hairline rule (baseline) */
+		.s1 .toc-head {
+			border-bottom: 1px solid var(--toc-border);
+		}
+
+		/* 2 — Gold editorial serif with small-caps feel & short accent rule */
+		.s2 .toc-head {
+			font-family: "Playfair Display", Georgia, serif;
+			font-size: 1.0625rem;
+			font-weight: 600;
+			letter-spacing: .02em;
+			text-transform: none;
+			color: var(--gold-dark);
+			margin-bottom: 1.15rem;
+			padding-bottom: .8rem;
+			border-bottom: 1px solid rgba(var(--gold-rgb), .45);
+		}
+		.s2 .toc-head::after {
+			content: "";
+			display: block;
+			width: 2rem;
+			height: 2px;
+			margin-top: -.8rem;
+			background: var(--gold-500);
+		}
+
+		/* 3 — Eyebrow + framed gold pill */
+		.s3 .toc-head {
+			display: inline-flex;
+			align-items: center;
+			gap: .45rem;
+			font-size: .6875rem;
+			letter-spacing: .16em;
+			color: var(--gold-dark);
+			padding: .42rem .7rem;
+			margin-bottom: 1.1rem;
+			background: rgba(var(--gold-rgb), .12);
+			border: 1px solid rgba(var(--gold-rgb), .38);
+			border-radius: 9999px;
+		}
+		.s3 .toc-head::before {
+			content: "✦";
+			font-size: .7rem;
+			color: var(--gold-600);
+		}
+
+		/* 4 — Numbered label ("01 / Table of Contents") with side rule */
+		.s4 .toc-head {
+			display: flex;
+			align-items: center;
+			gap: .6rem;
+			font-size: .75rem;
+			letter-spacing: .14em;
+			color: var(--gold-dark);
+			margin-bottom: 1.1rem;
+			padding-bottom: .8rem;
+			border-bottom: 1px solid var(--toc-border);
+		}
+		.s4 .toc-head::before {
+			content: "01";
+			font-family: "Playfair Display", Georgia, serif;
+			font-size: .9rem;
+			font-weight: 600;
+			letter-spacing: 0;
+			color: var(--gold-600);
+		}
+		.s4 .toc-head::after {
+			content: "";
+			flex: 1;
+			height: 1px;
+			background: rgba(var(--gold-rgb), .4);
+		}
+		/* order: text then rule — use ::before for index, text, ::after for rule */
+		.s4 .toc-head { display: flex; }
+
+		/* 5 — Left gold bar + subtle tinted plate */
+		.s5 .toc-head {
+			font-size: .75rem;
+			letter-spacing: .14em;
+			color: var(--gold-dark);
+			margin-bottom: 1.1rem;
+			padding: .6rem .75rem .6rem .85rem;
+			border-left: 3px solid var(--gold-500);
+			border-radius: 0 .5rem .5rem 0;
+			background: linear-gradient(90deg, rgba(var(--gold-rgb), .12), rgba(var(--gold-rgb), .02));
+		}
+
+		/* 6 — Minimal micro-label with oversized spacing (quiet luxury) */
+		.s6 .toc-head {
+			font-size: .6875rem;
+			font-weight: 700;
+			letter-spacing: .24em;
+			color: var(--gold-600);
+			margin-bottom: 1.15rem;
+			padding: 0;
+			border: 0;
+		}
+		.s6 .toc-head::after {
+			content: "";
+			display: block;
+			width: 1.5rem;
+			height: 1px;
+			margin-top: .55rem;
+			background: rgba(var(--gold-rgb), .65);
+		}
+
+		/* 7 — Decorative diamond flourish centered above */
+		.s7 .toc-head {
+			position: relative;
+			font-family: "Playfair Display", Georgia, serif;
+			font-size: 1rem;
+			letter-spacing: .03em;
+			text-transform: none;
+			color: var(--gold-dark);
+			text-align: center;
+			margin: 1.5rem 0 1.05rem;
+			padding: 0 0 .75rem;
+			border-bottom: 1px solid rgba(var(--gold-rgb), .3);
+		}
+		.s7 .toc-head::before {
+			content: "◆";
+			position: absolute;
+			top: -1.25rem;
+			left: 50%;
+			transform: translateX(-50%);
+			font-size: .5rem;
+			color: var(--gold-500);
+		}
+
+		/* 8 — Outlined editorial band with double top/bottom accent */
+		.s8 .toc-head {
+			font-size: .75rem;
+			letter-spacing: .18em;
+			color: var(--gold-dark);
+			margin: 0 0 1.1rem;
+			padding: .7rem .8rem;
+			text-align: center;
+			border-top: 1px solid rgba(var(--gold-rgb), .45);
+			border-bottom: 1px solid rgba(var(--gold-rgb), .45);
+			background: rgba(var(--gold-rgb), .05);
+		}
+
+		/* 9 — Soft glass badge with gold dot, aligned to active link */
+		.s9 .toc-head {
+			display: inline-flex;
+			align-items: center;
+			gap: .5rem;
+			font-size: .75rem;
+			letter-spacing: .12em;
+			color: var(--gold-dark);
+			margin: 0 0 1.1rem;
+			padding: .45rem .75rem;
+			border-radius: .5rem;
+			background: rgba(var(--gold-rgb), .1);
+			backdrop-filter: blur(6px);
+			box-shadow: inset 0 0 0 1px rgba(var(--gold-rgb), .28);
+		}
+		.s9 .toc-head::before {
+			content: "";
+			width: 5px;
+			height: 5px;
+			border-radius: 50%;
+			background: var(--gold-400);
+		}
+
+		/* 10 — Serif with inline gradient underline glow */
+		.s10 .toc-head {
+			display: inline-block;
+			font-family: "Playfair Display", Georgia, serif;
+			font-size: 1.0625rem;
+			font-weight: 600;
+			letter-spacing: .015em;
+			text-transform: none;
+			color: var(--gold-dark);
+			margin: 0 0 1.15rem;
+			padding: 0 0 .5rem;
+			border: 0;
+		}
+		.s10 .toc-head::after {
+			content: "";
+			display: block;
+			height: 2px;
+			border-radius: 2px;
+			background: linear-gradient(90deg, var(--gold-400), rgba(var(--gold-rgb), .15));
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			* { transition: none !important; animation: none !important; }
+		}
+	</style>
+</head>
+<body>
+	<header class="demo-head">
+		<p class="demo-eyebrow">Dragon Glow · Visual companion</p>
+		<h1 class="demo-title">10 styles for “Table of Contents”</h1>
+		<p class="demo-lead">Mỗi ô mô phỏng đúng khung sidebar thật (cột <code>240px</code>, border phải <code>1px</code>, chữ link <code>15px</code>, mục active màu <code>#735c00</code> trên nền <code>#faf9f6</code>). Chọn số bạn thích để mình áp vào <code>.dg-document-toc__heading</code> trên 4 trang document.</p>
+	</header>
+
+	<main class="demo-grid">
+		<section class="demo-card s1">
+			<div class="demo-card__head"><span class="demo-card__num">01</span><h2 class="demo-card__name">Current baseline</h2></div>
+			<p class="demo-card__desc">Giữ nguyên thiết kế hiện tại để đối chiếu.</p>
+			<div class="toc-frame"><nav class="toc-nav">
+				<p class="toc-head">Table of Contents</p>
+				<a class="toc-link is-active" href="#s1">1. Our commitment</a>
+				<a class="toc-link" href="#s1">2. Conformance status</a>
+				<a class="toc-link" href="#s1">3. Measures we take</a>
+			</nav></div>
+		</section>
+
+		<section class="demo-card s2">
+			<div class="demo-card__head"><span class="demo-card__num">02</span><h2 class="demo-card__name">Gold editorial serif</h2></div>
+			<p class="demo-card__desc">Playfair Display + gạch vàng ngắn, đúng chất "Luminous Ethereal".</p>
+			<div class="toc-frame"><nav class="toc-nav">
+				<p class="toc-head">Table of Contents</p>
+				<a class="toc-link is-active" href="#s2">1. Our commitment</a>
+				<a class="toc-link" href="#s2">2. Conformance status</a>
+				<a class="toc-link" href="#s2">3. Measures we take</a>
+			</nav></div>
+		</section>
+
+		<section class="demo-card s3">
+			<div class="demo-card__head"><span class="demo-card__num">03</span><h2 class="demo-card__name">Champagne pill</h2></div>
+			<p class="demo-card__desc">Viên thuốc viền vàng nhạt với biểu tượng ✦, sang và gọn.</p>
+			<div class="toc-frame"><nav class="toc-nav">
+				<p class="toc-head">Table of Contents</p>
+				<a class="toc-link is-active" href="#s3">1. Our commitment</a>
+				<a class="toc-link" href="#s3">2. Conformance status</a>
+				<a class="toc-link" href="#s3">3. Measures we take</a>
+			</nav></div>
+		</section>
+
+		<section class="demo-card s4">
+			<div class="demo-card__head"><span class="demo-card__num">04</span><h2 class="demo-card__name">Numbered index</h2></div>
+			<p class="demo-card__desc">Đánh số <code>01</code> kiểu tạp chí + đường kẻ dẩn tới mép phải.</p>
+			<div class="toc-frame"><nav class="toc-nav">
+				<p class="toc-head">Table of Contents</p>
+				<a class="toc-link is-active" href="#s4">1. Our commitment</a>
+				<a class="toc-link" href="#s4">2. Conformance status</a>
+				<a class="toc-link" href="#s4">3. Measures we take</a>
+			</nav></div>
+		</section>
+
+		<section class="demo-card s5">
+			<div class="demo-card__head"><span class="demo-card__num">05</span><h2 class="demo-card__name">Gold left bar</h2></div>
+			<p class="demo-card__desc">Thanh dọc vàng + nền gradient mờ, ăn nhịp với active border phải.</p>
+			<div class="toc-frame"><nav class="toc-nav">
+				<p class="toc-head">Table of Contents</p>
+				<a class="toc-link is-active" href="#s5">1. Our commitment</a>
+				<a class="toc-link" href="#s5">2. Conformance status</a>
+				<a class="toc-link" href="#s5">3. Measures we take</a>
+			</nav></div>
+		</section>
+
+		<section class="demo-card s6">
+			<div class="demo-card__head"><span class="demo-card__num">06</span><h2 class="demo-card__name">Quiet micro-label</h2></div>
+			<p class="demo-card__desc">Chữ nhỏ, giãn cách rộng, gạch ngắn — tối giản kiểu xa xỉ.</p>
+			<div class="toc-frame"><nav class="toc-nav">
+				<p class="toc-head">Table of Contents</p>
+				<a class="toc-link is-active" href="#s6">1. Our commitment</a>
+				<a class="toc-link" href="#s6">2. Conformance status</a>
+				<a class="toc-link" href="#s6">3. Measures we take</a>
+			</nav></div>
+		</section>
+
+		<section class="demo-card s7">
+			<div class="demo-card__head"><span class="demo-card__num">07</span><h2 class="demo-card__name">Diamond flourish</h2></div>
+			<p class="demo-card__desc">Tiêu đề Serif căn giữa, kim cương nhỏ phía trên, gạch mờ bên dưới.</p>
+			<div class="toc-frame"><nav class="toc-nav">
+				<p class="toc-head">Table of Contents</p>
+				<a class="toc-link is-active" href="#s7">1. Our commitment</a>
+				<a class="toc-link" href="#s7">2. Conformance status</a>
+				<a class="toc-link" href="#s7">3. Measures we take</a>
+			</nav></div>
+		</section>
+
+		<section class="demo-card s8">
+			<div class="demo-card__head"><span class="demo-card__num">08</span><h2 class="demo-card__name">Framed editorial band</h2></div>
+			<p class="demo-card__desc">Dải mỏng có viền vàng trên/dưới, căn giữa như mục lục tài liệu.</p>
+			<div class="toc-frame"><nav class="toc-nav">
+				<p class="toc-head">Table of Contents</p>
+				<a class="toc-link is-active" href="#s8">1. Our commitment</a>
+				<a class="toc-link" href="#s8">2. Conformance status</a>
+				<a class="toc-link" href="#s8">3. Measures we take</a>
+			</nav></div>
+		</section>
+
+		<section class="demo-card s9">
+			<div class="demo-card__head"><span class="demo-card__num">09</span><h2 class="demo-card__name">Glass badge + gold dot</h2></div>
+			<p class="demo-card__desc">Chấm vàng 5px ăn khớp ngôn ngữ active dot của footer.</p>
+			<div class="toc-frame"><nav class="toc-nav">
+				<p class="toc-head">Table of Contents</p>
+				<a class="toc-link is-active" href="#s9">1. Our commitment</a>
+				<a class="toc-link" href="#s9">2. Conformance status</a>
+				<a class="toc-link" href="#s9">3. Measures we take</a>
+			</nav></div>
+		</section>
+
+		<section class="demo-card s10">
+			<div class="demo-card__head"><span class="demo-card__num">10</span><h2 class="demo-card__name">Serif gradient underline</h2></div>
+			<p class="demo-card__desc">Playfair Display + gạch dưới chuyển sắc vàng → mờ.</p>
+			<div class="toc-frame"><nav class="toc-nav">
+				<p class="toc-head">Table of Contents</p>
+				<a class="toc-link is-active" href="#s10">1. Our commitment</a>
+				<a class="toc-link" href="#s10">2. Conformance status</a>
+				<a class="toc-link" href="#s10">3. Measures we take</a>
+			</nav></div>
+		</section>
+	</main>
+</body>
+</html>

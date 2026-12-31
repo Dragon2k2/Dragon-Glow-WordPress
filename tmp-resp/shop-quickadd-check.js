@@ -48,7 +48,6 @@ const HTML = `<!DOCTYPE html><html class="dg-js"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=block">
 ${LINKS}
-<script src="https://cdn.tailwindcss.com"></script>
 </head>${MARKUP}</html>`;
 
 (async () => {

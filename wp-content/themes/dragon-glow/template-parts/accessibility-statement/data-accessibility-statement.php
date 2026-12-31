@@ -10,6 +10,28 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/** Navigation labels in the order of the document's section anchors. */
+function dg_accessibility_toc_data(): array {
+	$titles = array(
+		__( 'Our commitment', 'dragon-glow' ),
+		__( 'Conformance status', 'dragon-glow' ),
+		__( 'Measures we take', 'dragon-glow' ),
+		__( 'Accessibility features of this site', 'dragon-glow' ),
+		__( 'Known limitations', 'dragon-glow' ),
+		__( 'Compatibility', 'dragon-glow' ),
+		__( 'Technical specifications', 'dragon-glow' ),
+		__( 'How we assess accessibility', 'dragon-glow' ),
+		__( 'Feedback and contact', 'dragon-glow' ),
+		__( 'Formal complaints', 'dragon-glow' ),
+	);
+	$sections = array();
+	foreach ( $titles as $index => $title ) {
+		$number     = $index + 1;
+		$sections[] = array( 'id' => 'section-' . $number, 'num' => $number, 'title' => $title );
+	}
+	return (array) apply_filters( 'dg_accessibility_toc_data', $sections );
+}
+
 /**
  * Hero — eyebrow + H1 + intro. Bản nội dung mới không kèm "Last updated".
  *

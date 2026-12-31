@@ -17,20 +17,20 @@ $header = dg_instagram_reels_header_data();
 $reels  = dg_instagram_reels_cards_data();
 ?>
 
-<section class="dg-home-instagram w-full bg-surface-container-low pb-16 lg:pb-24">
-	<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<section class="dg-home-instagram dg-reels__section">
+	<div class="dg-reels__inner">
 		
 		<!-- Header with Hashtag and Feed Link -->
-		<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+		<div class="dg-reels__header">
 			<div>
 				<div class="dg-home-instagram-header__eyebrow">
-					<span class="material-symbols-outlined text-sm">photo_camera</span>
+					<span class="material-symbols-outlined dg-reels__icon">photo_camera</span>
 					<span><?php echo esc_html( $header['eyebrow'] ); ?></span>
 				</div>
-				<h2 class="dg-home-instagram-header__headline font-headline-lg text-headline-lg font-medium">
+				<h2 class="dg-home-instagram-header__headline dg-reels__title">
 					<?php echo esc_html( $header['headline'] ); ?>
 				</h2>
-				<p class="dg-home-instagram-header__description font-body-md text-body-md text-on-surface-variant mt-1">
+				<p class="dg-home-instagram-header__description dg-reels__copy">
 					<?php echo esc_html( $header['description'] ); ?>
 				</p>
 			</div>
@@ -42,40 +42,40 @@ $reels  = dg_instagram_reels_cards_data();
 		</div>
 
 		<!-- 4 Shoppable Reel Cards -->
-		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+		<div class="dg-reels__grid">
 			<?php foreach ( $reels as $index => $reel ) : ?>
-			<div class="dg-home-instagram-reel group relative rounded-3xl overflow-hidden bg-surface-container-lowest shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col">
+			<div class="dg-home-instagram-reel dg-reels__card">
 				
 				<!-- Image Container -->
-				<div class="relative aspect-[9/14] w-full overflow-hidden">
-					<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+				<div class="dg-reels__frame">
+					<img class="dg-reels__image"
 						 src="<?php echo esc_url( $reel['image_url'] ); ?>"
 						 alt="<?php echo esc_attr( $reel['image_alt'] ); ?>"
 						 loading="lazy" />
 					
 					<!-- Gradient Overlay -->
-					<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
+					<div class="dg-reels__overlay"></div>
 					
 					<!-- Views Badge (top-left) -->
-					<div class="absolute top-4 left-4 flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white font-label-sm text-label-sm">
-						<span class="material-symbols-outlined text-[15px]">movie</span>
+					<div class="dg-reels__indicator">
+						<span class="material-symbols-outlined dg-reels__play">movie</span>
 						<span><?php echo esc_html( $reel['views'] ); ?> <?php esc_html_e( 'Reels', 'dragon-glow' ); ?></span>
 					</div>
 					
 					<!-- Play Icon (top-right) -->
-					<div class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/40 backdrop-blur-md text-white flex items-center justify-center">
-						<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+					<div class="dg-reels__corner">
+						<span class="material-symbols-outlined dg-reels__symbol">play_arrow</span>
 					</div>
 					
 					<!-- Bottom overlay: creator info + quote stacked above the product button,
 					     so a wrapped (taller) product name pushes the quote up instead of overlapping it. -->
-					<div class="dg-home-instagram-reel__overlay absolute bottom-4 left-4 right-4">
+					<div class="dg-home-instagram-reel__overlay dg-reels__caption">
 						<div>
-							<div class="flex items-center gap-1.5">
-								<span class="font-label-sm text-[11px] text-primary-fixed uppercase tracking-wider font-semibold">
+							<div class="dg-reels__meta">
+								<span class="dg-reels__label">
 									<?php echo esc_html( $reel['creator'] ); ?>
 								</span>
-								<span class="text-[10px] text-white/70">•</span>
+								<span class="dg-reels__count">•</span>
 								<span class="dg-home-instagram-reel__audio-label">
 									<span class="material-symbols-outlined audio-icon">graphic_eq</span>
 									<?php echo esc_html( $reel['audio'] ); ?>

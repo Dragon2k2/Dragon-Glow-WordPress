@@ -19,15 +19,6 @@ defined( 'ABSPATH' ) || exit;
  */
 function dg_enqueue_scripts_assets(): void {
 
-	// Tailwind CSS CDN (load in head for immediate parsing)
-    wp_enqueue_script(
-        'tailwindcss',
-        'https://cdn.tailwindcss.com',
-        array(),
-        null,
-        false
-    );
-
     // Shared money formatting must precede page scripts that render amounts.
     wp_enqueue_script( 'dg-money', DG_URI . '/assets/js/lib/money.js', array(), DG_VERSION, true );
     wp_localize_script( 'dg-money', 'dgMoneyConfig', dg_currency_js_data() );
@@ -240,8 +231,10 @@ function dg_enqueue_scripts_assets(): void {
         if ( is_product() ) {
             wp_enqueue_script( 'dg-product', DG_URI . '/assets/js/product.js', array( 'dg-main', 'dg-zoom-lightbox', 'dg-cart-api', 'dg-cart-badge' ), DG_VERSION, true );
             // Guard the first paint only. Restore native controls if the footer script fails.
+            wp_register_script( 'dg-size-guard', false, array(), DG_VERSION, false );
+            wp_enqueue_script( 'dg-size-guard' );
             wp_add_inline_script(
-                'tailwindcss',
+                'dg-size-guard',
                 "document.documentElement.classList.add('dg-size-pending');
                 document.addEventListener('DOMContentLoaded', function () {
                     document.documentElement.classList.remove('dg-size-pending');
@@ -301,6 +294,7 @@ function dg_enqueue_scripts_assets(): void {
                         'processing'         => __( 'Processing…', 'dragon-glow' ),
                         'selectedHintN'      => _n( '%d item selected for checkout', '%d items selected for checkout', 0, 'dragon-glow' ),
                         'selectedHintNone'   => __( 'Please select one or more products to proceed to checkout', 'dragon-glow' ),
+                        'invalidQuantity'    => __( 'Please enter a valid quantity.', 'dragon-glow' ),
                     ),
                 )
             );
@@ -545,7 +539,7 @@ function dg_enqueue_scripts_assets(): void {
 			wp_enqueue_script(
 				'dg-order-modal',
 				DG_URI . '/assets/js/order-modal.js',
-				array( 'dg-main' ),
+				array( 'dg-main', 'dg-money' ),
 				DG_VERSION,
 				true
 			);
@@ -732,6 +726,17 @@ function dg_enqueue_scripts_assets(): void {
             array(),
             DG_VERSION
         );
+    }
+
+    // Keep navigation independent of the optional Motion modules.
+    if ( is_page_template( array(
+        'page-templates/template-privacy-policy.php',
+        'page-templates/template-terms-of-service.php',
+        'page-templates/template-cookie-policy.php',
+        'page-templates/template-accessibility-statement.php',
+    ) ) ) {
+        wp_enqueue_style( 'dg-document-toc', DG_URI . '/assets/css/document-toc.css', array( 'dg-main' ), DG_VERSION );
+        wp_enqueue_script( 'dg-document-toc', DG_URI . '/assets/js/lib/document-toc.js', array( 'dg-doc-filter' ), DG_VERSION, true );
     }
 
     // Privacy Policy page specific styles
@@ -964,8 +969,4 @@ function dg_enqueue_scripts_assets(): void {
         DG_VERSION,
         true
     );
-
-    // Add inline Tailwind config
-    $tailwind_config = dg_get_tailwind_config();
-    wp_add_inline_script( 'tailwindcss', $tailwind_config, 'after' );
 }

@@ -25,50 +25,50 @@ $pm_title     = get_theme_mod( 'dg_shop_rituals_pm_title', __( 'The Evening Rebi
 $pm_image     = get_theme_mod( 'dg_shop_rituals_pm_image', get_template_directory_uri() . '/assets/images/shop/rituals-pm.webp' );
 $pm_url       = get_theme_mod( 'dg_shop_rituals_pm_url', home_url( '/shop/?ritual=pm' ) );
 ?>
-<section class="py-section-gap bg-surface" id="dg-shop-rituals">
-	<div class="text-center mb-20 px-margin-mobile reveal-on-scroll active">
-		<h2 class="dg-shop-section__heading text-headline-lg mb-4">
+<section class="dg-rituals__section" id="dg-shop-rituals">
+	<div class="reveal-on-scroll active dg-rituals__header">
+		<h2 class="dg-shop-section__heading dg-rituals__title">
 			<?php echo esc_html( $section_title ); ?>
 		</h2>
-		<p class="dg-shop-section__copy text-body-md max-w-xl mx-auto">
+		<p class="dg-shop-section__copy dg-rituals__copy">
 			<?php echo esc_html( $section_text ); ?>
 		</p>
 	</div>
-	<div class="px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto flex flex-col md:flex-row gap-gutter">
+	<div class="dg-rituals__grid">
 
-		<a class="flex-1 group cursor-pointer product-card-hover reveal-on-scroll active" href="<?php echo esc_url( $am_url ); ?>">
-			<div class="dg-shop-ritual relative h-[600px] overflow-hidden mb-8">
+		<a class="product-card-hover reveal-on-scroll active dg-rituals__item" href="<?php echo esc_url( $am_url ); ?>">
+			<div class="dg-shop-ritual dg-rituals__frame">
 				<?php if ( $am_image ) : ?>
 					<img alt="<?php echo esc_attr( $am_title ); ?>"
-						 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 ease-out"
+						 class="dg-rituals__image"
 						 src="<?php echo esc_url( $am_image ); ?>" />
 				<?php endif; ?>
-				<div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-700"></div>
-				<div class="absolute bottom-10 left-10 text-white transform group-hover:-translate-y-2 transition-transform duration-500">
-					<span class="dg-shop-section__label text-label-sm uppercase tracking-[0.3em] mb-2 block">
+				<div class="dg-rituals__shade"></div>
+				<div class="dg-rituals__caption">
+					<span class="dg-shop-section__label dg-rituals__label">
 						<?php echo esc_html( $am_eyebrow ); ?>
 					</span>
-					<h3 class="dg-shop-ritual__title text-headline-md">
+					<h3 class="dg-shop-ritual__title dg-rituals__name">
 						<?php echo esc_html( $am_title ); ?>
 					</h3>
 				</div>
 			</div>
 		</a>
 
-		<a class="flex-1 group cursor-pointer product-card-hover reveal-on-scroll active dg-shop-section--delayed"
+		<a class="product-card-hover reveal-on-scroll active dg-shop-section--delayed dg-rituals__item"
 		   href="<?php echo esc_url( $pm_url ); ?>">
-			<div class="dg-shop-ritual relative h-[600px] overflow-hidden mb-8">
+			<div class="dg-shop-ritual dg-rituals__frame">
 				<?php if ( $pm_image ) : ?>
 					<img alt="<?php echo esc_attr( $pm_title ); ?>"
-						 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 ease-out"
+						 class="dg-rituals__image"
 						 src="<?php echo esc_url( $pm_image ); ?>" />
 				<?php endif; ?>
-				<div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-700"></div>
-				<div class="absolute bottom-10 left-10 text-white transform group-hover:-translate-y-2 transition-transform duration-500">
-					<span class="dg-shop-section__label text-label-sm uppercase tracking-[0.3em] mb-2 block">
+				<div class="dg-rituals__shade"></div>
+				<div class="dg-rituals__caption">
+					<span class="dg-shop-section__label dg-rituals__label">
 						<?php echo esc_html( $pm_eyebrow ); ?>
 					</span>
-					<h3 class="dg-shop-ritual__title text-headline-md">
+					<h3 class="dg-shop-ritual__title dg-rituals__name">
 						<?php echo esc_html( $pm_title ); ?>
 					</h3>
 				</div>

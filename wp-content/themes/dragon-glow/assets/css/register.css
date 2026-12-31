@@ -813,10 +813,7 @@
 	transition: all 0.2s ease;
 }
 
-/* Higher specificity than Tailwind Forms plugin reset
-   ( [type="text"], [type="email"], [type="password"]... ),
-   which is injected after theme stylesheets and wins on source order
-   when specificity ties. Scoping through the wrapper breaks the tie. */
+/* Scope the input border to the registration form. */
 .dg-register-form__input-wrap .dg-register-form__input {
 	border: 1px solid var(--register-input-border);
 }

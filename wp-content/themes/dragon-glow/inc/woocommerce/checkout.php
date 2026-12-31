@@ -197,8 +197,8 @@ add_filter( 'woocommerce_has_block_template', 'dg_force_classic_checkout_templat
  */
 function dg_render_wc_checkout(): void {
 	?>
-	<div class="dg-checkout max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
-		<h1 class="dg-checkout-title font-headline text-headline-lg text-primary mb-8">
+	<div class="dg-checkout dg-checkout-layout__container">
+		<h1 class="dg-checkout-title dg-checkout-layout__title">
 			<span class="dg-checkout-title__icon dg-checkout-title__icon--gold" aria-hidden="true">
 				<svg width="1em" height="1em" viewBox="0 0 32 32" fill="none" focusable="false">
 					<path d="M7 13h18l-1.2 14a2 2 0 01-2 1.8H10.2a2 2 0 01-2-1.8L7 13z"
@@ -221,9 +221,9 @@ function dg_render_wc_checkout(): void {
 				<input type="hidden" name="dg_buy_now" value="<?php echo esc_attr( $dg_buy_now_token ); ?>">
 			<?php endif; ?>
 
-			<div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+			<div class="dg-checkout-layout__grid">
 
-				<div class="lg:col-span-2 space-y-8">
+				<div class="dg-checkout-layout__form">
 					<?php
 					/*
 					 * WC 10.x: WC Blocks / Store API hijack the
@@ -262,8 +262,8 @@ function dg_render_wc_checkout(): void {
 					$dg_available_gateways = WC()->payment_gateways()->get_available_payment_gateways();
 					?>
 
-					<div class="bg-white rounded-3xl shadow-sm p-8">
-						<h3 class="font-headline text-xl text-primary mb-6 flex items-center gap-2">
+					<div class="dg-checkout-layout__section">
+						<h3 class="dg-checkout-layout__heading">
 							<span class="material-symbols-outlined">credit_card</span>
 							<?php esc_html_e( 'Payment Method', 'dragon-glow' ); ?>
 						</h3>
@@ -293,9 +293,9 @@ function dg_render_wc_checkout(): void {
 					</div>
 				</div>
 
-				<div class="lg:col-span-1">
-					<div class="dg-checkout-summary bg-white rounded-3xl shadow-sm p-8 sticky top-24">
-						<h2 class="font-headline text-xl text-primary mb-6">
+				<div class="dg-checkout-layout__sidebar">
+					<div class="dg-checkout-summary dg-checkout-layout__summary">
+						<h2 class="dg-checkout-layout__summary-title">
 							<?php esc_html_e( 'Order Summary', 'dragon-glow' ); ?>
 						</h2>
 
@@ -357,7 +357,7 @@ function dg_render_wc_checkout(): void {
 						?>
 
 						<button type="submit"
-								class="dg-place-order w-full py-4 rounded-2xl bg-primary text-on-primary font-bold uppercase tracking-widest text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-all mt-6"
+								class="dg-place-order dg-checkout-layout__submit"
 								name="woocommerce_checkout_place_order"
 								id="place_order"
 								value="<?php esc_attr_e( 'Place Order', 'dragon-glow' ); ?>">
@@ -366,22 +366,22 @@ function dg_render_wc_checkout(): void {
 						</button>
 
 						<?php if ( ! empty( $dg_available_gateways ) ) : ?>
-							<div class="dg-privacy-text mt-4 text-xs text-on-surface-variant">
+							<div class="dg-privacy-text dg-checkout-layout__privacy">
 								<?php esc_html_e( 'Your personal data will be used to process your order, support your experience throughout this website, and for other purposes described in our privacy policy.', 'dragon-glow' ); ?>
 							</div>
 						<?php endif; ?>
 
-						<div class="mt-6 pt-4 border-t border-outline-variant/20 space-y-3">
-							<div class="flex items-center gap-3 text-sm text-on-surface-variant">
-								<span class="material-symbols-outlined text-primary text-lg">local_shipping</span>
+						<div class="dg-checkout-layout__badges">
+							<div class="dg-checkout-layout__badge">
+								<span class="material-symbols-outlined dg-checkout-layout__icon">local_shipping</span>
 								<span><?php esc_html_e( 'Free Shipping on orders $75+', 'dragon-glow' ); ?></span>
 							</div>
-							<div class="flex items-center gap-3 text-sm text-on-surface-variant">
-								<span class="material-symbols-outlined text-primary text-lg">verified</span>
+							<div class="dg-checkout-layout__badge">
+								<span class="material-symbols-outlined dg-checkout-layout__icon">verified</span>
 								<span><?php esc_html_e( '30-Day Ritual Trial', 'dragon-glow' ); ?></span>
 							</div>
-							<div class="flex items-center gap-3 text-sm text-on-surface-variant">
-								<span class="material-symbols-outlined text-primary text-lg">lock</span>
+							<div class="dg-checkout-layout__badge">
+								<span class="material-symbols-outlined dg-checkout-layout__icon">lock</span>
 								<span><?php esc_html_e( 'Secure checkout', 'dragon-glow' ); ?></span>
 							</div>
 						</div>

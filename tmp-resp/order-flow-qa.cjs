@@ -13,7 +13,7 @@ async function run(browser,mode){
  await page.route('**/*',r=>{
  const host=new URL(r.request().url()).hostname;
  return host!=='localhost'||r.request().resourceType()==='image'?r.abort():r.continue();});
- page.on('pageerror',e=>e.message==='tailwind is not defined'?console.log('Blocked CDN:',e.message):check('JS',false,e.message));
+ page.on('pageerror',e=>check('JS',false,e.message));
  page.on('response',r=>{if(r.status()>=500)check('HTTP',false,r.status());});
  const go=(path,query)=>page.goto(urlFor({path,lang,query}),{waitUntil:'domcontentloaded'});
  const layout=async name=>{const rows=await sweepWidths(page,[390,640,768,1024,1280],()=>({overflow:document.documentElement.scrollWidth-innerWidth}));check(name,rows.every(x=>!x.overflow),rows.map(x=>x.overflow));};

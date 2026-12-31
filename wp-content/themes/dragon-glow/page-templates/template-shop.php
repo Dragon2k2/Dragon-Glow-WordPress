@@ -18,11 +18,11 @@ get_header();
 // Show admin notice if WooCommerce is not set up (no cart/checkout available).
 if ( ! dg_is_woocommerce_active() ) :
 	?>
-	<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-6">
-		<div class="flex items-start gap-3 p-4 bg-primary-container/20 border border-primary/20 rounded-xl text-sm">
-			<span class="material-symbols-outlined text-primary flex-shrink-0 mt-0.5">info</span>
-			<p class="text-on-surface-variant">
-				<strong class="text-primary"><?php esc_html_e( 'WooCommerce is not active.', 'dragon-glow' ); ?></strong>
+	<div class="dg-catalog__notice">
+		<div class="dg-catalog__alert">
+			<span class="material-symbols-outlined dg-catalog__icon">info</span>
+			<p class="dg-catalog__copy">
+				<strong class="dg-catalog__label"><?php esc_html_e( 'WooCommerce is not active.', 'dragon-glow' ); ?></strong>
 				<?php esc_html_e( 'Please enable WooCommerce to enable cart and checkout functionality.', 'dragon-glow' ); ?>
 			</p>
 		</div>
@@ -33,11 +33,11 @@ endif;
 // Show admin notice if WooCommerce checkout is not set up.
 if ( ! empty( $_GET['dg_checkout_unavailable'] ) ) :
 	?>
-	<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-6" id="dg-checkout-unavailable-banner">
-		<div class="flex items-start gap-3 p-4 bg-primary-container/20 border border-primary/20 rounded-xl text-sm">
-			<span class="material-symbols-outlined text-primary flex-shrink-0 mt-0.5">error</span>
-			<p class="text-on-surface-variant">
-				<strong class="text-primary"><?php esc_html_e( 'Checkout not available.', 'dragon-glow' ); ?></strong>
+	<div class="dg-catalog__notice" id="dg-checkout-unavailable-banner">
+		<div class="dg-catalog__alert">
+			<span class="material-symbols-outlined dg-catalog__icon">error</span>
+			<p class="dg-catalog__copy">
+				<strong class="dg-catalog__label"><?php esc_html_e( 'Checkout not available.', 'dragon-glow' ); ?></strong>
 				<?php esc_html_e( 'Please ensure WooCommerce is properly configured with a checkout page set.', 'dragon-glow' ); ?>
 			</p>
 		</div>
@@ -67,7 +67,7 @@ endif;
 <?php get_template_part( 'template-parts/shop/hero' ); ?>
 
 <!-- 2. Curated Glow section: header + product grid + pagination -->
-<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="products">
+<section class="dg-catalog__section" id="products">
 
 	<?php get_template_part( 'template-parts/shop/section-header' ); ?>
 
@@ -80,8 +80,8 @@ endif;
 		// Sort dropdown + result count row
 		$total = wc_get_loop_prop( 'total' );
 		?>
-		<div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-outline-variant">
-			<p class="text-on-surface-variant text-body-sm">
+		<div class="dg-catalog__controls">
+			<p class="dg-catalog__count">
 				<?php
 				if ( $total ) {
 					printf(
@@ -94,11 +94,11 @@ endif;
 				?>
 			</p>
 			<form class="woocommerce-ordering" method="get">
-				<label class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest mr-3 hidden sm:inline-block"
+				<label class="dg-catalog__sort-label"
 					   for="dg-sort">
 					<?php esc_html_e( 'Sort By', 'dragon-glow' ); ?>
 				</label>
-				<select class="bg-transparent border-b border-outline py-2 pr-8 focus:ring-0 focus:border-primary text-body-md cursor-pointer"
+				<select class="dg-catalog__select"
 						id="dg-sort"
 						name="orderby"
 						onchange="this.form.submit()">
@@ -200,7 +200,7 @@ endif;
 		<?php if ( $product_query->have_posts() ) : ?>
 
 			<!-- Magazine staggered grid: 1/2/3 columns (full container width) -->
-			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-gutter gap-y-32 dg-shop-grid" id="dg-product-grid">
+			<div class="dg-shop-grid dg-catalog__products" id="dg-product-grid">
 				<?php
 				$delay = 0;
 				while ( $product_query->have_posts() ) :
@@ -221,17 +221,17 @@ endif;
 
 		<?php else : ?>
 
-			<div class="text-center py-24">
-				<div class="w-32 h-32 mx-auto bg-surface-container rounded-full flex items-center justify-center mb-6">
-					<span class="material-symbols-outlined text-primary dg-shop-search__icon">search</span>
+			<div class="dg-catalog__empty">
+				<div class="dg-catalog__emblem">
+					<span class="material-symbols-outlined dg-shop-search__icon dg-catalog__search">search</span>
 				</div>
-				<h2 class="font-headline text-headline-md text-primary mb-4">
+				<h2 class="dg-catalog__title">
 					<?php esc_html_e( 'No products found', 'dragon-glow' ); ?>
 				</h2>
-				<p class="text-on-surface-variant text-body-lg max-w-md mx-auto mb-8">
+				<p class="dg-catalog__description">
 					<?php esc_html_e( 'We could not find any products matching your selection. Try adjusting your filters.', 'dragon-glow' ); ?>
 				</p>
-				<a class="btn-luxury bg-primary text-on-primary px-10 py-4 font-label-sm text-label-sm uppercase tracking-widest inline-block"
+				<a class="btn-luxury dg-catalog__action"
 				   href="<?php echo esc_url( $shop_url ); ?>">
 					<?php esc_html_e( 'Clear Filters', 'dragon-glow' ); ?>
 				</a>
@@ -244,12 +244,12 @@ endif;
 </section>
 
 <!-- 3. Mobile filter sheet (uses the same filter sidebar content) -->
-<div id="dg-mobile-filter-panel" class="fixed inset-0 z-[200] hidden">
-	<div class="absolute inset-0 bg-inverse-surface/50" id="dg-filter-overlay"></div>
-	<div class="absolute right-0 top-0 bottom-0 w-80 bg-surface overflow-y-auto p-6">
-		<div class="flex justify-between items-center mb-6">
-			<h3 class="font-headline text-xl text-primary"><?php esc_html_e( 'Filters', 'dragon-glow' ); ?></h3>
-			<button type="button" id="dg-close-filter" class="p-2 hover:bg-surface-container rounded-full transition-colors">
+<div id="dg-mobile-filter-panel" class="dg-catalog__filters is-concealed">
+	<div class="dg-catalog__backdrop" id="dg-filter-overlay"></div>
+	<div class="dg-catalog__panel">
+		<div class="dg-catalog__header">
+			<h3 class="dg-catalog__heading"><?php esc_html_e( 'Filters', 'dragon-glow' ); ?></h3>
+			<button type="button" id="dg-close-filter" class="dg-catalog__close">
 				<span class="material-symbols-outlined">close</span>
 			</button>
 		</div>

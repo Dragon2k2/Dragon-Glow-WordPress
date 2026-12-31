@@ -329,6 +329,158 @@
         });
     }
 
+    // WC replaces the review fragment on address, shipping and coupon changes.
+    function bindCheckoutCoupon() {
+        var form = document.querySelector('form.checkout');
+        var params = window.wc_checkout_params;
+        if (!form || !params || !form.querySelector('#dg-coupon-code')) return;
+        var draft = '';
+        var pending = false;
+        var removing = null;
+        var refreshTimer;
+        var message = '';
+        var strings = window.dgCheckoutSelection.i18n;
+
+        // Match by code, not node identity: shipping updates can replace the row.
+        function couponRow(code) {
+            var links = form.querySelectorAll('.dg-review__totals .woocommerce-remove-coupon');
+            var link = Array.from(links).find(function (item) { return item.dataset.coupon === code; });
+            return link && link.closest('.dg-review__shipping');
+        }
+        var events = jQuery(document.body);
+
+        function render() {
+            var input = form.querySelector('#dg-coupon-code');
+            if (!input) return;
+            if (input.value !== draft) input.value = draft;
+            input.readOnly = pending;
+            form.querySelector('.dg-promo-apply-btn').disabled = pending;
+            form.querySelector('#dg-coupon-notice').textContent = message;
+            var row = removing && couponRow(removing);
+            if (row) row.hidden = true;
+        }
+
+        function finishRemoval(error) {
+            clearTimeout(refreshTimer);
+            refreshTimer = null;
+            var row = couponRow(removing);
+            if (row) row.hidden = false;
+            removing = null;
+            pending = false;
+            message = error || '';
+            render();
+        }
+
+        // Delegate on the form before WC's body handler, including its Space-key click.
+        jQuery(form).on('click', '.dg-review__totals .woocommerce-remove-coupon', async function (event) {
+            var code = this.dataset.coupon;
+            if (!code || !params.remove_coupon_nonce || !couponRow(code)) return;
+            event.preventDefault();
+            event.stopPropagation();
+            if (pending) return;
+
+            pending = true;
+            removing = code;
+            message = '';
+            render();
+            form.querySelector('#dg-coupon-code').focus({ preventScroll: true });
+            var controller = new AbortController();
+            var timeout = setTimeout(function () { controller.abort(); }, 20000);
+            try {
+                var response = await fetch(params.wc_ajax_url.replace('%%endpoint%%', 'remove_coupon'), {
+                    method: 'POST',
+                    signal: controller.signal,
+                    body: new URLSearchParams({ security: params.remove_coupon_nonce, coupon: code })
+                });
+                if (!response.ok) throw new Error();
+                var doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+                var error = doc.querySelector('.woocommerce-error, .is-error');
+                if (error) return finishRemoval(error.textContent.trim() || strings.network);
+                if (!doc.querySelector('.woocommerce-message, .is-success')) throw new Error();
+            } catch (error) {
+                finishRemoval(strings.network);
+                return;
+            } finally {
+                clearTimeout(timeout);
+            }
+
+            // Only the refreshed review can confirm taxes, shipping and the new total.
+            // If WC never returns a review, reconcile the confirmed change from the server.
+            refreshTimer = setTimeout(function () { window.location.reload(); }, 30000);
+            events.trigger('removed_coupon_in_checkout', [code]);
+            events.trigger('update_checkout', { update_shipping_method: false });
+        });
+
+        async function applyCoupon() {
+            if (pending) return;
+            var code = draft.trim();
+            pending = true;
+            message = '';
+            render();
+            try {
+                var response = await fetch(params.wc_ajax_url.replace('%%endpoint%%', 'apply_coupon'), {
+                    method: 'POST',
+                    body: new URLSearchParams({
+                        security: params.apply_coupon_nonce,
+                        coupon_code: code,
+                        billing_email: form.elements.billing_email?.value || ''
+                    })
+                });
+                if (!response.ok) throw new Error();
+                var html = await response.text();
+                var doc = new DOMParser().parseFromString(html, 'text/html');
+                var error = doc.querySelector('.woocommerce-error, .is-error');
+                var notice = error || doc.querySelector('.woocommerce-message, .is-success');
+                if (!notice) throw new Error();
+                if (error) {
+                    message = error.textContent.trim();
+                    events.trigger('errored_coupon_in_checkout', [code, html]);
+                } else {
+                    draft = '';
+                    events.trigger('applied_coupon_in_checkout', [code]);
+                    events.trigger('update_checkout', { update_shipping_method: false });
+                    window.DGToast.show({ tone: 'success', text: notice.textContent.trim() });
+                }
+            } catch (error) {
+                message = window.dgCheckoutSelection.i18n.network;
+            } finally {
+                pending = false;
+                render();
+            }
+        }
+
+        // Do not submit an order while WC is still validating the discount.
+        form.addEventListener('submit', function (event) {
+            if (!pending) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        }, true);
+        events.on('updated_checkout', function (event, data) {
+            if (refreshTimer && data?.fragments?.['.woocommerce-checkout-review-order-table'] && !couponRow(removing)) {
+                finishRemoval();
+                return;
+            }
+            render();
+        });
+        jQuery(form).on('checkout_place_order', function () {
+            if (pending) return false;
+        });
+        form.addEventListener('input', function (event) {
+            if (event.target.id !== 'dg-coupon-code') return;
+            draft = event.target.value;
+            message = '';
+            render();
+        });
+        form.addEventListener('keydown', function (event) {
+            if (event.target.id !== 'dg-coupon-code' || event.key !== 'Enter' || event.isComposing) return;
+            event.preventDefault();
+            applyCoupon();
+        });
+        form.addEventListener('click', function (event) {
+            if (event.target.closest('.dg-promo-apply-btn')) applyCoupon();
+        });
+    }
+
     // ── Re-bind after each WooCommerce AJAX refresh ──────────────────────
     function bindWooCommerceEvents() {
         if (typeof jQuery === 'undefined') {
@@ -348,6 +500,7 @@
         bindCreateAccount();
         bindPaymentSelection();
         bindWooCommerceEvents();
+        bindCheckoutCoupon();
         bindAddressTotals();
         bindBillingSave();
         customizeSelect2Placeholders();

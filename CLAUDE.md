@@ -21,8 +21,8 @@ Hướng dẫn cho Claude khi làm việc trong dự án này. Đọc kỹ trư�
 - **PHP**: 8.0+
 - **WooCommerce**: 9.0+
 - **Frontend**: PHP templates thuần + vanilla JavaScript (ES modules qua CDN)
-- **Styling**: BEM CSS + Tailwind utility classes (qua CDN, không có build step)
-- **CDN Resources**: Tailwind CSS, Motion (motion.dev), Google Fonts (Playfair Display, Plus Jakarta Sans), Material Symbols
+- **Styling**: CSS thuần theo BEM `dg-`, không có build step. `style.css` định nghĩa token, `assets/css/main.css` chứa reset và bố cục chung, CSS từng trang được nạp theo template.
+- **CDN Resources**: Motion (motion.dev), Google Fonts (Playfair Display, Plus Jakarta Sans), Material Symbols
 
 ### Hard Constraints — ĐỌC KỸ
 
@@ -30,7 +30,7 @@ Hướng dẫn cho Claude khi làm việc trong dự án này. Đọc kỹ trư�
 - 🚫 **KHÔNG build step trong theme.** Theme phải chạy trên shared hosting (AwardSpace, PHP 8.x).
 - 🚫 **KHÔNG npm runtime dependencies trong theme.** Mọi thư viện nạp qua CDN.
 - 🚫 **KHÔNG chạy kiểm chứng trên host thật.** Mọi Playwright/harness chạy trên localhost — xem **§F.0**: harness trỏ host thật đã làm InfinityFree suspend `dragonglow.freehosting.dev` (2026-12-16).
-- ✅ **Dev tooling** (`package.json` ở gốc repo): chỉ cho playwright (verify) + sharp (optimize ảnh), **không phải dependency của theme**.
+- ✅ **Dev tooling** (`package.json` ở gốc repo): Playwright (kiểm thử), PostCSS (phân tích CSS), Sharp và pngquant-bin (ảnh), **không phải dependency của theme**.
 
 ### Animation Stack
 
@@ -225,7 +225,7 @@ Hook chỉ chạy khi **tạo conversation mới**. Sửa hook xong phải mở 
 
 ### Adaptation cho Dragon Glow — QUAN TRỌNG
 
-Superpowers giả định repo có test suite. **Repo này không có** (`package.json` chỉ có playwright + sharp; không jest/vitest/phpunit, không `npm test`).
+Superpowers giả định repo có test suite. **Repo này không có** (`package.json` chứa công cụ phát triển; không jest/vitest/phpunit, không `npm test`).
 
 | Superpowers nói | Áp dụng ở đây |
 |---|---|
@@ -304,7 +304,7 @@ inc/approval-handler.php -> inc/careers/{approval-route,approval-emails,approval
 inc/woocommerce.php      -> inc/woocommerce/{general,shop,single-product,cart,checkout,...}.php
 inc/ajax-handlers.php    -> inc/ajax/{brevo,careers,cart,contact,newsletter,returns,reviews,wishlist,...}.php
 inc/widgets.php          -> inc/widgets/class-dg-{name}.php
-inc/enqueue.php          -> inc/enqueue/{tailwind-config,styles,scripts}.php
+inc/enqueue.php          -> inc/enqueue/{styles,scripts}.php
 inc/helpers.php          -> inc/helpers/{woocommerce,ui-components,utilities}.php
 ```
 
@@ -447,7 +447,7 @@ Xem bảng mapping đầy đủ trong phiên bản cũ của `CLAUDE.md` (dòng 
 > *"BEM có tiền tố, dùng token, responsive & accessible."*
 
 - Class theo **BEM với tiền tố `dg-`**: block `dg-tile`, modifier `dg-tile--free`, trạng thái `.is-open` / `.is-highlight`.
-- Dùng **design token**, tránh hard-code: màu `--color-*`, spacing `--wp--custom--spacing--*`. Token định nghĩa ở `style.css` (`:root`) và Tailwind config (trong `enqueue.php`).
+- Dùng **design token**, tránh hard-code: màu `--color-*`, spacing `--wp--custom--spacing--*`. Token định nghĩa ở `style.css` (`:root`), không tạo bảng cấu hình thứ hai.
 - Breakpoints chuẩn của theme: **640 / 768 / 1024px**. Kích thước fluid dùng `clamp()`.
 - **Bắt buộc accessibility:** có khối `@media (prefers-reduced-motion: reduce)` để tắt animation, và `:focus-visible` cho phần tử tương tác.
 - **Language-Agnostic Adaptive Responsive (§8g):** bố cục thích nghi theo không gian và nội dung, không theo mã ngôn ngữ. Kiểm tra EN, DE và chuỗi dài trên Local.
@@ -480,17 +480,14 @@ Xem bảng mapping đầy đủ trong phiên bản cũ của `CLAUDE.md` (dòng 
 - Đổi style: sửa **token trước**, component sau. Rồi bump `DG_VERSION`.
 
 **Refactor hard-code → token:** grep `rgba|rgb|#[0-9a-f]` → group theo concern → define token ở `style.css` → replace bằng `var()` → visual regression → bump `DG_VERSION`.
-#### 8b. KHÔNG dùng Tailwind Forms plugin — tự viết reset trong CSS theme
-> *"Xoá root cause tốt hơn tăng specificity ở từng input."*
+#### 8b. CSS thuần cho mọi template, kể cả form
 
-**Quy tắc (áp dụng cho code mới):**
-
-- 🚫 **CẤM** thêm `?plugins=forms` (hay Tailwind CDN plugin nào) vào URL `cdn.tailwindcss.com` ở `inc/enqueue/scripts.php`.
-- 🚫 **CẤM** style input/select/textarea mới bằng Tailwind utility trực tiếp (`border-0 border-b ... focus:ring-0`) rồi dựa vào reset của `@tailwindcss/forms`.
+- Không thêm Tailwind, CDN tạo CSS lúc chạy, `@apply` hay class tiện ích phụ thuộc framework. Không dùng CSS inline ngoài bốn ngoại lệ ở §5e.
+- Reset chung thuộc `main.css`. JS chỉ đổi trạng thái (`.is-active`, `.is-concealed`, `hidden`, ARIA), không ghép class màu hay kích thước.
 - ✅ **Tự viết** reset trong CSS trang theo BEM (`dg-{page}__input`) — theme vốn đã làm vậy ở `account.css`, `shop.css`, `cart.css`.
 
 ```css
-/* ✅ tự viết reset, không phụ thuộc Tailwind Forms */
+/* Component-specific form reset. */
 .dg-contact-form__select {
   appearance: none;
   -webkit-appearance: none;
@@ -500,9 +497,7 @@ Xem bảng mapping đầy đủ trong phiên bản cũ của `CLAUDE.md` (dòng 
 .dg-contact-form__select:focus { border-color: var(--token-border-focus); }
 ```
 
-**Lý do:** Tailwind nạp qua `<script>` CDN, tự inject `<style>` vào `<head>` **lúc runtime** → luôn đứng sau CSS theme, thắng khi specificity hoà (`[type="text"]` = `.dg-*__input` = 0,1,0). Giữ `plugins=forms` là chấp nhận rủi ro đè `border`/`background` của mọi input mới.
-
-**Ngoại lệ giữ nguyên:** `template-contact.php` vẫn dùng Tailwind utility trực tiếp — sơ xuất cũ, không sửa. Quy tắc này chỉ áp dụng cho input/select/textarea **mới**.
+**Nghiệm thu:** chạy `node tmp-resp/content-bem-audit.cjs` trên Local (§F) để kiểm tra 12 trang nội dung và chính sách. Trang phải được xuất bản và gán đúng `page-templates/template-{slug}.php`; HTTP 200 không đủ để xác nhận template.
 #### 8c. Component Style Isolation — token riêng cho component, KHÔNG mượn token global
 > *"Mượn token global = sửa theme chỗ khác, component này đổi theo bất ngờ."*
 
@@ -511,7 +506,7 @@ Xem bảng mapping đầy đủ trong phiên bản cũ của `CLAUDE.md` (dòng 
 **Ba cách sai** (đều dẫn tới style pollution):
 
 ```php
-<!-- sai 1: Tailwind class trỏ token global -->
+<!-- sai 1: class tiện ích trỏ token global -->
 <div class="bg-secondary text-secondary-container">
 
 <!-- sai 2: component CSS mượn token global -->
@@ -543,7 +538,7 @@ Xem bảng mapping đầy đủ trong phiên bản cũ của `CLAUDE.md` (dòng 
 ```
 
 ```php
-<!-- template dùng class BEM, KHÔNG dùng Tailwind gradient -->
+<!-- template dùng class BEM, gradient nằm trong CSS -->
 <span class="dg-home-hero__gradient-text">
 ```
 ### Chọn lớp token — 4 câu hỏi
@@ -572,7 +567,7 @@ Không YES câu nào → đã đúng.
 
 - [ ] Màu / size / spacing mới đã có token trong `style.css` chưa?
 - [ ] Token đó scoped đúng chưa (`--hero-*`, `--shop-filter-*`)?
-- [ ] Có dùng Tailwind class tham chiếu token global không? → thay bằng class BEM + rule dùng component token
+- [ ] Có dùng class tiện ích tham chiếu token global không? → thay bằng class BEM + rule dùng component token
 - [ ] Đổi style này có ảnh hưởng trang khác không? → nếu có, tách token riêng
 - [ ] Còn giá trị hard-code nào không? → extract thành token
 #### 8d. Media Query — gộp mỗi breakpoint thành MỘT block trong §RESPONSIVE

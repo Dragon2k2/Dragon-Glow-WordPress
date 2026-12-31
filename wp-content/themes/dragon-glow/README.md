@@ -6,7 +6,7 @@ A luxury skincare e-commerce theme built with WordPress and WooCommerce, featuri
 
 - **WooCommerce Integration** - Full e-commerce functionality with custom template overrides
 - **Luminous Ethereal Design** - Glassmorphism effects, ethereal color palette, premium aesthetics
-- **Responsive Design** - Mobile-first approach with Tailwind CSS via CDN
+- **Responsive Design** - Mobile-first, token-based CSS with `dg-` BEM components
 - **Performance Optimized** - No build tools required, CDN-based CSS/JS
 - **AwardSpace Compatible** - PHP 8.x ready, no Node.js dependencies
 
@@ -106,7 +106,7 @@ dragon-glow/
 
 This theme uses:
 
-- **Tailwind CSS** via CDN (no build step)
+- **Native CSS** (no build step): `style.css` defines design tokens, `assets/css/main.css` owns the reset and shared layout, and `inc/enqueue/styles.php` loads template styles conditionally. PostCSS is used only for development checks.
 - **Google Fonts** (Playfair Display, Plus Jakarta Sans)
 - **Material Symbols** for icons
 - **Vanilla JavaScript** for interactions

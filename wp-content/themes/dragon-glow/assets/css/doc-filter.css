@@ -4,7 +4,7 @@
 
    The filter hides targets by setting the `hidden` attribute. That attribute
    only wins by default through the UA stylesheet, so any author rule that sets
-   `display` on the same element (`.dg-terms-nav-link { display: block }`, the
+   `display` on the same element (`.dg-document-toc__nav-link { display: block }`, the
    section rules, the TOC items) would silently keep it on screen. These two
    rules make the attribute authoritative for everything the filter touches —
    that is the whole contract, and it is why the script needs no page-specific

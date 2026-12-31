@@ -30,8 +30,8 @@ do_action( 'woocommerce_before_thankyou', $order->get_id() );
 
         <!-- Failed Order -->
         <div class="dg-thankyou-header">
-            <div class="dg-thankyou-icon dg-thankyou-icon--error mb-6">
-                <span class="material-symbols-outlined text-error">error</span>
+            <div class="dg-thankyou-icon dg-thankyou-icon--error dg-confirmation__badge">
+                <span class="material-symbols-outlined dg-confirmation__icon">error</span>
             </div>
 
             <h1 class="dg-thankyou-title">

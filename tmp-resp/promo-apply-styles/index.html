@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragon Glow · 10 mẫu nút Apply</title>
+<style>
+:root{--gold:#735c00;--ink:#382e24;--line:#e6ddcd;--paper:#fffdf9;--muted:#746556;--serif:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:14px/1.5 'Plus Jakarta Sans',Arial,sans-serif;background:radial-gradient(ellipse at 0 0,#fae4dc,transparent 48%),radial-gradient(ellipse at 100% 90%,#eee9fa,transparent 44%),#faf7ef fixed;min-height:100vh}
+main{width:min(1180px,94%);margin:auto;padding:32px 0 56px}
+header, .row, .caption, .total{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding-bottom:18px;border-bottom:1px solid #d9cbb8}
+.brand{font: bold 24px var(--serif);color:var(--gold);display:flex;align-items:center;gap:9px}
+small,label,.total,.dg-promo-apply-btn{font:600 11px/1.4 'Montserrat',Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase}
+small{color:var(--gold)}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(30px,4vw,48px)/1.2 var(--serif);margin:30px 0 9px;letter-spacing:-.025em}
+p{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(315px,30%);gap:24px;margin-top:26px;align-items:start}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article,aside{background:#fffdf9e8;border:1px solid #fff;border-radius:21px;box-shadow:0 8px 32px #62461a09;min-width:0;padding:clamp(16px,1.8vw,26px)}
+article.selected{border-color:#ad8a37;box-shadow:0 0 0 2px #c6a55827,0 8px 32px #62461a0c}
+button,input{font:inherit;color:inherit;min-width:0}button{cursor:pointer;border:none;background:none;padding:0}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.caption{width:100%;text-align:left;min-height:40px;margin-bottom:14px;justify-content:flex-start}
+.caption b{font:normal 21px var(--serif);color:#90732f}.caption span{font:normal 19px var(--serif);flex:1}.caption:after{content:'';width:16px;height:16px;border:1px solid #bcab8a;border-radius:50%}.selected .caption:after{background:var(--gold);box-shadow:inset 0 0 0 4px var(--paper);border-color:var(--gold)}
+label{display:block;margin-bottom:6px}.row{gap:8px}input{width:0;flex:1;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #d8ceb8;background:#735c000a;font-size:14px;letter-spacing:.12em;text-transform:uppercase}input::placeholder{color:#897f72}input:focus{background:white}
+.dg-promo-apply-btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;padding:0 16px;color:var(--gold);font-size:12px;transition:background-color .2s,color .2s,box-shadow .2s,transform .2s,background-position .4s}
+svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.s1{background:var(--gold);color:white}.s1:hover{background:#554405;box-shadow:0 5px 12px #735c0033}
+.s2{border:1px solid #aa8735;background:#fffef9}.s2:hover{background:#fff1cc;box-shadow:inset 0 0 0 1px #aa8735}
+.s3{border-radius:99px;background:linear-gradient(115deg,#edcf88,#fff4d6,#deb65e,#fff1b8);background-size:210% 100%;color:#503705;box-shadow:inset 0 0 0 1px #b2904266}.s3:hover{background-position:100% 0}.s3:hover svg{transform:rotate(35deg)}
+.s4{border-radius:0;position:relative;padding:0 9px}.s4:after{content:'';position:absolute;bottom:7px;left:9px;right:9px;height:1px;background:currentColor;transform:scaleX(.45);transform-origin:left;transition:transform .25s}.s4:hover:after{transform:scaleX(1)}.s4:hover svg{transform:translateX(4px)}
+.s5{background:#382e24;color:#fff4d7;border-radius:5px;box-shadow:inset 0 0 0 4px #382e24,inset 0 0 0 5px #c8aa70}.s5:hover{color:white;transform:translateY(-2px)}
+.s6{background:#f5ecd4;border:1px solid #d4b971;color:#664c0b}.s6:hover{background:#ead69d}.s6:hover svg{transform:rotate(-12deg)}
+.s7{border-radius:99px;background:#f7deda;color:#743f39;box-shadow:inset 0 1px 1px white,0 3px 8px #9a43301a}.s7:hover{background:#efc6bd;transform:translateY(-2px)}
+.s8{background:#695335;color:white;border-radius:6px;mask:radial-gradient(circle at 0 50%,transparent 4px,black 4.5px) intersect,radial-gradient(circle at 100% 50%,transparent 4px,black 4.5px)}.s8 svg{box-sizing:content-box;padding-right:7px;border-right:1px dashed #ffedc1aa}.s8:hover{background:#48361f}
+.s9{border-radius:14px;background:linear-gradient(135deg,#fff,#ffffff77) padding-box,linear-gradient(120deg,#ce9f5a,#e8b7b5,#ac9ebf) border-box;border:1.5px solid transparent;color:#664966;box-shadow:0 4px 14px #9369ab20}.s9:hover{box-shadow:0 4px 18px #9369ab50}
+.s10{padding:0 5px 0 14px;border:1px solid #d6c8ac;border-radius:99px;background:#fffcf4}.s10 svg{width:32px;height:32px;border-radius:50%;padding:7px;background:var(--gold);color:white}.s10:hover svg{transform:rotate(-35deg)}.s10:hover{background:#f7efd9}
+.dg-promo-apply-btn:active{transform:scale(.96)}
+aside{position:sticky;top:20px;box-shadow:0 14px 52px #79552512}h2{font:normal 28px var(--serif);color:var(--gold);margin:14px 0 18px}dl{margin:0}dl div{display:flex;justify-content:space-between;gap:8px;margin:10px 0;font-size:13px}dd{margin:0;text-align:right;color:var(--gold)}.shipping{text-align:right;color:var(--gold);font-size:12px}hr{border:none;border-top:1px solid var(--line);margin:20px 0}.total{font-size:14px;margin-top:20px}.total strong{color:var(--gold);font: bold 21px var(--serif)}.note{margin-top:16px;font-size:13px;min-height:3em;color:var(--gold)}.foot{font-size:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+@media(max-width:1080px){.layout{grid-template-columns:1fr}aside{position:static;width:min(100%,360px);justify-self:center}}
+@media(max-width:690px){.gallery{grid-template-columns:1fr}main{width:92%;padding-top:18px}.brand{font-size:20px}header small{font-size:9px}.caption{margin-bottom:8px}.dg-promo-apply-btn{padding-inline:12px}input{padding-inline:9px}}
+@media(prefers-reduced-motion:reduce){*,*:after{transition:none!important}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1Q13 11 23 12Q13 13 12 23Q11 13 1 12Q11 11 12 1Z"/></svg>Dragon Glow</div><small>Cart / Promo code</small></header>
+<h1>10 kiểu nút <em>Apply</em></h1>
+<p>Chọn tên mẫu để xem trong <a href="#summary" style="color:inherit">Order Summary</a>. Di chuột hoặc nhấn Apply để thử mã GLOW20.</p>
+<div class="layout">
+<section class="gallery" aria-label="Các mẫu nút Apply"></section>
+<aside id="summary" lang="en"><small id="current"></small><h2>Order Summary</h2>
+<dl><div><dt>Subtotal:</dt><dd>$100</dd></div><div><dt>Tax:</dt><dd>Calculated at next step</dd></div><div><dt>Shipping:</dt><dd>Calculated at next step</dd></div></dl>
+<p class="shipping">(Free Shipping on orders $75+)</p><hr>
+<div id="preview"></div><div class="total">Total: <strong>$100</strong></div>
+<p class="note" lang="vi" role="status"></p><p class="foot" lang="vi">Bản xem thử độc lập · Không gửi mã hoặc thay đổi giỏ hàng thật.</p></aside>
+</div></main>
+<script>
+const arrow='M4 12h16m-6-6 6 6-6 6';
+const styles=[['Classic Gold'],['Fine Outline'],['Champagne Silk','M10 3Q11 11 19 12Q11 13 10 21Q9 13 1 12Q9 11 10 3ZM19 2v6m-3-3h6'],['Editorial',arrow],['Espresso Frame'],['Soft Gold Tag','M3 3h9l9 9-9 9-9-9ZM8 7a1 1 0 1 0 0 2 1 1 0 1 0 0-2'],['Rose Petal'],['Golden Ticket','M6 18 18 6M7 5a2 2 0 1 0 0 4 2 2 0 1 0 0-4M17 15a2 2 0 1 0 0 4 2 2 0 1 0 0-4'],['Pearl Glass'],['Orbit Arrow',arrow]];
+const gallery=document.querySelector('.gallery'),preview=document.querySelector('#preview');
+const number=i=>String(i+1).padStart(2,'0');
+function sample(i,id){
+ const icon=styles[i][1]?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${styles[i][1]}"/></svg>`:'';
+ return `<form lang="en"><label for="${id}">Promo code:</label><div class="row"><input id="${id}" placeholder="GLOW20" autocomplete="off"><button type="submit" class="dg-promo-apply-btn s${i+1}">${[3,9].includes(i)?'Apply'+icon:icon+'Apply'}</button></div></form>`;
+}
+const cards=styles.map(([name],i)=>{
+ const card=document.createElement('article');
+ card.innerHTML=`<button class="caption" type="button"><b>${number(i)}</b><span>${name}</span></button>${sample(i,'code'+i)}`;
+ card.querySelector('.caption').onclick=()=>{select(i);if(matchMedia('(max-width:1080px)').matches)document.querySelector('#summary').scrollIntoView({block:'center'})};
+ card.querySelector('form').onsubmit=e=>{e.preventDefault();select(i);apply(card)};
+ gallery.append(card);return card;
+});
+function status(message,valid=false){document.querySelector('.note').textContent=message;document.querySelector('strong').textContent=valid?'$80':'$100'}
+function select(i){
+ cards.forEach((card,j)=>{card.classList.toggle('selected',i===j);card.querySelector('.caption').setAttribute('aria-pressed',i===j)});
+ document.querySelector('#current').textContent=number(i)+' / '+styles[i][0];
+ preview.innerHTML=sample(i,'live-code');preview.querySelector('input').value=cards[i].querySelector('input').value;
+ preview.querySelector('form').onsubmit=e=>{e.preventDefault();apply(preview)};
+ preview.querySelector('input').oninput=()=>status('Nhấn Apply để thử mã.');
+ status('Thử GLOW20 để xem giá sau khi giảm 20%.');
+}
+function apply(root){
+ const input=root.querySelector('input'),code=input.value.trim().toUpperCase()||'GLOW20';
+ input.value=code;preview.querySelector('input').value=code;
+ const valid=code==='GLOW20';status(valid?'Đã áp dụng GLOW20 · Giảm $20.':'Mã mẫu không hợp lệ. Hãy thử GLOW20.',valid);
+ if(root!==preview && matchMedia('(max-width:1080px)').matches)document.querySelector('#summary').scrollIntoView({block:'center'});
+}
+select(5);
+</script>
+</html>

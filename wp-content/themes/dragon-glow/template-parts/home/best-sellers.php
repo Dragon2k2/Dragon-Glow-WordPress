@@ -52,7 +52,7 @@ $fallback_products = array(
         'rating'      => 5,
         'reviews'     => 124,
         'badge'       => 'Best Seller',
-        'badge_class' => 'bg-tertiary-container text-on-tertiary-container',
+        'badge_class' => 'dg-sellers__badge--new',
         'image'       => get_theme_file_uri( 'assets/images/nectarine-glow-serum.jpg' ),
     ),
     array(
@@ -72,7 +72,7 @@ $fallback_products = array(
         'rating'      => 5,
         'reviews'     => 215,
         'badge'       => 'New Ritual',
-        'badge_class' => 'bg-secondary-container text-on-secondary-container',
+        'badge_class' => 'dg-sellers__badge--sale',
         'image'       => get_theme_file_uri( 'assets/images/new-ritual-product.jpg' ),
     ),
     array(
@@ -87,21 +87,21 @@ $fallback_products = array(
     ),
 );
 ?>
-<section class="py-section-gap bg-surface-container-low relative overflow-hidden">
+<section class="dg-sellers__section">
     <!-- Floating organic shape background -->
-    <div class="absolute top-0 right-0 w-1/2 h-full bg-primary-container/10 blur-[120px] rounded-full translate-x-1/2"></div>
+    <div class="dg-sellers__glow"></div>
 
-    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
-        <div class="flex flex-col gap-6 mb-8 sm:flex-row sm:items-end sm:justify-between md:mb-16 reveal">
-            <div class="min-w-0">
-                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary mb-3 md:mb-4">
+    <div class="dg-sellers__content">
+        <div class="reveal dg-sellers__header">
+            <div class="dg-sellers__intro">
+                <h2 class="dg-sellers__title">
                     <?php esc_html_e( 'Glow Favorites', 'dragon-glow' ); ?>
                 </h2>
-                <p class="text-sm md:text-base text-on-surface-variant">
+                <p class="dg-sellers__lead">
                     <?php esc_html_e( "Our community's most-loved essentials for a radiant daily ritual.", 'dragon-glow' ); ?>
                 </p>
             </div>
-            <div class="hidden shrink-0 gap-3 sm:gap-4 lg:flex">
+            <div class="dg-sellers__controls">
                 <button type="button" class="dg-carousel-nav-btn" id="dg-prev-btn" data-dg-carousel-nav="prev" aria-label="<?php esc_attr_e( 'Previous', 'dragon-glow' ); ?>">
                     <span class="material-symbols-outlined">chevron_left</span>
                 </button>
@@ -111,7 +111,7 @@ $fallback_products = array(
             </div>
         </div>
 
-        <div class="flex gap-4 md:gap-8 overflow-x-auto pb-4 scroll-smooth custom-scrollbar snap-x snap-mandatory" id="dg-carousel">
+        <div class="custom-scrollbar dg-sellers__slider" id="dg-carousel">
             <?php
             $delay = 0;
             $has_products = $products->have_posts();
@@ -137,23 +137,23 @@ $fallback_products = array(
                     // Full short description: no word limit, no CSS clamp, so no ellipsis on any viewport.
                     $desc = trim( wp_strip_all_tags( (string) $product->get_short_description() ) );
             ?>
-            <article <?php wc_product_class( 'w-[320px] max-w-[320px] glass-card p-4 rounded-3xl group flex-shrink-0 snap-start reveal dg-home-reveal--staggered', $product ); ?>
+            <article <?php wc_product_class( 'glass-card reveal dg-home-reveal--staggered dg-sellers__card', $product ); ?>
                      style="--dg-reveal-delay: <?php echo esc_attr( $delay ); ?>ms">
 
-                <div class="relative overflow-hidden rounded-2xl aspect-square mb-6">
+                <div class="dg-sellers__frame">
                     <a href="<?php the_permalink(); ?>">
                         <img src="<?php echo esc_url( $img ); ?>"
                              alt="<?php echo esc_attr( get_the_title() ); ?>"
-                             class="w-full h-full object-cover transition-transform group-hover:scale-105"
+                             class="dg-sellers__image"
                              loading="lazy" />
                     </a>
 
                     <?php if ( $is_new ) : ?>
-                        <span class="absolute top-4 left-4 bg-secondary-container text-on-secondary-container text-[10px] font-bold px-3 py-1 rounded-full tracking-widest uppercase">
+                        <span class="dg-sellers__sale">
                             <?php esc_html_e( 'New Ritual', 'dragon-glow' ); ?>
                         </span>
                     <?php elseif ( $is_sale ) : ?>
-                        <span class="absolute top-4 left-4 bg-tertiary-container text-on-tertiary-container text-[10px] font-bold px-3 py-1 rounded-full tracking-widest uppercase">
+                        <span class="dg-sellers__new">
                             <?php esc_html_e( 'Sale', 'dragon-glow' ); ?>
                         </span>
                     <?php endif; ?>
@@ -166,28 +166,28 @@ $fallback_products = array(
                     $dg_bs_ids  = dg_get_cart_identifiers();
                     $dg_bs_cart = array_map( 'intval', (array) ( $dg_bs_ids['product_ids'] ?? array() ) );
                     ?>
-                    <button class="dg-quick-add absolute bottom-4 right-4 bg-white/90 backdrop-blur text-primary p-3 rounded-full opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0 active:scale-90 shadow-lg"
+                    <button class="dg-quick-add dg-sellers__add"
                             data-product-id="<?php echo esc_attr( $product->get_id() ); ?>"
                             data-original-label="<?php esc_attr_e( 'Add to cart', 'dragon-glow' ); ?>"
                             data-in-cart="<?php echo in_array( (int) $product->get_id(), $dg_bs_cart, true ) ? '1' : '0'; ?>"
                             aria-label="<?php esc_attr_e( 'Add to cart', 'dragon-glow' ); ?>">
                         <span class="material-symbols-outlined">shopping_bag</span>
-                        <span class="sr-only dg-quick-add__label"><?php esc_html_e( 'Add to cart', 'dragon-glow' ); ?></span>
+                        <span class="dg-quick-add__label dg-visually-hidden dg-sellers__accessible"><?php esc_html_e( 'Add to cart', 'dragon-glow' ); ?></span>
                     </button>
                 </div>
 
-                <div class="px-2">
-                    <div class="flex justify-between items-start gap-3 mb-2">
-                        <h4 class="min-w-0 flex-1 font-bold text-lg text-primary">
-                            <a href="<?php the_permalink(); ?>" class="hover:underline">
+                <div class="dg-sellers__body">
+                    <div class="dg-sellers__meta">
+                        <h4 class="dg-sellers__name">
+                            <a href="<?php the_permalink(); ?>" class="dg-sellers__link">
                                 <?php the_title(); ?>
                             </a>
                         </h4>
-                        <span class="shrink-0 whitespace-nowrap font-bold text-tertiary"><?php echo wp_kses_post( $price ); ?></span>
+                        <span class="dg-sellers__price"><?php echo wp_kses_post( $price ); ?></span>
                     </div>
 
                     <?php if ( '' !== $desc ) : ?>
-                    <p class="text-sm text-on-surface-variant mb-4">
+                    <p class="dg-sellers__description">
                         <?php echo esc_html( $desc ); ?>
                     </p>
                     <?php endif; ?>
@@ -203,34 +203,34 @@ $fallback_products = array(
                 // Use fallback products if no WooCommerce products
                 foreach ( $fallback_products as $index => $fp ) :
             ?>
-            <article class="w-[320px] max-w-[320px] glass-card p-4 rounded-3xl group flex-shrink-0 snap-start reveal dg-home-reveal--staggered" style="--dg-reveal-delay: <?php echo esc_attr( $index * 100 ); ?>ms;">
-                <div class="relative overflow-hidden rounded-2xl aspect-square mb-6">
+            <article class="glass-card reveal dg-home-reveal--staggered dg-sellers__card" style="--dg-reveal-delay: <?php echo esc_attr( $index * 100 ); ?>ms;">
+                <div class="dg-sellers__frame">
                     <img src="<?php echo esc_url( $fp['image'] ); ?>"
                          alt="<?php echo esc_attr( $fp['name'] ); ?>"
-                         class="w-full h-full object-cover transition-transform group-hover:scale-105"
+                         class="dg-sellers__image"
                          loading="lazy" />
 
                     <?php if ( ! empty( $fp['badge'] ) ) : ?>
-                    <span class="absolute top-4 left-4 <?php echo esc_attr( $fp['badge_class'] ); ?> text-[10px] font-bold px-3 py-1 rounded-full tracking-widest uppercase">
+                    <span class="<?php echo esc_attr( $fp['badge_class'] ); ?> dg-sellers__badge">
                         <?php echo esc_html( $fp['badge'] ); ?>
                     </span>
                     <?php endif; ?>
 
-                    <button class="dg-quick-add absolute bottom-4 right-4 bg-white/90 backdrop-blur text-primary p-3 rounded-full opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0 active:scale-90 shadow-lg"
+                    <button class="dg-quick-add dg-sellers__add"
                             data-original-label="<?php esc_attr_e( 'Add to cart', 'dragon-glow' ); ?>"
                             aria-label="<?php esc_attr_e( 'Add to cart', 'dragon-glow' ); ?>">
                         <span class="material-symbols-outlined">shopping_bag</span>
-                        <span class="sr-only dg-quick-add__label"><?php esc_attr_e( 'Add to cart', 'dragon-glow' ); ?></span>
+                        <span class="dg-quick-add__label dg-visually-hidden dg-sellers__accessible"><?php esc_attr_e( 'Add to cart', 'dragon-glow' ); ?></span>
                     </button>
                 </div>
 
-                <div class="px-2">
-                    <div class="flex justify-between items-start gap-3 mb-2">
-                        <h4 class="min-w-0 flex-1 font-bold text-lg text-primary"><?php echo esc_html( $fp['name'] ); ?></h4>
-                        <span class="shrink-0 whitespace-nowrap font-serif font-bold text-tertiary"><?php echo esc_html( dg_currency_display_text( $fp['price'] ) ); ?></span>
+                <div class="dg-sellers__body">
+                    <div class="dg-sellers__meta">
+                        <h4 class="dg-sellers__name"><?php echo esc_html( $fp['name'] ); ?></h4>
+                        <span class="dg-sellers__sample-price"><?php echo esc_html( dg_currency_display_text( $fp['price'] ) ); ?></span>
                     </div>
 
-                    <p class="text-sm text-on-surface-variant mb-4"><?php echo esc_html( $fp['desc'] ); ?></p>
+                    <p class="dg-sellers__description"><?php echo esc_html( $fp['desc'] ); ?></p>
 
                     <?php dg_star_rating( (float) $fp['rating'], (int) $fp['reviews'] ); ?>
                 </div>
@@ -241,7 +241,7 @@ $fallback_products = array(
             ?>
         </div>
 
-        <div class="flex justify-center gap-3 sm:gap-4 mt-8 reveal lg:hidden">
+        <div class="reveal dg-sellers__pager">
             <button type="button" class="dg-carousel-nav-btn" data-dg-carousel-nav="prev" aria-label="<?php esc_attr_e( 'Previous', 'dragon-glow' ); ?>">
                 <span class="material-symbols-outlined">chevron_left</span>
             </button>
@@ -252,10 +252,10 @@ $fallback_products = array(
 
         <!-- View All Link -->
         <?php $shop_url = dg_is_woocommerce_active() ? (string) get_permalink( wc_get_page_id( 'shop' ) ) : '#'; ?>
-        <div class="text-center mt-12 reveal">
+        <div class="reveal dg-sellers__actions">
             <a href="<?php echo esc_url( $shop_url ); ?>" class="btn-ghost dg-home-favorites__view-all">
                 <?php esc_html_e( 'View All Products', 'dragon-glow' ); ?>
-                <span class="material-symbols-outlined align-middle ml-2">arrow_forward</span>
+                <span class="material-symbols-outlined dg-sellers__arrow">arrow_forward</span>
             </a>
         </div>
     </div>

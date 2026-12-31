@@ -93,7 +93,7 @@ function dg_product_badges(): void {
         return;
     }
 
-    echo '<div class="absolute top-4 left-4 z-10 flex flex-col gap-2">';
+    echo '<div class="dg-catalog-item__tags">';
 
     // Featured (New) badge
     if ( $product->is_featured() ) {
@@ -136,7 +136,7 @@ function dg_custom_loop_add_to_cart(): void {
     $product_type = $product->get_type();
     $button_text  = ( 'simple' === $product_type ) ? __( 'Quick Add', 'dragon-glow' ) : __( 'View Options', 'dragon-glow' );
 
-    echo '<button class="absolute bottom-4 left-4 right-4 bg-primary text-on-primary py-3 rounded-xl font-label-sm text-label-sm opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:brightness-110 wc-add-to-cart-btn z-10" data-product-id="' . esc_attr( $product->get_id() ) . '" data-product-slug="' . esc_attr( $product->get_slug() ) . '" data-product-type="' . esc_attr( $product_type ) . '">';
+    echo '<button class="wc-add-to-cart-btn dg-catalog-item__add" data-product-id="' . esc_attr( $product->get_id() ) . '" data-product-slug="' . esc_attr( $product->get_slug() ) . '" data-product-type="' . esc_attr( $product_type ) . '">';
     echo esc_html( $button_text );
     echo '</button>';
 }
@@ -150,7 +150,7 @@ function dg_custom_loop_add_to_cart(): void {
  * @return string
  */
 function dg_custom_sale_flash( string $html, $post, $product ): string {
-    return '<span class="badge-new absolute top-4 left-4 z-10">' . esc_html__( 'Sale', 'dragon-glow' ) . '</span>';
+    return '<span class="badge-new dg-catalog-item__new">' . esc_html__( 'Sale', 'dragon-glow' ) . '</span>';
 }
 add_filter( 'woocommerce_sale_flash', 'dg_custom_sale_flash', 10, 3 );
 

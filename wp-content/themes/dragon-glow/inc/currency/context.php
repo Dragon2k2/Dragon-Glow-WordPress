@@ -77,10 +77,23 @@ function dg_currency_price_args( array $args ): array {
 }
 add_filter( 'wc_price_args', 'dg_currency_price_args', 20 );
 
+/** Strip only an all-zero fraction after rounding, using the active locale's separator. */
+function dg_currency_trim_whole( string $formatted, float $price, int $decimals, string $separator ): string {
+	if ( ! dg_language_is_frontend() || $decimals < 1 || '' === $separator ) {
+		return $formatted;
+	}
+	$suffix = $separator . str_repeat( '0', $decimals );
+	return str_ends_with( $formatted, $suffix ) ? substr( $formatted, 0, -strlen( $suffix ) ) : $formatted;
+}
+add_filter( 'formatted_woocommerce_price', 'dg_currency_trim_whole', 10, 4 );
+
 /** Convert a known base-currency display string without touching markup or URLs. */
 function dg_currency_display_text( string $text ): string {
-	if ( ! dg_language_is_frontend() || 'de' !== dg_language() || 'USD' !== dg_currency_base() ) {
+	if ( ! dg_language_is_frontend() || ! str_contains( $text, '$' ) ) {
 		return $text;
+	}
+	if ( 'de' !== dg_language() || 'USD' !== dg_currency_base() ) {
+		return preg_replace( '/(\$\d[\d,]*)\.00(?!\d)/', '$1', $text );
 	}
 	return preg_replace_callback( '/\$(\d+(?:,\d{3})*(?:\.\d{1,2})?)/', static function ( array $match ): string {
 		return dg_currency_format( (float) str_replace( ',', '', $match[1] ), true );
@@ -103,7 +116,9 @@ function dg_currency_format( float $amount, bool $convert = false ): string {
 	}
 	$de = 'de' === dg_language();
 	$symbol = 'EUR' === $context['currency'] ? '€' : ( 'USD' === $context['currency'] ? '$' : $context['currency'] );
-	$number = number_format( $value, 2, $de ? ',' : '.', $de ? '.' : ',' );
+	$separator = $de ? ',' : '.';
+	$number = number_format( $value, 2, $separator, $de ? '.' : ',' );
+	$number = dg_currency_trim_whole( $number, $value, 2, $separator );
 	return $de ? $number . "\xc2\xa0" . $symbol : $symbol . $number;
 }
 

@@ -4,8 +4,8 @@
  * Description: Editorial legal document layout with sticky sidebar nav + scroll spy.
  *
  * Data is sourced from template-parts/cookie-policy/data-cookie-policy.php.
- * Sections are rendered via section-section.php; layout uses section-hero.php
- * + section-toc.php. Body markup for plain sections lives in the data array
+ * Sections are rendered via section-section.php; layout uses template-parts/global/document-hero.php
+ * + global/document-toc.php. Body markup for plain sections lives in the data array
  * (already escaped). Complex sections (categories / table / management) use
  * dedicated partials.
  *
@@ -29,18 +29,25 @@ $sections = dg_cookie_policy_sections_data();
 	<div class="dg-cookie-wrap">
 
 		<?php
-		$hero_part = locate_template( 'template-parts/cookie-policy/section-hero.php' );
-		if ( $hero_part ) {
-			include $hero_part;
-		}
+		get_template_part( 'template-parts/global/document-hero', null, array(
+			'prefix'             => 'dg-cookie',
+			'hero'               => dg_cookie_policy_hero_data(),
+			'search_empty'       => dg_cookie_policy_search_empty_data(),
+			'search_label'       => __( 'Search the cookie policy', 'dragon-glow' ),
+			'search_placeholder' => __( 'Search cookie policy sections', 'dragon-glow' ),
+		) );
 		?>
 
 		<div class="dg-cookie-layout">
 			<?php
-			$toc_part = locate_template( 'template-parts/cookie-policy/section-toc.php' );
-			if ( $toc_part ) {
-				include $toc_part;
-			}
+			get_template_part( 'template-parts/global/document-toc', null, array(
+				'sections'  => $sections,
+				'prefix'    => 'dg-cookie',
+				'mobile_id' => 'dg-cookie-toc-mobile',
+				'label'     => __( 'Cookie Policy sections', 'dragon-glow' ),
+				'heading'   => __( 'Table of Contents', 'dragon-glow' ),
+				'scrollbar' => 'dg-scrollbar--tablet',
+			) );
 			?>
 
 			<div class="dg-cookie-content">

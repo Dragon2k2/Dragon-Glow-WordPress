@@ -38,10 +38,10 @@ if ( $total > 1 ) {
 
 $base_url = remove_query_arg( 'paged' );
 ?>
-<div class="mt-20 flex items-center justify-center gap-4 reveal-on-scroll" id="dg-shop-pagination">
+<div class="reveal-on-scroll dg-pagination__layout" id="dg-shop-pagination">
 
 	<!-- ── Navigation row: Prev | dots | Next ─────────── -->
-	<div class="dg-shop-pagination__row flex items-center gap-4">
+	<div class="dg-shop-pagination__row dg-pagination__previous">
 
 		<!-- PREVIOUS button -->
 		<?php if ( $current > 1 ) : ?>
@@ -64,7 +64,7 @@ $base_url = remove_query_arg( 'paged' );
 		<?php endif; ?>
 
 		<!-- Page number pills -->
-		<div class="dg-shop-pagination__numbers flex items-center gap-2 mx-2">
+		<div class="dg-shop-pagination__numbers dg-pagination__next">
 			<?php foreach ( $pages_to_show as $page_num ) : ?>
 				<?php if ( '…' === $page_num ) : ?>
 					<span class="dg-page-ellipsis" aria-hidden="true">···</span>

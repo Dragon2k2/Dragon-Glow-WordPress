@@ -11,36 +11,36 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 ?>
 
-<main class="min-h-[70vh] flex items-center justify-center" id="main-content">
-    <div class="text-center px-margin-mobile md:px-margin-desktop py-24">
+<main class="dg-not-found" id="main-content">
+    <div class="dg-not-found__content">
         <!-- Decorative blob -->
-        <div class="absolute w-96 h-96 bg-primary-container/30 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+        <div class="dg-not-found__glow"></div>
 
         <!-- Icon -->
-        <div class="w-48 h-48 mx-auto mb-8 relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-primary-container to-secondary-container rounded-full opacity-20 dg-not-found__pulse"></div>
-            <div class="relative w-full h-full rounded-full bg-surface-container flex items-center justify-center">
-                <span class="material-symbols-outlined text-primary dg-not-found__icon">search_off</span>
+        <div class="dg-not-found__emblem">
+            <div class="dg-not-found__pulse"></div>
+            <div class="dg-not-found__frame">
+                <span class="material-symbols-outlined dg-not-found__icon">search_off</span>
             </div>
         </div>
 
         <!-- Content -->
-        <span class="inline-block px-4 py-1 rounded-full bg-primary-container text-primary font-label-sm text-label-sm uppercase tracking-widest mb-6">
-            404 Error
+        <span class="dg-not-found__badge">
+            <?php esc_html_e( '404 Error', 'dragon-glow' ); ?>
         </span>
 
-        <h1 class="font-headline text-headline-lg text-primary mb-6">
+        <h1 class="dg-not-found__title">
             <?php esc_html_e( 'Page Not Found', 'dragon-glow' ); ?>
         </h1>
 
-        <p class="text-on-surface-variant text-body-lg max-w-md mx-auto mb-12 leading-relaxed">
+        <p class="dg-not-found__message">
             <?php esc_html_e( "Oops! The page you're looking for seems to have wandered off. Let's get you back on track.", 'dragon-glow' ); ?>
         </p>
 
         <!-- Actions -->
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <div class="dg-not-found__actions">
             <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="btn-primary">
-                <span class="material-symbols-outlined align-middle mr-2">home</span>
+                <span class="material-symbols-outlined dg-not-found__home-icon">home</span>
                 <?php esc_html_e( 'Back to Home', 'dragon-glow' ); ?>
             </a>
             <?php $shop_url = dg_is_woocommerce_active() ? get_permalink( wc_get_page_id( 'shop' ) ) : '#'; ?>
@@ -48,6 +48,7 @@ get_header();
                 <?php esc_html_e( 'Browse Products', 'dragon-glow' ); ?>
             </a>
         </div>
+    </div>
 </main>
 
 <?php get_footer(); ?>

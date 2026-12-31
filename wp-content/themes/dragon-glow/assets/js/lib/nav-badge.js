@@ -46,7 +46,7 @@
 		if (!badge) {
 			return 0;
 		}
-		if (badge.classList.contains('hidden')) {
+		if (badge.classList.contains('is-concealed')) {
 			return 0;
 		}
 		var value = parseInt(badge.textContent, 10);
@@ -119,13 +119,13 @@
 		var wishlist = wishlistCount !== null ? wishlistCount : readCountFromBadge('.dg-wishlist-count');
 
 		var total = cart + wishlist;
-		var wasHidden = badge.classList.contains('hidden');
+		var wasHidden = badge.classList.contains('is-concealed');
 		var prevCount = badge.textContent;
 
 		badge.textContent = String(total);
 
 		var willShow = total > 0;
-		badge.classList.toggle('hidden', !willShow);
+		badge.classList.toggle('is-concealed', !willShow);
 
 		syncAriaLabel(total);
 

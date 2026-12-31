@@ -112,12 +112,12 @@
 
         function openMobileFilter() {
             if (!mobilePanel) return;
-            mobilePanel.classList.remove('hidden');
+            mobilePanel.classList.remove('is-concealed');
             document.body.style.overflow = 'hidden';
         }
         function closeMobileFilter() {
             if (!mobilePanel) return;
-            mobilePanel.classList.add('hidden');
+            mobilePanel.classList.add('is-concealed');
             document.body.style.overflow = '';
         }
         if (mobileToggle) mobileToggle.addEventListener('click', openMobileFilter);
@@ -169,14 +169,11 @@
                     // Toggle active class for background styling
                     el.classList.toggle('dg-filter-glass-item--active', isActive);
                     // Legacy text styling (can be removed if --active class handles all)
-                    el.classList.toggle('text-primary', isActive);
-                    el.classList.toggle('font-semibold', isActive);
-                    el.classList.toggle('text-on-surface-variant', !isActive);
                     var badge = el.querySelector('[data-badge]');
                     if (badge) {
                         badge.className = isActive
-                            ? 'text-[10px] bg-tertiary-container text-on-tertiary-container px-2 py-0.5 rounded-full'
-                            : 'text-[10px] bg-secondary-container px-2 py-0.5 rounded-full';
+                            ? 'dg-filters__count--selected'
+                            : 'dg-filters__count';
                     }
                 });
                 activeFilters.category = cat;
@@ -217,10 +214,10 @@
                 var idx = activeFilters.ingredients.indexOf(ing);
                 if (idx > -1) {
                     activeFilters.ingredients.splice(idx, 1);
-                    this.className = 'px-3 py-1 bg-surface-container-high rounded-full text-label-sm font-label-sm hover:bg-primary-container transition-colors';
+                    this.className = 'dg-filters__ingredient';
                 } else {
                     activeFilters.ingredients.push(ing);
-                    this.className = 'px-3 py-1 bg-primary-container text-on-primary-container rounded-full text-label-sm font-label-sm';
+                    this.className = 'dg-filters__ingredient--selected';
                 }
                 updateActiveTags();
             });
@@ -234,14 +231,11 @@
                 // Toggle active class for background styling
                 el.classList.toggle('dg-filter-glass-item--active', isActive);
                 // Legacy text styling
-                el.classList.toggle('text-primary', isActive);
-                el.classList.toggle('font-semibold', isActive);
-                el.classList.toggle('text-on-surface-variant', !isActive);
                 var badge = el.querySelector('[data-badge]');
                 if (badge) {
                     badge.className = isActive
-                        ? 'text-[10px] bg-tertiary-container text-on-tertiary-container px-2 py-0.5 rounded-full'
-                        : 'text-[10px] bg-secondary-container px-2 py-0.5 rounded-full';
+                        ? 'dg-filters__count--selected'
+                        : 'dg-filters__count';
                 }
             });
         }
@@ -278,15 +272,15 @@
 
             tags.forEach(function (tag) {
                 var span = document.createElement('span');
-                span.className = 'inline-flex items-center gap-2 bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-label-sm font-label-sm';
+                span.className = 'dg-filters__tag';
                 span.innerHTML = tag.label +
-                    '<span class="material-symbols-outlined text-[16px] cursor-pointer hover:rotate-90 transition-transform" ' +
+                    '<span class="material-symbols-outlined dg-filters__dismiss" ' +
                     'data-remove-key="' + tag.key + '" data-remove-value="' + tag.value + '">close</span>';
                 container.appendChild(span);
             });
 
             var clearBtn = document.createElement('button');
-            clearBtn.className = 'text-label-sm font-label-sm text-primary underline underline-offset-4 decoration-tertiary-container hover:text-on-surface transition-colors';
+            clearBtn.className = 'dg-filters__clear';
             clearBtn.textContent = 'Clear All';
             clearBtn.addEventListener('click', function () { clearAllFilters(true); });
             container.appendChild(clearBtn);
@@ -302,15 +296,14 @@
             if (key === 'category') {
                 activeFilters.category = null;
                 document.querySelectorAll('[data-category-item]').forEach(function (el) {
-                    el.classList.remove('dg-filter-glass-item--active', 'text-primary', 'font-semibold');
-                    el.classList.add('text-on-surface-variant');
+                    el.classList.remove('dg-filter-glass-item--active');
                     var badge = el.querySelector('[data-badge]');
-                    if (badge) badge.className = 'text-[10px] bg-secondary-container px-2 py-0.5 rounded-full';
+                    if (badge) badge.className = 'dg-filters__count';
                 });
             } else if (key === 'ingredient') {
                 activeFilters.ingredients = activeFilters.ingredients.filter(function (i) { return i !== value; });
                 var btn = document.querySelector('[data-ingredient="' + value + '"]');
-                if (btn) btn.className = 'px-3 py-1 bg-surface-container-high rounded-full text-label-sm font-label-sm hover:bg-primary-container transition-colors';
+                if (btn) btn.className = 'dg-filters__ingredient';
             } else if (key === 'rating') {
                 activeFilters.minRating = 0;
                 document.querySelectorAll('[data-rating-filter]').forEach(function (r) { r.checked = false; });
@@ -330,13 +323,12 @@
             activeFilters.minRating = 0;
             activeFilters.maxPrice = null;
             document.querySelectorAll('[data-category-item]').forEach(function (el) {
-                el.classList.remove('dg-filter-glass-item--active', 'text-primary', 'font-semibold');
-                el.classList.add('text-on-surface-variant');
+                el.classList.remove('dg-filter-glass-item--active');
                 var badge = el.querySelector('[data-badge]');
-                if (badge) badge.className = 'text-[10px] bg-secondary-container px-2 py-0.5 rounded-full';
+                if (badge) badge.className = 'dg-filters__count';
             });
             document.querySelectorAll('[data-ingredient]').forEach(function (btn) {
-                btn.className = 'px-3 py-1 bg-surface-container-high rounded-full text-label-sm font-label-sm hover:bg-primary-container transition-colors';
+                btn.className = 'dg-filters__ingredient';
             });
             document.querySelectorAll('[data-rating-filter]').forEach(function (r) { r.checked = false; });
             if (priceSlider) {

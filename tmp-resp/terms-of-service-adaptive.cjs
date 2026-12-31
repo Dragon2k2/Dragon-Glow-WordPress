@@ -8,11 +8,11 @@ const compact = [320,390,640,768,1024,1440];
 function measure() {
     const root = document.querySelector('.dg-terms');
     const issues = new Set();
-    for (const el of root.querySelectorAll('h1,h2,p,li,address,nav,a,button,.dg-terms-toc-btn-label,.dg-terms-layout,.dg-terms-content,.dg-terms-meta,.dg-terms-sidebar,.dg-terms-toc-list')) {
+    for (const el of root.querySelectorAll('h1,h2,p,li,address,nav,a,button,.dg-document-toc__label,.dg-terms-layout,.dg-terms-content,.dg-terms-meta,.dg-document-toc--desktop,.dg-document-toc__list')) {
         if (el.clientWidth && el.scrollWidth > el.clientWidth+1) issues.add(el.classList[0] || el.tagName);
     }
-    const sidebar = root.querySelector('.dg-terms-sidebar');
-    const mobile = root.querySelector('.dg-terms-toc-mobile');
+    const sidebar = root.querySelector('.dg-document-toc--desktop');
+    const mobile = root.querySelector('.dg-document-toc--mobile');
     if (!!sidebar.offsetWidth !== (innerWidth>=1024) || !!mobile.offsetWidth !== (innerWidth<1024)) issues.add('navigation');
     const title = root.querySelector('h1');
     const lines = Math.round(title.offsetHeight/parseFloat(getComputedStyle(title).lineHeight));
@@ -46,7 +46,7 @@ setTimeout(()=>process.exit(2),120000).unref();
             await list.waitFor();
             for(const stress of [false,true]) {
                 if(stress) await page.evaluate(()=>{
-                    for(const el of document.querySelectorAll('.dg-terms-title,.dg-terms-meta span:first-child,.dg-terms-intro,.dg-terms-nav-link,.dg-terms-toc-link,.dg-terms-toc-btn-label,.dg-terms-section-title,.dg-terms-section p,.dg-terms-section li')) el.append(' LongTranslatedTermsLabelWithoutBreaks'.repeat(2));
+                    for(const el of document.querySelectorAll('.dg-terms-title,.dg-terms-meta span:first-child,.dg-terms-intro,.dg-document-toc__nav-link,.dg-document-toc__link,.dg-document-toc__label,.dg-terms-section-title,.dg-terms-section p,.dg-terms-section li')) el.append(' LongTranslatedTermsLabelWithoutBreaks'.repeat(2));
                 });
                 const rows=await sweepWidths(page,stress?compact:widths,measure);
                 const failures=rows.filter(r=>r.issues.length || (!stress && r.lines!==1));

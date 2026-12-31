@@ -28,7 +28,6 @@ async function state(p, tag) {
 			visualW: visual ? +visual.getBoundingClientRect().width.toFixed(1) : null,
 			styleTags: tw.length,
 			twBytes: tw.reduce((a, b) => a + b, 0),
-			hasTw: !!window.tailwind,
 			lang: document.documentElement.lang,
 			viewport: window.innerWidth,
 		};

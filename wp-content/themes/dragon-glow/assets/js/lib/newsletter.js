@@ -37,16 +37,16 @@
                     var msg = document.getElementById('footer-newsletter-msg');
                     if (msg) {
                         msg.textContent = data.data.message;
-                        msg.classList.remove('hidden');
-                        msg.classList.add('text-tertiary');
+                        msg.classList.remove('is-concealed');
+                        msg.classList.add('is-success');
                     }
                 } else {
                     subscribeBtn.textContent = '!';
                     var msg = document.getElementById('footer-newsletter-msg');
                     if (msg) {
                         msg.textContent = data.data.message;
-                        msg.classList.remove('hidden');
-                        msg.classList.add('text-error');
+                        msg.classList.remove('is-concealed');
+                        msg.classList.add('is-error');
                     }
                 }
             })
@@ -85,8 +85,8 @@
                 var msg = document.getElementById('dg-newsletter-msg');
                 if (msg) {
                     msg.textContent = data.data ? data.data.message : '';
-                    msg.classList.remove('hidden', 'text-error', 'text-tertiary');
-                    msg.classList.add(data.success ? 'text-tertiary' : 'text-error');
+                    msg.classList.remove('is-concealed', 'is-error', 'is-success');
+                    msg.classList.add(data.success ? 'is-success' : 'is-error');
                 }
                 if (data.success) {
                     newsletterForm.reset();

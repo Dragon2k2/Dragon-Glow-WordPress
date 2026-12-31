@@ -35,7 +35,6 @@ const htmlPath = path.join(OUT, 'nav.html');
       nav: pick(nav), brand: pick(brand), actions: pick(actions),
       toggle: pick(toggle), badge: pick(badge),
       bodyBg: getComputedStyle(document.body).backgroundColor,
-      tailwindLoaded: typeof window.tailwind !== 'undefined',
     };
   });
   console.log(JSON.stringify(info, null, 2));

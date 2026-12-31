@@ -213,7 +213,7 @@
             }
             document.querySelectorAll('.dg-cart-count').forEach(function (el) {
                 el.textContent = count;
-                el.classList.toggle('hidden', count === 0);
+                el.classList.toggle('is-concealed', count === 0);
             });
         }).catch(function () {
             // Silently ignore network errors for badge refresh.

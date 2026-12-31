@@ -106,7 +106,7 @@ $greet = '' !== $first ? $first : $user->display_name;
 						// No savings yet — render zero in the SAME WC HTML shape so
 						// the card height stays consistent across renders. wp_kses_post
 						// (not esc_html) is critical here.
-						echo wp_kses_post( function_exists( 'dg_format_price' ) ? dg_format_price( 0 ) : '$0.00' );
+						echo wp_kses_post( function_exists( 'dg_format_price' ) ? dg_format_price( 0 ) : '$0' );
 					}
 					?>
 					</span>

@@ -63,7 +63,7 @@ function dg_star_rating( float $rating = 5.0, int $count = 0, string $extra_clas
 	$use_half  = ( $fractional >= 0.5 ) ? 1 : 0;
 	$floor     = (int) floor( $rating );
 	?>
-	<div class="flex items-center gap-0.5 dg-stars<?php echo $extra_class ? ' ' . esc_attr( $extra_class ) : ''; ?>">
+	<div class="dg-stars <?php echo $extra_class ? ' ' . esc_attr( $extra_class ) : ''; ?> dg-ui__rating">
 		<?php for ( $s = 1; $s <= 5; $s++ ) : ?>
 			<?php if ( $s <= $floor ) : ?>
 				<span class="material-symbols-outlined dg-star--filled">star</span>
@@ -77,7 +77,7 @@ function dg_star_rating( float $rating = 5.0, int $count = 0, string $extra_clas
 			<?php endif; ?>
 		<?php endfor; ?>
 		<?php if ( $count ) : ?>
-			<span class="dg-stars__count text-[12px] text-on-surface-variant ml-1">(<?php echo esc_html( number_format_i18n( $count ) ); ?>)</span>
+			<span class="dg-stars__count dg-ui__count">(<?php echo esc_html( number_format_i18n( $count ) ); ?>)</span>
 		<?php endif; ?>
 	</div>
 	<?php
@@ -97,42 +97,42 @@ function dg_breadcrumb(): void {
     // non-WooCommerce page too.
     $wc_active = dg_is_woocommerce_active();
     ?>
-    <nav class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant mb-8" aria-label="Breadcrumb">
+    <nav class="dg-ui__trail" aria-label="Breadcrumb">
         <a href="<?php echo esc_url( home_url( '/' ) ); ?>"
-           class="hover:text-primary transition-colors"
+           class="dg-ui__home-link"
            aria-label="<?php esc_attr_e( 'Home', 'dragon-glow' ); ?>">
             <?php esc_html_e( 'Home', 'dragon-glow' ); ?>
         </a>
         <?php if ( $wc_active && is_shop() ) : ?>
-            <span class="text-primary font-bold"><?php esc_html_e( 'Shop', 'dragon-glow' ); ?></span>
+            <span class="dg-ui__current"><?php esc_html_e( 'Shop', 'dragon-glow' ); ?></span>
         <?php elseif ( $wc_active && is_product_category() ) : ?>
             <span>/</span>
-            <span class="text-primary font-bold"><?php single_cat_title(); ?></span>
+            <span class="dg-ui__current"><?php single_cat_title(); ?></span>
         <?php elseif ( $wc_active && is_product() ) : ?>
             <span>/</span>
             <a href="<?php echo esc_url( get_permalink( wc_get_page_id( 'shop' ) ) ); ?>"
-               class="hover:text-primary">
+               class="dg-ui__link">
                 <?php esc_html_e( 'Shop', 'dragon-glow' ); ?>
             </a>
             <span>/</span>
-            <span class="text-primary font-bold"><?php the_title(); ?></span>
+            <span class="dg-ui__current"><?php the_title(); ?></span>
         <?php elseif ( is_page() ) : ?>
             <span>/</span>
-            <span class="text-primary font-bold"><?php the_title(); ?></span>
+            <span class="dg-ui__current"><?php the_title(); ?></span>
         <?php elseif ( $wc_active && is_cart() ) : ?>
             <span>/</span>
-            <span class="text-primary font-bold"><?php esc_html_e( 'Your Bag', 'dragon-glow' ); ?></span>
+            <span class="dg-ui__current"><?php esc_html_e( 'Your Bag', 'dragon-glow' ); ?></span>
         <?php elseif ( $wc_active && is_checkout() ) : ?>
             <span>/</span>
             <a href="<?php echo esc_url( dg_get_cart_url() ); ?>"
-               class="hover:text-primary">
+               class="dg-ui__link">
                 <?php esc_html_e( 'Your Bag', 'dragon-glow' ); ?>
             </a>
             <span>/</span>
-            <span class="text-primary font-bold"><?php esc_html_e( 'Checkout', 'dragon-glow' ); ?></span>
+            <span class="dg-ui__current"><?php esc_html_e( 'Checkout', 'dragon-glow' ); ?></span>
         <?php elseif ( $wc_active && is_account_page() ) : ?>
             <span>/</span>
-            <span class="text-primary font-bold"><?php esc_html_e( 'My Account', 'dragon-glow' ); ?></span>
+            <span class="dg-ui__current"><?php esc_html_e( 'My Account', 'dragon-glow' ); ?></span>
         <?php endif; ?>
     </nav>
     <?php
@@ -150,7 +150,7 @@ function dg_get_placeholder_svg( int $width = 400, int $height = 500, string $te
     $text = $text ?: get_bloginfo( 'name' );
 
     return sprintf(
-        '<svg width="%d" height="%d" viewBox="0 0 %d %d" xmlns="http://www.w3.org/2000/svg" class="bg-surface-container">
+        '<svg width="%d" height="%d" viewBox="0 0 %d %d" xmlns="http://www.w3.org/2000/svg" class="dg-ui__placeholder">
             <rect width="100%%" height="100%%" fill="%s"/>
             <text x="50%%" y="50%%" dominant-baseline="middle" text-anchor="middle" fill="%s" font-family="Plus Jakarta Sans, sans-serif" font-size="14">%s</text>
         </svg>',
@@ -252,7 +252,7 @@ function dg_mock_stars( float $rating, string $icon_size = '16px' ): string {
 		}
 	}
 
-	return '<span class="flex items-center gap-0.5" aria-label="' . sprintf( esc_attr__( 'Rating: %s out of 5 stars', 'dragon-glow' ), number_format_i18n( $rating, 1 ) ) . '">' . $html . '</span>';
+	return '<span class="dg-ui__stars" aria-label="' . sprintf( esc_attr__( 'Rating: %s out of 5 stars', 'dragon-glow' ), number_format_i18n( $rating, 1 ) ) . '">' . $html . '</span>';
 }
 
 /**
@@ -611,9 +611,9 @@ add_filter( 'nav_menu_css_class', 'dg_mobile_menu_item_icon_classes', 10, 4 );
 function dg_render_nav_count_badge( int $cart_count, int $wishlist_count ): string {
 	$total = max( 0, $cart_count ) + max( 0, $wishlist_count );
 
-	$classes = 'dg-nav-badge absolute -top-1 -right-1 bg-primary text-on-primary text-[10px] font-bold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center';
+	$classes = 'dg-nav-badge dg-navigation__toggle-count';
 	if ( 0 === $total ) {
-		$classes .= ' hidden';
+		$classes .= ' is-concealed';
 	}
 
 	return '<span class="' . esc_attr( $classes ) . '">' . esc_html( $total ) . '</span>';
@@ -643,15 +643,14 @@ function dg_inject_mobile_menu_items( string $items, object $args ): string {
 	}
 
 	// Check if this is the mobile menu by looking at menu_class
-	// Desktop menu class: 'flex gap-6 items-center'
-	// Mobile menu class:  'dg-mobile-menu__list flex flex-col ...'
+	// Only the drawer uses dg-mobile-menu__list.
 	if ( ! isset( $args->menu_class ) || false === strpos( $args->menu_class, 'dg-mobile-menu__list' ) ) {
 		return $items; // Not mobile menu, skip injection
 	}
 
 	// Build injected items HTML
 	$divider = sprintf(
-		'<li class="menu-item dg-mobile-menu-item--divider"><span class="block border-t border-outline-variant/20 my-2"></span></li>'
+		'<li class="menu-item dg-mobile-menu-item--divider"><span class="dg-ui__separator"></span></li>'
 	);
 
 	// Active-state detection for injected items. WP core only marks menu
@@ -663,7 +662,7 @@ function dg_inject_mobile_menu_items( string $items, object $args ): string {
 	$is_cart     = dg_is_woocommerce_active() && function_exists( 'is_cart' ) && is_cart();
 
 	$account = sprintf(
-		'<li class="menu-item dg-mobile-menu-item--account%s"><a href="%s"%s><span class="dg-mobile-menu__label font-body text-body-md text-on-surface">%s</span></a></li>',
+		'<li class="menu-item dg-mobile-menu-item--account%s"><a href="%s"%s><span class="dg-mobile-menu__label dg-ui__menu-label">%s</span></a></li>',
 		$is_account ? ' current-menu-item' : '',
 		esc_url( dg_is_woocommerce_active() ? dg_account_endpoint_url( '' ) : wp_login_url() ),
 		$is_account ? ' aria-current="page"' : '',
@@ -698,7 +697,7 @@ function dg_inject_mobile_menu_items( string $items, object $args ): string {
 		);
 	}
 	$wishlist = sprintf(
-		'<li class="menu-item dg-mobile-menu-item--wishlist%s"><a href="%s"%s data-dg-label="%s" aria-label="%s"><span class="dg-mobile-menu__label font-body text-body-md text-on-surface">%s</span>%s</a></li>',
+		'<li class="menu-item dg-mobile-menu-item--wishlist%s"><a href="%s"%s data-dg-label="%s" aria-label="%s"><span class="dg-mobile-menu__label dg-ui__menu-label">%s</span>%s</a></li>',
 		$is_wishlist ? ' current-menu-item' : '',
 		esc_url( get_permalink( get_page_by_path( 'wishlist' ) ) ?: home_url( '/wishlist/' ) ),
 		$is_wishlist ? ' aria-current="page"' : '',
@@ -734,7 +733,7 @@ function dg_inject_mobile_menu_items( string $items, object $args ): string {
 		);
 	}
 	$cart = sprintf(
-		'<li class="menu-item dg-mobile-menu-item--cart%s"><a href="%s"%s data-dg-label="%s" aria-label="%s"><span class="dg-mobile-menu__label font-body text-body-md text-on-surface">%s</span>%s</a></li>',
+		'<li class="menu-item dg-mobile-menu-item--cart%s"><a href="%s"%s data-dg-label="%s" aria-label="%s"><span class="dg-mobile-menu__label dg-ui__menu-label">%s</span>%s</a></li>',
 		$is_cart ? ' current-menu-item' : '',
 		esc_url( dg_get_cart_url() ),
 		$is_cart ? ' aria-current="page"' : '',

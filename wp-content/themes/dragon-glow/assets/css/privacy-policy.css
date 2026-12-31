@@ -99,96 +99,9 @@
 	position: relative;
 }
 
-/* ── Mobile TOC ─────────────────────────── */
-.dg-privacy-toc-mobile {
-	display: block;
-	position: sticky;
-	top: 0;
-	z-index: 40;
-	background: var(--neutral-warm-100-alpha-95);  /* was --priv-glass */
-	backdrop-filter: blur(10px);
-	-webkit-backdrop-filter: blur(10px);
-	border-bottom: 1px solid var(--color-outline);  /* was --priv-line */
-	padding: 1rem 0;
-	margin: 0 0 2rem;
-}
-
-.dg-privacy-toc-select {
-	width: 100%;
-	height: 48px;
-	border: 1px solid var(--color-outline);  /* was --priv-line */
-	border-radius: var(--priv-radius);
-	background: transparent;
-	font-family: inherit;
-	font-size: 1rem;
-	font-weight: 400;
-	color: var(--color-on-surface);  /* was --priv-ink */
-	padding: 0 3rem 0 1rem;
-	appearance: none;
-	-webkit-appearance: none;
-	outline: none;
-	cursor: pointer;
-	transition: border-color 0.2s ease;
-}
-
-.dg-privacy-toc-select:focus {
-	border-color: var(--color-on-surface);  /* was --priv-ink */
-}
-
-/* Tablet + mobile (<1024px) TOC dropdown styles → §RESPONSIVE (end of file). */
-
-/* Không JS: ẩn nút/listbox, chỉ hiện danh sách link thường. */
-html:not(.dg-js) .dg-privacy-toc-btn,
-html:not(.dg-js) .dg-privacy-toc-panel,
-html:not(.dg-js) .dg-privacy-toc-list {
-	display: none !important;
-}
-
-/* ── Layout: Grid for desktop ──────────────── */
-/* Sidebar+content grid and sticky sidebar → §RESPONSIVE (end of file). */
-
-/* Hide the sidebar scrollbar while retaining wheel, touch and keyboard scrolling. */
-.dg-privacy-sidebar {
-	display: none;
-	scrollbar-width: none;
-}
-
-.dg-privacy-sidebar::-webkit-scrollbar {
-	display: none;
-}
-
-.dg-privacy-nav {
-	border-right: 1px solid var(--color-outline-variant);  /* was --priv-line-soft */
-	padding: 0.5rem 1.25rem 0.5rem 0;
-}
-
-.dg-privacy-nav-link {
-	display: block;
-	font-size: 0.9375rem;
-	font-weight: 400;
-	color: var(--color-on-surface-variant);  /* was --priv-muted */
-	text-decoration: none;
-	padding: 0.65rem 0 0.65rem 1.25rem;
-	border-right: 2px solid transparent;
-	margin-right: -1px;
-	transition: color 0.3s ease, border-color 0.3s ease, font-weight 0.3s ease;
-}
-
-.dg-privacy-nav-link:hover {
-	color: var(--color-on-surface);  /* was --priv-ink */
-}
-
-.dg-privacy-nav-link.is-active {
-	color: var(--color-primary);  /* was --priv-gold */
-	font-weight: 500;
-	border-right-color: var(--color-primary);  /* was --priv-gold */
-}
-
-.dg-privacy-nav-link:focus-visible {
-	outline: 2px solid var(--color-primary);  /* was --priv-gold */
-	outline-offset: 2px;
-	border-radius: 2px;
-}
+/* Hide the desktop index scrollbar while keeping wheel/keyboard scrolling. */
+.dg-document-toc--desktop:not([hidden]) { scrollbar-width: none; }
+.dg-document-toc--desktop:not([hidden])::-webkit-scrollbar { display: none; }
 
 /* ── Content ─────────────────────────────── */
 .dg-privacy-content {
@@ -203,7 +116,7 @@ html:not(.dg-js) .dg-privacy-toc-list {
 	padding-top: clamp(2rem, 5vw, 3rem);
 	margin-bottom: clamp(2.5rem, 6vw, 4rem);
 	border-top: 1px solid var(--color-outline);  /* was --priv-line */
-	scroll-margin-top: 5rem;
+	scroll-margin-top: var(--document-toc-offset);
 }
 
 .dg-privacy-section:first-of-type {
@@ -211,21 +124,8 @@ html:not(.dg-js) .dg-privacy-toc-list {
 	padding-top: 0;
 }
 
-.dg-privacy-section-title {
-	display: flex;
-	align-items: baseline;
-	gap: 0.85rem;
-	font-size: clamp(1.25rem, 3vw, 1.5rem);
-	font-weight: 500;
-	letter-spacing: -0.01em;
-	line-height: 1.3;
-	color: var(--color-on-surface);  /* was --priv-ink */
-	margin: 0 0 1.5rem;
-}
-
 .dg-privacy-section-num {
-	color: var(--gold-dark);
-	font-weight: 400;
+	font-weight: var(--document-section-num-weight-primary);
 }
 
 .dg-privacy-section p {
@@ -342,10 +242,6 @@ html:not(.dg-js) .dg-privacy-toc-list {
 		max-width: var(--priv-content-width);
 	}
 
-	.dg-privacy-toc-mobile {
-		display: none;
-	}
-
 	.dg-privacy-layout {
 		display: grid;
 		grid-template-columns: var(--priv-sidebar-width) 1fr;
@@ -360,16 +256,6 @@ html:not(.dg-js) .dg-privacy-toc-list {
 	[data-dg-doc-scope][data-dg-filter-empty="true"] .dg-privacy-layout > .dg-privacy-content {
 		grid-column: 1 / -1;
 	}
-
-	.dg-privacy-sidebar {
-		display: block;
-		position: sticky;
-		top: 6rem;
-		height: fit-content;
-		max-height: calc(100vh - 8rem);
-		overflow-y: auto;
-		padding-right: var(--priv-gutter);
-	}
 }
 
 /* ── min-width: 1280px — desktop tier ─────── */
@@ -377,10 +263,6 @@ html:not(.dg-js) .dg-privacy-toc-list {
 	.dg-privacy-header {
 		grid-column: 2;
 		max-width: var(--priv-content-width);
-	}
-
-	.dg-privacy-toc-mobile {
-		display: none;
 	}
 
 	.dg-privacy-layout {
@@ -393,175 +275,6 @@ html:not(.dg-js) .dg-privacy-toc-list {
 	[data-dg-doc-scope][data-dg-filter-empty="true"] .dg-privacy-layout > .dg-privacy-content {
 		grid-column: 1 / -1;
 	}
-
-	.dg-privacy-sidebar {
-		display: block;
-		position: sticky;
-		top: 6rem;
-		height: fit-content;
-		max-height: calc(100vh - 8rem);
-		overflow-y: auto;
-		padding-right: var(--priv-gutter);
-	}
-}
-
-/* ── max-width: 1023px ────────────────────── */
-/* Tablet + mobile: dropdown mục lục tinh tế kiểu pill glass. */
-@media (max-width: 1023px) {
-	.dg-privacy-toc-mobile {
-		background: transparent;
-		backdrop-filter: none;
-		-webkit-backdrop-filter: none;
-		border-bottom: 0;
-		padding: 0.75rem 0 0.25rem;
-		margin: 0 0 1.5rem;
-	}
-	.dg-privacy-toc-select {
-		height: auto;
-		min-height: var(--priv-toc-min-height);
-		border-radius: 9999px;
-		border-color: var(--color-outline-variant);
-		background: var(--neutral-warm-100-alpha-95);
-		box-shadow: 0 6px 20px rgb(26 26 26 / 0.08);
-		font-size: 0.875rem;
-		font-weight: 500;
-		letter-spacing: 0.01em;
-		padding: var(--priv-toc-pad-block) 2.75rem var(--priv-toc-pad-block) 1.125rem;
-		overflow-wrap: anywhere;
-		transition: border-color 0.2s ease, box-shadow 0.2s ease;
-	}
-	.dg-privacy-toc-select:hover {
-		border-color: var(--color-primary);
-	}
-	.dg-privacy-toc-select:focus-visible {
-		border-color: var(--color-primary);
-		box-shadow: 0 0 0 3px rgb(201 162 75 / 0.25);
-	}
-	.dg-privacy-toc-mobile .dg-privacy-toc-icon {
-		position: absolute;
-		right: 0.875rem;
-		top: 50%;
-		transform: translateY(-50%);
-		height: auto;
-		display: inline-flex;
-		align-items: center;
-		line-height: 1;
-		font-family: "Material Symbols Outlined", sans-serif;
-		font-size: 1.125rem;
-		font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
-		padding-right: 0;
-		color: var(--color-primary);
-		transition: transform 0.2s ease;
-	}
-
-	/* ── Custom listbox: nút + panel ── */
-	.dg-privacy-toc-btn {
-		position: relative;
-		display: flex;
-		align-items: center;
-		text-align: left;
-	}
-	.dg-privacy-toc-btn-label {
-		flex: 1 1 auto;
-		min-width: 0;
-		overflow-wrap: anywhere;
-	}
-	.dg-privacy-toc-btn[aria-expanded="true"] {
-		border-color: var(--color-primary);
-		box-shadow: 0 0 0 3px rgb(201 162 75 / 0.25);
-	}
-	.dg-privacy-toc-btn[aria-expanded="true"] .dg-privacy-toc-icon {
-		transform: translateY(-50%) rotate(180deg);
-	}
-	/* Vỏ panel: giữ border + bo góc + bóng, kẹp rãnh cuộn vào trong
-	   để thanh cuộn không bao giờ đè lên đường cong. */
-	.dg-privacy-toc-panel {
-		position: absolute;
-		top: calc(100% - 0.25rem);
-		left: 0;
-		right: 0;
-		z-index: 50;
-		padding: 0.375rem calc(0.375rem + 10px) 0.375rem 0.375rem;
-		background: var(--priv-toc-panel-bg);
-		background-clip: padding-box;
-		backdrop-filter: blur(10px);
-		-webkit-backdrop-filter: blur(10px);
-		border: 1px solid var(--priv-toc-panel-border);
-		border-radius: var(--priv-toc-panel-radius);
-		box-shadow: var(--priv-toc-panel-shadow);
-		overflow: hidden;
-	}
-	.dg-privacy-toc-list {
-		list-style: none;
-		margin: 0 -10px 0 0;
-		padding: 0 10px 0 0;
-		max-height: calc(60vh - 0.75rem);
-		overflow-y: auto;
-		overscroll-behavior: contain;
-		background: transparent;
-		border: 0;
-		border-radius: 0;
-		box-shadow: none;
-	}
-	.dg-privacy-toc-list[hidden] {
-		display: none;
-	}
-	.dg-privacy-toc-panel[hidden] {
-		display: none;
-	}
-	.dg-privacy-toc-item {
-		border-radius: calc(var(--priv-toc-panel-radius) - 0.375rem);
-	}
-	.dg-privacy-toc-link {
-		display: block;
-		font-size: 0.875rem;
-		font-weight: 400;
-		color: var(--color-on-surface-variant);
-		text-decoration: none;
-		padding: 0.625rem 0.875rem 0.625rem 1rem;
-		border-left: 2px solid transparent;
-		border-radius: inherit;
-		overflow-wrap: anywhere;
-		transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-	}
-	.dg-privacy-toc-link:hover {
-		color: var(--color-on-surface);
-		background: var(--priv-toc-item-active-bg);
-	}
-	.dg-privacy-toc-link:focus-visible {
-		outline: 2px solid var(--color-primary);
-		outline-offset: -2px;
-	}
-	.dg-privacy-toc-item[aria-selected="true"] .dg-privacy-toc-link {
-		color: var(--priv-toc-item-active-text);
-		font-weight: 500;
-		background: var(--priv-toc-item-active-bg);
-		border-left-color: var(--color-primary);
-	}
-	.dg-privacy-toc-noscript {
-		list-style: none;
-		margin: 0.75rem 0 0;
-		padding: 0;
-	}
-	.dg-privacy-toc-noscript a {
-		display: block;
-		padding: 0.5rem 0;
-		color: var(--color-primary);
-	}
-}
-
-/* ── max-width: 640px ─────────────────────── */
-/* Mobile: thu gọn thêm cho vừa màn hẹp. */
-@media (max-width: 640px) {
-	.dg-privacy-toc-select {
-		min-height: var(--priv-toc-min-height-compact);
-		font-size: 0.8125rem;
-		padding-inline: 1rem 2.5rem;
-	}
-	.dg-privacy-toc-link {
-		font-size: 0.8125rem;
-		padding: 0.5625rem 0.75rem 0.5625rem 0.875rem;
-	}
 }
 
 /* ── prefers-reduced-motion: reduce ───────── */
@@ -570,12 +283,7 @@ html:not(.dg-js) .dg-privacy-toc-list {
 		opacity: 1 !important;
 	}
 
-	.dg-privacy-nav-link,
-	.dg-privacy-section a,
-	.dg-privacy-toc-select,
-	.dg-privacy-toc-btn,
-	.dg-privacy-toc-link,
-	.dg-privacy-toc-btn .dg-privacy-toc-icon {
+	.dg-privacy-section a {
 		transition: none !important;
 	}
 }

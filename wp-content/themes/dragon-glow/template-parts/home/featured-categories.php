@@ -49,23 +49,23 @@ $categories = array(
     ),
 );
 ?>
-<section class="py-section-gap max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-    <div class="text-center mb-16 reveal">
-        <h2 class="font-headline text-headline-lg text-primary mb-4"><?php esc_html_e( 'Curated Rituals', 'dragon-glow' ); ?></h2>
-        <p class="text-on-surface-variant max-w-xl mx-auto"><?php esc_html_e( "Explore our collection of targeted treatments designed to bring out your skin's natural luminescence.", 'dragon-glow' ); ?></p>
+<section class="dg-categories__section">
+    <div class="reveal dg-categories__intro">
+        <h2 class="dg-categories__title"><?php esc_html_e( 'Curated Rituals', 'dragon-glow' ); ?></h2>
+        <p class="dg-categories__description"><?php esc_html_e( "Explore our collection of targeted treatments designed to bring out your skin's natural luminescence.", 'dragon-glow' ); ?></p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="dg-categories__grid">
         <?php foreach ( $categories as $index => $cat ) : ?>
-        <div class="group relative aspect-[4/5] overflow-hidden rounded-3xl cursor-pointer reveal dg-home-reveal--staggered" style="--dg-reveal-delay: <?php echo esc_attr( ( $index % 3 ) * 100 ); ?>ms;">
+        <div class="reveal dg-home-reveal--staggered dg-categories__item" style="--dg-reveal-delay: <?php echo esc_attr( ( $index % 3 ) * 100 ); ?>ms;">
             <a href="<?php echo esc_url( $cat['link'] ); ?>">
-                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                <img class="dg-categories__image"
                      src="<?php echo esc_url( $cat['image'] ); ?>"
                      alt="<?php echo esc_attr( $cat['name'] ); ?>"
                      loading="lazy" />
-                <div class="absolute bottom-0 left-0 p-8 w-full translate-y-4 group-hover:translate-y-0 transition-transform">
-                    <span class="bg-white/80 backdrop-blur text-primary px-4 py-1 rounded-full text-xs font-bold mb-3 inline-block"><?php echo esc_html( $cat['tag'] ); ?></span>
-                    <h3 class="font-headline text-headline-md text-white drop-shadow-md"><?php echo esc_html( $cat['name'] ); ?></h3>
+                <div class="dg-categories__caption">
+                    <span class="dg-categories__label"><?php echo esc_html( $cat['tag'] ); ?></span>
+                    <h3 class="dg-categories__name"><?php echo esc_html( $cat['name'] ); ?></h3>
                 </div>
             </a>
         </div>

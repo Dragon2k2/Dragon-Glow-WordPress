@@ -237,9 +237,9 @@ function dg_render_wishlist_count_badge( ?int $count = null ): string {
 		return '';
 	}
 	$count = null === $count ? (int) dg_get_wishlist_count() : max( 0, $count );
-	$classes = 'dg-wishlist-count absolute -top-1 -right-1 bg-primary text-on-primary text-[10px] font-bold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center';
+	$classes = 'dg-wishlist-count dg-navigation__wishlist-count';
 	if ( 0 === $count ) {
-		$classes .= ' hidden';
+		$classes .= ' is-concealed';
 	}
 	return '<span class="' . esc_attr( $classes ) . '">' . esc_html( $count ) . '</span>';
 }

@@ -10,11 +10,11 @@
 <?php wp_body_open(); ?>
 
 <!-- Decorative Blobs (fixed, z-index -1) -->
-<div class="ethereal-blob bg-[#f4c2c2] w-[500px] h-[500px] -top-64 -left-64 animate-pulse pointer-events-none"></div>
-<div class="ethereal-blob bg-[#e1e1f5] w-[400px] h-[400px] bottom-0 -right-32 pointer-events-none"></div>
+<div class="ethereal-blob dg-site__warm-glow"></div>
+<div class="ethereal-blob dg-site__cool-glow"></div>
 
 <!-- Skip to content link for accessibility -->
-<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded">
+<a href="#main-content" class="dg-site__skip-link">
     <?php esc_html_e( 'Skip to content', 'dragon-glow' ); ?>
 </a>
 

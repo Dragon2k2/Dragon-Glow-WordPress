@@ -25,7 +25,7 @@
 	gap: 0.75rem;
 }
 
-/* Error - Professional red (Tailwind red-50/600/800) */
+/* Error - Professional red */
 .woocommerce-error {
 	background-color: #FEF2F2;
 	border-left-color: #DC2626;
@@ -59,7 +59,7 @@
 	line-height: 1.6;
 }
 
-/* Info - Professional blue (Tailwind blue-50/600/800) */
+/* Info - Professional blue */
 .woocommerce-info,
 .woocommerce-message {
 	background-color: #EFF6FF;
@@ -360,8 +360,7 @@
    WISHLIST HEART TOGGLE
    Universal save-to-wishlist button rendered on every product surface:
    shop grid, single product gallery, related products. Position is owned
-   by Tailwind utilities on the button itself (e.g. `absolute top-4
-   right-4 z-20`) so the parent layout decides where the heart lives —
+   by each parent layout, which decides where the heart lives —
    this block only owns the visual.
    Backing handler: assets/js/lib/wishlist-toggle.js (delegated click).
    ========================================= */
@@ -495,6 +494,247 @@
    one block: they are the only `prefers-reduced-motion` rules in this file and
    they touch different selectors, so their order relative to each other is
    irrelevant. */
+
+/* Component layouts and interaction states. */
+.dg-listing__media {
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+}
+
+.dg-listing__image {
+    position: absolute;
+    inset: var(--dg-space-0px);
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 700ms;
+}
+
+.dg-listing__card:hover .dg-listing__image {
+    transform: scale(1.1);
+    opacity: 0;
+}
+
+.dg-listing__placeholder {
+    position: absolute;
+    inset: var(--dg-space-0px);
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 700ms;
+}
+
+.dg-listing__card:hover .dg-listing__placeholder {
+    transform: scale(1.05);
+    opacity: 1;
+}
+
+.dg-listing__badge {
+    position: absolute;
+    top: var(--dg-space-1rem);
+    left: var(--dg-space-1rem);
+    z-index: 10;
+}
+
+.dg-listing__tag {
+    position: absolute;
+    top: var(--dg-space-1rem);
+    z-index: 10;
+}
+
+.dg-listing__wishlist {
+    position: absolute;
+    top: var(--dg-space-1rem);
+    right: var(--dg-space-1rem);
+    z-index: 20;
+    display: flex;
+    height: var(--dg-size-2-25rem);
+    width: var(--dg-size-2-25rem);
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--dg-radius-9999px);
+    background-color: color-mix(in srgb, var(--dg-palette-paper) 80%, transparent);
+    color: var(--dg-palette-on-surface-variant);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+.dg-listing__wishlist:hover {
+    color: var(--dg-palette-error);
+}
+
+.dg-listing__heart {
+    font-size: var(--dg-type-18px);
+}
+
+.dg-listing__add {
+    position: absolute;
+    bottom: var(--dg-space-1rem);
+    left: var(--dg-space-1rem);
+    right: var(--dg-space-1rem);
+    z-index: 10;
+    transform: translate(0, 1rem);
+    border-radius: var(--dg-radius-0-5rem);
+    background-color: var(--dg-palette-primary);
+    padding-top: var(--dg-space-0-75rem);
+    padding-bottom: var(--dg-space-0-75rem);
+    font-family: var(--dg-font-body);
+    font-size: var(--dg-type-12px);
+    line-height: 1.0;
+    letter-spacing: var(--dg-tracking-0-1em);
+    font-weight: 600;
+    color: var(--dg-palette-paper);
+    opacity: 0;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+}
+
+.dg-listing__add:hover {
+    filter: brightness(1.1);
+}
+
+.dg-listing__card:hover .dg-listing__add {
+    transform: translate(0, 0px);
+    opacity: 1;
+}
+
+.dg-listing__content {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    background-color: color-mix(in srgb, var(--dg-palette-paper) 40%, transparent);
+    padding: var(--dg-space-1-5rem);
+}
+
+.dg-listing__meta {
+    margin-bottom: var(--dg-space-0-5rem);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--dg-space-1rem);
+}
+
+.dg-listing__name {
+    font-family: var(--dg-font-heading);
+    font-size: var(--dg-type-18px);
+    line-height: 1.25;
+    color: var(--dg-palette-ink-strong);
+}
+
+.dg-listing__link {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+.dg-listing__link:hover {
+    color: var(--dg-palette-primary);
+}
+
+.dg-listing__price {
+    white-space: nowrap;
+    font-size: var(--dg-type-0-875rem);
+    line-height: var(--dg-size-1-25rem);
+    font-weight: 700;
+    color: var(--dg-palette-primary);
+}
+
+.dg-listing__copy {
+    margin-bottom: var(--dg-space-1rem);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    flex-grow: 1;
+    font-size: var(--dg-type-0-875rem);
+    line-height: var(--dg-size-1-25rem);
+    color: var(--dg-palette-on-surface-variant);
+}
+
+.dg-listing__footer {
+    margin-top: auto;
+}
+
+.dg-catalog-item__tags {
+    position: absolute;
+    top: var(--dg-space-1rem);
+    left: var(--dg-space-1rem);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: var(--dg-space-0-5rem);
+}
+
+.dg-catalog-item__add {
+    position: absolute;
+    bottom: var(--dg-space-1rem);
+    left: var(--dg-space-1rem);
+    right: var(--dg-space-1rem);
+    z-index: 10;
+    transform: translate(0, 1rem);
+    border-radius: var(--dg-radius-0-5rem);
+    background-color: var(--dg-palette-primary);
+    padding-top: var(--dg-space-0-75rem);
+    padding-bottom: var(--dg-space-0-75rem);
+    font-family: var(--dg-font-body);
+    font-size: var(--dg-type-12px);
+    line-height: 1.0;
+    letter-spacing: var(--dg-tracking-0-1em);
+    font-weight: 600;
+    color: var(--dg-palette-paper);
+    opacity: 0;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+}
+
+.dg-catalog-item__add:hover {
+    filter: brightness(1.1);
+}
+
+.dg-listing__card:hover .dg-catalog-item__add {
+    transform: translate(0, 0px);
+    opacity: 1;
+}
+
+.dg-catalog-item__new {
+    position: absolute;
+    top: var(--dg-space-1rem);
+    left: var(--dg-space-1rem);
+    z-index: 10;
+}
+
+.dg-listing__card {
+    position: relative;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--dg-radius-1rem);
+}
+
+.dg-listing__tag--offset {
+    left: var(--dg-space-6rem);
+}
+
+.dg-listing__tag--start {
+    left: var(--dg-space-1rem);
+}
+
+.dg-listing__wishlist.is-active {
+    color: var(--dg-palette-error);
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.dg-wishlist-toggle,
 	.dg-wishlist-toggle .material-symbols-outlined {
@@ -509,6 +749,16 @@
 	.dg-wishlist-count.is-first-show {
 		animation: none;
 	}
+
+    .dg-listing__image,
+    .dg-listing__placeholder,
+    .dg-listing__wishlist,
+    .dg-listing__add,
+    .dg-listing__link,
+    .dg-catalog-item__add {
+        animation: none !important;
+        transition: none !important;
+    }
 }
 
 /* =========================================

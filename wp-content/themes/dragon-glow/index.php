@@ -11,17 +11,17 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 ?>
 
-<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
+<main class="dg-entry__shell">
     <?php
     if ( have_posts() ) :
         while ( have_posts() ) :
             the_post();
     ?>
             <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-                <header class="mb-8">
-                    <?php the_title( '<h1 class="font-headline text-headline-lg text-primary mb-4">', '</h1>' ); ?>
+                <header class="dg-entry__header">
+                    <?php the_title( '<h1 class="dg-entry__title">', '</h1>' ); ?>
                 </header>
-                <div class="entry-content font-body text-body-lg text-on-surface">
+                <div class="entry-content dg-entry__body">
                     <?php the_content(); ?>
                 </div>
             </article>
@@ -37,11 +37,11 @@ get_header();
 
     else :
     ?>
-        <div class="text-center py-24">
-            <h2 class="font-headline text-headline-md text-primary mb-4">
+        <div class="dg-entry__empty">
+            <h2 class="dg-entry__empty-title">
                 <?php esc_html_e( 'Nothing Found', 'dragon-glow' ); ?>
             </h2>
-            <p class="text-on-surface-variant mb-8">
+            <p class="dg-entry__empty-copy">
                 <?php esc_html_e( 'It seems we can\'t find what you\'re looking for.', 'dragon-glow' ); ?>
             </p>
             <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="btn-primary">

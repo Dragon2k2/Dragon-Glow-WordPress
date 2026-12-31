@@ -7,11 +7,11 @@ const widths = [320,360,375,390,430,480,540,600,639,640,767,768,820,1023,1024,11
 function measure() {
     const root = document.querySelector('.dg-privacy');
     const issues = new Set();
-    for (const el of root.querySelectorAll('h1,h2,p,li,address,nav,a,button,.dg-privacy-toc-btn-label,.dg-privacy-layout,.dg-privacy-content,.dg-privacy-meta,.dg-privacy-sidebar,.dg-privacy-toc-list')) {
+    for (const el of root.querySelectorAll('h1,h2,p,li,address,nav,a,button,.dg-document-toc__label,.dg-privacy-layout,.dg-privacy-content,.dg-privacy-meta,.dg-document-toc--desktop,.dg-document-toc__list')) {
         if (el.clientWidth && el.scrollWidth > el.clientWidth+1) issues.add(el.classList[0] || el.tagName);
     }
-    const sidebar = root.querySelector('.dg-privacy-sidebar');
-    const mobile = root.querySelector('.dg-privacy-toc-mobile');
+    const sidebar = root.querySelector('.dg-document-toc--desktop');
+    const mobile = root.querySelector('.dg-document-toc--mobile');
     if (!!sidebar.offsetWidth !== (innerWidth>=1024) || !!mobile.offsetWidth !== (innerWidth<1024)) issues.add('navigation');
     const title = root.querySelector('h1');
     return {issues:[...issues],lines:Math.round(title.offsetHeight/parseFloat(getComputedStyle(title).lineHeight))};
@@ -37,7 +37,7 @@ setTimeout(()=>process.exit(2),120000).unref();
             console.log('clipped',await list.locator('a').evaluateAll(links=>links.filter(a=>a.scrollWidth>a.clientWidth+1).map(a=>a.textContent.trim())));
             for(const stress of [false,true]) {
                 if(stress) await page.evaluate(()=>{
-                    for(const el of document.querySelectorAll('.dg-privacy-title,.dg-privacy-meta span:first-child,.dg-privacy-intro,.dg-privacy-nav-link,.dg-privacy-toc-link,.dg-privacy-toc-btn-label,.dg-privacy-section-title,.dg-privacy-section p,.dg-privacy-section li')) el.append(' LongTranslatedPolicyLabelWithoutBreaks'.repeat(2));
+                    for(const el of document.querySelectorAll('.dg-privacy-title,.dg-privacy-meta span:first-child,.dg-privacy-intro,.dg-document-toc__nav-link,.dg-document-toc__link,.dg-document-toc__label,.dg-privacy-section-title,.dg-privacy-section p,.dg-privacy-section li')) el.append(' LongTranslatedPolicyLabelWithoutBreaks'.repeat(2));
                 });
                 const rows=await sweepWidths(page,stress?[320,390,640,768,1024,1440]:widths,measure);
                 const failures=rows.filter(r=>r.issues.length);

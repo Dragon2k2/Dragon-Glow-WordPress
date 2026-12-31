@@ -24,38 +24,38 @@ $hero_btn1_url  = get_theme_mod( 'dg_shop_hero_btn1_url', '#products' );
 $hero_btn2_text = get_theme_mod( 'dg_shop_hero_btn2_text', __( 'Explore Philosophy', 'dragon-glow' ) );
 $hero_btn2_url  = get_theme_mod( 'dg_shop_hero_btn2_url', home_url( '/our-story/' ) );
 ?>
-<header class="relative w-full h-[90vh] overflow-hidden flex items-center" id="dg-shop-hero">
-	<div class="absolute inset-0 z-0">
+<header class="dg-shop-intro__section" id="dg-shop-hero">
+	<div class="dg-shop-intro__media">
 		<?php if ( $hero_image ) : ?>
 			<img alt="<?php esc_attr_e( 'Dragon Glow — Editorial Collection', 'dragon-glow' ); ?>"
-				 class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000 ease-out"
+				 class="dg-shop-intro__image"
 				 id="dg-shop-hero-img"
 				 src="<?php echo esc_url( $hero_image ); ?>" />
 		<?php endif; ?>
-		<div class="absolute inset-0 bg-gradient-to-r from-background/40 to-transparent"></div>
+		<div class="dg-shop-intro__shade"></div>
 	</div>
-	<div class="dg-shop-hero__content relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto w-full">
-		<div class="dg-shop-hero__copy max-w-2xl reveal-on-scroll active">
-			<span class="dg-shop-section__label text-label-sm text-primary tracking-[0.2em] mb-4 block">
+	<div class="dg-shop-hero__content dg-shop-intro__content">
+		<div class="dg-shop-hero__copy reveal-on-scroll active dg-shop-intro__copy">
+			<span class="dg-shop-section__label dg-shop-intro__eyebrow">
 				<?php echo esc_html( $hero_eyebrow ); ?>
 			</span>
-			<h1 class="font-display-lg text-display-lg text-primary-container mb-8 leading-tight">
+			<h1 class="dg-shop-intro__heading">
 				<?php echo esc_html( $hero_title_a ); ?><br/>
-				<i class="italic font-normal"><?php echo esc_html( $hero_title_b ); ?></i> <?php echo esc_html( $hero_title_c ); ?>
+				<i class="dg-shop-intro__accent"><?php echo esc_html( $hero_title_b ); ?></i> <?php echo esc_html( $hero_title_c ); ?>
 			</h1>
-			<p class="dg-shop-section__intro text-body-lg text-on-surface mb-10 max-w-lg">
+			<p class="dg-shop-section__intro dg-shop-intro__text">
 				<?php echo esc_html( $hero_text ); ?>
 			</p>
-			<div class="flex flex-wrap gap-6">
-				<a class="btn-luxury btn-luxury--filled bg-primary text-on-primary px-10 py-4 font-label-sm text-label-sm uppercase tracking-widest hover:brightness-110 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(115,92,0,0.35)]"
+			<div class="dg-shop-intro__actions">
+				<a class="btn-luxury btn-luxury--filled dg-shop-intro__primary"
 				   href="<?php echo esc_url( $hero_btn1_url ); ?>">
 					<?php echo esc_html( $hero_btn1_text ); ?>
 				</a>
-				<a class="dg-shop-hero__story-cta btn-luxury border border-primary text-primary px-10 py-4 font-label-sm text-label-sm uppercase tracking-widest hover:bg-primary/10 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(115,92,0,0.25)] inline-flex items-center justify-center gap-2"
+				<a class="dg-shop-hero__story-cta btn-luxury dg-shop-intro__story"
 				   href="<?php echo esc_url( $hero_btn2_url ); ?>"
 				   data-dg-loading-link
 				   data-dg-loading-label="<?php echo esc_attr__( 'Loading…', 'dragon-glow' ); ?>">
-					<span class="material-symbols-outlined dg-loading-icon--pending text-label-sm leading-none" data-dg-loading-icon aria-hidden="true">progress_activity</span>
+					<span class="material-symbols-outlined dg-loading-icon--pending dg-shop-intro__arrow" data-dg-loading-icon aria-hidden="true">progress_activity</span>
 					<span data-dg-loading-text><?php echo esc_html( $hero_btn2_text ); ?></span>
 				</a>
 			</div>

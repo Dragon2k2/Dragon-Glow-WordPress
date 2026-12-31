@@ -223,9 +223,8 @@
 	box-shadow: inset 0 0 0 1px var(--mobile-nav-active-border);
 }
 
-/* 4c-1. LABEL COLOUR — the label is wrapped in a <span> carrying the
-   Tailwind `text-on-surface` utility, which sets `color` on the span
-   itself and therefore beats the colour the drawer sets on the <a>.
+/* 4c-1. LABEL COLOUR — the label has its own resting colour, so it
+   cannot inherit the active colour from the drawer link.
    Result without this rule: the background, border and icon turn gold but
    the text stays dark, so the active item looks half-styled.
    Scoped to the active state on purpose — the resting and hover colours
@@ -708,10 +707,10 @@
 	transition: color 0.25s ease, background-color 0.25s ease;
 }
 
-/* The `hidden` utility (Tailwind, specificity 0,1,0) loses against the
+/* The `.is-concealed` state (specificity 0,1,0) loses against the
    `display` declaration above (0,2,0) — without this explicit override the
    badge would stay visible when the combined count drops back to 0. */
-.dg-nav-toggle .dg-nav-badge.hidden {
+.dg-nav-toggle .dg-nav-badge.is-concealed {
 	display: none;
 }
 
@@ -783,11 +782,11 @@
 	transition: color 0.25s ease, background-color 0.25s ease;
 }
 
-/* The `hidden` utility (Tailwind, 0,1,0) loses against the `display`
+/* The `.is-concealed` state (0,1,0) loses against the `display`
    declaration above (0,3,0) — without this the pill would stay visible
    when the count drops back to 0. */
-.dg-mobile-menu__list .dg-mobile-menu-item--cart .dg-cart-count.hidden,
-.dg-mobile-menu__list .dg-mobile-menu-item--wishlist .dg-wishlist-count.hidden {
+.dg-mobile-menu__list .dg-mobile-menu-item--cart .dg-cart-count.is-concealed,
+.dg-mobile-menu__list .dg-mobile-menu-item--wishlist .dg-wishlist-count.is-concealed {
 	display: none;
 }
 
@@ -872,8 +871,7 @@
 	transform: scale(var(--nav-primary-halo-scale-active));
 }
 
-/* Active + focus label — beats the `text-on-surface` / `hover:text-primary`
-   Tailwind utilities on the <span> by class count (3 vs 1). */
+/* Active and focused navigation labels. */
 .dg-nav-primary > ul > li.current-menu-item > a > span,
 .dg-nav-primary > ul > li.current_page_item > a > span {
 	color: var(--nav-primary-active-text);
@@ -1240,6 +1238,184 @@ body.dg-hide-site-chrome .dg-announcement-bar {
    tablet the tapped language stayed painted while the real `[aria-current]`
    row was painted too — two active rows at once. `(hover: hover)` excludes
    touch, so the highlighted row is always exactly the selected one there. */
+
+/* Component layouts and interaction states. */
+.dg-navigation__bar {
+    position: sticky;
+    top: var(--dg-space-0px);
+    z-index: 100;
+    width: 100%;
+}
+
+.dg-navigation__container {
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    max-width: var(--dg-size-1280px);
+    align-items: center;
+    justify-content: space-between;
+    padding-left: var(--dg-space-20px);
+    padding-right: var(--dg-space-20px);
+    padding-top: var(--dg-space-1rem);
+    padding-bottom: var(--dg-space-1rem);
+}
+
+.dg-navigation__identity {
+    display: flex;
+    align-items: center;
+}
+
+.dg-navigation__logo {
+    transition-property: opacity;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+.dg-navigation__logo:hover {
+    opacity: 0.8;
+}
+
+.dg-navigation__name {
+    font-family: var(--dg-font-heading);
+    font-size: var(--dg-type-28px);
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--dg-palette-primary);
+}
+
+.dg-navigation__primary {
+    display: none;
+    gap: var(--dg-space-1-5rem);
+}
+
+.dg-navigation__label {
+    font-family: var(--dg-font-body);
+    font-size: var(--dg-type-16px);
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--dg-palette-ink-strong);
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+.dg-navigation__label:hover {
+    color: var(--dg-palette-primary);
+}
+
+.dg-navigation__menu {
+    display: flex;
+    align-items: center;
+    gap: var(--dg-space-1-5rem);
+}
+
+.dg-navigation__fallback {
+    font-family: var(--dg-font-body);
+    font-size: var(--dg-type-16px);
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--dg-palette-ink-strong);
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+.dg-navigation__fallback:hover {
+    color: var(--dg-palette-primary);
+}
+
+.dg-navigation__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--dg-space-0-75rem);
+}
+
+.dg-navigation__toggle {
+    position: relative;
+    padding: var(--dg-space-0-5rem);
+    color: var(--dg-palette-primary);
+}
+
+.dg-navigation__drawer-label {
+    font-family: var(--dg-font-body);
+    font-size: var(--dg-type-16px);
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--dg-palette-ink-strong);
+}
+
+.dg-navigation__mobile-label {
+    font-family: var(--dg-font-body);
+    font-size: var(--dg-type-16px);
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.dg-navigation__cart-count {
+    position: absolute;
+    top: -0.25rem;
+    right: -0.25rem;
+    display: flex;
+    height: var(--dg-size-1-25rem);
+    width: var(--dg-size-1-25rem);
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--dg-radius-9999px);
+    background-color: var(--dg-palette-primary);
+    font-size: var(--dg-type-10px);
+    font-weight: 700;
+    color: var(--dg-palette-paper);
+}
+
+.dg-navigation__toggle-count {
+    position: absolute;
+    top: -0.25rem;
+    right: -0.25rem;
+    display: flex;
+    height: var(--dg-size-1-25rem);
+    min-width: var(--dg-size-20px);
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--dg-radius-9999px);
+    background-color: var(--dg-palette-primary);
+    padding-left: var(--dg-space-0-25rem);
+    padding-right: var(--dg-space-0-25rem);
+    font-size: var(--dg-type-10px);
+    font-weight: 700;
+    color: var(--dg-palette-paper);
+}
+
+.dg-navigation__wishlist-count {
+    position: absolute;
+    top: -0.25rem;
+    right: -0.25rem;
+    display: flex;
+    height: var(--dg-size-1-25rem);
+    min-width: var(--dg-size-20px);
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--dg-radius-9999px);
+    background-color: var(--dg-palette-primary);
+    padding-left: var(--dg-space-0-25rem);
+    padding-right: var(--dg-space-0-25rem);
+    font-size: var(--dg-type-10px);
+    font-weight: 700;
+    color: var(--dg-palette-paper);
+}
+
+.dg-navigation__drawer-menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dg-space-1rem);
+    border-top-width: var(--dg-size-1px);
+    border-color: color-mix(in srgb, var(--dg-palette-outline-variant) 20%, transparent);
+    padding-left: var(--dg-space-20px);
+    padding-right: var(--dg-space-20px);
+    padding-top: var(--dg-space-1rem);
+    padding-bottom: var(--dg-space-1rem);
+}
+
 @media (hover: hover) and (pointer: fine) {
 	.dg-nav-actions__link:hover,
 	.dg-language-switch:hover {
@@ -1260,10 +1436,7 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 		text-shadow: var(--nav-primary-active-text-shadow);
 	}
 
-	/* The label <span> carries Tailwind `hover:text-primary`; pin it to the
-	   same token explicitly so the hover colour does not depend on the CDN
-	   config (class count 2 vs 1 beats the utility). It also lifts 2px on
-	   hover (option C — minimal spring lift; see §4e). */
+	/* Hover colour and spring lift — see §4e. */
 	.dg-nav-primary > ul > li > a:hover > span {
 		color: var(--nav-primary-active-text);
 		top: var(--nav-primary-hover-lift);
@@ -1293,8 +1466,7 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 		display: block;
 	}
 
-	/* Desktop safety — the drawer never shows at lg+, even if the
-	   Tailwind CDN fails to load. */
+	/* Keep the mobile drawer hidden on desktop. */
 	#dg-mobile-menu,
 	#dg-mobile-menu-backdrop {
 		display: none !important;
@@ -1305,6 +1477,23 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 	.dg-nav-primary a span { font-size: var(--nav-fit-menu-size); }
 	.header-nav .dg-nav-actions { gap: var(--nav-fit-actions-gap); }
 	.dg-nav-account__name { max-width: var(--nav-fit-account-width); }
+
+    /* Keep laptop and desktop layout in sync. */
+    .dg-navigation__identity {
+        gap: var(--dg-space-0-75rem);
+    }
+
+    .dg-navigation__primary {
+        display: flex;
+    }
+
+    .dg-navigation__toggle {
+        display: none;
+    }
+
+    .dg-navigation__drawer {
+        display: none;
+    }
 }
 
 /* ── 10c. Desktop nav reveal (≥ 1280px) ────────────────────────── */
@@ -1323,6 +1512,23 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 	#dg-mobile-menu-backdrop {
 		display: none !important;
 	}
+
+    /* Keep laptop and desktop layout in sync. */
+    .dg-navigation__identity {
+        gap: var(--dg-space-0-75rem);
+    }
+
+    .dg-navigation__primary {
+        display: flex;
+    }
+
+    .dg-navigation__toggle {
+        display: none;
+    }
+
+    .dg-navigation__drawer {
+        display: none;
+    }
 }
 
 /* ── 10d. Desktop container padding (≥ 768px) ──────────────────── */
@@ -1331,6 +1537,11 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 		padding-left: var(--nav-container-padding-x-desktop);
 		padding-right: var(--nav-container-padding-x-desktop);
 	}
+
+    .dg-navigation__container {
+        padding-left: var(--dg-space-64px);
+        padding-right: var(--dg-space-64px);
+    }
 }
 
 /* ── 10e. Tablet range (768px – 1023.98px) ─────────────────────── */
@@ -1618,4 +1829,11 @@ body.dg-hide-site-chrome .dg-announcement-bar {
 		white-space: normal;
 		text-align: center;
 	}
+
+    .dg-navigation__logo,
+    .dg-navigation__label,
+    .dg-navigation__fallback {
+        animation: none !important;
+        transition: none !important;
+    }
 }

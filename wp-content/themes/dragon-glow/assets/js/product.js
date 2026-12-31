@@ -77,17 +77,9 @@
         var thumbnails = document.querySelectorAll('[data-dg-thumb]');
         for (var i = 0; i < thumbnails.length; i++) {
             var thumb = thumbnails[i];
-            thumb.classList.remove(
-                'is-active', 'border-primary', 'ring-2',
-                'ring-primary-container/20', 'opacity-100'
-            );
-            thumb.classList.add('border-outline-variant/30', 'opacity-60');
+            thumb.classList.remove('is-active');
         }
-        btn.classList.add(
-            'is-active', 'border-primary', 'ring-2',
-            'ring-primary-container/20', 'opacity-100'
-        );
-        btn.classList.remove('border-outline-variant/30', 'opacity-60');
+        btn.classList.add('is-active');
 
         // ── Swap the main image ───────────────────────────────────────
         var preloader = new Image();
@@ -124,28 +116,24 @@
         // Hide all panes
         var panes = document.querySelectorAll('.dg-tab-pane');
         panes.forEach(function (pane) {
-            pane.classList.add('hidden');
+            pane.classList.add('is-concealed');
         });
 
         // Reset all tab buttons
         var buttons = document.querySelectorAll('.dg-tab-btn');
         buttons.forEach(function (btn) {
-            btn.classList.remove('text-primary', 'font-bold', 'border-b-2', 'border-tertiary-container');
-            btn.classList.add('text-on-surface-variant', 'font-medium');
             btn.setAttribute('aria-selected', 'false');
         });
 
         // Show selected pane
         var pane = document.getElementById('tab-' + tabId);
         if (pane) {
-            pane.classList.remove('hidden');
+            pane.classList.remove('is-concealed');
         }
 
         // Activate selected button
         var btn = document.querySelector('[data-tab="' + tabId + '"]');
         if (btn) {
-            btn.classList.add('text-primary', 'font-bold', 'border-b-2', 'border-tertiary-container');
-            btn.classList.remove('text-on-surface-variant', 'font-medium');
             btn.setAttribute('aria-selected', 'true');
         }
 
@@ -168,13 +156,10 @@
     // ── Size Selector ─────────────────────────────────────────
     // Single-select group rendered by woocommerce/content-single-product.php.
     // buy-now.js reads the selection from `.dg-size-btn.is-active`, so the
-    // class must stay in sync with the Tailwind state classes toggled here.
+    // class must stay in sync with the selected size.
     (function initSizeSelector() {
         var sizeButtons = document.querySelectorAll('.dg-size-btn');
         if (!sizeButtons.length) return;
-
-        var activeClasses   = ['is-active', 'border-primary', 'text-primary', 'font-bold'];
-        var inactiveClasses = ['border-outline-variant/30', 'text-on-surface-variant', 'hover:border-primary'];
 
         var select = document.querySelector('#product-info .variations_form select[name="attribute_pa_size"]');
         var summary = document.querySelector('#product-info .dg-product-summary__price');
@@ -183,8 +168,7 @@
         function markSelected(selected) {
             sizeButtons.forEach(function (btn) {
                 var active = btn === selected;
-                activeClasses.forEach(function (cls) { btn.classList.toggle(cls, active); });
-                inactiveClasses.forEach(function (cls) { btn.classList.toggle(cls, !active); });
+                btn.classList.toggle('is-active', active);
                 btn.setAttribute('aria-pressed', String(active));
             });
         }
@@ -334,9 +318,7 @@
     // ── Star Rating in Review Form ───────────────────────────
     // Colour comes entirely from the theme's .dg-stars rule (--star-color), so
     // this script only drives the FILL axis via --dg-star-fill. It must never
-    // set a colour: the previous version toggled Tailwind text-* classes, which
-    // repainted selected stars grey while the read-only rating block above
-    // stayed gold.
+    // override the shared colour of interactive and read-only ratings.
     (function initReviewStars() {
         var group = document.getElementById('review-stars');
         if (!group) return;
@@ -427,9 +409,9 @@
             var scroll = window.scrollY;
 
             if (scroll > 600 && scroll > lastScroll) {
-                productInfo.classList.add('shadow-lg');
+                productInfo.classList.add('is-elevated');
             } else {
-                productInfo.classList.remove('shadow-lg');
+                productInfo.classList.remove('is-elevated');
             }
 
             lastScroll = scroll;
@@ -631,7 +613,7 @@
                 var msg = document.getElementById('dg-review-msg');
                 if (msg) {
                     msg.textContent = data.data ? data.data.message : '';
-                    msg.classList.remove('hidden');
+                    msg.classList.remove('is-concealed');
                 }
                 if (data.success) {
                     reviewForm.reset();

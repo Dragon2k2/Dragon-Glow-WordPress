@@ -706,6 +706,36 @@
    Preludes are never merged: 639 ≠ 640 ≠ 1023 ≠ 1024. */
 
 /* ── min-width: 768px ─────────────────────────────────────────────────────── */
+/* Component layouts and interaction states. */
+.dg-gift-preview__zoom {
+    position: absolute;
+    top: var(--dg-space-1rem);
+    right: var(--dg-space-1rem);
+    z-index: 10;
+    display: flex;
+    height: var(--dg-size-2-5rem);
+    width: var(--dg-size-2-5rem);
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--dg-radius-9999px);
+    background-color: color-mix(in srgb, var(--dg-palette-paper) 70%, transparent);
+    color: var(--dg-palette-primary);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+.dg-gift-preview__zoom:hover {
+    background-color: var(--dg-palette-paper);
+}
+
+.dg-gift-preview__icon {
+    font-size: var(--dg-type-20px);
+}
+
+
 @media (min-width: 768px) {
 	.dg-gift-wrap {
 		padding-left: var(--wp--custom--spacing--margin-desktop, 80px);
@@ -852,4 +882,9 @@
 	.dg-gift .dg-bg-animated {
 		animation: none;
 	}
+    .dg-gift-preview__zoom {
+        animation: none !important;
+        transition: none !important;
+    }
+
 }

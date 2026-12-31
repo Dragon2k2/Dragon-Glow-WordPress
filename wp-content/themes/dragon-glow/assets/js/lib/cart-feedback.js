@@ -40,7 +40,7 @@
         e.preventDefault();
         var originalText = btn.textContent.trim();
         btn.textContent = '✓';
-        btn.classList.add('opacity-70');
+        btn.classList.add('is-cart-pending');
 
         window.DGCart.add({
             productId: parseInt(productId, 10) || 0,
@@ -60,21 +60,21 @@
 
                 // Show success feedback
                 btn.textContent = '✓ Added!';
-                btn.classList.remove('opacity-70');
-                btn.classList.add('bg-green-500', 'text-white');
+                btn.classList.remove('is-cart-pending');
+                btn.classList.add('is-cart-confirmed');
 
                 setTimeout(function () {
                     btn.textContent = originalText;
-                    btn.classList.remove('bg-green-500', 'text-white');
+                    btn.classList.remove('is-cart-confirmed');
                 }, 2000);
             } else {
                 btn.textContent = originalText;
-                btn.classList.remove('opacity-70');
+                btn.classList.remove('is-cart-pending');
             }
         })
         .catch(function () {
             btn.textContent = originalText;
-            btn.classList.remove('opacity-70');
+            btn.classList.remove('is-cart-pending');
         });
     });
 
@@ -102,7 +102,7 @@
                 }
                 document.querySelectorAll('.dg-cart-count').forEach(function (el) {
                     el.textContent = count;
-                    el.classList.toggle('hidden', count === 0);
+                    el.classList.toggle('is-concealed', count === 0);
                 });
             })
             .catch(function (err) {

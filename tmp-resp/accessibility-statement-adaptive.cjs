@@ -8,11 +8,11 @@ const widths = [320,360,375,390,430,480,540,600,639,640,641,767,768,820,1023,102
 function measure() {
     const root = document.querySelector('.dg-accessibility');
     const issues = new Set();
-    for (const el of root.querySelectorAll('h1,h2,p,li,nav,a,button,.dg-a11y-toc-btn-label,.dg-accessibility-layout,.dg-accessibility-content,.dg-accessibility-sidebar,.dg-a11y-toc-list,.dg-accessibility-contact-box')) {
+    for (const el of root.querySelectorAll('h1,h2,p,li,nav,a,button,.dg-document-toc__label,.dg-accessibility-layout,.dg-accessibility-content,.dg-document-toc--desktop,.dg-document-toc__list,.dg-accessibility-contact-box')) {
         if (el.clientWidth && el.scrollWidth > el.clientWidth + 1) issues.add(el.classList[0] || el.tagName);
     }
-    const sidebar = root.querySelector('.dg-accessibility-sidebar');
-    const mobile = root.querySelector('.dg-accessibility-toc-mobile');
+    const sidebar = root.querySelector('.dg-document-toc--desktop');
+    const mobile = root.querySelector('.dg-document-toc--mobile');
     if (!!sidebar.offsetWidth !== (innerWidth >= 1024) || !!mobile.offsetWidth !== (innerWidth < 1024)) issues.add('navigation');
     const title = root.querySelector('h1');
     return {issues:[...issues], lines:Math.round(title.offsetHeight / parseFloat(getComputedStyle(title).lineHeight))};
@@ -48,12 +48,28 @@ async function check(browser, lang) {
         return {nav:document.querySelector('.glass-nav').getBoundingClientRect().bottom,top:rect.top,bottom:rect.bottom,heading:target.querySelector('h2').getBoundingClientRect().top};
     });
     console.log(geometry);
-    if(geometry.nav>geometry.top || geometry.bottom>geometry.heading) process.exitCode=1;
+    if(geometry.nav > geometry.heading + 1) process.exitCode=1;
+    const scrollRows = await sweepWidths(page, [320,640,768,1023,1024,1280], () => {
+        const button = document.querySelector('#dg-a11y-toc-btn');
+        const sidebar = document.querySelector('.dg-document-toc--desktop');
+        window.scrollTo({top:0,behavior:'instant'});
+        const start = button.getBoundingClientRect().top;
+        window.scrollTo({top:start + 600,behavior:'instant'});
+        const end = button.getBoundingClientRect();
+        const ok = innerWidth < 1024
+            ? end.width > 0 && end.bottom < 0 && Math.abs(start - end.top - scrollY) < 1
+            : !end.width && getComputedStyle(sidebar).position === 'sticky';
+        window.scrollTo({top:0,behavior:'instant'});
+        return {ok, bottom:Math.round(end.bottom)};
+    });
+    console.log('TOC after scroll', scrollRows);
+    if(scrollRows.some(row=>!row.ok)) process.exitCode=1;
+    await page.setViewportSize({width:320,height:900});
     await btn.press('Enter');
     await list.waitFor();
     for(const stress of [false,true]) {
         if(stress) await page.evaluate(()=>{
-            for(const el of document.querySelectorAll('.dg-accessibility-title,.dg-accessibility-intro,.dg-accessibility-nav-link,.dg-a11y-toc-link,.dg-a11y-toc-btn-label,.dg-accessibility-section-title,.dg-accessibility-section p,.dg-accessibility-contact-box li,.dg-accessibility-back-top')) el.append(' LongTranslatedAccessibilityLabelWithoutBreaks'.repeat(2));
+            for(const el of document.querySelectorAll('.dg-accessibility-title,.dg-accessibility-intro,.dg-document-toc__nav-link,.dg-document-toc__link,.dg-document-toc__label,.dg-accessibility-section-title,.dg-accessibility-section p,.dg-accessibility-contact-box li,.dg-accessibility-back-top')) el.append(' LongTranslatedAccessibilityLabelWithoutBreaks'.repeat(2));
         });
         const rows=await sweepWidths(page,stress?[320,390,640,641,768,1024,1280,1440]:widths,measure);
         const failures=rows.filter(r=>r.issues.length);

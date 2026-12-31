@@ -4,8 +4,8 @@
  * Description: Editorial legal document layout with sticky sidebar nav + scroll spy.
  *
  * Data is sourced from template-parts/terms-of-service/data-terms-of-service.php.
- * Sections are rendered via section-section.php; layout uses section-hero.php
- * + section-toc.php.
+ * Sections are rendered via section-section.php; layout uses template-parts/global/document-hero.php
+ * + global/document-toc.php.
  *
  * @package Dragon_Glow
  */
@@ -27,18 +27,25 @@ $sections = dg_terms_of_service_sections_data();
 	<div class="dg-terms-wrap">
 
 		<?php
-		$hero_part = locate_template( 'template-parts/terms-of-service/section-hero.php' );
-		if ( $hero_part ) {
-			include $hero_part;
-		}
+		get_template_part( 'template-parts/global/document-hero', null, array(
+			'prefix'             => 'dg-terms',
+			'hero'               => dg_terms_of_service_hero_data(),
+			'search_empty'       => dg_terms_of_service_search_empty_data(),
+			'search_label'       => __( 'Search the terms of service', 'dragon-glow' ),
+			'search_placeholder' => __( 'Search terms sections', 'dragon-glow' ),
+		) );
 		?>
 
 		<div class="dg-terms-layout">
 			<?php
-			$toc_part = locate_template( 'template-parts/terms-of-service/section-toc.php' );
-			if ( $toc_part ) {
-				include $toc_part;
-			}
+			get_template_part( 'template-parts/global/document-toc', null, array(
+				'sections'  => $sections,
+				'prefix'    => 'dg-terms',
+				'mobile_id' => 'dg-terms-toc-mobile',
+				'label'     => __( 'Terms of Service sections', 'dragon-glow' ),
+				'heading'   => __( 'Table of Contents', 'dragon-glow' ),
+				'scrollbar' => 'dg-scrollbar--compact',
+			) );
 			?>
 
 			<div class="dg-terms-content">

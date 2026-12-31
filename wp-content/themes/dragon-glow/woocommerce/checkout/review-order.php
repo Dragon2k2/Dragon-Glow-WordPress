@@ -3,7 +3,7 @@
  * Review order table — Dragon Glow override.
  *
  * Order-summary card for the WC checkout page: flex layout per cart line
- * (image + name + qty + price), explicit Shipping / Tax / Estimated Total
+ * (image + name + qty + price), explicit Shipping / Tax / Order Total
  * rows, and a single "Place Order" CTA at the bottom. WC core's
  * `checkout/review-order.php` is replaced entirely because the default
  * `shop_table` markup and payment block do not match the Dragon Glow design.
@@ -86,21 +86,21 @@ if ( function_exists( 'dg_has_active_selection' ) ) {
 	// Variation attributes + filtered meta (e.g. "Size: 50ml" via dg_display_cart_item_size()).
 	$item_data     = wc_get_formatted_cart_item_data( $cart_item );
 	?>
-	<div class="dg-review-line flex gap-4 mb-4 pb-4 border-b border-outline-variant/20 last:border-b-0 last:mb-0 last:pb-0">
+	<div class="dg-review-line dg-review__item">
 		<?php if ( $thumbnail ) : ?>
-			<div class="w-16 h-20 rounded-xl overflow-hidden bg-surface-container flex-shrink-0">
+			<div class="dg-review__thumbnail">
 				<?php echo $thumbnail; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped — $_product->get_image() returns safe markup. ?>
 			</div>
 		<?php endif; ?>
 
-		<div class="flex-1 min-w-0">
-			<p class="font-bold text-on-surface truncate"><?php echo esc_html( wp_strip_all_tags( $product_name ) ); ?></p>
+		<div class="dg-review__content">
+			<p class="dg-review__name"><?php echo esc_html( wp_strip_all_tags( $product_name ) ); ?></p>
 			<?php if ( $item_data ) : ?>
-				<div class="dg-review-line__meta mt-1 text-sm text-on-surface-variant">
+				<div class="dg-review-line__meta dg-review__meta">
 					<?php echo wp_kses_post( $item_data ); ?>
 				</div>
 			<?php endif; ?>
-			<p class="text-sm text-on-surface-variant">
+			<p class="dg-review__quantity">
 				<?php
 				printf(
 					esc_html( _nx( '%d item', '%d items', (int) $cart_item['quantity'], 'checkout order summary', 'dragon-glow' ) ),
@@ -108,26 +108,23 @@ if ( function_exists( 'dg_has_active_selection' ) ) {
 				);
 				?>
 			</p>
-		</div>
-
-		<div class="text-right flex-shrink-0">
-			<p class="font-bold text-primary"><?php echo wp_kses_post( $line_subtotal ); ?></p>
+			<p class="dg-review__amount"><?php echo wp_kses_post( $line_subtotal ); ?></p>
 		</div>
 	</div>
 <?php endforeach; ?>
 
 <?php do_action( 'woocommerce_review_order_after_cart_contents' ); ?>
 
-<?php /* ── Totals (Subtotal / Shipping / Tax / Estimated Total) ────── */ ?>
-<div class="dg-review-totals mt-6 pt-4 border-t border-outline-variant/20 space-y-3">
-	<div class="flex justify-between text-on-surface-variant">
-		<span><?php esc_html_e( 'Subtotal', 'dragon-glow' ); ?></span>
+<?php /* ── Totals (Subtotal / Shipping / Tax / Order Total) ────── */ ?>
+<div class="dg-review-totals dg-review__totals">
+	<div class="dg-review__subtotal">
+		<span><?php esc_html_e( 'Subtotal', 'dragon-glow' ); ?>:</span>
 		<span><?php wc_cart_totals_subtotal_html(); ?></span>
 	</div>
 
-	<div class="flex justify-between text-on-surface-variant dg-review-shipping">
-		<span><?php esc_html_e( 'Shipping', 'dragon-glow' ); ?></span>
-		<span class="text-primary font-medium">
+	<div class="dg-review-shipping dg-review__discount">
+		<span><?php esc_html_e( 'Shipping', 'dragon-glow' ); ?>:</span>
+		<span class="dg-review__saving">
 			<?php
 			if ( dg_cart_has_shipping_quote() ) {
 				$shipping = (float) WC()->cart->get_shipping_total();
@@ -142,15 +139,8 @@ if ( function_exists( 'dg_has_active_selection' ) ) {
 		</span>
 	</div>
 
-	<?php foreach ( WC()->cart->get_coupons() as $coupon ) : ?>
-	<div class="flex justify-between text-on-surface-variant">
-		<span><?php wc_cart_totals_coupon_label( $coupon ); ?></span>
-		<span><?php wc_cart_totals_coupon_html( $coupon ); ?></span>
-	</div>
-	<?php endforeach; ?>
-
 	<?php foreach ( WC()->cart->get_fees() as $fee ) : ?>
-	<div class="flex justify-between text-on-surface-variant">
+	<div class="dg-review__tax">
 		<span><?php echo esc_html( $fee->name ); ?></span>
 		<span><?php wc_cart_totals_fee_html( $fee ); ?></span>
 	</div>
@@ -159,23 +149,49 @@ if ( function_exists( 'dg_has_active_selection' ) ) {
 	<?php if ( wc_tax_enabled() && ! WC()->cart->display_prices_including_tax() ) : ?>
 		<?php if ( 'itemized' === get_option( 'woocommerce_tax_total_display' ) ) : ?>
 			<?php foreach ( WC()->cart->get_tax_totals() as $tax ) : ?>
-	<div class="flex justify-between text-sm text-on-surface-variant dg-review-tax">
-		<span><?php echo esc_html( $tax->label ); ?></span>
+	<div class="dg-review-tax dg-review__fee">
+		<span><?php echo esc_html( rtrim( $tax->label, ': ' ) ); ?>:</span>
 		<span><?php echo wp_kses_post( $tax->formatted_amount ); ?></span>
 	</div>
 			<?php endforeach; ?>
 		<?php else : ?>
-	<div class="flex justify-between text-sm text-on-surface-variant dg-review-tax">
-		<span><?php echo esc_html( WC()->countries->tax_or_vat() ); ?></span>
+	<div class="dg-review-tax dg-review__line">
+		<span><?php echo esc_html( rtrim( WC()->countries->tax_or_vat(), ': ' ) ); ?>:</span>
 		<span><?php wc_cart_totals_taxes_total_html(); ?></span>
 	</div>
 		<?php endif; ?>
 	<?php endif; ?>
 
+	<?php foreach ( WC()->cart->get_coupons() as $coupon ) : ?>
+	<div class="dg-review__shipping">
+		<span><?php wc_cart_totals_coupon_label( $coupon ); ?></span>
+		<span><?php wc_cart_totals_coupon_html( $coupon ); ?></span>
+	</div>
+	<?php endforeach; ?>
+
+	<?php // Buy Now has an isolated cart; WC's coupon endpoint targets the regular cart. ?>
+	<?php if ( wc_coupons_enabled() && ! apply_filters( 'dg_buy_now_checkout_token', '' ) ) : ?>
+		<div class="dg-basket__coupon">
+			<label class="dg-basket__label" for="dg-coupon-code"><?php esc_html_e( 'Promo Code', 'dragon-glow' ); ?>:</label>
+			<div class="dg-basket__fields">
+				<input type="text" id="dg-coupon-code" class="dg-promo-input" placeholder="GLOW20" autocomplete="off" aria-describedby="dg-coupon-notice" />
+				<button type="button" class="dg-promo-apply-btn">
+					<svg class="dg-promo-apply-btn__icon" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+						<path d="M6 18 18 6" />
+						<circle cx="7" cy="7" r="2" />
+						<circle cx="17" cy="17" r="2" />
+					</svg>
+					<span><?php esc_html_e( 'Apply', 'dragon-glow' ); ?></span>
+				</button>
+			</div>
+			<div id="dg-coupon-notice" role="status"></div>
+		</div>
+	<?php endif; ?>
+
 	<?php do_action( 'woocommerce_review_order_before_order_total' ); ?>
 
-	<div class="flex justify-between font-bold text-lg text-primary pt-3 border-t border-outline-variant/20">
-		<span><?php esc_html_e( 'Estimated Total', 'dragon-glow' ); ?></span>
+	<div class="dg-review__total">
+		<span><?php esc_html_e( 'Order Total', 'dragon-glow' ); ?>:</span>
 		<?php // Checkout isolation hooks already exclude unselected items before WC calculates taxes and totals. ?>
 		<span><?php wc_cart_totals_order_total_html(); ?></span>
 	</div>

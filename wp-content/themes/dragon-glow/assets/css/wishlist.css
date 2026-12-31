@@ -175,14 +175,16 @@
 }
 
 .dg-wishlist-hero__stats {
+	container: wishlist-stats / inline-size;
 	display: grid;
-	grid-template-columns: repeat(2, 1fr);
+	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 12px;
 	margin: 0;
 	padding: 0;
 }
 
 .dg-wishlist-hero__stat {
+	grid-column: span 2;
 	background: rgba(255, 255, 255, 0.16);
 	border: 1px solid var(--account-hero-glow-bottom);
 	backdrop-filter: blur(16px);
@@ -205,15 +207,22 @@
 	text-transform: uppercase;
 	color: rgba(255, 255, 255, 0.75);
 	margin-bottom: 6px;
+	overflow-wrap: anywhere;
 }
 
-/* MOBILE (< 640px): label 1 dòng.
-   Ở mobile stats là grid 2 cột → mỗi card chỉ ~141px (content box ~109px),
-   trong khi "SAVED ITEMS" ở font 11px + letter-spacing 0.10em rộng ~107px
-   → chỉ dư 2px, dễ rớt xuống 2 dòng khi font metrics lệch nhẹ.
+/* The stats panel is narrower in the split hero than on a tablet.
+   Keep two tiles per row by default, including without container queries. */
+@container wishlist-stats (min-width: 39rem) {
+	.dg-wishlist-hero__stat {
+		grid-column: span 1;
+	}
+}
 
-   → Block @media tương ứng nằm SAU rule base `.dg-wishlist-hero__stat-label--stacked`
-     (xem phía dưới) để bảo đảm thứ tự specificity. */
+@container wishlist-stats (max-width: 18rem) {
+	.dg-wishlist-hero__stat {
+		grid-column: span 4;
+	}
+}
 
 .dg-wishlist-hero__stat-label--stacked > span {
 	display: block;
@@ -222,25 +231,6 @@
 .dg-wishlist-hero__stat-label--stacked > span + span {
 	margin-top: 2px;
 }
-
-/* MOBILE (< 640px): label 1 dòng.
-   Ở mobile stats là grid 2 cột → mỗi card chỉ ~141px (content box ~109px),
-   trong khi "SAVED ITEMS" ở font 11px + letter-spacing 0.10em rộng ~107px
-   → chỉ dư 2px, dễ rớt xuống 2 dòng khi font metrics lệch nhẹ.
-
-   Cách sửa: giảm letter-spacing + padding ngang của card để TẠO HEADROOM
-   thật, rồi mới ép `white-space: nowrap` — nhờ vậy chữ luôn nằm gọn 1 dòng
-   mà vẫn nằm trọn trong card (không tràn ra ngoài).
-   KHÔNG dùng `text-overflow: ellipsis` — cắt chữ "Saved items" thành
-   "Saved i…" làm mất nghĩa, không phải giải pháp.
-
-   Đặt SAU các rule base ở trên: cùng specificity → thứ khai sau mới thắng,
-   nhờ vậy 2 span của label "On sale" chuyển từ block sang inline ở mobile.
-
-   Nhãn "On sale" (2 span) ở mobile cũng về 1 dòng: 2 span thành inline +
-   `margin-left` tạo khoảng trắng giữa 2 từ (vì markup không có whitespace
-   giữa các span → nếu chỉ đổi display thành inline sẽ ra "Onsale").
-   → Rule nằm trong block gộp `max-width: 639px` ở §12 cuối file. */
 
 .dg-wishlist-hero__stat-value {
 	font-family: 'Montserrat', sans-serif;
@@ -414,10 +404,10 @@
 .dg-wishlist-toolbar__segment {
 	display: inline-flex;
 	gap: 4px;
-	padding: 4px;
+	padding: var(--wl-segment-padding);
 	background: rgba(255, 255, 255, 0.55);
 	border-radius: var(--wl-radius-full);
-	border: 1px solid var(--wl-glass-border);
+	border: var(--wl-segment-border-width) solid var(--wl-glass-border);
 	flex-wrap: wrap;
 }
 
@@ -1112,6 +1102,8 @@
 
 .dg-wishlist-card__body {
 	padding: 18px 18px 20px;
+	text-align: center;
+	overflow-wrap: anywhere;
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
@@ -1156,7 +1148,7 @@
 .dg-wishlist-card__meta {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
+	justify-content: center;
 	flex-wrap: wrap;
 	gap: 6px;
 	margin: 2px 0 8px;
@@ -1493,7 +1485,7 @@
 	transform: translateX(-50%) translateY(20px);
 	bottom: 24px;
 	z-index: 60;
-	width: min(550px, calc(100% - 32px));
+	width: var(--wl-bulkbar-width);
 	background: rgba(255, 255, 255, 0.94);
 	backdrop-filter: blur(24px);
 	-webkit-backdrop-filter: blur(24px);
@@ -1514,9 +1506,7 @@
 .dg-wishlist-bulkbar__inner {
 	padding: 14px 18px;
 	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
+	flex-direction: column;
 	gap: 12px;
 }
 
@@ -1540,13 +1530,20 @@
 
 .dg-wishlist-bulkbar__actions {
 	display: flex;
-	flex-wrap: wrap;
 	gap: 8px;
 }
 
+/* Let long translations wrap inside buttons without shrinking icons. */
 .dg-wishlist-bulkbar__actions .dg-wishlist-btn {
+	flex: 1 1 auto;
 	padding: 9px 16px;
 	font-size: 12px;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.dg-wishlist-bulkbar__actions .material-symbols-outlined {
+	flex-shrink: 0;
 }
 
 /* =========================================
@@ -2006,7 +2003,6 @@
 /* ── min-width: 640px — hero stats 4-up, grid 2-up ──────────────── */
 @media (min-width: 640px) {
 	.dg-wishlist-hero__stats {
-		grid-template-columns: repeat(4, 1fr);
 		gap: 16px;
 	}
 
@@ -2060,7 +2056,7 @@
 	}
 }
 
-/* ── max-width: 1023px — card select stays visible ──────────────── */
+/* ── Mobile and tablet: card selection ─────────────────────────── */
 @media (max-width: 1023px) {
 	/* Rule order note: this selector (0,1,0) comes after the `:hover` rule
 	   (0,3,0) in §4, so hovering a card on mobile/tablet still resolves to
@@ -2105,15 +2101,17 @@
 		justify-content: space-between;
 	}
 
+	.dg-wishlist-bulkbar {
+		width: var(--wl-bulkbar-mobile-width);
+	}
+
 	.dg-wishlist-bulkbar__inner {
-		flex-direction: column;
-		align-items: stretch;
 		gap: 10px;
 	}
 
-	.dg-wishlist-bulkbar__actions .dg-wishlist-btn {
-		flex: 1;
-		justify-content: center;
+	.dg-wishlist-bulkbar__actions {
+		flex-wrap: wrap;
+		max-inline-size: 100%;
 	}
 }
 
@@ -2177,7 +2175,6 @@
 
 	.dg-wishlist-hero__stat-label {
 		letter-spacing: 0.06em;
-		white-space: nowrap;
 	}
 
 	.dg-wishlist-hero__stat-label--stacked > span {
@@ -2256,11 +2253,17 @@
 	   At 320px: "All items" 77px + "In stock" 74px + "On sale" 72px + 2×4px gap
 	   = 231px inside 244px → fits, no overflow. */
 	.dg-wishlist-toolbar__segment {
-		display: grid;
-		grid-template-columns: repeat(3, auto);
+		display: flex;
 		gap: 4px;
-		justify-content: space-between;
+		justify-content: flex-start;
 		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: none;
+		padding-inline: 6px;
+	}
+
+	.dg-wishlist-toolbar__segment::-webkit-scrollbar {
+		display: none;
 	}
 
 	/* Chip: fluid clamp() so it shrinks with the viewport (320px → 640px).
@@ -2282,8 +2285,9 @@
 	.dg-wishlist-toolbar__seg {
 		justify-content: center;
 		gap: clamp(3px, 0.9vw, 5px);
-		padding: clamp(5.5px, 1.6vw, 9px);
-		min-width: 0;
+		padding: clamp(6px, 1.6vw, 9px) clamp(8px, 2vw, 10px);
+		min-width: max-content;
+		flex: 0 0 auto;
 		font-size: clamp(10px, 2.5vw, 12px);
 		letter-spacing: 0.01em;
 		white-space: nowrap;
@@ -2364,6 +2368,40 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+}
+
+/* On tablets the filters occupy their own row above the sort controls. */
+@media (min-width: 768px) and (max-width: 1023px) {
+	.dg-wishlist-toolbar__right {
+		flex-basis: 100%;
+		justify-content: space-between;
+		flex-wrap: nowrap;
+	}
+
+	/* Align the checkbox with the first tab, inside the segment border. */
+	.dg-wishlist-toolbar__select-all {
+		margin-inline-start: calc(var(--wl-segment-border-width) + var(--wl-segment-padding));
+	}
+
+	.dg-wishlist-toolbar__sort-current {
+		overflow-wrap: anywhere;
+	}
+
+	.dg-wishlist-toolbar__segment {
+		flex-basis: 100%;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.dg-wishlist-toolbar__seg {
+		justify-content: center;
+		overflow-wrap: anywhere;
+	}
+
+	.dg-wishlist-toolbar__seg .material-symbols-outlined,
+	.dg-wishlist-toolbar__count {
+		flex-shrink: 0;
 	}
 }
 

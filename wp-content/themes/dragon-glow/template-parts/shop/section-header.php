@@ -19,28 +19,28 @@ $section_text  = get_theme_mod(
 	__( "A deliberate selection of our most transformative formulas, designed to synchronize with your skin's natural circadian rhythm.", 'dragon-glow' )
 );
 ?>
-<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6 reveal-on-scroll active" id="dg-curated-header">
-	<div class="max-w-xl">
-		<h2 class="dg-shop-section__heading text-headline-lg mb-4">
+<div class="reveal-on-scroll active dg-catalog-head__header" id="dg-curated-header">
+	<div class="dg-catalog-head__copy">
+		<h2 class="dg-shop-section__heading dg-catalog-head__title">
 			<?php echo esc_html( $section_title ); ?>
 		</h2>
-		<p class="dg-shop-section__copy text-body-md">
+		<p class="dg-shop-section__copy dg-catalog-head__intro">
 			<?php echo esc_html( $section_text ); ?>
 		</p>
 	</div>
 
 	<!-- Filter dropdown trigger (Material style) -->
-	<div class="relative shrink-0 self-end">
+	<div class="dg-catalog-head__tools">
 		<button type="button"
 				id="dg-shop-filter-trigger"
-				class="dg-filter-trigger inline-flex items-center gap-3 cursor-pointer group"
+				class="dg-filter-trigger dg-catalog-head__trigger"
 				aria-haspopup="dialog"
 				aria-expanded="false"
 				aria-controls="dg-filter-dropdown">
-			<span class="dg-filter-trigger-text text-label-sm text-outline border-b border-outline pb-1 filter-transition">
+			<span class="dg-filter-trigger-text filter-transition dg-catalog-head__label">
 				<?php esc_html_e( 'Filter by Skin Concern', 'dragon-glow' ); ?>
 			</span>
-			<span class="dg-filter-trigger-icon material-symbols-outlined text-outline transition-transform duration-300 group-hover:translate-y-1">
+			<span class="dg-filter-trigger-icon material-symbols-outlined dg-catalog-head__icon">
 				expand_more
 			</span>
 		</button>

@@ -26,26 +26,26 @@ $cta_url   = get_theme_mod( 'dg_shop_philosophy_cta_url', home_url( '/our-story/
 $image_main = get_theme_mod( 'dg_shop_philosophy_image_main', get_template_directory_uri() . '/assets/images/shop/philosophy-main.jpg' );
 $image_card = get_theme_mod( 'dg_shop_philosophy_image_card', get_template_directory_uri() . '/assets/images/shop/philosophy-card.webp' );
 ?>
-<section class="bg-surface-container py-section-gap overflow-hidden" id="dg-shop-philosophy">
-	<div class="px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
-		<div class="dg-shop-philosophy__grid grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
+<section class="dg-philosophy__section" id="dg-shop-philosophy">
+	<div class="dg-philosophy__inner">
+		<div class="dg-shop-philosophy__grid dg-philosophy__grid">
 
 			<div class="reveal-on-scroll active">
-				<span class="dg-shop-section__label text-label-sm text-primary tracking-[0.2em] mb-4 block">
+				<span class="dg-shop-section__label dg-philosophy__label">
 					<?php echo esc_html( $eyebrow ); ?>
 				</span>
-				<h2 class="dg-shop-section__heading text-headline-lg mb-8">
+				<h2 class="dg-shop-section__heading dg-philosophy__title">
 					<?php echo esc_html( $title ); ?>
 				</h2>
-				<p class="dg-shop-section__copy text-body-lg mb-6 leading-relaxed">
+				<p class="dg-shop-section__copy dg-philosophy__copy">
 					<?php echo esc_html( $paragraph ); ?>
 				</p>
-				<ul class="space-y-4 mb-10">
+				<ul class="dg-philosophy__list">
 					<?php foreach ( $bullets as $bullet ) : ?>
 						<?php if ( $bullet ) : ?>
-						<li class="flex items-center gap-4 group cursor-default">
-							<span class="w-1.5 h-1.5 bg-primary-container rounded-full group-hover:scale-150 transition-transform duration-300"></span>
-							<span class="dg-shop-section__feature text-body-md italic group-hover:text-[#D4AF37] transition-colors duration-300">
+						<li class="dg-philosophy__item">
+							<span class="dg-philosophy__marker"></span>
+							<span class="dg-shop-section__feature dg-philosophy__text">
 								<?php echo esc_html( $bullet ); ?>
 							</span>
 						</li>
@@ -60,18 +60,18 @@ $image_card = get_theme_mod( 'dg_shop_philosophy_image_card', get_template_direc
 				</a>
 			</div>
 
-			<div class="relative reveal-on-scroll active dg-shop-section--delayed">
-				<div class="dg-shop-philosophy__frame aspect-square bg-surface overflow-hidden luxury-shadow rotate-2 group hover:rotate-0 transition-transform duration-1000 ease-out">
+			<div class="reveal-on-scroll active dg-shop-section--delayed dg-philosophy__media">
+				<div class="dg-shop-philosophy__frame luxury-shadow dg-philosophy__frame">
 					<?php if ( $image_main ) : ?>
 						<img alt="<?php esc_attr_e( 'Dragon Fruit — The Essence of Glow', 'dragon-glow' ); ?>"
-							 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+							 class="dg-philosophy__image"
 							 src="<?php echo esc_url( $image_main ); ?>" />
 					<?php endif; ?>
 				</div>
 				<?php if ( $image_card ) : ?>
-					<div class="dg-shop-philosophy__card absolute -bottom-12 -left-12 hidden md:block w-64 aspect-[4/5] bg-surface-container-high p-4 luxury-shadow -rotate-6 hover:rotate-0 hover:z-20 transition-transform duration-700 ease-out">
+					<div class="dg-shop-philosophy__card luxury-shadow dg-philosophy__card">
 						<img alt="<?php esc_attr_e( 'Clinical Laboratory — Dragon Glow', 'dragon-glow' ); ?>"
-							 class="w-full h-full object-cover"
+							 class="dg-philosophy__inset"
 							 src="<?php echo esc_url( $image_card ); ?>" />
 					</div>
 				<?php endif; ?>

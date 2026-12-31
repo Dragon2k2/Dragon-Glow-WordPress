@@ -13,7 +13,7 @@
  * Before this module existed, six call sites painted the badge independently
  * (`lib/cart-api.js`, `lib/cart-feedback.js`, `cart.js`, `thankyou.js`,
  * `wishlist.js` optimistic bump) and none of them animated the change. Each
- * one did `textContent = count` + `classList.toggle('hidden', count === 0)`,
+ * one did `textContent = count` + `classList.toggle('is-concealed', count === 0)`,
  * so the badge jumped silently.
  *
  * This module keeps that exact contract (same selector, same `hidden`
@@ -135,13 +135,13 @@
 
 		for (var i = 0; i < badges.length; i++) {
 			var el = badges[i];
-			var wasHidden = el.classList.contains('hidden');
+			var wasHidden = el.classList.contains('is-concealed');
 			var prevCount = el.textContent;
 
 			el.textContent = String(total);
 
 			var willShow = total > 0;
-			el.classList.toggle('hidden', !willShow);
+			el.classList.toggle('is-concealed', !willShow);
 
 			// Only animate a visible badge whose value actually changed.
 			var valueChanged = prevCount !== String(total);

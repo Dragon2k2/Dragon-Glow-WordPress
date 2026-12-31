@@ -44,8 +44,6 @@ const HTML = `<!DOCTYPE html><html class="dg-js"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
 ${CSS}
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="${path.relative(OUT, path.join(OUT, 'tailwind-config.js')).replace(/\\/g, '/')}"></script>
 </head>${MARKUP}
 <script src="${path.relative(OUT, path.resolve(JS_DIR, 'lib/cart-badge.js')).replace(/\\/g, '/')}"></script>
 <script>window.dgAjax = { i18n: { itemSingular: '1 item in bag', itemPlural: '%d items in bag' } };</script>

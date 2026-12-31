@@ -35,7 +35,7 @@ $stat2_label = get_theme_mod( 'dg_hero_stat2_label', __( 'Continuous Lipid Hydra
 // Product card data
 $product_title   = get_theme_mod( 'dg_hero_product_title', __( 'Dragon Glaze Elixir', 'dragon-glow' ) );
 $product_desc    = get_theme_mod( 'dg_hero_product_desc', __( 'Bio-Fermented Superfruit Complex', 'dragon-glow' ) );
-$product_price   = get_theme_mod( 'dg_hero_product_price', '$52.00' );
+$product_price   = get_theme_mod( 'dg_hero_product_price', '$52' );
 $product_restock = get_theme_mod( 'dg_hero_product_restock', __( 'Restocked 4h ago', 'dragon-glow' ) );
 
 // Floating sticker data
@@ -46,25 +46,25 @@ $sticker2_text = get_theme_mod( 'dg_hero_sticker2_text', __( '280M+ Reels Views'
 <!-- Full-width background wrapper (edge-to-edge color) -->
 <section class="dg-home-hero-wrapper">
   <!-- Inner container (max-width + centered) -->
-  <div class="dg-home-hero max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-10 pb-0">
+  <div class="dg-home-hero dg-hero-layout__shell">
         <!-- Left Column: Copy & CTAs -->
-        <div class="dg-home-hero__copy lg:col-span-6 flex flex-col items-start gap-6 z-10">
+        <div class="dg-home-hero__copy dg-hero-layout__copy">
             
             <!-- Badge Pill -->
-            <div class="dg-home-hero__badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-tertiary-container/30 backdrop-blur-md shadow-sm">
-                <span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-secondary animate-ping"></span>
-                <span class="font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container font-semibold">
+            <div class="dg-home-hero__badge dg-hero-layout__badge">
+                <span class="dg-hero-layout__badge-content"></span>
+                <span class="dg-hero-layout__badge-text">
                     <?php echo esc_html( $badge_text ); ?>
                 </span>
-                <span class="dg-home-hero__badge-sep text-tertiary">•</span>
-                <span class="font-label-sm text-label-sm text-on-tertiary-container font-medium">
+                <span class="dg-home-hero__badge-sep dg-hero-layout__badge-icon">•</span>
+                <span class="dg-hero-layout__badge-caption">
                     <?php echo esc_html( $badge_sub ); ?>
                 </span>
             </div>
 
             <!-- Gradient Headline with SVG Underline -->
-            <div class="space-y-2">
-                <h1 class="dg-home-hero__title font-display-xl text-display-xl lg:text-[72px] lg:leading-[80px] text-on-surface tracking-tight">
+            <div class="dg-hero-layout__heading">
+                <h1 class="dg-home-hero__title font-display-xl text-display-xl dg-hero-layout__title">
                     <?php 
                     // Parse title and wrap highlight in gradient span
                     $title_parts = str_replace( $hero_title_highlight, '[HIGHLIGHT]' . $hero_title_highlight . '[/HIGHLIGHT]', $hero_title );
@@ -74,9 +74,9 @@ $sticker2_text = get_theme_mod( 'dg_hero_sticker2_text', __( '280M+ Reels Views'
                         if ( strpos( $part, '[/HIGHLIGHT]' ) !== false ) {
                             $text = str_replace( '[/HIGHLIGHT]', '', $part );
                             echo '<span class="dg-home-hero__gradient-text-wrapper">';
-                            echo '<span class="relative inline-block text-transparent bg-clip-text dg-home-hero__gradient-text">';
+                            echo '<span class="dg-home-hero__gradient-text dg-hero-layout__highlight">';
                             echo esc_html( $text );
-                            echo '<svg class="dg-home-hero__gradient-underline absolute -bottom-2 left-0 w-full h-3 opacity-70" fill="none" preserveAspectRatio="none" viewBox="0 0 200 12">';
+                            echo '<svg class="dg-home-hero__gradient-underline dg-hero-layout__underline" fill="none" preserveAspectRatio="none" viewBox="0 0 200 12">';
                             echo '<path d="M2 9.5C65 2.5 135 2 198 9.5" stroke="currentColor" stroke-linecap="round" stroke-width="4"></path>';
                             echo '</svg></span>';
                             echo '<span class="dg-hero-emoji-accent">✨</span>';
@@ -91,54 +91,54 @@ $sticker2_text = get_theme_mod( 'dg_hero_sticker2_text', __( '280M+ Reels Views'
             </div>
 
             <!-- Description -->
-            <p class="dg-home-hero__desc font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed">
+            <p class="dg-home-hero__desc dg-hero-layout__intro">
                 <?php echo esc_html( $hero_sub ); ?>
             </p>
 
             <!-- CTAs -->
-            <div class="dg-home-hero__actions flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto">
+            <div class="dg-home-hero__actions dg-hero-layout__actions">
                 <a href="<?php echo esc_url( $cta1_url ); ?>"
                    data-dg-loading-link
                    data-dg-loading-label="<?php echo esc_attr__( 'Loading…', 'dragon-glow' ); ?>"
-                   class="dg-home-hero__cta-primary w-full sm:w-auto px-6 py-3 rounded-full text-on-secondary font-label-sm text-label-sm uppercase tracking-wider shadow-lg hover:scale-105 active:scale-95 transition-all text-center inline-flex items-center justify-center gap-2.5">
+                   class="dg-home-hero__cta-primary dg-hero-layout__primary">
                     <span data-dg-loading-text><?php echo esc_html( $cta1_text ); ?></span>
-                    <span class="material-symbols-outlined text-[18px] flex-shrink-0" data-dg-loading-icon aria-hidden="true"><?php echo esc_attr( $cta1_icon ); ?></span>
+                    <span class="material-symbols-outlined dg-hero-layout__arrow" data-dg-loading-icon aria-hidden="true"><?php echo esc_attr( $cta1_icon ); ?></span>
                 </a>
                 <a href="<?php echo esc_url( $cta2_url ); ?>"
                    data-dg-loading-link
                    data-dg-loading-label="<?php echo esc_attr__( 'Loading…', 'dragon-glow' ); ?>"
-                   class="dg-home-hero__cta-secondary w-full sm:w-auto px-5 py-3 rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-on-surface font-label-sm text-label-sm uppercase tracking-wider hover:bg-surface-container-low shadow-sm hover:scale-105 active:scale-95 transition-all text-center inline-flex items-center justify-center gap-2">
-                    <span class="material-symbols-outlined text-secondary text-[18px] flex-shrink-0" data-dg-loading-icon aria-hidden="true"><?php echo esc_attr( $cta2_icon ); ?></span>
+                   class="dg-home-hero__cta-secondary dg-hero-layout__secondary">
+                    <span class="material-symbols-outlined dg-hero-layout__icon" data-dg-loading-icon aria-hidden="true"><?php echo esc_attr( $cta2_icon ); ?></span>
                     <span data-dg-loading-text><?php echo esc_html( $cta2_text ); ?></span>
                 </a>
             </div>
 
             <!-- Proof Stats Row -->
-            <div class="dg-home-hero__stats pt-6 w-full flex items-center gap-6 sm:gap-10">
-                <div class="dg-home-hero__stat flex flex-col">
-                    <span class="dg-home-hero__stat-value font-headline-sm text-headline-sm text-on-surface tracking-tight">
+            <div class="dg-home-hero__stats dg-hero-layout__stats">
+                <div class="dg-home-hero__stat dg-hero-layout__stat">
+                    <span class="dg-home-hero__stat-value dg-hero-layout__value">
                         <?php echo esc_html( $stat1_value ); ?>
                     </span>
-                    <span class="dg-home-hero__stat-label font-body-sm text-body-sm text-on-surface-variant">
+                    <span class="dg-home-hero__stat-label dg-hero-layout__label">
                         <?php echo esc_html( $stat1_label ); ?>
                     </span>
                 </div>
-                <div class="dg-home-hero__stat flex flex-col">
-                    <span class="dg-home-hero__stat-value font-headline-sm text-headline-sm text-on-surface tracking-tight">
+                <div class="dg-home-hero__stat dg-hero-layout__stat">
+                    <span class="dg-home-hero__stat-value dg-hero-layout__value">
                         <?php echo esc_html( $stat2_value ); ?>
                     </span>
-                    <span class="dg-home-hero__stat-label font-body-sm text-body-sm text-on-surface-variant">
+                    <span class="dg-home-hero__stat-label dg-hero-layout__label">
                         <?php echo esc_html( $stat2_label ); ?>
                     </span>
                 </div>
-                <div class="dg-home-hero__stat dg-home-hero__stat--rating flex flex-col">
+                <div class="dg-home-hero__stat dg-home-hero__stat--rating dg-hero-layout__rating">
                     <?php
                     // Count intentionally omitted (0): the caption below already
                     // states "1.8M+", so repeating the raw number only crowded
                     // the stars row at every breakpoint.
                     dg_star_rating( 4.9, 0 ); /* Proof stat: 4.9/5 stars; review count lives in the caption */
                     ?>
-                    <span class="dg-home-hero__stat-caption font-label-sm text-label-sm text-on-surface-variant mt-0.5">
+                    <span class="dg-home-hero__stat-caption dg-hero-layout__rating-label">
                         <?php echo esc_html( __( '4.9/5 (1.8M+ Glaze Addicts)', 'dragon-glow' ) ); ?>
                     </span>
                 </div>
@@ -146,46 +146,46 @@ $sticker2_text = get_theme_mod( 'dg_hero_sticker2_text', __( '280M+ Reels Views'
         </div>
 
         <!-- Right Column: Product Frame with Floating Elements -->
-        <div class="dg-home-hero__visual lg:col-span-6 relative flex justify-center items-center">
+        <div class="dg-home-hero__visual dg-hero-layout__visual">
             <!-- Main Hero Product Frame -->
-            <div class="dg-home-hero__product-frame relative w-full max-w-[520px] aspect-[4/5] rounded-[2.5rem] p-3 bg-gradient-to-tr from-surface-container-lowest via-surface-container-low to-surface-container-lowest shadow-2xl overflow-hidden group">
+            <div class="dg-home-hero__product-frame dg-hero-layout__frame">
                 
                 <?php if ( $hero_image ) : ?>
                     <img src="<?php echo esc_url( $hero_image ); ?>" 
                          alt="<?php echo esc_attr( $product_title ); ?>"
                          data-hero-img
-                         class="w-full h-full object-cover rounded-[2rem]" />
+                         class="dg-hero-layout__image" />
                 <?php else : ?>
-                    <div class="w-full h-full bg-gradient-to-br from-primary-container via-background to-secondary-container rounded-[2rem]"></div>
+                    <div class="dg-hero-layout__placeholder"></div>
                 <?php endif; ?>
 
                 <!-- Iridescent Rim Glow -->
-                <div class="absolute inset-0 rounded-[2.5rem] bg-gradient-to-t from-surface-dim/40 via-transparent to-transparent pointer-events-none"></div>
+                <div class="dg-hero-layout__shade"></div>
 
                 <!-- Floating Sticker 1: 100% Juicy Tag (Top Right) -->
-                <div class="dg-home-hero__sticker dg-home-hero__sticker--1 absolute top-6 right-6 px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer transform rotate-6">
-                    <span class="w-2.5 h-2.5 rounded-full animate-pulse"></span>
-                    <span class="font-label-sm text-label-sm uppercase font-bold tracking-widest">
+                <div class="dg-home-hero__sticker dg-home-hero__sticker--1 dg-hero-layout__sticker">
+                    <span class="dg-hero-layout__dot"></span>
+                    <span class="dg-hero-layout__sticker-label">
                         <?php echo esc_html( $sticker1_text ); ?>
                     </span>
                 </div>
 
                 <!-- Floating Sticker 2: TikTok Viral Badge (Top Left) -->
-                <div class="dg-home-hero__sticker dg-home-hero__sticker--2 absolute top-8 left-6 px-4 py-2 rounded-2xl flex items-center gap-2 transform -rotate-6">
-                    <span class="material-symbols-outlined text-[18px]">movie</span>
-                    <span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+                <div class="dg-home-hero__sticker dg-home-hero__sticker--2 dg-hero-layout__sticker-alt">
+                    <span class="material-symbols-outlined dg-hero-layout__sticker-icon">movie</span>
+                    <span class="dg-hero-layout__sticker-caption">
                         <?php echo esc_html( $sticker2_text ); ?>
                     </span>
                 </div>
 
                 <!-- Floating Card: Product Info (Bottom) -->
-                <div class="dg-home-hero__info-card absolute bottom-6 left-6 right-6 rounded-2xl backdrop-blur-xl shadow-xl flex items-center justify-between">
-                    <div class="dg-home-hero__info-main flex items-center">
-                        <div class="dg-badge-vibrant rounded-xl p-0.5 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-[20px]">water_drop</span>
+                <div class="dg-home-hero__info-card dg-hero-layout__details">
+                    <div class="dg-home-hero__info-main dg-hero-layout__summary">
+                        <div class="dg-badge-vibrant dg-hero-layout__badge-frame">
+                            <span class="material-symbols-outlined dg-hero-layout__symbol">water_drop</span>
                         </div>
                         <div class="dg-home-hero__info-text">
-                            <h4 class="font-semibold">
+                            <h4 class="dg-hero-layout__name">
                                 <?php echo esc_html( $product_title ); ?>
                             </h4>
                             <p>
@@ -193,11 +193,11 @@ $sticker2_text = get_theme_mod( 'dg_hero_sticker2_text', __( '280M+ Reels Views'
                             </p>
                         </div>
                     </div>
-                    <div class="dg-home-hero__info-meta flex flex-col items-end">
-                        <span class="dg-info-card-price font-label-lg text-label-lg font-bold">
+                    <div class="dg-home-hero__info-meta dg-hero-layout__pricing">
+                        <span class="dg-info-card-price dg-hero-layout__price">
                             <?php echo esc_html( $product_price ); ?>
                         </span>
-                        <span class="dg-info-card-restock font-label-sm text-[10px] uppercase">
+                        <span class="dg-info-card-restock dg-hero-layout__restock">
                             <?php echo esc_html( $product_restock ); ?>
                         </span>
                     </div>
@@ -205,8 +205,8 @@ $sticker2_text = get_theme_mod( 'dg_hero_sticker2_text', __( '280M+ Reels Views'
             </div>
 
             <!-- Decorative Floating Holographic Orb -->
-            <div class="dg-glaze-orb dg-home-hero__orb absolute w-24 h-24 rounded-full p-1 shadow-2xl flex items-center justify-center text-center transform rotate-12 animate-bounce cursor-pointer">
-                <span class="dg-glaze-orb-text font-label-sm text-label-sm uppercase font-bold leading-tight">
+            <div class="dg-glaze-orb dg-home-hero__orb dg-hero-layout__orb">
+                <span class="dg-glaze-orb-text dg-hero-layout__orb-label">
                     <?php echo esc_html( __( 'Glaze', 'dragon-glow' ) ); ?><br><?php echo esc_html( __( 'Certified', 'dragon-glow' ) ); ?>
                 </span>
             </div>

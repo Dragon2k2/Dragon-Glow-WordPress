@@ -102,34 +102,34 @@ if ( 'project' === $use_source && ! empty( $detail_shots ) ) {
 <!-- =====================================================
      Product Section — gallery (left) + details (right)
      ===================================================== -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+<div class="dg-detail__layout">
 
 	<!-- LEFT: Gallery -->
-	<div class="lg:sticky lg:top-28">
-		<div class="flex flex-col-reverse md:flex-row gap-4">
+	<div class="dg-detail__gallery">
+		<div class="dg-detail__gallery-body">
 
 			<!-- Thumbnails — cột bên trái trên desktop, hàng ngang dưới cùng trên mobile -->
 			<?php if ( ! empty( $thumbnails ) ) : ?>
-			<div class="dg-product-thumbnails flex md:flex-col gap-3 overflow-x-auto md:overflow-y-auto pb-2 md:pb-0 md:max-h-[600px] custom-scrollbar">
+			<div class="dg-product-thumbnails custom-scrollbar dg-detail__thumbs">
 				<?php foreach ( $thumbnails as $i => $thumb ) : ?>
 					<button type="button"
-							class="dg-thumb-btn flex-shrink-0 w-20 h-24 rounded-xl overflow-hidden border-2 transition-all <?php echo 0 === $i ? 'is-active border-primary ring-2 ring-primary-container/20' : 'border-outline-variant/30 opacity-60 hover:opacity-100'; ?>"
+							class="dg-thumb-btn <?php echo 0 === $i ? 'is-active' : ''; ?> dg-detail__thumb"
 							data-full="<?php echo esc_url( $thumb['full'] ); ?>"
 							data-dg-thumb>
 						<img src="<?php echo esc_url( $thumb['src'] ); ?>"
 							 alt="<?php echo esc_attr( $thumb['alt'] ); ?>"
-							 class="w-full h-full object-cover" />
+							 class="dg-detail__thumbnail" />
 					</button>
 				<?php endforeach; ?>
 			</div>
 			<?php endif; ?>
 
 			<!-- Main image — click (hoặc Enter/Space) để mở lightbox xem ảnh đầy đủ -->
-			<div class="flex-grow rounded-3xl overflow-hidden relative group glass-card">
+			<div class="glass-card dg-detail__stage">
 				<img id="dg-main-image"
 					 src="<?php echo esc_url( $initial_main_url ); ?>"
 					 alt="<?php echo esc_attr( $product->get_name() ); ?>"
-					 class="w-full h-[400px] md:h-[600px] object-cover transition-transform duration-500 group-hover:scale-105"
+					 class="dg-detail__image"
 					 loading="eager"
 					 role="button"
 					 tabindex="0"
@@ -137,7 +137,7 @@ if ( 'project' === $use_source && ! empty( $detail_shots ) ) {
 					 aria-label="<?php esc_attr_e( 'Zoom image', 'dragon-glow' ); ?>" />
 
 				<?php if ( '' !== $sale_discount ) : ?>
-					<span class="absolute top-4 left-4 badge-new z-10">
+					<span class="badge-new dg-detail__badge">
 						<?php
 						/* translators: %s: localized discount percentage without the percent sign. */
 						printf( esc_html__( 'Sale %s%%', 'dragon-glow' ), esc_html( $sale_discount ) );
@@ -146,10 +146,10 @@ if ( 'project' === $use_source && ! empty( $detail_shots ) ) {
 				<?php endif; ?>
 
 			<button type="button"
-					class="dg-zoom-btn absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/70 backdrop-blur flex items-center justify-center text-primary hover:bg-white transition-all"
+					class="dg-zoom-btn dg-detail__zoom"
 					aria-label="<?php esc_attr_e( 'Zoom image', 'dragon-glow' ); ?>"
 					data-dg-zoom-trigger>
-				<span class="material-symbols-outlined text-[20px]" aria-hidden="true">zoom_in</span>
+				<span class="material-symbols-outlined dg-detail__zoom-icon" aria-hidden="true">zoom_in</span>
 			</button>
 			</div>
 
@@ -157,34 +157,34 @@ if ( 'project' === $use_source && ! empty( $detail_shots ) ) {
 	</div><!-- end sticky -->
 
 	<!-- RIGHT: Details -->
-	<div class="space-y-6" id="product-info">
+	<div class="dg-detail__summary" id="product-info">
 
 		<!-- Badges -->
 		<?php get_template_part( 'template-parts/product/product-badges' ); ?>
 
 		<?php if ( $is_vegan ) : ?>
-			<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-container/30 text-on-surface-variant text-label-sm font-label-sm">
-				<span class="material-symbols-outlined text-[14px]">eco</span>
+			<span class="dg-detail__tag">
+				<span class="material-symbols-outlined dg-detail__tag-icon">eco</span>
 				<?php esc_html_e( 'Vegan', 'dragon-glow' ); ?>
 			</span>
 		<?php endif; ?>
 
 		<!-- Title -->
-		<h1 class="font-headline text-headline-lg text-primary leading-tight">
+		<h1 class="dg-detail__title">
 			<?php echo esc_html( $product->get_name() ); ?>
 		</h1>
 
 		<!-- Rating -->
-		<div class="flex items-center gap-3 dg-stars">
+		<div class="dg-stars dg-detail__rating">
 			<?php echo dg_mock_stars( $rating ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper returns pre-escaped HTML ?>
-			<a href="#product-tabs" class="text-sm text-on-surface-variant hover:text-primary transition-colors">
+			<a href="#product-tabs" class="dg-detail__reviews">
 				(<?php echo dg_render_verified_review_count( $review_count ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper returns pre-escaped HTML ?>)
 			</a>
 		</div>
 
 		<!-- Price -->
-		<div class="flex items-center gap-3">
-			<span class="dg-product-summary__price font-body text-headline-md font-bold text-primary" aria-live="polite" aria-atomic="true">
+		<div class="dg-detail__pricing">
+			<span class="dg-product-summary__price dg-detail__price" aria-live="polite" aria-atomic="true">
 				<?php echo wp_kses_post( $product->get_price_html() ); ?>
 				<?php if ( '' !== $sale_discount ) : ?>
 					<span class="dg-product-summary__discount">-<?php echo esc_html( $sale_discount ); ?>%</span>
@@ -194,7 +194,7 @@ if ( 'project' === $use_source && ! empty( $detail_shots ) ) {
 
 		<!-- Short description -->
 		<?php if ( $short_desc ) : ?>
-			<div class="font-body text-body-md text-on-surface-variant leading-relaxed prose prose-sm max-w-none">
+			<div class="dg-detail__description">
 				<?php echo wp_kses_post( $short_desc ); ?>
 			</div>
 		<?php endif; ?>
@@ -210,17 +210,17 @@ if ( 'project' === $use_source && ! empty( $detail_shots ) ) {
 			if ( count( $sizes ) >= 2 ) :
 		?>
 			<div>
-				<p class="text-label-sm font-label-sm text-on-surface-variant mb-3">
+				<p class="dg-detail__option-label">
 					<?php esc_html_e( 'Size', 'dragon-glow' ); ?>
 				</p>
-				<div class="flex flex-wrap gap-2">
+				<div class="dg-detail__options">
 					<?php
 					$first = true;
 					foreach ( $sizes as $size ) :
 					?>
 						<button type="button"
 						        aria-pressed="<?php echo $first ? 'true' : 'false'; ?>"
-						        class="dg-size-btn px-4 py-2 rounded-xl border text-sm transition-all <?php echo $first ? 'is-active border-primary text-primary font-bold' : 'border-outline-variant/30 text-on-surface-variant hover:border-primary'; ?>">
+						        class="dg-size-btn <?php echo $first ? 'is-active' : ''; ?> dg-detail__size">
 							<?php echo esc_html( $size ); ?>
 						</button>
 						<?php $first = false; ?>
@@ -233,22 +233,22 @@ if ( 'project' === $use_source && ! empty( $detail_shots ) ) {
 		?>
 
 		<!-- Add to cart form (handles variations automatically) -->
-		<div class="pt-2">
+		<div class="dg-detail__actions">
 			<?php woocommerce_template_single_add_to_cart(); ?>
 		</div>
 
 		<!-- Trust badges -->
-		<div class="dg-product-trust grid grid-cols-1 gap-4 pt-6 border-t border-outline-variant/20">
-			<div class="dg-product-trust__item flex items-center gap-3 text-sm text-on-surface-variant">
-				<span class="material-symbols-outlined text-primary">local_shipping</span>
+		<div class="dg-product-trust dg-detail__trust">
+			<div class="dg-product-trust__item dg-detail__feature">
+				<span class="material-symbols-outlined dg-detail__icon">local_shipping</span>
 				<span><?php esc_html_e( 'Free Shipping on orders $75+', 'dragon-glow' ); ?></span>
 			</div>
-			<div class="dg-product-trust__item flex items-center gap-3 text-sm text-on-surface-variant">
-				<span class="material-symbols-outlined text-primary">verified</span>
+			<div class="dg-product-trust__item dg-detail__feature">
+				<span class="material-symbols-outlined dg-detail__icon">verified</span>
 				<span><?php esc_html_e( '30-Day Ritual Trial', 'dragon-glow' ); ?></span>
 			</div>
-			<div class="dg-product-trust__item flex items-center gap-3 text-sm text-on-surface-variant">
-				<span class="material-symbols-outlined text-primary" aria-hidden="true">lock</span>
+			<div class="dg-product-trust__item dg-detail__feature">
+				<span class="material-symbols-outlined dg-detail__icon" aria-hidden="true">lock</span>
 				<span><?php esc_html_e( 'Secure checkout', 'dragon-glow' ); ?></span>
 			</div>
 		</div>
@@ -268,11 +268,11 @@ $related_ids = wc_get_related_products( $product->get_id(), 4 );
 if ( $related_ids ) :
 	$related_products = wc_get_products( array( 'include' => $related_ids, 'limit' => 4 ) );
 ?>
-<section class="mt-section-gap" id="related-products">
-	<h2 class="font-headline text-headline-md text-primary mb-12 text-center">
+<section class="dg-detail__related" id="related-products">
+	<h2 class="dg-detail__related-title">
 		<?php esc_html_e( 'Complete Your Ritual', 'dragon-glow' ); ?>
 	</h2>
-	<div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter">
+	<div class="dg-detail__related-grid">
 		<?php
 		foreach ( $related_products as $rp ) :
 			$rp_image_id = $rp->get_image_id();
@@ -280,23 +280,23 @@ if ( $related_ids ) :
 				? wp_get_attachment_image_url( $rp_image_id, 'dg-product-card' )
 				: wc_placeholder_img_src();
 		?>
-			<article class="dg-related-card group">
-				<a href="<?php echo esc_url( $rp->get_permalink() ); ?>" class="block">
-					<div class="relative aspect-[3/4] rounded-2xl overflow-hidden glass-card mb-4">
+			<article class="dg-related-card dg-detail__card">
+				<a href="<?php echo esc_url( $rp->get_permalink() ); ?>" class="dg-detail__link">
+					<div class="glass-card dg-detail__frame">
 						<img src="<?php echo esc_url( $rp_image ); ?>"
 						     alt="<?php echo esc_attr( $rp->get_name() ); ?>"
-						     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+						     class="dg-detail__photo"
 						     loading="lazy" />
-						<div class="dg-related-quick-view absolute inset-x-4 bottom-4">
-							<span class="block w-full text-center bg-primary text-on-primary py-2 rounded-xl font-label-sm text-label-sm">
+						<div class="dg-related-quick-view dg-detail__quick-view">
+							<span class="dg-detail__quick-label">
 								<?php esc_html_e( 'Quick View', 'dragon-glow' ); ?>
 							</span>
 						</div>
 					</div>
-					<h3 class="font-headline text-lg text-on-surface group-hover:text-primary transition-colors mb-1">
+					<h3 class="dg-detail__name">
 						<?php echo esc_html( $rp->get_name() ); ?>
 					</h3>
-					<p class="text-sm font-bold text-primary">
+					<p class="dg-detail__amount">
 						<?php echo wp_kses_post( $rp->get_price_html() ); ?>
 					</p>
 				</a>
@@ -310,23 +310,23 @@ if ( $related_ids ) :
      Sticky Add-to-Bag Bar (fixed bottom, shown on scroll)
      ===================================================== -->
 <div id="sticky-add-to-bag"
-     class="fixed bottom-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-2xl border-t border-white/30 shadow-2xl translate-y-full transition-transform duration-500">
-	<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-4 flex items-center gap-4">
-		<div class="flex items-center gap-3 flex-1 min-w-0">
+     class="dg-detail__bar">
+	<div class="dg-detail__bar-inner">
+		<div class="dg-detail__item">
 			<img src="<?php echo esc_url( $main_image_url ); ?>"
 			     alt=""
-			     class="w-12 h-12 rounded-xl object-cover flex-shrink-0" />
-			<div class="min-w-0">
-				<p class="font-bold text-sm text-primary truncate">
+			     class="dg-detail__preview" />
+			<div class="dg-detail__info">
+				<p class="dg-detail__product-name">
 					<?php echo esc_html( $product->get_name() ); ?>
 				</p>
-				<p class="text-sm text-on-surface-variant" data-dg-sticky-price>
+				<p class="dg-detail__caption" data-dg-sticky-price>
 					<?php echo wp_kses_post( $product->get_price_html() ); ?>
 				</p>
 			</div>
 		</div>
 		<button type="button"
-		        class="btn-outline-gold px-6 py-3 rounded-xl font-label-sm text-label-sm whitespace-nowrap"
+		        class="btn-outline-gold dg-detail__buy"
 		        onclick="document.querySelector('.single_add_to_cart_button')?.click()">
 			<?php esc_html_e( 'Add to Cart', 'dragon-glow' ); ?>
 		</button>

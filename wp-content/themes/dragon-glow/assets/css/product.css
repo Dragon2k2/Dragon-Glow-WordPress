@@ -1,7 +1,7 @@
 /* =========================================
    DRAGON GLOW — SINGLE PRODUCT PAGE STYLES
    Loaded only on is_product() pages
-   Depends on: main.css (tokens, .glass-card), Tailwind (utilities)
+   Depends on: main.css (tokens, .glass-card)
    ========================================= */
 
 /* ── Decorative background blobs ── */
@@ -16,8 +16,7 @@
 
 
 /* ── Gallery thumbnails — active state (initial) ──
-   product.js also toggles Tailwind border/opacity classes on click;
-   .is-active is the initial-state fallback. */
+   product.js updates the selected thumbnail on click. */
 .dg-thumb-btn {
 	transition: opacity 0.2s ease, border-color 0.2s ease;
 }
@@ -95,7 +94,7 @@
    read-only rating block directly above it. Colour parity is therefore
    structural, not a copied hex value: the two blocks cannot drift apart.
 
-   Deliberately NO Tailwind text-* utility on the buttons. A colour class
+   Keep colour off the buttons. A colour class
    there is inherited by the glyph and silently overrides the shared rule
    (that is the exact bug this block replaces: `hover:text-tertiary` painted
    the selected stars #5d5f5f grey while the rating block stayed gold).
@@ -137,11 +136,7 @@
    and desktop never enter this block. */
 @media (max-width: 767px) {
 	/* ── Product tabs section — top spacing ──
-	   `.mt-section-gap` (Tailwind CDN, inject runtime vào <head>) đặt margin-top: 120px
-	   ở mọi breakpoint. Mobile dùng nhịp 32px (--product-tabs-gap-mobile); tablet dùng
-	   ống 64px (--product-tabs-gap-tablet, block ngay dưới); desktop giữ nguyên 120px.
-	   Dùng ID selector (specificity 1,0,0) để thắng utility class (0,1,0) của Tailwind,
-	   vì Tailwind CDN nạp sau cùng các file CSS của theme. */
+	   Apply the compact spacing token on mobile only. */
 	#product-tabs {
 		margin-top: var(--product-tabs-gap-mobile);
 	}
@@ -154,7 +149,7 @@
 	      with a thumb. Three properties for three engines, same trio main.css
 	      already uses for #dg-carousel.
 	   2. SPACING. Two spacing sources were stacking on every tab: this file's
-	      `.dg-tab-btn { margin-right: 2rem }` AND the template's Tailwind `gap-8`.
+	      `.dg-tab-btn { margin-right: 2rem }` AND the tab row's 32px gap.
 	      Measured at 320px (content box 280px): 90.8 + 32 + 32 + 95.4 + 32
 	      (dangling trailing margin) = 282px of scrollWidth — i.e. 2px of
 	      *phantom* overflow in English and 61px in German, where the second tab
@@ -162,9 +157,6 @@
 	      almost fit. Dropping the margin keeps the intended 32px rhythm (from the
 	      gap), removes the trailing dangling margin, and gives the labels the
 	      space they were losing: English 218.2px, German 276.6px inside 280px.
-	      No specificity fight with Tailwind: `gap-8` is untouched, and this
-	      `margin-right` comes from theme CSS, so a later rule in the same file
-	      wins on source order alone.
 	   Tablet (>=768px) and desktop are intentionally untouched. */
 	.dg-tab-nav::-webkit-scrollbar {
 		display: none;
@@ -191,7 +183,7 @@
 	   widest locale (German) needs 108.3 + 32 + 155.4 = 295.7px inside a 280px
 	   content box at 320px, so the strip would scroll again. 16px is the measured
 	   floor that still keeps the two labels from touching. The gap lives on the
-	   theme-owned .dg-tab-nav (not Tailwind's gap-8), so this rule wins on source
+	   theme-owned .dg-tab-nav, so this rule wins on source
 	   order alone — same approach as the margin rule above. */
 	.dg-tab-nav {
 		column-gap: var(--product-tabs-gap-mobile-tight);

@@ -498,11 +498,11 @@
 			<div class="dg-order-summary">
 				<div class="dg-order-summary__row">
 					<span class="dg-order-summary__label">Subtotal</span>
-					<span class="dg-order-summary__value">${escapeHTML(payment.subtotal || '$0.00')}</span>
+					<span class="dg-order-summary__value">${escapeHTML(payment.subtotal || window.DGMoney.format(0))}</span>
 				</div>
 				<div class="dg-order-summary__row">
 					<span class="dg-order-summary__label">Shipping</span>
-					<span class="dg-order-summary__value">${escapeHTML(payment.shipping || '$0.00')}</span>
+					<span class="dg-order-summary__value">${escapeHTML(payment.shipping || window.DGMoney.format(0))}</span>
 				</div>
 				${payment.tax ? `
 					<div class="dg-order-summary__row">
@@ -512,7 +512,7 @@
 				` : ''}
 				<div class="dg-order-summary__row dg-order-summary__row--total">
 					<span class="dg-order-summary__label">Total</span>
-					<span class="dg-order-summary__value">${escapeHTML(payment.total || '$0.00')}</span>
+					<span class="dg-order-summary__value">${escapeHTML(payment.total || window.DGMoney.format(0))}</span>
 				</div>
 				${payment.method ? `
 					<div class="dg-order-modal__method">

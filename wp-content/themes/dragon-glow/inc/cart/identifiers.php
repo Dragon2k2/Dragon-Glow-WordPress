@@ -73,9 +73,9 @@ function dg_get_cart_item_count(): int {
  * @return string
  */
 function dg_render_cart_count_badge( int $count ): string {
-	$classes = 'dg-cart-count absolute -top-1 -right-1 bg-primary text-on-primary text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center';
+	$classes = 'dg-cart-count dg-navigation__cart-count';
 	if ( 0 === $count ) {
-		$classes .= ' hidden';
+		$classes .= ' is-concealed';
 	}
 	return '<span class="' . esc_attr( $classes ) . '">' . esc_html( $count ) . '</span>';
 }

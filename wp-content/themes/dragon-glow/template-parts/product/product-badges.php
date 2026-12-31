@@ -60,7 +60,7 @@ if ( empty( $badges ) ) {
     return;
 }
 ?>
-<div class="flex flex-wrap gap-2 mb-4">
+<div class="dg-product-tags__list">
     <?php foreach ( $badges as $badge ) : ?>
         <span class="<?php echo esc_attr( $badge['class'] ); ?>">
             <?php echo esc_html( $badge['text'] ); ?>

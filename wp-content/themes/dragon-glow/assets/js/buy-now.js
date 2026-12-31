@@ -260,7 +260,7 @@
 		if (loading) {
 			if (icon) {
 				icon.textContent = 'sync';
-				icon.classList.add('animate-spin');
+				icon.classList.add('is-spinning');
 			}
 			if (label) {
 				label.textContent = gettext('Processing...');
@@ -268,7 +268,7 @@
 		} else {
 			if (icon) {
 				icon.textContent = 'shopping_cart_checkout';
-				icon.classList.remove('animate-spin');
+				icon.classList.remove('is-spinning');
 			}
 			if (label) {
 				label.textContent = gettext('Buy Now');
@@ -289,12 +289,12 @@
 
 		var isError = type === 'error';
 		noticeEl.textContent = message;
-		noticeEl.className = 'mt-3 px-4 py-3 rounded-xl text-sm ' + (
+		noticeEl.className = 'dg-purchase__notice ' + (
 			isError
-				? 'bg-error-container/20 text-error border border-error/20'
-				: 'bg-primary-container/20 text-primary border border-primary/20'
+				? 'dg-purchase__notice--error'
+				: 'dg-purchase__notice--success'
 		);
-		noticeEl.classList.remove('hidden');
+		noticeEl.classList.remove('is-concealed');
 	}
 
 	/**

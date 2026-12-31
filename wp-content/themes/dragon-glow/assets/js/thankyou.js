@@ -67,12 +67,11 @@
         var nodes = document.querySelectorAll('.dg-cart-count');
         for (var i = 0; i < nodes.length; i++) {
             nodes[i].textContent = String(total);
-            // Toggle the Tailwind `hidden` utility so the badge appears or
-            // disappears based on count, matching the PHP-side renderer.
+            // Match the PHP renderer's badge visibility.
             if (total === 0) {
-                nodes[i].classList.add('hidden');
+                nodes[i].classList.add('is-concealed');
             } else {
-                nodes[i].classList.remove('hidden');
+                nodes[i].classList.remove('is-concealed');
             }
         }
     }

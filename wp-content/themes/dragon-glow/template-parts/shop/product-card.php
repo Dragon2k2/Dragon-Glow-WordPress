@@ -60,17 +60,17 @@ if ($is_on_sale) {
 }
 $delay_ms = (int) get_query_var('dg_product_delay', 0);
 ?>
-<div class="stagger-item group product-card-hover reveal-on-scroll active dg-product-card"
+<div class="stagger-item product-card-hover reveal-on-scroll active dg-product-card dg-shop-item__tile"
 	style="--dg-reveal-delay: <?php echo esc_attr( max( 0, $delay_ms ) ); ?>ms;">
 	<a href="<?php echo esc_url($product_link); ?>" aria-label="<?php echo esc_attr($product_name); ?>"
 		class="dg-product-stretched-link">
 	</a>
-	<div class="relative aspect-[3/4] overflow-hidden bg-surface-container-low mb-6 dg-product-image">
-		<img alt="<?php echo esc_attr($product_name); ?>" class="w-full h-full object-cover dg-product-img"
+	<div class="dg-product-image dg-shop-item__frame">
+		<img alt="<?php echo esc_attr($product_name); ?>" class="dg-product-img dg-shop-item__image"
 			src="<?php echo esc_url($image_url); ?>" />
 
 		<?php if ($badge_label): ?>
-			<div class="absolute top-4 left-4">
+			<div class="dg-shop-item__labels">
 				<span class="<?php echo $is_dark ? 'dg-badge-right' : 'dg-badge-left'; ?>">
 					<?php echo esc_html($badge_label); ?>
 				</span>
@@ -90,7 +90,7 @@ $delay_ms = (int) get_query_var('dg_product_delay', 0);
 		$dg_wl_active = dg_is_product_in_wishlist( $product_id );
 		?>
 		<button type="button"
-				class="dg-wishlist-toggle absolute top-4 right-4 z-20<?php echo $dg_wl_active ? ' is-active' : ''; ?>"
+				class="dg-wishlist-toggle <?php echo $dg_wl_active ? ' is-active' : ''; ?> dg-shop-item__wishlist"
 				data-product-id="<?php echo esc_attr( (string) $product_id ); ?>"
 				aria-label="<?php echo esc_attr( $dg_wl_active ? __( 'Remove from wishlist', 'dragon-glow' ) : __( 'Add to wishlist', 'dragon-glow' ) ); ?>"
 				aria-pressed="<?php echo $dg_wl_active ? 'true' : 'false'; ?>">
@@ -114,7 +114,7 @@ $delay_ms = (int) get_query_var('dg_product_delay', 0);
 			? __( 'Added', 'dragon-glow' )
 			: __( 'Add to Cart', 'dragon-glow' );
 		?>
-		<button class="dg-add-to-cart dg-quick-add inline-flex items-center justify-center gap-2<?php echo $dg_in_cart ? ' dg-quick-add--added' : ''; ?>"
+		<button class="dg-add-to-cart dg-quick-add <?php echo $dg_in_cart ? ' dg-quick-add--added' : ''; ?> dg-shop-item__add"
 			data-product-id="<?php echo esc_attr($product_id); ?>"
 			data-product-slug="<?php echo esc_attr($product_slug); ?>"
 			data-original-label="<?php esc_attr_e('Add to Cart', 'dragon-glow'); ?>"
@@ -124,7 +124,7 @@ $delay_ms = (int) get_query_var('dg_product_delay', 0);
 		<span class="dg-quick-add__label"><?php echo esc_html($dg_qa_label); ?></span>
 		</button>
 	</div>
-	<a href="<?php echo esc_url($product_link); ?>" class="text-center px-2 dg-product-info-link">
+	<a href="<?php echo esc_url($product_link); ?>" class="dg-product-info-link dg-shop-item__body">
 		<?php
 		// Display product rating with mock fallback (4.0-5.0)
 		$rating = $_product->get_average_rating();
